@@ -2028,7 +2028,7 @@
     { n: 'KV MECHELEN', t: 'KVM', c1: '#ffd400', c2: '#e30613', p: 'stripes', tc: '#111' }, { n: 'CLUB BRUGGE', t: 'CB', c1: '#0a5eb0', c2: '#111111', p: 'stripes' },
     { n: 'NEWCASTLE', t: 'NUFC', c1: '#ffffff', c2: '#111111', p: 'stripes' }, { n: 'ANDERLECHT', t: 'RSCA', c1: '#4b2a84', c2: '#ffffff', p: 'chief' },
     { n: 'KRC GENK', t: 'KRC', c1: '#0055a4', c2: '#ffffff', p: 'vband', tc: '#ffffff' }, { n: 'HULL CITY', t: 'HULL', c1: '#f5a12d', c2: '#111111', p: 'stripes' }, { n: 'ANTWERP', t: 'RAFC', c1: '#d8102e', c2: '#ffffff', p: 'sash' },
-    { n: 'BEERSCHOT', t: 'KB', c1: '#5b2d86', c2: '#ffffff', p: 'half' }, { n: 'LEEDS UNITED', t: 'LUFC', c1: '#ffffff', c2: '#1d428a', p: 'chief', tc: '#1d428a' }
+    { n: 'BEERSCHOT', t: 'KB', c1: '#5b2d86', c2: '#ffffff', p: 'half' }, { n: 'LEEDS UNITED', t: 'LUFC', c1: '#ffffff', c2: '#1d428a', p: 'chief', tc: '#1d428a' }, { n: 'SK BEVEREN', t: 'SKB', c1: '#ffd400', c2: '#1f4fa0', p: 'band' }
   ];
   function rouletteOrder(seed) { const r = R7(seed || 7), a = CLUBS.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   // float position (index under the pointer) at local time lt
@@ -2673,6 +2673,68 @@
       extra: (lt) => { [['up', .1, '⬆️ UP'], ['down', .2, '⬇️ DOWN'], ['spied', .35, '🕵️ SPIED ON'], ['sold', .5, '💸 SOLD OUT']].forEach(([c, f, s], i) => pill(-240 + (i % 2) * 480, 420 + Math.floor(i / 2) * 90, s, eb(P(lt, cue(c, f), cue(c, f) + .25)) * (1 - P(lt, cue('mot', .7) - .1, cue('mot', .7))), '#fff', OUT, 34)); pill(0, 460, 'MARCHING ON TOGETHER 💛💙', eb(P(lt, cue('mot', .7), cue('mot', .7) + .3)), '#ffcd00', '#1d428a', 40); } }
   });
 
+  // ---------- SK Beveren ----------
+  CH.civA = { skin: '#5a3a26', shirt: '#ffd400', trim: '#1f4fa0', number: '6', pants: '#1f4fa0', shoes: '#111', hair: 'buzz', hairColor: '#120a05', bw: 1, blinkPh: .4 };
+  CH.civB = { skin: '#6b4430', shirt: '#ffd400', trim: '#1f4fa0', number: '10', pants: '#1f4fa0', shoes: '#111', hair: 'short', hairColor: '#120a05', bw: 1, blinkPh: 1.3 };
+  Object.assign(SHOTS, {
+    bv6: { set: 'flat', flat: (t, lt) => bgClass(t, (x, y) => { txt('WAASLAND-BEVEREN', x, y - 40, 56, '#fff', 900); if (lt > cue('nobody', .4)) txt('📍 WAASLAND = ???', x, y + 50, 44, '#ffd400', 900); }), age: 'AGE 6', captionTop: 1600, cam: [[0, FC], [1, FC]], cast: { finn: { x: -220, scale: .66 }, grandpa: { x: 230, scale: .95 } },
+      acts: { finn: [[0, { e: 'happy', p: 'cheer', propR: 'scarf' }], ['nobody', .4, { e: 'surprised', p: 'shrug' }]], grandpa: [[0, { e: 'neutral', m: { lookX: -1 } }], ['not', .75, { e: 'surprised', p: 'shrug' }]] },
+      extra: (lt) => bubble(230, 760, 'LOCAL: NO IDEA 🤷', eb(P(lt, cue('not', .75), cue('not', .75) + .3)), 0) },
+    bv8: { set: 'flat', flat: (t, lt) => bgLiving(t, tvLines([['CHAMPIONS', 24, '#ffd400'], ['1979 🏆 · 1984 🏆', 26, '#fff']])), age: 'AGE 8', captionTop: 1600, cam: [[0, FC], [1, FC]], cast: { dad: { x: -250, scale: 1 }, finn: { x: 200, scale: .66 } },
+      acts: { dad: [[0, { e: 'ecstatic', p: 'cheer' }], ['keeper', .4, { e: 'confident', p: 'pointR', m: { lookX: 1 } }]], finn: [[0, { e: 'happy', m: { lookX: -1 } }], ['check', .65, { e: 'focused', p: 'phone', propR: 'phone' }], ['born', .85, { e: 'surprised', p: 'phone', propR: 'phone', m: { lookX: -1 } }]] },
+      extra: (lt) => { bubble(-160, 760, 'OUR KEEPER → BAYERN! 🧤', eb(P(lt, cue('keeper', .4), cue('keeper', .4) + .3)), 0); pill(200, 960, '📱 1982…', eb(P(lt, cue('check', .65), cue('check', .65) + .3)), '#fff', OUT, 30); } },
+    bv10: { set: 'flat', flat: (t, lt) => bgClass(t, (x, y) => { txt('🇨🇮 THE IVORY COAST XI', x, y - 60, 46, '#fff', 900); if (lt > cue('one', .4)) txt('⭐ → UCL WINNER (BARÇA)', x, y + 40, 40, '#ffd400', 900); }), age: 'AGE 10', captionTop: 1600, cam: [[0, FC], [1, FC]], cast: { civA: { x: -360, scale: .72 }, civB: { x: -140, scale: .74 }, finn: { x: 220, scale: .7 } },
+      acts: { civA: [[0, { e: 'happy', p: 'cheer' }]], civB: [[0, { e: 'confident', p: 'thumbsUpR', handR: 'thumb' }], ['one', .4, { e: 'ecstatic', p: 'cheer' }]], finn: [[0, { e: 'happy' }], ['think', .65, { e: 'smirk', p: 'crossed' }], ['not', .85, { e: 'shock', p: 'handsOnHead' }]] },
+      extra: (lt) => pill(220, 860, "HE'S NOT. 😳", eb(P(lt, cue('not', .85), cue('not', .85) + .3)), '#fff', OUT, 32) },
+    bv13: { set: 'flat', flat: (t) => bgStadium(t, false), clubCrowd: true, age: 'AGE 13', captionTop: 1235, cam: [[0, FC], [1, FC]], cast: { dad: { x: -250, scale: 1 }, finn: { x: 220, scale: .76 } },
+      acts: { dad: [[0, { e: 'despair' }], ['dad', .45, { e: 'confident', p: 'pointR', m: { lookX: 1 } }]], finn: [[0, { e: 'despair', p: 'handsOnHead' }], ['dad', .45, { e: 'neutral', p: 'crossed', ex: { eyeOpen: .6 }, m: { lookX: -1 } }]] },
+      extra: (lt, t) => { rain(t); scoreboard('RELEGATED ⬇️', ''); bubble(0, 760, 'IN 1979, THIS NEVER HAPPENED.', eb(P(lt, cue('dad', .45), cue('dad', .45) + .3)), 0); } },
+    bv14: { set: 'flat', flat: (t, lt) => bgLiving(t, tvLines([['NEW NAME:', 24, '#ffd400'], ['SK BEVEREN ✓', 30, '#7dff9a']])), age: 'AGE 14', captionTop: 1600, cam: [[0, FC], [1, FC]], cast: { dad: { x: -230, scale: 1 }, finn: { x: 220, scale: .78 } },
+      acts: { dad: [[0, { e: 'ecstatic', p: 'cheer' }], ['actual', .7, { e: 'ecstatic', p: 'holdCashUp', propR: 'scarf' }]], finn: [[0, { e: 'happy', p: 'cheer', propR: 'scarf' }], ['actual', .7, { e: 'surprised', m: { lookX: -1 } }]] },
+      extra: (lt) => { pill(-230, 640, '🛒 NEW SCARF?', eb(P(lt, cue('scarf', .45), cue('scarf', .45) + .3)) * (1 - P(lt, cue('actual', .7) - .1, cue('actual', .7))), '#fff', OUT, 32); pill(-230, 640, '🧣 OLD ONE (1984)', eb(P(lt, cue('actual', .7), cue('actual', .7) + .3)), '#ffd400', '#1f4fa0', 32); } },
+    bv17: { set: 'flat', flat: (t) => bgStadium(t, false), clubCrowd: true, age: 'AGE 17', captionTop: 1235, cam: [[0, FC], [1, FC]], cast: { dad: { x: -250, scale: 1 }, finn: { x: 220, scale: .84 } },
+      acts: { dad: [[0, { e: 'confident', p: 'cheer' }], ['isnt', .55, { e: 'despair' }], ['again', .8, { e: 'confident', p: 'cheer' }]], finn: [[0, { e: 'neutral', p: 'crossed' }], ['isnt', .55, { e: 'neutral', p: 'crossed', ex: { eyeOpen: .6 } }]] },
+      extra: (lt) => { scoreboard('DIVISION 2', ''); bubble(-250, 780, 'THIS IS OUR YEAR! 💪', eb(P(lt, cue('our', .3), cue('our', .3) + .3)) * (1 - P(lt, cue('isnt', .55) - .1, cue('isnt', .55))), 0); bubble(-250, 780, 'THIS IS OUR YEAR! 🔁', eb(P(lt, cue('again', .8), cue('again', .8) + .3)), 0); pill(220, 860, "IT ISN'T. 🙃", eb(P(lt, cue('isnt', .55), cue('isnt', .55) + .3)), '#fff', OUT, 30); } },
+    bvthing: { set: 'flat', flat: (t) => bgStadium(t, false), clubCrowd: true, captionTop: 1235, cam: [[0, FC], [1, FC]], cast: { finn: { x: 0, scale: .96 } },
+      acts: { finn: [[0, { e: 'confident', p: 'hips' }], ['now', .7, { e: 'despair', p: 'shrug' }]] },
+      extra: (lt) => { pill(0, 520, 'HISTORY: LEGENDARY 📜', eb(P(lt, cue('hist', .4), cue('hist', .4) + .3)), '#ffd400', '#1f4fa0', 40); pill(0, 610, 'PRESENT: DIVISION 2 🙃', eb(P(lt, cue('now', .7), cue('now', .7) + .3)), '#fff', OUT, 40); } },
+    bvscarf: { set: 'flat', flat: bgDark, captionTop: 1700, cam: [[0, FC], [1, { x: 0, y: 930, z: 1.08 }]], cast: { dad: { x: -200, scale: 1 }, finn: { x: 220, scale: .9 } },
+      acts: { dad: [[0, { e: 'happy', p: 'holdCashUp', propR: 'scarf' }]], finn: [[0, { e: 'happy', m: { lookX: -1 } }], ['fits', .55, { e: 'confident', p: 'cheer', propR: 'scarf' }]] },
+      extra: (lt) => { pill(-200, 560, '🧣 OLDER THAN YOU', eb(P(lt, .1, .4)), '#fff', OUT, 34); pill(0, 470, 'YELLOW & BLUE FOREVER 💛💙', eb(P(lt, cue('forever', .8), cue('forever', .8) + .3)), '#ffd400', '#1f4fa0', 38); } }
+  });
+
+  // ---------- Bayern Munich ----------
+  CH.kane9 = { skin: '#ffd9b8', shirt: '#dc052d', trim: '#ffffff', number: '9', pants: '#dc052d', shoes: '#111', hair: 'short', hairColor: '#6a4a2a', bw: 1.05, blinkPh: 1.6 };
+  CH.lederA = { skin: '#f0c19a', shirt: '#f4f4f4', trim: '#2f7a3a', pants: '#6b4a2a', shoes: '#111', hair: 'short', hairColor: '#4a2a14', bw: 1, blinkPh: .9 };
+  CH.lederB = { skin: '#e8b08a', shirt: '#f4f4f4', trim: '#2f7a3a', pants: '#6b4a2a', shoes: '#111', hair: 'buzz', hairColor: '#120a05', bw: 1.05, blinkPh: 2.0 };
+  Object.assign(SHOTS, {
+    by4: { set: 'flat', flat: (t) => bgStadium(t, true), clubCrowd: true, age: 'AGE 4', captionTop: 1235, cam: [[0, FC], [1, FC]], cast: { dad: { x: -230, scale: 1 }, finn: { x: 230, scale: .56 } },
+      acts: { dad: [[0, { e: 'tense', p: 'pleading', m: { tremble: .4 } }], ['lose', .55, { e: 'despair', p: 'handsOnHead', m: { tremble: 0 } }], ['inc', .8, { e: 'neutral', p: 'crossed' }]], finn: [[0, { e: 'happy', p: 'cheer', propR: 'scarf' }], ['lose', .55, { e: 'despair' }]] },
+      extra: (lt) => { scoreboard(lt < cue('lose', .55) ? 'FINAL · 🏠 HOME' : 'LOST ON PENS', ''); pill(0, 560, 'DAD: "THE INCIDENT" 🤐', eb(P(lt, cue('inc', .8), cue('inc', .8) + .3)), '#fff', OUT, 30); } },
+    by5: { set: 'flat', flat: bgCityNight, age: 'AGE 5', captionTop: 1600, cam: [[0, FC], [1, FC]], cast: { dad: { x: -230, scale: 1 }, finn: { x: 220, scale: .6 } },
+      acts: { dad: [[0, { e: 'ecstatic', p: 'cheer', m: { jump: .5 } }]], finn: [[0, { e: 'ecstatic', p: 'cheer', propR: 'scarf', m: { jump: .6 } }]] },
+      extra: (lt, t) => { confetti2d(t, 1, ['#dc052d', '#ffffff', '#ffd400']); pill(0, 380, 'TREBLE 🏆🏆🏆', eb(P(lt, .1, .4)), '#ffd400', OUT, 44); pill(-230, 700, 'INCIDENT: FORGOTTEN ✓', eb(P(lt, cue('dad', .45), cue('dad', .45) + .3)), '#fff', OUT, 30); pill(-230, 790, '(FOR 1 WEEK)', eb(P(lt, cue('week', .8), cue('week', .8) + .3)), '#e8364f', '#fff', 30); } },
+    by10: { set: 'flat', flat: (t, lt) => bgLiving(t, tvLines([['BUNDESLIGA', 24, '#ffd400'], ['🏆 BAYERN. AGAIN.', 26, '#fff']])), age: 'AGE 10', captionTop: 1600, cam: [[0, FC], [1, FC]], cast: { mum: { x: -250, scale: .98 }, finn: { x: 200, scale: .72 } },
+      acts: { mum: [[0, { e: 'neutral', m: { lookX: 1 } }], ['right', .85, { e: 'happy' }]], finn: [[0, { e: 'neutral', p: 'phone', propR: 'phone' }], ['yes', .6, { e: 'confident', p: 'thumbsUpR', handR: 'thumb' }]] },
+      extra: (lt) => { bubble(-250, 760, 'DID BAYERN WIN? 🤔', eb(P(lt, cue('ask', .2), cue('ask', .2) + .3)), 0); bubble(200, 860, 'YES. (DIDN\'T CHECK)', eb(P(lt, cue('yes', .6), cue('yes', .6) + .3)), 0); pill(0, 380, 'CORRECT ✓', eb(P(lt, cue('right', .85), cue('right', .85) + .3)), '#2fbf71', '#fff', 40); } },
+    by12: { set: 'flat', flat: (t) => bgStadium(t, false), clubCrowd: true, age: 'AGE 12', captionTop: 1235, cam: [[0, FC], [1, FC]], cast: { finn: { x: -200, scale: .76 }, barcaKid: { x: 230, scale: .78 } },
+      acts: { finn: [[0, { e: 'ecstatic', p: 'cheer', propR: 'scarf', m: { jump: .6 } }], ['worth', .8, { e: 'smirk', p: 'hips', m: { jump: 0 } }]], barcaKid: [[0, { e: 'despair', p: 'handsOnHead' }], ['friend', .45, { e: 'angry', p: 'crossed', m: { lookX: 1 } }]] },
+      extra: (lt) => { scoreboard('8–2 vs BARÇA', ''); pill(230, 820, '🤐 SILENT FOR 1 MONTH', eb(P(lt, cue('friend', .45), cue('friend', .45) + .3)), '#a50044', '#fff', 28); pill(-200, 760, 'WORTH IT ✓', eb(P(lt, cue('worth', .8), cue('worth', .8) + .3)), '#fff', OUT, 34); } },
+    by15: { set: 'flat', flat: bgAirport, age: 'AGE 15', captionTop: 1600, cam: [[0, FC], [1, FC]], cast: { finn: { x: -280, scale: .82 }, kane9: { x: 60, scale: .95 }, spursMate: { x: 800, scale: .86 } },
+      move: { kane9: [[0, 700], [.25, 60]], spursMate: [[0, 800], ['spurs', .85, 800], [1, 330]] },
+      acts: { finn: [[0, { e: 'ecstatic', p: 'cheer', propR: 'scarf' }], ['zero', .45, { e: 'despair', p: 'handsOnHead' }]], kane9: [[0, { e: 'happy', m: { walk: 1, lookX: -1 } }], [.25, { e: 'confident', p: 'thumbsUpR', handR: 'thumb', m: { walk: 0 } }], ['zero', .45, { e: 'despair', p: 'idle' }]], spursMate: [[0, { e: 'smirk', m: { walk: 1, lookX: -1 } }]] },
+      extra: (lt) => { pill(60, 600, 'TROPHIES: 0 🙃', eb(P(lt, cue('zero', .45), cue('zero', .45) + .3)), '#fff', OUT, 34); pill(0, 400, 'LEVERKUSEN: CHAMPIONS · UNBEATEN', eb(P(lt, cue('lev', .65), cue('lev', .65) + .3)), '#111', '#e32221', 26); } },
+    by16: { set: 'flat', flat: bgPark, age: 'AGE 16', captionTop: 1235, cam: [[0, FC], [1, FC]], cast: { lederA: { x: -300, scale: .9 }, lederB: { x: -60, scale: .92 }, finn: { x: 260, scale: .74 } },
+      acts: { lederA: [[0, { e: 'happy', p: 'thumbsUpR', handR: 'thumb' }]], lederB: [[0, { e: 'confident', p: 'hips' }]], finn: [[0, { e: 'neutral' }], ['save', .75, { e: 'smirk', p: 'phone', propR: 'phone' }]] },
+      extra: (lt, t) => { if (Math.floor(lt * 3) % 3 === 0 && lt > .3) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(0, 0, W, H); ctx.restore(); } pill(-180, 560, '📸 LEDERHOSEN SHOOT', eb(P(lt, .1, .4)), '#fff', OUT, 34); pill(-180, 650, 'EVERY. SINGLE. YEAR. 🔁', eb(P(lt, cue('every', .45), cue('every', .45) + .3)), '#dc052d', '#fff', 32); pill(260, 760, 'SAVED 📲', eb(P(lt, cue('save', .75), cue('save', .75) + .3)), '#fff', OUT, 30); } },
+    bything: { set: 'flat', flat: (t) => bgStadium(t, false), clubCrowd: true, captionTop: 1235, cam: [[0, FC], [1, FC]], cast: { finn: { x: 0, scale: .96 } },
+      acts: { finn: [[0, { e: 'neutral', p: 'crossed' }], ['second', .45, { e: 'shock', p: 'handsOnHead' }], ['first', .75, { e: 'neutral', p: 'crossed', ex: { eyeOpen: .6 } }]] },
+      extra: (lt) => { pill(0, 520, '2ND = CRISIS 🚨', eb(P(lt, cue('second', .45), cue('second', .45) + .3)), '#e8364f', '#fff', 42); pill(0, 610, '1ST = EXPECTED 😐', eb(P(lt, cue('first', .75), cue('first', .75) + .3)), '#fff', OUT, 42); } },
+    byboring: { set: 'flat', flat: bgDark, captionTop: 1700, cam: [[0, FC], [1, { x: 0, y: 930, z: 1.08 }]], cast: { finn: { x: 0, scale: 1 } },
+      acts: { finn: [[0, { e: 'neutral', p: 'crossed' }], ['one', .45, { e: 'despair', p: 'idle' }], ['missed', .75, { e: 'pleading', p: 'pleading' }]] },
+      extra: (lt) => { pill(0, 470, '"BORING" 🥱', eb(P(lt, .1, .4)), '#fff', OUT, 42); pill(0, 560, '1 SEASON: 0 TROPHIES', eb(P(lt, cue('one', .45), cue('one', .45) + .3)), '#e8364f', '#fff', 36); pill(0, 650, 'WE MISSED BORING 🥲', eb(P(lt, cue('missed', .75), cue('missed', .75) + .3)), '#dc052d', '#fff', 40); } }
+  });
+
   // ---------- timeline ----------
   let spec, scenes = [], total = 0;
   function camAt(keys, lt, d) {
@@ -3073,6 +3135,22 @@
         case 'ld17': for (let x = .2; x < C('safe', .45); x += .8) add(st + x, 'heartbeat', -15); add(st + C('safe', .45), 'cheer', -13); add(st + C('next', .75), 'thump', -12); break;
         case 'ldthing': add(st + C('dirty', .4), 'pop', -15); add(st + C('comp', .7), 'ding', -15); break;
         case 'ldmot': ['up', 'down', 'spied', 'sold'].forEach((c, i) => add(st + C(c, .1 + i * .13), 'pop', -16)); add(st + C('mot', .7), 'cheer', -15); break;
+        case 'bv6': add(st + C('nobody', .4), 'pop', -15); add(st + C('not', .75), 'pop', -15); break;
+        case 'bv8': add(st + C('keeper', .4), 'sparkle', -15); add(st + C('check', .65), 'click', -15); add(st + C('born', .85), 'pop', -15); break;
+        case 'bv10': add(st + .2, 'pop', -16); add(st + C('one', .4), 'sparkle', -14); add(st + C('not', .85), 'thump', -14); break;
+        case 'bv13': add(st, 'thump', -12); add(st + C('dad', .45), 'pop', -15); break;
+        case 'bv14': add(st + .1, 'ding', -15); add(st + C('actual', .7), 'pop', -14); break;
+        case 'bv17': add(st + C('our', .3), 'pop', -15); add(st + C('isnt', .55), 'thump', -14); add(st + C('again', .8), 'pop', -15); break;
+        case 'bvthing': add(st + C('hist', .4), 'sparkle', -15); add(st + C('now', .7), 'pop', -15); break;
+        case 'bvscarf': add(st + .1, 'pop', -15); add(st + C('forever', .8), 'cheer', -15); break;
+        case 'by4': for (let x = .2; x < C('lose', .55); x += .8) add(st + x, 'heartbeat', -15); add(st + C('lose', .55), 'thump', -11); add(st + C('inc', .8), 'pop', -15); break;
+        case 'by5': add(st, 'cheer', -13); add(st + C('dad', .45), 'ding', -15); add(st + C('week', .8), 'pop', -15); break;
+        case 'by10': add(st + C('ask', .2), 'pop', -15); add(st + C('yes', .6), 'pop', -15); add(st + C('right', .85), 'ding', -14); break;
+        case 'by12': add(st, 'cheer', -14); add(st + C('friend', .45), 'pop', -15); add(st + C('worth', .8), 'sparkle', -15); break;
+        case 'by15': add(st + .1, 'whoosh_soft', -15); add(st + C('zero', .45), 'thump', -12); add(st + C('lev', .65), 'cheer', -16); add(st + C('spurs', .85), 'pop', -15); break;
+        case 'by16': [.4, 1.4, 2.4].forEach(x => add(st + x, 'click', -14)); add(st + C('every', .45), 'pop', -15); add(st + C('save', .75), 'pop', -15); break;
+        case 'bything': add(st + C('second', .45), 'ring', -15); add(st + C('first', .75), 'pop', -15); break;
+        case 'byboring': add(st + C('one', .45), 'thump', -14); add(st + C('missed', .75), 'pop', -14); break;
         case 'gebuff': add(st + C('buff', .6), 'sparkle', -14); break;
         case 'imate': add(st + .1, 'whoosh_soft', -20); add(st + C('follow', .75) + .1, 'pop', -14); break;
       }

@@ -1,0 +1,129 @@
+{
+  "title": "Why it sucks being a Bayern Munich fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "bayern",
+  "clubAt": 2.33,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#dc052d",
+    "trim": "#ffffff",
+    "pants": "#dc052d"
+  },
+  "flatCrowd": [
+    "#dc052d",
+    "#dc052d",
+    "#ffffff",
+    "#0066b2"
+  ],
+  "scarf": [
+    "#dc052d",
+    "#ffffff"
+  ],
+  "tagLine": "MIA SAN MIA ❤️🤍",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Bayern Munich fan!",
+      "club": "BAYERN",
+      "seed": 40
+    },
+    {
+      "shot": "by4",
+      "text": "It starts when you're four. Champions League final. In your own stadium. Against Chelsea. You lose on penalties. Your dad still calls it \"the incident\".",
+      "club": "BAYERN",
+      "seed": 40,
+      "cueWords": {
+        "lose": "You",
+        "inc": "Your"
+      }
+    },
+    {
+      "shot": "by5",
+      "text": "Age five. You win the treble! Your dad stops calling it \"the incident\". For one week.",
+      "club": "BAYERN",
+      "seed": 40,
+      "cueWords": {
+        "dad": "Your",
+        "week": "For"
+      }
+    },
+    {
+      "shot": "by10",
+      "text": "Age ten. Your mum asks: \"Did Bayern win the league?\" You don't even check. You just say yes. You're right.",
+      "club": "BAYERN",
+      "seed": 40,
+      "cueWords": {
+        "ask": "Your",
+        "yes": [
+          "You",
+          2
+        ],
+        "right": "You're"
+      }
+    },
+    {
+      "shot": "by12",
+      "text": "Age twelve. You beat Barcelona eight-two. Your Barça friend doesn't speak to you for a month. Worth it.",
+      "club": "BAYERN",
+      "seed": 40,
+      "cueWords": {
+        "friend": "Your",
+        "worth": "Worth"
+      }
+    },
+    {
+      "shot": "by15",
+      "text": "Age fifteen. England's best striker joins you to finally win trophies. That season... you win nothing. Leverkusen win the league. Unbeaten. Somewhere, a Tottenham fan is smiling.",
+      "club": "BAYERN",
+      "seed": 40,
+      "cueWords": {
+        "zero": "That",
+        "lev": "Leverkusen",
+        "spurs": "Somewhere"
+      }
+    },
+    {
+      "shot": "by16",
+      "text": "Age sixteen. The team does a photoshoot in lederhosen. Every. Single. Year. Your friends save every picture.",
+      "club": "BAYERN",
+      "seed": 40,
+      "cueWords": {
+        "every": [
+          "Every",
+          1
+        ],
+        "save": "Your"
+      }
+    },
+    {
+      "shot": "bything",
+      "text": "That's the thing about being a Bayern fan. Second place is a crisis. First place is... expected.",
+      "club": "BAYERN",
+      "seed": 40,
+      "cueWords": {
+        "second": "Second",
+        "first": "First"
+      }
+    },
+    {
+      "shot": "byboring",
+      "text": "Everyone says Bayern is boring. But for one season... you really missed boring.",
+      "club": "BAYERN",
+      "seed": 40,
+      "cueWords": {
+        "one": "But",
+        "missed": "you"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Bayern fan. Mia san mia. And which club is next? Drop it in the comments!",
+      "club": "BAYERN",
+      "seed": 40,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

@@ -1,0 +1,398 @@
+{
+  "title": "Why it sucks being a SK Beveren fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "bev",
+  "clubAt": 2.75,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffd400",
+    "trim": "#1f4fa0",
+    "pants": "#1f4fa0"
+  },
+  "flatCrowd": [
+    "#ffd400",
+    "#1f4fa0",
+    "#ffd400",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#ffd400",
+    "#1f4fa0"
+  ],
+  "tagLine": "YELLOW & BLUE FOREVER 💛💙",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Beveren fan!",
+      "club": "SK BEVEREN",
+      "seed": 39,
+      "audio": "../audio/39-why-it-sucks-beveren-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.28,
+        0.42,
+        0.86,
+        1.3,
+        2.75,
+        3.3
+      ],
+      "cues": {
+        "land": 2.75
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "bv6",
+      "text": "It starts when you're six. Your club is called Waasland-Beveren. Nobody knows where Waasland is. Not even people from Waasland.",
+      "club": "SK BEVEREN",
+      "seed": 39,
+      "cueWords": {
+        "nobody": "Nobody",
+        "not": "Not"
+      },
+      "audio": "../audio/39-why-it-sucks-beveren-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.22,
+        0.44,
+        0.64,
+        0.88,
+        1.54,
+        1.56,
+        1.82,
+        1.98,
+        2.22,
+        3.6,
+        3.72,
+        3.94,
+        4.16,
+        4.6,
+        5.32,
+        5.42,
+        5.58,
+        5.8,
+        6.1
+      ],
+      "cues": {
+        "nobody": 3.6,
+        "not": 5.32
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bv8",
+      "text": "Age eight. Your dad says: \"We were champions! Twice!\" \"Our keeper went to Bayern Munich!\" You check. It was before he was born.",
+      "club": "SK BEVEREN",
+      "seed": 39,
+      "cueWords": {
+        "keeper": "Our",
+        "check": "You",
+        "born": "It"
+      },
+      "audio": "../audio/39-why-it-sucks-beveren-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.2,
+        1.04,
+        1.06,
+        1.26,
+        1.82,
+        1.88,
+        2.04,
+        3.0,
+        3.84,
+        3.92,
+        4.14,
+        4.38,
+        4.54,
+        4.74,
+        5.44,
+        5.6,
+        6.16,
+        6.18,
+        6.26,
+        6.56,
+        6.7,
+        6.84
+      ],
+      "cues": {
+        "keeper": 3.84,
+        "check": 5.44,
+        "born": 6.16
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bv10",
+      "text": "Age ten. Your dad tells you about a team full of players from Ivory Coast. One of them won the Champions League with Barcelona. You think he's making it up. He's not.",
+      "club": "SK BEVEREN",
+      "seed": 39,
+      "cueWords": {
+        "one": "One",
+        "think": [
+          "You",
+          2
+        ],
+        "not": "He's"
+      },
+      "audio": "../audio/39-why-it-sucks-beveren-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        1.0,
+        1.0,
+        1.26,
+        1.48,
+        1.66,
+        1.82,
+        1.92,
+        2.12,
+        2.3,
+        2.46,
+        2.74,
+        2.98,
+        3.34,
+        4.22,
+        4.34,
+        4.46,
+        4.58,
+        4.76,
+        4.92,
+        5.3,
+        5.62,
+        5.86,
+        6.68,
+        6.8,
+        6.94,
+        7.12,
+        7.3,
+        7.46,
+        7.86,
+        8.02
+      ],
+      "cues": {
+        "one": 4.22,
+        "think": 6.68,
+        "not": 6.94
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bv13",
+      "text": "Age thirteen. Relegated. Your dad says: \"In 1979, this never happened.\"",
+      "club": "SK BEVEREN",
+      "seed": 39,
+      "cueWords": {
+        "dad": "Your"
+      },
+      "audio": "../audio/39-why-it-sucks-beveren-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.24,
+        1.3,
+        1.84,
+        1.92,
+        2.12,
+        2.64,
+        2.88,
+        4.22,
+        4.32,
+        4.6
+      ],
+      "cues": {
+        "dad": 1.84
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bv14",
+      "text": "Age fourteen. The club changes its name back to Beveren. Your dad buys a new scarf. Actually... he just finds his old one.",
+      "club": "SK BEVEREN",
+      "seed": 39,
+      "cueWords": {
+        "scarf": "Your",
+        "actual": "Actually"
+      },
+      "audio": "../audio/39-why-it-sucks-beveren-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.9,
+        1.0,
+        1.16,
+        1.56,
+        1.8,
+        2.02,
+        2.32,
+        2.56,
+        3.08,
+        3.22,
+        3.46,
+        3.72,
+        3.88,
+        4.06,
+        4.62,
+        5.12,
+        5.3,
+        5.42,
+        5.66,
+        5.82,
+        5.98
+      ],
+      "cues": {
+        "scarf": 3.08,
+        "actual": 4.62
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bv17",
+      "text": "Age seventeen. Second division. Every season, your dad says: \"This is our year.\" It isn't. He says it again anyway.",
+      "club": "SK BEVEREN",
+      "seed": 39,
+      "cueWords": {
+        "our": "This",
+        "isnt": "It",
+        "again": "He"
+      },
+      "audio": "../audio/39-why-it-sucks-beveren-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.22,
+        1.38,
+        1.54,
+        2.16,
+        2.4,
+        2.7,
+        2.94,
+        3.14,
+        3.72,
+        4.0,
+        4.34,
+        4.64,
+        5.3,
+        5.44,
+        5.84,
+        5.94,
+        6.08,
+        6.24,
+        6.42
+      ],
+      "cues": {
+        "our": 3.72,
+        "isnt": 5.3,
+        "again": 5.84
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bvthing",
+      "text": "That's the thing about being a Beveren fan. Your history is legendary. Your present is... the second division.",
+      "club": "SK BEVEREN",
+      "seed": 39,
+      "cueWords": {
+        "hist": [
+          "Your",
+          1
+        ],
+        "now": [
+          "Your",
+          2
+        ]
+      },
+      "audio": "../audio/39-why-it-sucks-beveren-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.28,
+        0.4,
+        0.54,
+        0.78,
+        0.94,
+        1.14,
+        1.36,
+        1.92,
+        2.06,
+        2.48,
+        2.92,
+        3.8,
+        3.94,
+        4.26,
+        4.72,
+        5.28,
+        5.48
+      ],
+      "cues": {
+        "hist": 1.92,
+        "now": 3.8
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bvscarf",
+      "text": "But your dad's scarf is older than you. And it still fits. Yellow and blue forever.",
+      "club": "SK BEVEREN",
+      "seed": 39,
+      "cueWords": {
+        "fits": "And",
+        "forever": "Yellow"
+      },
+      "audio": "../audio/39-why-it-sucks-beveren-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.22,
+        0.34,
+        0.68,
+        0.94,
+        1.34,
+        1.6,
+        1.82,
+        2.24,
+        2.36,
+        2.46,
+        2.8,
+        3.7,
+        3.82,
+        4.06,
+        4.3
+      ],
+      "cues": {
+        "fits": 2.24,
+        "forever": 3.7
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Beveren fan. And which club is next? Drop it in the comments!",
+      "club": "SK BEVEREN",
+      "seed": 39,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/39-why-it-sucks-beveren-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.16,
+        0.32,
+        0.6,
+        1.1,
+        1.22,
+        1.4,
+        1.56,
+        1.7,
+        1.96,
+        2.48,
+        2.62,
+        2.7,
+        2.8
+      ],
+      "cues": {
+        "next": 1.1
+      },
+      "pad": 0.9
+    }
+  ],
+  "titleBg": "#1f4fa0",
+  "punch": true
+}

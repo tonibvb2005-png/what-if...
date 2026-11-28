@@ -1,0 +1,388 @@
+{
+  "title": "Why it sucks being a Bayern Munich fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "bayern",
+  "clubAt": 2.33,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#dc052d",
+    "trim": "#ffffff",
+    "pants": "#dc052d"
+  },
+  "flatCrowd": [
+    "#dc052d",
+    "#dc052d",
+    "#ffffff",
+    "#0066b2"
+  ],
+  "scarf": [
+    "#dc052d",
+    "#ffffff"
+  ],
+  "tagLine": "MIA SAN MIA ❤️🤍",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Bayern Munich fan!",
+      "club": "BAYERN",
+      "seed": 40,
+      "audio": "../audio/40-why-it-sucks-bayern-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.34,
+        0.5,
+        0.88,
+        1.34,
+        2.75,
+        3.06,
+        3.4
+      ],
+      "cues": {
+        "land": 2.75
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "by4",
+      "text": "It starts when you're four. Champions League final. In your own stadium. Against Chelsea. You lose on penalties. Your dad still calls it \"the incident\".",
+      "club": "BAYERN",
+      "seed": 40,
+      "cueWords": {
+        "lose": "You",
+        "inc": "Your"
+      },
+      "audio": "../audio/40-why-it-sucks-bayern-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.42,
+        0.68,
+        0.96,
+        1.54,
+        1.84,
+        2.1,
+        2.66,
+        2.88,
+        3.02,
+        3.34,
+        4.1,
+        4.46,
+        5.38,
+        5.44,
+        5.62,
+        5.84,
+        6.34,
+        6.36,
+        6.58,
+        6.82,
+        7.08,
+        7.4,
+        7.56
+      ],
+      "cues": {
+        "lose": 5.38,
+        "inc": 6.34
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "by5",
+      "text": "Age five. You win the treble! Your dad stops calling it \"the incident\". For one week.",
+      "club": "BAYERN",
+      "seed": 40,
+      "cueWords": {
+        "dad": "Your",
+        "week": "For"
+      },
+      "audio": "../audio/40-why-it-sucks-bayern-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.18,
+        0.86,
+        0.88,
+        1.14,
+        1.34,
+        2.0,
+        2.1,
+        2.28,
+        2.62,
+        2.92,
+        3.12,
+        3.22,
+        3.56,
+        3.88,
+        4.06
+      ],
+      "cues": {
+        "dad": 2.0,
+        "week": 3.56
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "by10",
+      "text": "Age ten. Your mum asks: \"Did Bayern win the league?\" You don't even check. You just say yes. You're right.",
+      "club": "BAYERN",
+      "seed": 40,
+      "cueWords": {
+        "ask": "Your",
+        "yes": [
+          "You",
+          2
+        ],
+        "right": "You're"
+      },
+      "audio": "../audio/40-why-it-sucks-bayern-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.2,
+        0.88,
+        0.94,
+        1.08,
+        1.92,
+        1.94,
+        2.22,
+        2.38,
+        2.52,
+        2.98,
+        3.14,
+        3.26,
+        3.46,
+        3.98,
+        4.06,
+        4.22,
+        4.72,
+        5.48,
+        5.62
+      ],
+      "cues": {
+        "ask": 0.88,
+        "yes": 3.98,
+        "right": 5.48
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "by12",
+      "text": "Age twelve. You beat Barcelona eight-two. Your Barça friend doesn't speak to you for a month. Worth it.",
+      "club": "BAYERN",
+      "seed": 40,
+      "cueWords": {
+        "friend": "Your",
+        "worth": "Worth"
+      },
+      "audio": "../audio/40-why-it-sucks-bayern-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.2,
+        0.96,
+        0.98,
+        1.22,
+        1.99,
+        2.76,
+        2.9,
+        3.18,
+        3.4,
+        3.68,
+        3.88,
+        4.04,
+        4.16,
+        4.32,
+        4.46,
+        4.9,
+        5.08
+      ],
+      "cues": {
+        "friend": 2.76,
+        "worth": 4.9
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "by15",
+      "text": "Age fifteen. England's best striker joins you to finally win trophies. That season... you win nothing. Leverkusen win the league. Unbeaten. Somewhere, a Tottenham fan is smiling.",
+      "club": "BAYERN",
+      "seed": 40,
+      "cueWords": {
+        "zero": "That",
+        "lev": "Leverkusen",
+        "spurs": "Somewhere"
+      },
+      "audio": "../audio/40-why-it-sucks-bayern-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.16,
+        1.1,
+        1.46,
+        1.68,
+        2.02,
+        2.38,
+        2.62,
+        2.82,
+        3.14,
+        3.5,
+        3.96,
+        4.6,
+        5.44,
+        5.48,
+        5.64,
+        6.36,
+        6.76,
+        6.88,
+        7.02,
+        7.48,
+        8.2,
+        8.86,
+        8.92,
+        9.16,
+        9.48,
+        9.62
+      ],
+      "cues": {
+        "zero": 3.96,
+        "lev": 6.36,
+        "spurs": 8.2
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "by16",
+      "text": "Age sixteen. The team does a photoshoot in lederhosen. Every. Single. Year. Your friends save every picture.",
+      "club": "BAYERN",
+      "seed": 40,
+      "cueWords": {
+        "every": [
+          "Every",
+          1
+        ],
+        "save": "Your"
+      },
+      "audio": "../audio/40-why-it-sucks-bayern-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.16,
+        0.98,
+        1.08,
+        1.24,
+        1.4,
+        1.58,
+        2.06,
+        2.28,
+        3.14,
+        3.46,
+        4.16,
+        5.08,
+        5.2,
+        5.46,
+        5.76,
+        6.2
+      ],
+      "cues": {
+        "every": 3.14,
+        "save": 5.08
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bything",
+      "text": "That's the thing about being a Bayern fan. Second place is a crisis. First place is... expected.",
+      "club": "BAYERN",
+      "seed": 40,
+      "cueWords": {
+        "second": "Second",
+        "first": "First"
+      },
+      "audio": "../audio/40-why-it-sucks-bayern-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.34,
+        0.46,
+        0.6,
+        0.8,
+        0.98,
+        1.18,
+        1.36,
+        1.98,
+        2.14,
+        2.44,
+        2.86,
+        3.06,
+        3.82,
+        3.96,
+        4.26,
+        4.6
+      ],
+      "cues": {
+        "second": 1.98,
+        "first": 3.82
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "byboring",
+      "text": "Everyone says Bayern is boring. But for one season... you really missed boring.",
+      "club": "BAYERN",
+      "seed": 40,
+      "cueWords": {
+        "one": "But",
+        "missed": "you"
+      },
+      "audio": "../audio/40-why-it-sucks-bayern-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.3,
+        0.68,
+        1.08,
+        1.26,
+        1.68,
+        1.78,
+        1.94,
+        2.28,
+        2.98,
+        3.06,
+        3.4,
+        3.7
+      ],
+      "cues": {
+        "one": 1.68,
+        "missed": 2.98
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Bayern fan. Mia san mia. And which club is next? Drop it in the comments!",
+      "club": "BAYERN",
+      "seed": 40,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/40-why-it-sucks-bayern-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.18,
+        0.32,
+        0.6,
+        1.42,
+        1.44,
+        1.72,
+        2.26,
+        2.38,
+        2.56,
+        2.74,
+        2.86,
+        3.52,
+        3.66,
+        3.78,
+        3.86,
+        3.98
+      ],
+      "cues": {
+        "next": 2.26
+      },
+      "pad": 0.9
+    }
+  ],
+  "punch": true
+}
