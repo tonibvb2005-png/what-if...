@@ -597,6 +597,25 @@ def R_roar():
 def A_blizzard(d):
     tt = t_(d); w = lp(noise(d), 700) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.23 * tt) ** 2) * 0.26 + bp(noise(d), 1500, 4000) * 0.03; return w.astype(np.float32)
 
+# ---------------------------------------------------------------- Folge 16: Mama vor der Tuer
+def R_dingdong():
+    d = 2.2; tt = t_(d); x = np.zeros(len(tt), np.float32)
+    for t0, f in [(0.0, 659.3), (0.45, 523.3)]:
+        m = tt >= t0; u = tt[m] - t0; x[m] += (np.sin(2 * np.pi * f * u) * 0.6 + np.sin(2 * np.pi * f * 2 * u) * 0.2) * np.exp(-u * 2.2)
+    return norm(reverb(x, 1.0, 0.25), 0.5)
+def _ringtone(d):
+    tt = t_(d); x = np.zeros(len(tt), np.float32)
+    for k in range(int(d / 0.12)):
+        t0 = k * 0.12; f = [1318, 1568, 1760, 1568][k % 4]
+        if (k // 8) % 2: continue
+        m = (tt >= t0) & (tt < t0 + 0.11); u = tt[m] - t0; x[m] += np.sign(np.sin(2 * np.pi * f * u)) * 0.3 * np.exp(-u * 8)
+    return x
+def R_ringmuffled(): return norm(reverb(lp(_ringtone(4.0), 900), 1.4, 0.35), 0.4)
+def R_ringback():
+    d = 3.2; tt = t_(d); on = ((tt % 1.6) < 1.0).astype(np.float32); x = np.sin(2 * np.pi * 425 * tt) * on * 0.3
+    return norm(bp(x.astype(np.float32), 300, 3400), 0.3)
+def R_knockdoor(): return reverb(rec("0374", 5.42, 1.5, 0.95, 0.002, 0.3), 1.0, 0.3)
+
 SFX = {k[2:]: v for k, v in globals().items() if k.startswith("S_")}
 SFX.update({k[2:]: v for k, v in globals().items() if k.startswith("R_")})
 
@@ -746,6 +765,9 @@ def voice(shot, k, seg):
                 sub = ffx(x, "asetrate=44100*0.5,aresample=44100,atempo=2.0,lowpass=f=400")[: len(x)]
                 x = x[: len(sub)] + sub * 0.35
                 return norm(reverb(x, 3.0, 0.5, 0.05), 0.85), len(x) / SR
+            if seg["v"] == "mama":     # hinter der Wohnungstuer: leicht gedaempft
+                x = ffx(x, SIL.format(d=0.3) + ",atempo=1.05,highpass=f=140,lowpass=f=4200")
+                return norm(reverb(x, 1.0, 0.25), 0.78), len(x) / SR
             if seg["v"] == "opa":
                 x = ffx(x, SIL.format(d=0.25) + ",asetrate=44100*0.96,aresample=44100,atempo=1.1,highpass=f=120,lowpass=f=5000")
                 return norm(reverb(x, 1.2, 0.35), 0.72), len(x) / SR
@@ -761,6 +783,10 @@ def voice(shot, k, seg):
         x = tts("de_thorsten.onnx", txt, base + "_v2.wav", 1.05, 0.3)
         x = ffx(trim(x), "asetrate=44100*0.72,aresample=44100,atempo=1.25,lowpass=f=1800")
         return norm(reverb(x, 2.6, 0.55, 0.05), 0.8), len(x) / SR
+    if v == "mama":
+        x = tts("de_kerstin.onnx", txt, base + ".wav", 1.0, 0.5)
+        x = ffx(trim(x), "highpass=f=140,lowpass=f=4200")
+        return norm(reverb(x, 1.0, 0.25), 0.78), len(x) / SR
     if v == "oma":
         x = tts("de_kerstin.onnx", txt, base + ".wav", 1.0, 0.5)
         x = ffx(trim(x), "asetrate=44100*0.93,aresample=44100,atempo=1.0,highpass=f=200,lowpass=f=4500,tremolo=f=5:d=0.15")
@@ -867,6 +893,7 @@ def main():
 
     # ducking of beds under the voice
     ve = np.abs(vox); ve = lp(ve, 8) * 3; duck = 1 - 0.45 * np.clip(ve / 0.25, 0, 1)
+    if "--mute-vox" in sys.argv: vox[:] = 0; duck = 1 - 0.25 * np.clip(ve / 0.25, 0, 1)
     mix = vox * 1.0 + fx * 0.85 + (amb + mus) * duck
     mix = np.tanh(mix * 1.05) * 0.97
     wavfile.write(os.path.join(B, "audio.wav"), SR, (mix * 32767).astype(np.int16))

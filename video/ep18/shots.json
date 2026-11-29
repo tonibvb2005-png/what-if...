@@ -1,0 +1,336 @@
+{
+ "monster": "WAS MACHST DU?",
+ "shots": [
+  {
+   "id": "hook",
+   "scene": "spy_open",
+   "clock": "19:52",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Die Frau vor deiner Tür sieht aus wie deine Mama. Sie ist es nicht.",
+     "sub": "DIE FRAU VOR DEINER TÜR SIEHT AUS WIE DEINE MAMA. *SIE IST ES NICHT.*"
+    }
+   ],
+   "hold": 0.3,
+   "sfx": [
+    {
+     "n": "hit_soft",
+     "at": 0
+    },
+    {
+     "n": "flicker",
+     "at": 0.4
+    },
+    {
+     "n": "flicker",
+     "at": 1.9
+    }
+   ],
+   "amb": "bunker"
+  },
+  {
+   "id": "home",
+   "scene": "sofa",
+   "clock": "19:40",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Freitagabend. Du bist allein zu Hause. Mama ist noch einkaufen.",
+     "sub": "FREITAGABEND. DU BIST *ALLEIN* ZU HAUSE. MAMA IST NOCH EINKAUFEN."
+    }
+   ],
+   "hold": 0.1,
+   "sfx": [
+    {
+     "n": "whoosh",
+     "at": 0
+    }
+   ],
+   "amb": "tvroom"
+  },
+  {
+   "id": "chat",
+   "scene": "chat",
+   "clock": "19:40",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Sie schreibt dir: Mach niemandem die Tür auf.",
+     "sub": "SIE SCHREIBT DIR: MACH *NIEMANDEM* DIE TÜR AUF."
+    }
+   ],
+   "hold": 0.3,
+   "sfx": [
+    {
+     "n": "msg",
+     "at": 0.3
+    },
+    {
+     "n": "msg",
+     "at": 1.1
+    }
+   ],
+   "amb": "tvroom"
+  },
+  {
+   "id": "bell",
+   "scene": "bell",
+   "clock": "19:52",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Um acht vor acht klingelt es.",
+     "sub": "UM 19:52 *KLINGELT ES.*"
+    }
+   ],
+   "hold": 0.6,
+   "sfx": [
+    {
+     "n": "dingdong",
+     "at": 0.0
+    },
+    {
+     "n": "steps",
+     "at": 0.6
+    }
+   ],
+   "amb": "room"
+  },
+  {
+   "id": "peek",
+   "scene": "peek",
+   "clock": "19:52",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Du schaust durch den Türspion.",
+     "sub": "DU SCHAUST DURCH DEN *TÜRSPION.*"
+    }
+   ],
+   "hold": 0.1,
+   "amb": "room"
+  },
+  {
+   "id": "spy",
+   "scene": "spy_mom",
+   "clock": "19:52",
+   "segs": [
+    {
+     "v": "mama",
+     "t": "Schatz, mach auf! Ich hab keine Hand frei.",
+     "sub": "„SCHATZ, MACH AUF! ICH HAB *KEINE HAND FREI.*“"
+    }
+   ],
+   "hold": 0.3,
+   "sfx": [
+    {
+     "n": "paper",
+     "at": 0.2
+    }
+   ],
+   "amb": "bunker"
+  },
+  {
+   "id": "buzz",
+   "scene": "buzz",
+   "clock": "19:53",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Dann vibriert dein Handy.",
+     "sub": "DANN *VIBRIERT* DEIN HANDY."
+    }
+   ],
+   "hold": 1.6,
+   "sfx": [
+    {
+     "n": "vibrate",
+     "at": 0.3
+    },
+    {
+     "n": "msg",
+     "at": 0.5
+    },
+    {
+     "n": "heart",
+     "at": 1.0
+    }
+   ],
+   "amb": "room"
+  },
+  {
+   "id": "still",
+   "scene": "spy_fake",
+   "clock": "19:53",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Die Frau vor der Tür hat sich nicht bewegt. Sie lächelt. Und sie blinzelt nicht.",
+     "sub": "DIE FRAU HAT SICH *NICHT BEWEGT.* SIE LÄCHELT. UND SIE *BLINZELT NICHT.*"
+    }
+   ],
+   "hold": 0.3,
+   "sfx": [
+    {
+     "n": "whisper",
+     "at": 0.5
+    },
+    {
+     "n": "flicker",
+     "at": 1.5
+    }
+   ],
+   "amb": "bunker"
+  },
+  {
+   "id": "knock",
+   "scene": "knock",
+   "clock": "19:53",
+   "segs": [
+    {
+     "v": "mama",
+     "t": "Ich weiß, dass du da bist.",
+     "sub": "„ICH WEISS, DASS *DU DA BIST.*“"
+    }
+   ],
+   "hold": 0.3,
+   "sfx": [
+    {
+     "n": "knockdoor",
+     "at": 0.05
+    }
+   ],
+   "amb": "room"
+  },
+  {
+   "id": "choice",
+   "scene": "choice",
+   "clock": "19:53",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Was machst du?",
+     "sub": "WAS *MACHST* DU?"
+    }
+   ],
+   "hold": 3.7,
+   "sfx": [
+    {
+     "n": "hit_soft",
+     "at": 0.05
+    },
+    {
+     "n": "clock",
+     "atSeg": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "n": "pop",
+     "atEnd": -0.7
+    }
+   ],
+   "amb": "room"
+  },
+  {
+   "id": "call",
+   "scene": "call",
+   "clock": "19:54",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Du rufst Mama an. Es klingelt.",
+     "sub": "DU RUFST MAMA AN. *ES KLINGELT.*"
+    }
+   ],
+   "hold": 0.5,
+   "sfx": [
+    {
+     "n": "ringback",
+     "at": 0.3
+    }
+   ],
+   "amb": "room"
+  },
+  {
+   "id": "ring",
+   "scene": "ring",
+   "clock": "19:54",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Vor deiner Tür klingelt ein Handy.",
+     "sub": "VOR DEINER TÜR *KLINGELT EIN HANDY.*"
+    }
+   ],
+   "hold": 1.2,
+   "sfx": [
+    {
+     "n": "ringmuffled",
+     "at": 0.0
+    },
+    {
+     "n": "heart",
+     "at": 0.4
+    }
+   ],
+   "amb": "room"
+  },
+  {
+   "id": "hello",
+   "scene": "spy_end",
+   "clock": "19:54",
+   "segs": [
+    {
+     "v": "mama",
+     "t": "Hallo, Schatz.",
+     "sub": "„HALLO, *SCHATZ.*“"
+    }
+   ],
+   "hold": 2.3,
+   "sfx": [
+    {
+     "n": "ringmuffled",
+     "at": -0.2
+    },
+    {
+     "n": "stinger",
+     "atEnd": -1.4
+    },
+    {
+     "n": "lightoff",
+     "atEnd": -0.4
+    }
+   ],
+   "amb": "bunker"
+  },
+  {
+   "id": "vote",
+   "scene": "vote",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Was hättest du gemacht? Schreib A oder B. Und folge mir für Teil zwei.",
+     "sub": "WAS HÄTTEST DU GEMACHT? SCHREIB *A ODER B.* UND FOLGE MIR FÜR *TEIL 2.*"
+    }
+   ],
+   "hold": 0.8,
+   "noHeader": true,
+   "sfx": [
+    {
+     "n": "sparkle",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "endcard",
+   "scene": "endcard",
+   "segs": [],
+   "hold": 1.8,
+   "noHeader": true
+  }
+ ]
+}
