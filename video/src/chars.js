@@ -1046,3 +1046,21 @@ export function monk(lamp = true) { const c = cv2(512, 1024), g = c.getContext('
   line(g, [[220, 380], [292, 380]], 7); curve(g, [226, 214], [256, 206], [286, 214], 4, 'rgba(60,30,10,.4)'); curve(g, [232, 232], [256, 226], [280, 232], 4, 'rgba(60,30,10,.4)');
   return c; }
 MONSTERS['RYŌMEN SUKUNA'] = () => sukuna('back', 'live', true);
+
+// ------------------------------------------------------------- Testformat „Was machst du?“: Frau am Fenster
+export function windowWoman(mode = 'smile') { const c = cv(512, 512), g = c.getContext('2d'), SKW = '#d9d6cf';
+  if (mode === 'back') { P(g, g => { g.moveTo(256, 40); g.bezierCurveTo(60, 40, 40, 260, 70, 512); g.lineTo(442, 512); g.bezierCurveTo(472, 260, 452, 40, 256, 40); }, '#0c0a0a', 8, 0); g.strokeStyle = '#2a2428'; g.lineWidth = 4; for (let i = 0; i < 14; i++) { g.beginPath(); g.moveTo(140 + i * 17, 80); g.quadraticCurveTo(130 + i * 18, 300, 100 + i * 22, 500); g.stroke(); } return c; }
+  // Haare hinten
+  P(g, g => { g.moveTo(256, 40); g.bezierCurveTo(60, 40, 40, 260, 70, 512); g.lineTo(442, 512); g.bezierCurveTo(472, 260, 452, 40, 256, 40); }, '#0c0a0a', 8, 0);
+  P(g, ell(256, 240, 120, 150), SKW, 9, 0.12);
+  for (const s of [-1, 1]) { P(g, ell(256 + s * 48, 215, 32, 38), '#050404', 0, 0); P(g, circ(256 + s * 46, 212, 5), '#f4f0e8', 0, 0); line(g, [[256 + s * 85, 165], [256 + s * 20, 175]], 6, '#2a2020'); }
+  if (mode === 'smile') { P(g, g => { g.moveTo(170, 300); g.quadraticCurveTo(256, 330, 342, 300); g.quadraticCurveTo(256, 380, 170, 300); g.closePath(); }, '#1a0a0a', 6, 0);
+    g.fillStyle = '#efe8dc'; for (let i = -6; i <= 6; i++) { const x = 256 + i * 12; g.fillRect(x - 4, 306 + Math.abs(i) * -0.8, 8, 14); } }
+  else { P(g, ell(256, 320, 34, 52), '#1a0a0a', 6, 0); }
+  // nasse Straehnen vor dem Gesicht
+  g.strokeStyle = '#0c0a0a'; g.lineCap = 'round'; for (const [x0, x1, w] of [[200, 170, 10], [230, 214, 7], [300, 330, 9], [320, 352, 6]]) { g.lineWidth = w; g.beginPath(); g.moveTo(x0, 90); g.quadraticCurveTo(x0 + 6, 250, x1, 420); g.stroke(); }
+  return c; }
+export function glassHand() { const c = cv(256, 256), g = c.getContext('2d'), SKW = '#cfccc4';
+  P(g, ell(128, 170, 52, 60), SKW, 7, 0.1); for (let k = 0; k < 4; k++) { const x = 92 + k * 24; P(g, rr(x - 9, 30 + Math.abs(k - 1.5) * 12, 18, 110, 9), SKW, 6, 0); }
+  P(g, rr(160, 120, 70, 18, 9), SKW, 6, 0); return c; }
+MONSTERS['WAS MACHST DU?'] = () => { const c = cv2(512, 1024), g = c.getContext('2d'); g.drawImage(windowWoman(), 0, 200, 512, 512); return c; };

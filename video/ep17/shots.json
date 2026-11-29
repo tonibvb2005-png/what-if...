@@ -1,0 +1,210 @@
+{
+ "monster": "WAS MACHST DU?",
+ "shots": [
+  {
+   "id": "hook",
+   "scene": "knock",
+   "clock": "03:00",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Drei Uhr nachts. Jemand klopft an dein Fenster.",
+     "sub": "3 UHR NACHTS. JEMAND *KLOPFT* AN DEIN FENSTER."
+    }
+   ],
+   "hold": 0.15,
+   "sfx": [
+    {
+     "n": "carknock",
+     "at": 0.0
+    },
+    {
+     "n": "carknock",
+     "at": 1.2
+    }
+   ],
+   "amb": "bedroom"
+  },
+  {
+   "id": "floor",
+   "scene": "outside",
+   "clock": "03:00",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Du wohnst im vierten Stock.",
+     "sub": "DU WOHNST IM *VIERTEN STOCK.*"
+    }
+   ],
+   "hold": 0.3,
+   "card": {
+    "k": "STOCKWERK",
+    "v": "4.",
+    "at": 0.3
+   },
+   "sfx": [
+    {
+     "n": "hit_soft",
+     "at": 0.3
+    }
+   ],
+   "amb": "night"
+  },
+  {
+   "id": "voice",
+   "scene": "close",
+   "clock": "03:01",
+   "segs": [
+    {
+     "v": "oma",
+     "t": "Schatz, mach auf. Ich bin's. Mama.",
+     "sub": "„SCHATZ, MACH AUF. ICH BIN'S. *MAMA.*“"
+    },
+    {
+     "v": "narr",
+     "t": "Das ist Mamas Stimme.",
+     "sub": "DAS IST *MAMAS STIMME.*"
+    }
+   ],
+   "hold": 0.15,
+   "amb": "bedroom"
+  },
+  {
+   "id": "door",
+   "scene": "door",
+   "clock": "03:01",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Aber Mama schläft im Zimmer nebenan.",
+     "sub": "ABER MAMA *SCHLÄFT* IM ZIMMER NEBENAN."
+    }
+   ],
+   "hold": 0.2,
+   "sfx": [
+    {
+     "n": "heart",
+     "at": 0.2
+    }
+   ],
+   "amb": "bedroom"
+  },
+  {
+   "id": "choice",
+   "scene": "choice",
+   "clock": "03:01",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Was machst du?",
+     "sub": "WAS *MACHST* DU?"
+    }
+   ],
+   "hold": 3.7,
+   "sfx": [
+    {
+     "n": "hit_soft",
+     "at": 0.05
+    },
+    {
+     "n": "clock",
+     "atSeg": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "n": "pop",
+     "atEnd": -0.7
+    }
+   ],
+   "amb": "bedroom"
+  },
+  {
+   "id": "mama",
+   "scene": "mama",
+   "clock": "03:02",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Du rennst zu Mama. Ihr Bett ist leer.",
+     "sub": "DU RENNST ZU MAMA. IHR BETT IST *LEER.*"
+    }
+   ],
+   "hold": 0.2,
+   "sfx": [
+    {
+     "n": "run",
+     "at": 0
+    }
+   ],
+   "amb": "bedroom"
+  },
+  {
+   "id": "opens",
+   "scene": "opens",
+   "clock": "03:02",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Hinter dir geht langsam das Fenster auf.",
+     "sub": "HINTER DIR GEHT LANGSAM DAS *FENSTER AUF.*"
+    }
+   ],
+   "hold": 0.5,
+   "sfx": [
+    {
+     "n": "creak",
+     "at": 0.3
+    }
+   ],
+   "amb": "night"
+  },
+  {
+   "id": "inside",
+   "scene": "inside",
+   "clock": "03:02",
+   "segs": [
+    {
+     "v": "oma",
+     "t": "Ich hab doch gesagt. Ich bin jetzt deine Mama.",
+     "sub": "„ICH HAB DOCH GESAGT. ICH BIN JETZT *DEINE MAMA.*“"
+    }
+   ],
+   "hold": 0.8,
+   "sfx": [
+    {
+     "n": "stinger",
+     "at": 0
+    }
+   ],
+   "amb": "night"
+  },
+  {
+   "id": "vote",
+   "scene": "vote",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Was hättest du gemacht? Schreib A oder B. Und folge mir für Teil zwei.",
+     "sub": "WAS HÄTTEST DU GEMACHT? SCHREIB *A ODER B.* UND FOLGE MIR FÜR *TEIL 2.*"
+    }
+   ],
+   "hold": 0.8,
+   "noHeader": true,
+   "sfx": [
+    {
+     "n": "sparkle",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "endcard",
+   "scene": "endcard",
+   "segs": [],
+   "hold": 1.8,
+   "noHeader": true
+  }
+ ]
+}
