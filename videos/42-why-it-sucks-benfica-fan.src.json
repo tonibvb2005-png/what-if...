@@ -1,0 +1,124 @@
+{
+  "title": "Why it sucks being a Benfica fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "benfica",
+  "clubAt": 2.58,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#e30613",
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#e30613",
+    "#e30613",
+    "#ffffff",
+    "#ff6a6a"
+  ],
+  "scarf": [
+    "#e30613",
+    "#ffffff"
+  ],
+  "tagLine": "WHO STILL BELIEVES 🦅",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Benfica fan!",
+      "club": "BENFICA",
+      "seed": 42
+    },
+    {
+      "shot": "bf4",
+      "text": "It starts when you're four. Your dad tells you about a curse. In 1962, a coach left and said: \"Benfica won't win a European trophy for a hundred years.\" You laugh. Then you check the results.",
+      "club": "BENFICA",
+      "seed": 42,
+      "cueWords": {
+        "laugh": [
+          "You",
+          2
+        ],
+        "check": "Then"
+      }
+    },
+    {
+      "shot": "bf5",
+      "text": "Age five. Europa League final! Ninety-third minute... You lose.",
+      "club": "BENFICA",
+      "seed": 42,
+      "cueWords": {
+        "min": "Ninety-third",
+        "lose": "You"
+      }
+    },
+    {
+      "shot": "bf6",
+      "text": "Age six. Europa League final again! Penalties. You lose. Your dad just whispers: \"The curse.\"",
+      "club": "BENFICA",
+      "seed": 42,
+      "cueWords": {
+        "pens": "Penalties",
+        "lose": "You",
+        "curse": "Your"
+      }
+    },
+    {
+      "shot": "bf11",
+      "text": "Age eleven. Your best young player is sold for over a hundred million. The club celebrates. Like it won the league.",
+      "club": "BENFICA",
+      "seed": 42,
+      "cueWords": {
+        "party": "The"
+      }
+    },
+    {
+      "shot": "bf15",
+      "text": "Age fifteen. Another star is sold to Chelsea. For over a hundred million. At this point, you're basically Chelsea's academy.",
+      "club": "BENFICA",
+      "seed": 42,
+      "cueWords": {
+        "sold": "sold",
+        "acad": "At"
+      }
+    },
+    {
+      "shot": "bf17",
+      "text": "Age seventeen. Sporting win the league. Twice in a row. Your dad stops reading the newspaper.",
+      "club": "BENFICA",
+      "seed": 42,
+      "cueWords": {
+        "twice": "Twice",
+        "stop": "Your"
+      }
+    },
+    {
+      "shot": "bfeagle",
+      "text": "That's the thing about being a Benfica fan. Before every home game, a real eagle flies around the stadium. Even the eagle looks nervous in finals.",
+      "club": "BENFICA",
+      "seed": 42,
+      "cueWords": {
+        "eagle": "Before",
+        "nervous": "Even"
+      }
+    },
+    {
+      "shot": "bfcurse",
+      "text": "But the eagle still flies. Every single game. Only thirty-six more years until the curse ends.",
+      "club": "BENFICA",
+      "seed": 42,
+      "cueWords": {
+        "every": "Every",
+        "only": "Only"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Benfica fan who still believes. And which club is next? Drop it in the comments!",
+      "club": "BENFICA",
+      "seed": 42,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

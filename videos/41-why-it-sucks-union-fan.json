@@ -1,0 +1,391 @@
+{
+  "title": "Why it sucks being a Union Saint-Gilloise fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "union",
+  "clubAt": 3.13,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffd400",
+    "stripes": "#1f3f8a",
+    "trim": "#1f3f8a",
+    "pants": "#1f3f8a"
+  },
+  "flatCrowd": [
+    "#ffd400",
+    "#1f3f8a",
+    "#ffd400",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#ffd400",
+    "#1f3f8a"
+  ],
+  "tagLine": "WHO WAITED 90 YEARS 💛💙",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Union Saint-Gilloise fan!",
+      "club": "UNION SG",
+      "seed": 41,
+      "audio": "../audio/41-why-it-sucks-union-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.34,
+        0.52,
+        0.88,
+        1.42,
+        2.78,
+        3.2,
+        3.87
+      ],
+      "cues": {
+        "land": 2.78
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "un6",
+      "text": "It starts when you're six. Your club plays in the second division. Your grandad says: \"We were unbeaten for sixty games!\" In 1935.",
+      "club": "UNION SG",
+      "seed": 41,
+      "cueWords": {
+        "gran": [
+          "Your",
+          2
+        ],
+        "year": "In"
+      },
+      "audio": "../audio/41-why-it-sucks-union-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        1.18,
+        2.0,
+        2.2,
+        2.42,
+        3.16,
+        3.16,
+        3.4,
+        3.68,
+        3.9,
+        4.02,
+        4.26,
+        4.98,
+        4.98,
+        5.38,
+        5.94,
+        5.94,
+        6.1,
+        6.58,
+        6.93,
+        7.28,
+        7.84,
+        8.32
+      ],
+      "cues": {
+        "gran": 4.98,
+        "year": 7.84
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "un10",
+      "text": "Age ten. A rich Englishman buys the club. He also owns Brighton. Now your best players... play for Brighton.",
+      "club": "UNION SG",
+      "seed": 41,
+      "cueWords": {
+        "brighton": "He",
+        "now": "Now"
+      },
+      "audio": "../audio/41-why-it-sucks-union-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.49,
+        0.88,
+        0.88,
+        1.08,
+        1.66,
+        1.94,
+        2.16,
+        2.7,
+        2.8,
+        3.06,
+        3.54,
+        4.52,
+        4.52,
+        4.76,
+        5.06,
+        5.54,
+        6.06,
+        6.24
+      ],
+      "cues": {
+        "brighton": 2.7,
+        "now": 4.52
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "un13",
+      "text": "Age thirteen. Promoted! After forty-eight years! Your grandad finally takes off his old scarf. To wash it.",
+      "club": "UNION SG",
+      "seed": 41,
+      "cueWords": {
+        "scarf": "Your",
+        "wash": "To"
+      },
+      "audio": "../audio/41-why-it-sucks-union-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.57,
+        1.04,
+        1.4,
+        1.87,
+        2.34,
+        3.38,
+        3.48,
+        3.98,
+        4.36,
+        4.72,
+        4.94,
+        5.1,
+        5.3,
+        5.94,
+        6.02,
+        6.28
+      ],
+      "cues": {
+        "scarf": 3.38,
+        "wash": 5.94
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "un14",
+      "text": "Age fourteen. You finish first! Champions! Then Belgium does the play-offs. You finish second.",
+      "club": "UNION SG",
+      "seed": 41,
+      "cueWords": {
+        "champ": "Champions",
+        "po": "Then",
+        "second": [
+          "You",
+          2
+        ]
+      },
+      "audio": "../audio/41-why-it-sucks-union-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.51,
+        0.92,
+        0.98,
+        1.26,
+        2.3,
+        3.32,
+        3.52,
+        3.92,
+        4.22,
+        4.4,
+        5.22,
+        5.32,
+        5.56
+      ],
+      "cues": {
+        "champ": 2.3,
+        "po": 3.32,
+        "second": 5.22
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "un16",
+      "text": "Age sixteen. You win the cup! Against Antwerp! Your first trophy in sixty years. Your grandad says: \"Nice. Now the league.\"",
+      "club": "UNION SG",
+      "seed": 41,
+      "cueWords": {
+        "first": [
+          "Your",
+          1
+        ],
+        "gran": [
+          "Your",
+          2
+        ]
+      },
+      "audio": "../audio/41-why-it-sucks-union-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.69,
+        1.28,
+        1.36,
+        1.56,
+        1.76,
+        2.26,
+        2.52,
+        3.4,
+        3.46,
+        3.8,
+        4.2,
+        4.56,
+        4.92,
+        5.82,
+        5.9,
+        6.3,
+        7.04,
+        7.82,
+        7.86,
+        8.02
+      ],
+      "cues": {
+        "first": 3.4,
+        "gran": 5.82
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "un17",
+      "text": "Age seventeen. Champions! After ninety years! An Anderlecht fan asks: \"Who?\" You say: \"The champions.\"",
+      "club": "UNION SG",
+      "seed": 41,
+      "cueWords": {
+        "who": "An",
+        "say": "You"
+      },
+      "audio": "../audio/41-why-it-sucks-union-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.97,
+        1.84,
+        1.84,
+        2.3,
+        2.76,
+        3.8,
+        3.94,
+        4.4,
+        4.62,
+        5.4,
+        5.88,
+        6.06,
+        6.7,
+        6.82
+      ],
+      "cues": {
+        "who": 3.8,
+        "say": 5.88
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "unthing",
+      "text": "That's the thing about being a Union fan. Ninety years of waiting... and now everyone thinks you're new.",
+      "club": "UNION SG",
+      "seed": 41,
+      "cueWords": {
+        "wait": "Ninety",
+        "new": "and"
+      },
+      "audio": "../audio/41-why-it-sucks-union-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.3,
+        0.42,
+        0.58,
+        0.8,
+        0.98,
+        1.36,
+        1.36,
+        1.86,
+        2.36,
+        2.64,
+        2.84,
+        3.48,
+        3.6,
+        3.86,
+        4.3,
+        4.56,
+        4.72
+      ],
+      "cues": {
+        "wait": 1.86,
+        "new": 3.48
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "ungran",
+      "text": "But your grandad knew. He always knew. He just didn't think it would take this long.",
+      "club": "UNION SG",
+      "seed": 41,
+      "cueWords": {
+        "knew": [
+          "He",
+          1
+        ],
+        "long": [
+          "He",
+          2
+        ]
+      },
+      "audio": "../audio/41-why-it-sucks-union-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.26,
+        0.4,
+        0.84,
+        1.12,
+        1.22,
+        1.62,
+        2.08,
+        2.18,
+        2.28,
+        2.54,
+        2.66,
+        2.76,
+        2.86,
+        3.0,
+        3.18
+      ],
+      "cues": {
+        "knew": 1.12,
+        "long": 2.08
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Union fan who waited ninety years. And which club is next? Drop it in the comments!",
+      "club": "UNION SG",
+      "seed": 41,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/41-why-it-sucks-union-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.18,
+        0.36,
+        0.58,
+        0.94,
+        1.2,
+        1.55,
+        1.9,
+        2.76,
+        2.94,
+        3.1,
+        3.26,
+        3.4,
+        4.06,
+        4.2,
+        4.3,
+        4.38,
+        4.5
+      ],
+      "cues": {
+        "next": 2.76
+      },
+      "pad": 0.9
+    }
+  ],
+  "titleBg": "#1f3f8a",
+  "punch": true
+}

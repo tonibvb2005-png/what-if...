@@ -1,0 +1,142 @@
+{
+  "title": "Why it sucks being a Union Saint-Gilloise fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "union",
+  "clubAt": 3.13,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffd400",
+    "stripes": "#1f3f8a",
+    "trim": "#1f3f8a",
+    "pants": "#1f3f8a"
+  },
+  "flatCrowd": [
+    "#ffd400",
+    "#1f3f8a",
+    "#ffd400",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#ffd400",
+    "#1f3f8a"
+  ],
+  "tagLine": "WHO WAITED 90 YEARS 💛💙",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Union Saint-Gilloise fan!",
+      "club": "UNION SG",
+      "seed": 41
+    },
+    {
+      "shot": "un6",
+      "text": "It starts when you're six. Your club plays in the second division. Your grandad says: \"We were unbeaten for sixty games!\" In 1935.",
+      "club": "UNION SG",
+      "seed": 41,
+      "cueWords": {
+        "gran": [
+          "Your",
+          2
+        ],
+        "year": "In"
+      }
+    },
+    {
+      "shot": "un10",
+      "text": "Age ten. A rich Englishman buys the club. He also owns Brighton. Now your best players... play for Brighton.",
+      "club": "UNION SG",
+      "seed": 41,
+      "cueWords": {
+        "brighton": "He",
+        "now": "Now"
+      }
+    },
+    {
+      "shot": "un13",
+      "text": "Age thirteen. Promoted! After forty-eight years! Your grandad finally takes off his old scarf. To wash it.",
+      "club": "UNION SG",
+      "seed": 41,
+      "cueWords": {
+        "scarf": "Your",
+        "wash": "To"
+      }
+    },
+    {
+      "shot": "un14",
+      "text": "Age fourteen. You finish first! Champions! Then Belgium does the play-offs. You finish second.",
+      "club": "UNION SG",
+      "seed": 41,
+      "cueWords": {
+        "champ": "Champions",
+        "po": "Then",
+        "second": [
+          "You",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "un16",
+      "text": "Age sixteen. You win the cup! Against Antwerp! Your first trophy in sixty years. Your grandad says: \"Nice. Now the league.\"",
+      "club": "UNION SG",
+      "seed": 41,
+      "cueWords": {
+        "first": [
+          "Your",
+          1
+        ],
+        "gran": [
+          "Your",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "un17",
+      "text": "Age seventeen. Champions! After ninety years! An Anderlecht fan asks: \"Who?\" You say: \"The champions.\"",
+      "club": "UNION SG",
+      "seed": 41,
+      "cueWords": {
+        "who": "An",
+        "say": "You"
+      }
+    },
+    {
+      "shot": "unthing",
+      "text": "That's the thing about being a Union fan. Ninety years of waiting... and now everyone thinks you're new.",
+      "club": "UNION SG",
+      "seed": 41,
+      "cueWords": {
+        "wait": "Ninety",
+        "new": "and"
+      }
+    },
+    {
+      "shot": "ungran",
+      "text": "But your grandad knew. He always knew. He just didn't think it would take this long.",
+      "club": "UNION SG",
+      "seed": 41,
+      "cueWords": {
+        "knew": [
+          "He",
+          1
+        ],
+        "long": [
+          "He",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Union fan who waited ninety years. And which club is next? Drop it in the comments!",
+      "club": "UNION SG",
+      "seed": 41,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ],
+  "titleBg": "#1f3f8a"
+}

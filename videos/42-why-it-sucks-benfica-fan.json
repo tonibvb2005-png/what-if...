@@ -1,0 +1,386 @@
+{
+  "title": "Why it sucks being a Benfica fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "benfica",
+  "clubAt": 2.58,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#e30613",
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#e30613",
+    "#e30613",
+    "#ffffff",
+    "#ff6a6a"
+  ],
+  "scarf": [
+    "#e30613",
+    "#ffffff"
+  ],
+  "tagLine": "WHO STILL BELIEVES 🦅",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Benfica fan!",
+      "club": "BENFICA",
+      "seed": 42,
+      "audio": "../audio/42-why-it-sucks-benfica-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.3,
+        0.48,
+        0.88,
+        1.3,
+        2.6,
+        3.18
+      ],
+      "cues": {
+        "land": 2.6
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "bf4",
+      "text": "It starts when you're four. Your dad tells you about a curse. In 1962, a coach left and said: \"Benfica won't win a European trophy for a hundred years.\" You laugh. Then you check the results.",
+      "club": "BENFICA",
+      "seed": 42,
+      "cueWords": {
+        "laugh": [
+          "You",
+          2
+        ],
+        "check": "Then"
+      },
+      "audio": "../audio/42-why-it-sucks-benfica-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.26,
+        0.48,
+        0.68,
+        0.9,
+        1.44,
+        1.5,
+        1.74,
+        1.98,
+        2.14,
+        2.3,
+        2.48,
+        3.58,
+        3.6,
+        4.76,
+        4.84,
+        5.04,
+        5.34,
+        5.52,
+        6.08,
+        6.4,
+        6.64,
+        6.74,
+        6.84,
+        7.2,
+        7.54,
+        7.77,
+        7.99,
+        8.22,
+        9.06,
+        9.16,
+        9.76,
+        9.82,
+        9.94,
+        10.08,
+        10.22
+      ],
+      "cues": {
+        "laugh": 9.06,
+        "check": 9.76
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bf5",
+      "text": "Age five. Europa League final! Ninety-third minute... You lose.",
+      "club": "BENFICA",
+      "seed": 42,
+      "cueWords": {
+        "min": "Ninety-third",
+        "lose": "You"
+      },
+      "audio": "../audio/42-why-it-sucks-benfica-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.86,
+        1.04,
+        1.34,
+        2.14,
+        2.98,
+        3.26,
+        3.4
+      ],
+      "cues": {
+        "min": 2.14,
+        "lose": 3.26
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bf6",
+      "text": "Age six. Europa League final again! Penalties. You lose. Your dad just whispers: \"The curse.\"",
+      "club": "BENFICA",
+      "seed": 42,
+      "cueWords": {
+        "pens": "Penalties",
+        "lose": "You",
+        "curse": "Your"
+      },
+      "audio": "../audio/42-why-it-sucks-benfica-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.16,
+        0.9,
+        1.16,
+        1.48,
+        1.84,
+        2.74,
+        3.62,
+        3.7,
+        4.5,
+        4.6,
+        4.86,
+        5.1,
+        5.53,
+        5.96
+      ],
+      "cues": {
+        "pens": 2.74,
+        "lose": 3.62,
+        "curse": 4.5
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bf11",
+      "text": "Age eleven. Your best young player is sold for over a hundred million. The club celebrates. Like it won the league.",
+      "club": "BENFICA",
+      "seed": 42,
+      "cueWords": {
+        "party": "The"
+      },
+      "audio": "../audio/42-why-it-sucks-benfica-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.49,
+        0.88,
+        1.04,
+        1.28,
+        1.5,
+        1.76,
+        1.94,
+        2.26,
+        2.5,
+        2.75,
+        3.01,
+        3.26,
+        3.94,
+        4.06,
+        4.24,
+        4.78,
+        5.36,
+        5.48,
+        5.66,
+        5.84
+      ],
+      "cues": {
+        "party": 3.94
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bf15",
+      "text": "Age fifteen. Another star is sold to Chelsea. For over a hundred million. At this point, you're basically Chelsea's academy.",
+      "club": "BENFICA",
+      "seed": 42,
+      "cueWords": {
+        "sold": "sold",
+        "acad": "At"
+      },
+      "audio": "../audio/42-why-it-sucks-benfica-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.76,
+        1.42,
+        1.7,
+        2.06,
+        2.22,
+        2.38,
+        2.54,
+        2.9,
+        3.28,
+        3.54,
+        3.8,
+        4.06,
+        4.74,
+        4.84,
+        5.0,
+        5.52,
+        5.68,
+        6.0,
+        6.46
+      ],
+      "cues": {
+        "sold": 2.22,
+        "acad": 4.74
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bf17",
+      "text": "Age seventeen. Sporting win the league. Twice in a row. Your dad stops reading the newspaper.",
+      "club": "BENFICA",
+      "seed": 42,
+      "cueWords": {
+        "twice": "Twice",
+        "stop": "Your"
+      },
+      "audio": "../audio/42-why-it-sucks-benfica-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.53,
+        0.96,
+        1.4,
+        1.72,
+        1.9,
+        2.4,
+        2.64,
+        2.96,
+        3.08,
+        3.64,
+        3.74,
+        3.96,
+        4.22,
+        4.46,
+        4.64
+      ],
+      "cues": {
+        "twice": 2.4,
+        "stop": 3.64
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bfeagle",
+      "text": "That's the thing about being a Benfica fan. Before every home game, a real eagle flies around the stadium. Even the eagle looks nervous in finals.",
+      "club": "BENFICA",
+      "seed": 42,
+      "cueWords": {
+        "eagle": "Before",
+        "nervous": "Even"
+      },
+      "audio": "../audio/42-why-it-sucks-benfica-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.32,
+        0.42,
+        0.6,
+        0.78,
+        0.98,
+        1.16,
+        1.44,
+        1.96,
+        2.16,
+        2.54,
+        2.74,
+        3.24,
+        3.36,
+        3.68,
+        3.96,
+        4.44,
+        4.74,
+        4.88,
+        5.52,
+        5.66,
+        5.8,
+        6.06,
+        6.32,
+        6.62,
+        6.86
+      ],
+      "cues": {
+        "eagle": 1.96,
+        "nervous": 5.52
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bfcurse",
+      "text": "But the eagle still flies. Every single game. Only thirty-six more years until the curse ends.",
+      "club": "BENFICA",
+      "seed": 42,
+      "cueWords": {
+        "every": "Every",
+        "only": "Only"
+      },
+      "audio": "../audio/42-why-it-sucks-benfica-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.2,
+        0.32,
+        0.58,
+        0.88,
+        1.34,
+        1.82,
+        2.32,
+        2.94,
+        3.24,
+        3.54,
+        3.8,
+        4.08,
+        4.38,
+        4.52,
+        4.72
+      ],
+      "cues": {
+        "every": 1.34,
+        "only": 2.94
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Benfica fan who still believes. And which club is next? Drop it in the comments!",
+      "club": "BENFICA",
+      "seed": 42,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/42-why-it-sucks-benfica-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.24,
+        0.36,
+        0.76,
+        1.0,
+        1.18,
+        1.46,
+        2.32,
+        2.44,
+        2.62,
+        2.78,
+        2.92,
+        3.2,
+        3.68,
+        3.82,
+        3.9,
+        4.0
+      ],
+      "cues": {
+        "next": 2.32
+      },
+      "pad": 0.9
+    }
+  ],
+  "punch": true
+}
