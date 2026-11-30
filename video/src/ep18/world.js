@@ -51,11 +51,11 @@ function buildWorld() {
   const stairL = new THREE.PointLight(0xd8ffe8, 6, 8, 1.3); stairL.position.set(0.2, 2.4, -8.0); S.add(stairL);
   // ---------- Figuren (3D)
   const momOpts = { h: 1.68, skin: 0xf0c8a0, top: 0x8a3a4a, pants: 0x2a2a38, hair: 0x4a2a1a, hairStyle: 'long' };
-  const F = { mom: RG.faceCanvas('#f0c8a0', 'neutral', { lips: 1, blush: 1 }), fake: RG.faceCanvas('#f0c8a0', 'fake', { lips: 1 }), kidN: RG.faceCanvas('#f4cfa5', 'neutral'), kidS: RG.faceCanvas('#f4cfa5', 'scared') };
-  const mom = RG.human({ ...momOpts, face: F.mom }); S.add(mom);
+  const F = { mom: 'happy', fake: 'fake', kidN: 'neutral', kidS: 'scared', kidW: 'worried' };
+  const mom = RG.human({ ...momOpts, faceExtra: { lips: 1, blush: 1 } }); S.add(mom);
   const bags = new THREE.Group(); for (const sd of [-1, 1]) { const b = RG.part(new THREE.BoxGeometry(0.3, 0.38, 0.16), T(0xe8dcc0), 0.008); b.position.set(sd * 0.36, 0.42, 0.05); bags.add(b); const veg = RG.part(new THREE.SphereGeometry(0.08, 8, 6), T(sd < 0 ? 0x6a9a3a : 0xd86a2a), 0.005); veg.position.set(sd * 0.36, 0.64, 0.05); bags.add(veg); } mom.add(bags);
   const momPhone = RG.part(new THREE.BoxGeometry(0.07, 0.14, 0.012), T(0x1a1a1e), 0.004); momPhone.position.set(0, -0.06, 0.04); mom.userData.J.handR.add(momPhone); const momScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.12), basic(0x9fe0ff)); momScreen.position.z = 0.007; momPhone.add(momScreen);
-  const kid = RG.human({ h: 1.32, kid: true, skin: 0xf4cfa5, top: 0xe47b2f, pants: 0x34405e, hair: 0x6a4327, face: F.kidN }); S.add(kid);
+  const kid = RG.human({ h: 1.32, kid: true, skin: 0xf4cfa5, top: 0xe47b2f, pants: 0x34405e, hair: 0x6a4327 }); S.add(kid);
   const kPhone = RG.part(new THREE.BoxGeometry(0.07, 0.14, 0.012), T(0x1a1a1e), 0.004); kPhone.position.set(0, -0.05, 0.05); kid.userData.J.handR.add(kPhone); const kScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.12), basic(0xbfe8ff)); kScreen.position.z = 0.007; kPhone.add(kScreen);
   return { S, hemi, door, lampF, tvL, scr, stairL, tube, mom, bags, momPhone, momScreen, kid, kPhone, F, cam: new THREE.PerspectiveCamera(50, 9 / 16, 0.02, 100) };
 }
@@ -69,9 +69,9 @@ function base(A, t, o = {}) {
   A.tvL.intensity = 3 + Math.sin(t * 7) * 0.8 + (hsh(Math.floor(t * 3)) - 0.5) * 2; A.scr.material.color.setHSL(0.6, 0.6, 0.55 + Math.sin(t * 5) * 0.1);
   A.lampF.intensity = o.hallLight ?? 3.2; A.hemi.intensity = o.hemi ?? 0.35;
 }
-const face = (R, tx) => RG.setFace(R, tx);
+const face = (R, e, o) => RG.expr(R, e, o);
 // Mama im Treppenhaus, Blick zur Tuer (+z)
-function momAt(A, t, o = {}) { const M = A.mom; M.visible = true; M.position.set(o.x ?? 0, 0, o.z ?? -7.3); M.rotation.y = 0; face(M, o.fake ? A.F.fake : A.F.mom); A.bags.visible = !!o.bags;
+function momAt(A, t, o = {}) { const M = A.mom; M.visible = true; M.position.set(o.x ?? 0, 0, o.z ?? -7.3); M.rotation.y = 0; face(M, o.fake ? 'fake' : (o.expr || 'happy')); A.bags.visible = !!o.bags;
   const J = M.userData.J; if (o.bags) { J.shL.rotation.z = -0.12; J.shR.rotation.z = 0.12; } J.head.rotation.z = o.tilt || 0; J.chest.rotation.x = (o.lean || 0); J.neck.rotation.x = o.neck || 0;
   if (!o.fake) J.head.rotation.y = Math.sin(t * 1.2) * 0.05; }
 // Kamera im Tuerspion: Weitwinkel nach draussen
@@ -101,7 +101,7 @@ export const SHOTS = {
   spy_open(W, p, t, sh) { const A = W.D; base(A, t, { flicker: 1 }); momAt(A, t, { fake: true, tilt: 0.28, z: L(-8.6, -7.6, ease(p)) }); spyCam(A, 0.15 + p * 0.25);
     return { world: A, vig: 0.4, post2d: g => spyPost(g, t), shake: 0.0008 }; },
   // 2) Wohnzimmer, Junge auf dem Sofa (sitzend in 3D)
-  sofa(W, p, t, sh) { const A = W.D; base(A, t, { hallLight: 0.6 }); seat(A, t); look(A.cam, lerpV(V(1.9, 1.5, -3.0), V(2.2, 1.3, -2.4), ease(p)), V(3.6, 0.8, -0.1)); fov(A.cam, 52); return { world: A, vig: 0.6 }; },
+  sofa(W, p, t, sh) { const A = W.D; base(A, t, { hallLight: 0.6 }); seat(A, t); look(A.cam, lerpV(V(1.75, 1.35, -1.9), V(2.05, 1.2, -1.45), ease(p)), V(3.3, 0.75, 0.0)); fov(A.cam, 50); return { world: A, vig: 0.6 }; },
   chat(W, p, t, sh) { const A = W.D; base(A, t, { hallLight: 0.6 }); seat(A, t); look(A.cam, V(3.55, 1.25, -1.1), V(3.6, 0.85, -0.1)); fov(A.cam, 45);
     const s0 = sh.s; return { world: A, vig: 0.7, post2d: g => { g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, 0, CW, CH); phone(g, t, [{ t: s0 + 0.3, txt: 'Bin um 8 da ❤️', time: '19:40' }, { t: s0 + 1.1, txt: 'Mach NIEMANDEM\ndie Tür auf!', time: '19:40' }], { k: (t - s0) / 0.3, clock: '19:40' }); } }; },
   // 4) Klingel: Junge laeuft durch den Flur zur Tuer (Seitenansicht – echtes 3D)
@@ -139,8 +139,10 @@ export const SHOTS = {
     spyCam(A, 0.25 + close * 0.6); const dark = p > 0.92; if (dark) { A.stairL.intensity = 0; A.tube.material.color.set(0x111111); }
     return { world: A, vig: 0.5, post2d: g => { spyPost(g, t); if (dark) { g.fillStyle = '#000'; g.fillRect(0, 0, CW, CH); } }, shake: close > 0.9 && !dark ? 0.004 : 0 }; },
 };
-function seat(A, t) { const K = A.kid, J = K.userData.J; K.visible = true; face(K, A.F.kidN); K.position.set(3.3, -0.14, -0.12); K.rotation.y = Math.PI; A.kPhone.visible = true;
-  J.hipL.rotation.x = J.hipR.rotation.x = -1.5; J.kneeL.rotation.x = J.kneeR.rotation.x = 1.45; J.hipL.rotation.z = -0.06; J.hipR.rotation.z = 0.06;
+const SEAT_TOP = 0.42;
+function seat(A, t) { const K = A.kid, J = K.userData.J; K.visible = true; face(K, 'neutral', { lookY: -0.6 }); const s = K.userData.s;
+  K.position.set(3.3, SEAT_TOP + 0.066 * s - 0.78 * s, 0.13); K.rotation.y = Math.PI; A.kPhone.visible = true; J.chest.rotation.x = -0.12;
+  J.hipL.rotation.x = J.hipR.rotation.x = -1.62; J.kneeL.rotation.x = J.kneeR.rotation.x = 0.12; J.hipL.rotation.z = -0.05; J.hipR.rotation.z = 0.05;
   J.shR.rotation.set(-0.9, 0, 0.25); J.elR.rotation.x = -1.4; J.shL.rotation.set(-0.3, 0, -0.15); J.head.rotation.x = 0.3 + Math.sin(t * 0.8) * 0.03; }
 for (const k of Object.keys(SHOTS)) { const f = SHOTS[k]; SHOTS[k] = (W, ...a) => { fov(W.D.cam, 50); return f(W, ...a); }; }
 SHOTS._billboard = () => {}; SHOTS._shake = shake;
