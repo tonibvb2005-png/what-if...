@@ -1,0 +1,129 @@
+{
+  "title": "Why it sucks being a Sint-Truiden fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "sint",
+  "clubAt": 2.78,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffd400",
+    "trim": "#0a2a6e",
+    "pants": "#0a2a6e"
+  },
+  "flatCrowd": [
+    "#ffd400",
+    "#0a2a6e",
+    "#ffd400",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#ffd400",
+    "#0a2a6e"
+  ],
+  "tagLine": "GANBATTE! 💛💙",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Sint-Truiden fan!",
+      "club": "SINT-TRUIDEN",
+      "seed": 43
+    },
+    {
+      "shot": "su6",
+      "text": "It starts when you're six. Your city is famous for... fruit. Apples. Pears. Your club is called \"the Canaries\". At least it's yellow.",
+      "club": "SINT-TRUIDEN",
+      "seed": 43,
+      "cueWords": {
+        "can": [
+          "Your",
+          2
+        ],
+        "least": "At"
+      }
+    },
+    {
+      "shot": "su7",
+      "text": "Age seven. Promoted! First division! Your dad celebrates with a pear.",
+      "club": "SINT-TRUIDEN",
+      "seed": 43,
+      "cueWords": {
+        "dad": "Your"
+      }
+    },
+    {
+      "shot": "su9",
+      "text": "Age nine. A Japanese company buys the club. Suddenly, half your team is from Japan. Your dad learns one word: \"Ganbatte!\" He uses it for everything.",
+      "club": "SINT-TRUIDEN",
+      "seed": 43,
+      "cueWords": {
+        "japan": "Suddenly",
+        "dad": [
+          "Your",
+          2
+        ],
+        "every": "He"
+      }
+    },
+    {
+      "shot": "su11",
+      "text": "Age eleven. A young Japanese midfielder scores goal after goal. He leaves for Germany. Then he wins the Europa League. Not with you.",
+      "club": "SINT-TRUIDEN",
+      "seed": 43,
+      "cueWords": {
+        "leave": "He",
+        "win": "Then",
+        "not": "Not"
+      }
+    },
+    {
+      "shot": "su15",
+      "text": "Age fifteen. A former player of yours joins Liverpool. Your dad tells everyone he discovered him. He saw him play twice.",
+      "club": "SINT-TRUIDEN",
+      "seed": 43,
+      "cueWords": {
+        "dad": "Your",
+        "twice": "He"
+      }
+    },
+    {
+      "shot": "su17",
+      "text": "Age seventeen. Your club's Instagram is in Japanese. You understand none of it. It has more likes than ever.",
+      "club": "SINT-TRUIDEN",
+      "seed": 43,
+      "cueWords": {
+        "none": "You",
+        "likes": "It"
+      }
+    },
+    {
+      "shot": "suthing",
+      "text": "That's the thing about being a Sint-Truiden fan. You're a small club in Belgium... and a big club in Tokyo.",
+      "club": "SINT-TRUIDEN",
+      "seed": 43,
+      "cueWords": {
+        "small": "You're",
+        "tokyo": "and"
+      }
+    },
+    {
+      "shot": "suyellow",
+      "text": "But on matchday, the whole city turns yellow. Like a canary. Or a very ripe pear.",
+      "club": "SINT-TRUIDEN",
+      "seed": 43,
+      "cueWords": {
+        "canary": "Like",
+        "pear": "Or"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Sint-Truiden fan. Ganbatte! And which club is next? Drop it in the comments!",
+      "club": "SINT-TRUIDEN",
+      "seed": 43,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ],
+  "titleBg": "#0a2a6e"
+}

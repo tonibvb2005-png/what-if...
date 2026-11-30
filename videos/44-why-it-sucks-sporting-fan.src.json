@@ -1,0 +1,129 @@
+{
+  "title": "Why it sucks being a Sporting Lisbon fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "sporting",
+  "clubAt": 3.0,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#00843d",
+    "trim": "#ffffff",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#00843d",
+    "#00843d",
+    "#ffffff",
+    "#5ac27a"
+  ],
+  "scarf": [
+    "#00843d",
+    "#ffffff"
+  ],
+  "tagLine": "NOT A BENFICA FAN 💚🦁",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Sporting Lisbon fan!",
+      "club": "SPORTING",
+      "seed": 44
+    },
+    {
+      "shot": "sg5",
+      "text": "It starts when you're five. Your dad says: \"Ronaldo came from our academy!\" You check. He played one season for you. Then left for Manchester.",
+      "club": "SPORTING",
+      "seed": 44,
+      "cueWords": {
+        "check": "You",
+        "one": "He"
+      }
+    },
+    {
+      "shot": "sg8",
+      "text": "Age eight. Your academy made two Ballon d'Or winners. Both won it... somewhere else.",
+      "club": "SPORTING",
+      "seed": 44,
+      "cueWords": {
+        "both": "Both"
+      }
+    },
+    {
+      "shot": "sg12",
+      "text": "Age twelve. Benfica win the league. Again. Your dad says: \"Next year.\" He's been saying that for nineteen years.",
+      "club": "SPORTING",
+      "seed": 44,
+      "cueWords": {
+        "dad": "Your",
+        "years": "He's"
+      }
+    },
+    {
+      "shot": "sg13",
+      "text": "Age thirteen. Champions! After nineteen years! Your dad cries. He'd stopped saying \"next year\" a long time ago.",
+      "club": "SPORTING",
+      "seed": 44,
+      "cueWords": {
+        "dad": "Your"
+      }
+    },
+    {
+      "shot": "sg16",
+      "text": "Age sixteen. Your coach leaves for Manchester United. In the middle of the season! You still win the league. United finish fifteenth.",
+      "club": "SPORTING",
+      "seed": 44,
+      "cueWords": {
+        "go": "leaves",
+        "still": "You",
+        "utd": [
+          "United",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "sg17",
+      "text": "Age seventeen. Your striker scores over fifty goals in one season. So of course... he leaves. For Arsenal.",
+      "club": "SPORTING",
+      "seed": 44,
+      "cueWords": {
+        "leave": "So",
+        "ars": "For"
+      }
+    },
+    {
+      "shot": "sgthing",
+      "text": "That's the thing about being a Sporting fan. Your academy is world-class. Your patience... is even better.",
+      "club": "SPORTING",
+      "seed": 44,
+      "cueWords": {
+        "acad": [
+          "Your",
+          1
+        ],
+        "pat": [
+          "Your",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "sglion",
+      "text": "But when the lion finally roars... the whole city hears it. Especially the Benfica fans.",
+      "club": "SPORTING",
+      "seed": 44,
+      "cueWords": {
+        "roar": "roars",
+        "esp": "Especially"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Sporting fan. Not a Benfica fan. And which club is next? Drop it in the comments!",
+      "club": "SPORTING",
+      "seed": 44,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

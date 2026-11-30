@@ -1,0 +1,381 @@
+{
+  "title": "Why it sucks being a Sporting Lisbon fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "sporting",
+  "clubAt": 3.0,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#00843d",
+    "trim": "#ffffff",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#00843d",
+    "#00843d",
+    "#ffffff",
+    "#5ac27a"
+  ],
+  "scarf": [
+    "#00843d",
+    "#ffffff"
+  ],
+  "tagLine": "NOT A BENFICA FAN 💚🦁",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Sporting Lisbon fan!",
+      "club": "SPORTING",
+      "seed": 44,
+      "audio": "../audio/44-why-it-sucks-sporting-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.34,
+        0.54,
+        0.98,
+        1.46,
+        3.02,
+        3.45,
+        3.95
+      ],
+      "cues": {
+        "land": 3.02
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "sg5",
+      "text": "It starts when you're five. Your dad says: \"Ronaldo came from our academy!\" You check. He played one season for you. Then left for Manchester.",
+      "club": "SPORTING",
+      "seed": 44,
+      "cueWords": {
+        "check": "You",
+        "one": "He"
+      },
+      "audio": "../audio/44-why-it-sucks-sporting-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.28,
+        0.5,
+        0.68,
+        0.88,
+        1.58,
+        1.62,
+        1.8,
+        2.18,
+        2.7,
+        2.94,
+        3.08,
+        3.26,
+        3.88,
+        4.08,
+        4.62,
+        4.62,
+        4.76,
+        5.06,
+        5.38,
+        5.7,
+        6.1,
+        6.18,
+        6.36,
+        6.6
+      ],
+      "cues": {
+        "check": 3.88,
+        "one": 4.62
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "sg8",
+      "text": "Age eight. Your academy made two Ballon d'Or winners. Both won it... somewhere else.",
+      "club": "SPORTING",
+      "seed": 44,
+      "cueWords": {
+        "both": "Both"
+      },
+      "audio": "../audio/44-why-it-sucks-sporting-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.57,
+        1.04,
+        1.04,
+        1.44,
+        1.72,
+        2.08,
+        2.48,
+        2.8,
+        3.58,
+        3.74,
+        3.94,
+        4.16,
+        4.58
+      ],
+      "cues": {
+        "both": 3.58
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "sg12",
+      "text": "Age twelve. Benfica win the league. Again. Your dad says: \"Next year.\" He's been saying that for nineteen years.",
+      "club": "SPORTING",
+      "seed": 44,
+      "cueWords": {
+        "dad": "Your",
+        "years": "He's"
+      },
+      "audio": "../audio/44-why-it-sucks-sporting-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.53,
+        0.96,
+        1.28,
+        1.52,
+        1.72,
+        2.56,
+        2.96,
+        3.06,
+        3.24,
+        4.02,
+        4.06,
+        4.6,
+        4.72,
+        4.86,
+        5.1,
+        5.32,
+        5.71,
+        6.1
+      ],
+      "cues": {
+        "dad": 2.96,
+        "years": 4.6
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "sg13",
+      "text": "Age thirteen. Champions! After nineteen years! Your dad cries. He'd stopped saying \"next year\" a long time ago.",
+      "club": "SPORTING",
+      "seed": 44,
+      "cueWords": {
+        "dad": "Your"
+      },
+      "audio": "../audio/44-why-it-sucks-sporting-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.68,
+        1.26,
+        2.08,
+        2.48,
+        2.88,
+        3.9,
+        4.04,
+        4.26,
+        5.24,
+        5.36,
+        5.56,
+        5.92,
+        6.22,
+        6.5,
+        6.84,
+        7.06,
+        7.32
+      ],
+      "cues": {
+        "dad": 3.9
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "sg16",
+      "text": "Age sixteen. Your coach leaves for Manchester United. In the middle of the season! You still win the league. United finish fifteenth.",
+      "club": "SPORTING",
+      "seed": 44,
+      "cueWords": {
+        "go": "leaves",
+        "still": "You",
+        "utd": [
+          "United",
+          2
+        ]
+      },
+      "audio": "../audio/44-why-it-sucks-sporting-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.57,
+        1.04,
+        1.06,
+        1.26,
+        1.58,
+        1.84,
+        2.24,
+        3.0,
+        3.14,
+        3.3,
+        3.5,
+        3.7,
+        3.86,
+        4.5,
+        4.6,
+        4.88,
+        5.08,
+        5.22,
+        5.68,
+        6.04,
+        6.34
+      ],
+      "cues": {
+        "go": 1.26,
+        "still": 4.5,
+        "utd": 5.68
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "sg17",
+      "text": "Age seventeen. Your striker scores over fifty goals in one season. So of course... he leaves. For Arsenal.",
+      "club": "SPORTING",
+      "seed": 44,
+      "cueWords": {
+        "leave": "So",
+        "ars": "For"
+      },
+      "audio": "../audio/44-why-it-sucks-sporting-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.64,
+        1.18,
+        1.24,
+        1.54,
+        1.94,
+        2.26,
+        2.58,
+        2.92,
+        3.18,
+        3.44,
+        4.2,
+        4.32,
+        4.44,
+        5.14,
+        5.3,
+        5.7,
+        6.14
+      ],
+      "cues": {
+        "leave": 4.2,
+        "ars": 5.7
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "sgthing",
+      "text": "That's the thing about being a Sporting fan. Your academy is world-class. Your patience... is even better.",
+      "club": "SPORTING",
+      "seed": 44,
+      "cueWords": {
+        "acad": [
+          "Your",
+          1
+        ],
+        "pat": [
+          "Your",
+          2
+        ]
+      },
+      "audio": "../audio/44-why-it-sucks-sporting-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.28,
+        0.4,
+        0.54,
+        0.8,
+        1.0,
+        1.24,
+        1.48,
+        2.12,
+        2.28,
+        2.7,
+        3.06,
+        4.38,
+        4.5,
+        4.92,
+        5.48,
+        5.7
+      ],
+      "cues": {
+        "acad": 2.12,
+        "pat": 4.38
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "sglion",
+      "text": "But when the lion finally roars... the whole city hears it. Especially the Benfica fans.",
+      "club": "SPORTING",
+      "seed": 44,
+      "cueWords": {
+        "roar": "roars",
+        "esp": "Especially"
+      },
+      "audio": "../audio/44-why-it-sucks-sporting-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.12,
+        0.26,
+        0.44,
+        0.68,
+        1.2,
+        2.06,
+        2.2,
+        2.54,
+        2.88,
+        3.2,
+        3.6,
+        4.02,
+        4.28,
+        4.62
+      ],
+      "cues": {
+        "roar": 1.2,
+        "esp": 3.6
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Sporting fan. Not a Benfica fan. And which club is next? Drop it in the comments!",
+      "club": "SPORTING",
+      "seed": 44,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/44-why-it-sucks-sporting-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.64,
+        0.82,
+        1.02,
+        1.74,
+        1.74,
+        1.86,
+        2.18,
+        2.72,
+        2.78,
+        2.94,
+        3.12,
+        3.26,
+        3.94,
+        4.02,
+        4.14,
+        4.24,
+        4.3
+      ],
+      "cues": {
+        "next": 2.72
+      },
+      "pad": 0.9
+    }
+  ],
+  "punch": true
+}
