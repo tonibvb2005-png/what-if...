@@ -141,7 +141,7 @@ export const SHOTS = {
 };
 const SEAT_TOP = 0.42;
 function seat(A, t) { const K = A.kid, J = K.userData.J; K.visible = true; face(K, 'neutral', { lookY: -0.6 }); const s = K.userData.s;
-  K.position.set(3.3, SEAT_TOP + 0.066 * s - 0.78 * s, 0.13); K.rotation.y = Math.PI; A.kPhone.visible = true; J.chest.rotation.x = -0.12;
+  K.position.set(3.3, SEAT_TOP + 0.066 * s - 0.78 * s, -0.04); K.rotation.y = Math.PI; A.kPhone.visible = true; J.chest.rotation.x = 0.06;
   J.hipL.rotation.x = J.hipR.rotation.x = -1.62; J.kneeL.rotation.x = J.kneeR.rotation.x = 0.12; J.hipL.rotation.z = -0.05; J.hipR.rotation.z = 0.05;
   J.shR.rotation.set(-0.9, 0, 0.25); J.elR.rotation.x = -1.4; J.shL.rotation.set(-0.3, 0, -0.15); J.head.rotation.x = 0.3 + Math.sin(t * 0.8) * 0.03; }
 for (const k of Object.keys(SHOTS)) { const f = SHOTS[k]; SHOTS[k] = (W, ...a) => { fov(W.D.cam, 50); return f(W, ...a); }; }
