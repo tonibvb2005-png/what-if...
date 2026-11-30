@@ -616,6 +616,21 @@ def R_ringback():
     return norm(bp(x.astype(np.float32), 300, 3400), 0.3)
 def R_knockdoor(): return reverb(rec("0374", 5.42, 1.5, 0.95, 0.002, 0.3), 1.0, 0.3)
 
+# ---------------------------------------------------------------- Folge 17: Mittagsfrau
+def A_summer(d):
+    tt = t_(d); x = np.zeros(len(tt), np.float32)
+    for f0, ph in [(4200, 0.0), (4700, 1.3), (3900, 2.1)]:   # Grillen-Zirpen
+        chirp = (np.sin(2 * np.pi * 28 * tt + ph) > 0.2).astype(np.float32) * (np.sin(2 * np.pi * 0.6 * tt + ph) > -0.3)
+        x += np.sin(2 * np.pi * f0 * tt) * chirp * 0.012
+    x += lp(noise(d), 300) * 0.02
+    return x.astype(np.float32)
+def A_heat(d): return (lp(noise(d), 250) * 0.025 + np.sin(2 * np.pi * 55 * t_(d)) * 0.004).astype(np.float32)
+def R_rustle(): d = 1.6; x = bp(noise(d), 1500, 7000) * env(int(d * SR), 0.05, 0.8) * (0.5 + 0.5 * np.sin(2 * np.pi * 9 * t_(d))); return norm(x.astype(np.float32), 0.5)
+def R_swish(): d = 0.7; tt = t_(d); x = bp(noise(d), 2500, 9000) * np.exp(-((tt - 0.2) / 0.08) ** 2); return norm(reverb(x.astype(np.float32), 0.8, 0.2), 0.8)
+def R_scrapesoil(): d = 1.6; x = bp(noise(d), 400, 3500) * (0.5 + 0.5 * np.sin(2 * np.pi * 21 * t_(d))) * env(int(d * SR), 0.1, 0.5); return norm(reverb(x.astype(np.float32), 0.5, 0.15), 0.5)
+def R_churchbell(): return R_toll()
+def R_sticker(): return S_pop()
+
 SFX = {k[2:]: v for k, v in globals().items() if k.startswith("S_")}
 SFX.update({k[2:]: v for k, v in globals().items() if k.startswith("R_")})
 
@@ -667,7 +682,7 @@ def A_dawn(d):
     w = lp(noise(len(b) / SR), 400) * 0.06; m = min(len(b), len(w)); return (b[:m] + w[:m]).astype(np.float32)
 
 
-AMB = {"bunker": A_bunker, "fire": A_fire, "winter": A_winter, "snow": A_snow, "hearth": A_hearth, "wc": A_wc, "class": A_class, "metro": A_metro, "wagon": A_wagon, "street": A_street, "bed": A_bed, "pc": A_pc, "pc_off": A_pc_off, "kitchen": A_kitchen, "day": A_day, "day_fade": A_day_fade, "room": A_room, "night": A_night, "dawn": A_dawn, "forest": A_forest, "car": A_car, "dusk": A_dusk, "bedroom": A_bedroom, "woods": A_woods, "village": A_village, "tvroom": A_tvroom, "station": A_station, "shop": A_shop, "shop_quiet": A_shop_quiet, "blizzard": A_blizzard}
+AMB = {"bunker": A_bunker, "fire": A_fire, "winter": A_winter, "snow": A_snow, "hearth": A_hearth, "wc": A_wc, "class": A_class, "metro": A_metro, "wagon": A_wagon, "street": A_street, "bed": A_bed, "pc": A_pc, "pc_off": A_pc_off, "kitchen": A_kitchen, "day": A_day, "day_fade": A_day_fade, "room": A_room, "night": A_night, "dawn": A_dawn, "forest": A_forest, "car": A_car, "dusk": A_dusk, "bedroom": A_bedroom, "woods": A_woods, "village": A_village, "tvroom": A_tvroom, "station": A_station, "shop": A_shop, "shop_quiet": A_shop_quiet, "blizzard": A_blizzard, "summer": A_summer, "heat": A_heat}
 
 
 def drone(d):
@@ -765,6 +780,13 @@ def voice(shot, k, seg):
                 sub = ffx(x, "asetrate=44100*0.5,aresample=44100,atempo=2.0,lowpass=f=400")[: len(x)]
                 x = x[: len(sub)] + sub * 0.35
                 return norm(reverb(x, 3.0, 0.5, 0.05), 0.85), len(x) / SR
+            if seg["v"] == "lena":
+                x = ffx(x, SIL.format(d=0.3) + ",atempo=1.04,highpass=f=120")
+                return norm(reverb(x, 0.6, 0.12), 0.8), len(x) / SR
+            if seg["v"] == "mittagsfrau":   # heiseres Fluestern, etwas tiefer, ganz nah mit Hitze-Hall
+                x = ffx(x, SIL.format(d=0.4) + ",asetrate=44100*0.9,aresample=44100,atempo=0.95,highpass=f=90,lowpass=f=6000")
+                x = x + np.roll(x, int(0.018 * SR)) * 0.35
+                return norm(reverb(x, 1.8, 0.35, 0.03), 0.85), len(x) / SR
             if seg["v"] == "mama":     # hinter der Wohnungstuer: leicht gedaempft
                 x = ffx(x, SIL.format(d=0.3) + ",atempo=1.05,highpass=f=140,lowpass=f=4200")
                 return norm(reverb(x, 1.0, 0.25), 0.78), len(x) / SR

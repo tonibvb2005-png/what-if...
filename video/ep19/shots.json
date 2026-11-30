@@ -1,0 +1,758 @@
+{
+ "monster": "MITTAGSFRAU",
+ "tempo": 1.1,
+ "pause": 0.16,
+ "shots": [
+  {
+   "id": "hook",
+   "scene": "roulette",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Eines dieser Monster ist ausgebrochen. Mal sehen, wer es ist.",
+     "sub": "EINES DIESER MONSTER IST *AUSGEBROCHEN.* MAL SEHEN, WER ES IST."
+    }
+   ],
+   "hold": 0.72,
+   "sfx": [
+    {
+     "n": "alarm",
+     "at": 0
+    },
+    {
+     "n": "ticks",
+     "atEnd": -8.31
+    }
+   ],
+   "noHeader": true
+  },
+  {
+   "id": "name",
+   "scene": "title",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Die Mittagsfrau. Aus dem Spreewald.",
+     "sub": "DIE *MITTAGSFRAU.* AUS DEM SPREEWALD."
+    }
+   ],
+   "hold": 0.4,
+   "sfx": [
+    {
+     "n": "boom",
+     "at": 0
+    },
+    {
+     "n": "swish",
+     "at": 0.2
+    }
+   ],
+   "noHeader": true
+  },
+  {
+   "id": "summer",
+   "scene": "summer",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Sommerferien bei Oma. 32 Grad.",
+     "sub": "SOMMERFERIEN BEI OMA. *32 GRAD.*"
+    }
+   ],
+   "hold": 0.08,
+   "clock": "11:40 UHR",
+   "amb": "summer"
+  },
+  {
+   "id": "field",
+   "scene": "field",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Du und deine Cousine Lena helft auf dem Feld.",
+     "sub": "DU UND DEINE COUSINE *LENA* HELFT AUF DEM FELD."
+    }
+   ],
+   "hold": 0.08,
+   "clock": "11:40 UHR",
+   "amb": "summer"
+  },
+  {
+   "id": "oma",
+   "scene": "oma",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Oma ist im Dorf. Bis eins.",
+     "sub": "OMA IST IM DORF. *BIS EINS.*"
+    }
+   ],
+   "hold": 0.08,
+   "clock": "11:42 UHR",
+   "amb": "summer"
+  },
+  {
+   "id": "netz",
+   "scene": "netz",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Kein Netz.",
+     "sub": "*KEIN NETZ.*"
+    }
+   ],
+   "hold": 0.2,
+   "clock": "11:42 UHR",
+   "sfx": [
+    {
+     "n": "glitch",
+     "at": 0.1
+    }
+   ],
+   "amb": "summer"
+  },
+  {
+   "id": "cross",
+   "scene": "cross",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Am Feldrand steht ein altes Holzkreuz. Darauf ein Spruch.",
+     "sub": "AM FELDRAND STEHT EIN ALTES *HOLZKREUZ.* DARAUF EIN SPRUCH."
+    }
+   ],
+   "hold": 0.08,
+   "clock": "11:45 UHR",
+   "amb": "summer"
+  },
+  {
+   "id": "sign1",
+   "scene": "sign",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Wer mit ihr spricht, behält den Kopf.",
+     "sub": "WER MIT IHR SPRICHT, *BEHÄLT DEN KOPF.*"
+    }
+   ],
+   "hold": 0.08,
+   "clock": "11:45 UHR",
+   "sfx": [
+    {
+     "n": "hit_soft",
+     "at": 0
+    }
+   ],
+   "amb": "summer"
+  },
+  {
+   "id": "sign2",
+   "scene": "sign",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Wer schweigt, verliert ihn.",
+     "sub": "WER SCHWEIGT, *VERLIERT IHN.*"
+    }
+   ],
+   "hold": 0.25,
+   "clock": "11:45 UHR",
+   "sfx": [
+    {
+     "n": "scratch",
+     "at": 0.4
+    }
+   ],
+   "amb": "summer"
+  },
+  {
+   "id": "rule_a",
+   "scene": "rule_a",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Jeder hier kennt die Regel.",
+     "sub": "JEDER HIER KENNT DIE *REGEL.*"
+    }
+   ],
+   "hold": 0.08,
+   "clock": "11:45 UHR",
+   "amb": "summer"
+  },
+  {
+   "id": "rule_b",
+   "scene": "rulecard",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Wenn sie fragt: Antworte. Bis die Glocke eins schlägt.",
+     "sub": "WENN SIE FRAGT: *ANTWORTE.* BIS DIE GLOCKE *EINS* SCHLÄGT."
+    }
+   ],
+   "hold": 0.3,
+   "clock": "11:45 UHR",
+   "sfx": [
+    {
+     "n": "stamp",
+     "at": 0.15
+    }
+   ],
+   "amb": "summer"
+  },
+  {
+   "id": "noon",
+   "scene": "noon",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Zwölf Uhr. Die Luft flimmert. Die Grillen hören auf.",
+     "sub": "*12 UHR.* DIE LUFT FLIMMERT. DIE GRILLEN *HÖREN AUF.*"
+    }
+   ],
+   "hold": 0.08,
+   "clock": "12:00 UHR",
+   "sfx": [
+    {
+     "n": "toll",
+     "at": 0.0
+    }
+   ],
+   "amb": "heat"
+  },
+  {
+   "id": "someone",
+   "scene": "someone",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Und zwischen den Ähren steht jemand.",
+     "sub": "UND ZWISCHEN DEN ÄHREN *STEHT JEMAND.*"
+    }
+   ],
+   "hold": 0.3,
+   "clock": "12:00 UHR",
+   "sfx": [
+    {
+     "n": "hit_soft",
+     "atSeg": [
+      0,
+      -0.5
+     ]
+    }
+   ],
+   "amb": "heat"
+  },
+  {
+   "id": "white",
+   "scene": "white",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Ganz in Weiß. Ein Schleier vor dem Gesicht.",
+     "sub": "GANZ IN WEISS. EIN *SCHLEIER* VOR DEM GESICHT."
+    }
+   ],
+   "hold": 0.08,
+   "clock": "12:00 UHR",
+   "amb": "heat"
+  },
+  {
+   "id": "sickle",
+   "scene": "sickle2d",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "In der Hand eine Sichel.",
+     "sub": "IN DER HAND EINE *SICHEL.*"
+    }
+   ],
+   "hold": 0.08,
+   "clock": "12:00 UHR",
+   "sfx": [
+    {
+     "n": "sparkle",
+     "at": 0.3
+    }
+   ],
+   "amb": "heat"
+  },
+  {
+   "id": "intro",
+   "scene": "red_mf",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Die Mittagsfrau.",
+     "sub": "DIE *MITTAGSFRAU.*"
+    }
+   ],
+   "hold": 0.3,
+   "sfx": [
+    {
+     "n": "boom",
+     "at": 0
+    }
+   ],
+   "tint": "red"
+  },
+  {
+   "id": "lacht",
+   "scene": "lacht",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Lena lacht.",
+     "sub": "LENA LACHT."
+    },
+    {
+     "v": "lena",
+     "t": "Das ist doch nur eine Vogelscheuche!",
+     "sub": "„DAS IST DOCH NUR EINE *VOGELSCHEUCHE!*“"
+    }
+   ],
+   "hold": 0.08,
+   "clock": "12:01 UHR",
+   "amb": "heat"
+  },
+  {
+   "id": "closer",
+   "scene": "closer",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Die Frau kommt näher. Langsam. Ohne Schatten.",
+     "sub": "DIE FRAU KOMMT NÄHER. LANGSAM. *OHNE SCHATTEN.*"
+    }
+   ],
+   "hold": 0.08,
+   "clock": "12:02 UHR",
+   "sfx": [
+    {
+     "n": "rustle",
+     "at": 0.2
+    }
+   ],
+   "amb": "heat"
+  },
+  {
+   "id": "asks",
+   "scene": "asks",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Sie fragt Lena etwas.",
+     "sub": "SIE *FRAGT* LENA ETWAS."
+    }
+   ],
+   "hold": 0.08,
+   "clock": "12:03 UHR",
+   "sfx": [
+    {
+     "n": "whisper",
+     "at": 0.2
+    }
+   ],
+   "amb": "heat"
+  },
+  {
+   "id": "eyes",
+   "scene": "eyes",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Lena verdreht die Augen. Und sagt nichts.",
+     "sub": "LENA VERDREHT DIE AUGEN. UND *SAGT NICHTS.*"
+    }
+   ],
+   "hold": 0.2,
+   "clock": "12:03 UHR",
+   "amb": "heat"
+  },
+  {
+   "id": "rustle",
+   "scene": "rustle",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Ein Rascheln. Ein Zischen.",
+     "sub": "EIN RASCHELN. EIN *ZISCHEN.*"
+    }
+   ],
+   "hold": 0.08,
+   "clock": "12:03 UHR",
+   "sfx": [
+    {
+     "n": "rustle",
+     "at": 0.0
+    },
+    {
+     "n": "swish",
+     "at": 0.85
+    },
+    {
+     "n": "hit_soft",
+     "at": 0.95
+    }
+   ],
+   "amb": "heat"
+  },
+  {
+   "id": "gone",
+   "scene": "gone",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Dann ist Lena weg.",
+     "sub": "DANN IST LENA *WEG.*"
+    }
+   ],
+   "hold": 0.3,
+   "clock": "12:03 UHR",
+   "amb": "heat"
+  },
+  {
+   "id": "hat",
+   "scene": "hat",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Nur ihr Strohhut liegt im Weizen.",
+     "sub": "NUR IHR *STROHHUT* LIEGT IM WEIZEN."
+    }
+   ],
+   "hold": 0.3,
+   "clock": "12:04 UHR",
+   "sfx": [
+    {
+     "n": "pop",
+     "at": 0.6
+    }
+   ],
+   "amb": "heat"
+  },
+  {
+   "id": "talk",
+   "scene": "talk",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Also redest du. Egal was. Hauptsache, du redest.",
+     "sub": "ALSO *REDEST DU.* EGAL WAS. HAUPTSACHE, DU REDEST."
+    }
+   ],
+   "hold": 0.08,
+   "clock": "12:04 UHR",
+   "sfx": [
+    {
+     "n": "heart",
+     "at": 0
+    }
+   ],
+   "amb": "heat"
+  },
+  {
+   "id": "t1220",
+   "scene": "t1220",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Zwölf Uhr zwanzig. Sie steht direkt vor dir.",
+     "sub": "*12:20 UHR.* SIE STEHT *DIREKT VOR DIR.*"
+    },
+    {
+     "v": "mittagsfrau",
+     "t": "Sag mir... wie wächst der Weizen?",
+     "sub": "„SAG MIR … WIE WÄCHST DER *WEIZEN?*“"
+    }
+   ],
+   "hold": 0.2,
+   "clock": "12:20 UHR",
+   "sfx": [
+    {
+     "n": "hit_soft",
+     "at": 0.1
+    }
+   ],
+   "amb": "heat"
+  },
+  {
+   "id": "tell",
+   "scene": "tell",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Du erzählst alles, was du weißt.",
+     "sub": "DU ERZÄHLST *ALLES,* WAS DU WEISST."
+    }
+   ],
+   "hold": 0.08,
+   "clock": "12:21 UHR",
+   "amb": "heat"
+  },
+  {
+   "id": "t1240",
+   "scene": "t1240",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Zwölf Uhr vierzig. Dein Mund ist trocken.",
+     "sub": "*12:40 UHR.* DEIN MUND IST *TROCKEN.*"
+    }
+   ],
+   "hold": 0.08,
+   "clock": "12:40 UHR",
+   "sfx": [
+    {
+     "n": "heart",
+     "at": 0
+    }
+   ],
+   "amb": "heat"
+  },
+  {
+   "id": "scrape",
+   "scene": "scrape2d",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Die Sichel kratzt über den Boden.",
+     "sub": "DIE SICHEL *KRATZT* ÜBER DEN BODEN."
+    }
+   ],
+   "hold": 0.08,
+   "clock": "12:40 UHR",
+   "sfx": [
+    {
+     "n": "scrapesoil",
+     "at": 0.1
+    }
+   ],
+   "amb": "heat"
+  },
+  {
+   "id": "t1258",
+   "scene": "t1258",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Zwölf Uhr achtundfünfzig. Dir fällt nichts mehr ein.",
+     "sub": "*12:58 UHR.* DIR FÄLLT *NICHTS MEHR EIN.*"
+    }
+   ],
+   "hold": 0.08,
+   "clock": "12:58 UHR",
+   "sfx": [
+    {
+     "n": "heart",
+     "at": 0
+    },
+    {
+     "n": "breath",
+     "at": 0.5
+    }
+   ],
+   "amb": "heat"
+  },
+  {
+   "id": "count",
+   "scene": "count",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Also zählst du. Eins. Zwei. Drei.",
+     "sub": "ALSO ZÄHLST DU. *EINS. ZWEI. DREI.*"
+    }
+   ],
+   "hold": 0.2,
+   "clock": "12:59 UHR",
+   "amb": "heat"
+  },
+  {
+   "id": "bell",
+   "scene": "bell",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Dann schlägt die Glocke. Eins.",
+     "sub": "DANN SCHLÄGT DIE GLOCKE. *EINS.*"
+    }
+   ],
+   "hold": 0.2,
+   "clock": "13:00 UHR",
+   "sfx": [
+    {
+     "n": "toll",
+     "at": 0.0
+    },
+    {
+     "n": "toll",
+     "atSeg": [
+      0,
+      -0.5
+     ]
+    }
+   ],
+   "amb": "summer"
+  },
+  {
+   "id": "gone2",
+   "scene": "gone2",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Die Frau ist weg.",
+     "sub": "DIE FRAU IST *WEG.*"
+    }
+   ],
+   "hold": 0.08,
+   "clock": "13:00 UHR",
+   "amb": "summer"
+  },
+  {
+   "id": "run",
+   "scene": "run",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Du rennst nach Hause.",
+     "sub": "DU *RENNST* NACH HAUSE."
+    }
+   ],
+   "hold": 0.08,
+   "clock": "13:02 UHR",
+   "sfx": [
+    {
+     "n": "run",
+     "at": 0
+    }
+   ],
+   "amb": "summer"
+  },
+  {
+   "id": "kitchen",
+   "scene": "kitchen",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Oma steht in der Küche. Du erzählst ihr alles.",
+     "sub": "OMA STEHT IN DER KÜCHE. DU ERZÄHLST IHR *ALLES.*"
+    }
+   ],
+   "hold": 0.08,
+   "clock": "13:05 UHR",
+   "amb": "kitchen"
+  },
+  {
+   "id": "pale",
+   "scene": "pale",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Oma wird ganz blass.",
+     "sub": "OMA WIRD *GANZ BLASS.*"
+    }
+   ],
+   "hold": 0.2,
+   "clock": "13:05 UHR",
+   "sfx": [
+    {
+     "n": "hit_soft",
+     "at": 0.1
+    }
+   ],
+   "amb": "kitchen"
+  },
+  {
+   "id": "point",
+   "scene": "point",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Dann zeigt sie auf die Kirchturmuhr.",
+     "sub": "DANN ZEIGT SIE AUF DIE *KIRCHTURMUHR.*"
+    }
+   ],
+   "hold": 0.08,
+   "clock": "13:05 UHR",
+   "amb": "kitchen"
+  },
+  {
+   "id": "tower",
+   "scene": "tower",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Die steht seit Jahren still.",
+     "sub": "DIE STEHT *SEIT JAHREN STILL.*"
+    }
+   ],
+   "hold": 0.4,
+   "clock": "13:05 UHR",
+   "sfx": [
+    {
+     "n": "boom",
+     "at": 0.05
+    }
+   ],
+   "amb": "kitchen"
+  },
+  {
+   "id": "behind",
+   "scene": "behind",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Hinter dir kratzt etwas über den Boden.",
+     "sub": "HINTER DIR *KRATZT ETWAS* ÜBER DEN BODEN."
+    },
+    {
+     "v": "mittagsfrau",
+     "t": "Rede weiter, Kind.",
+     "sub": "„REDE WEITER, *KIND.*“"
+    }
+   ],
+   "hold": 1.4,
+   "clock": "13:05 UHR",
+   "sfx": [
+    {
+     "n": "scrapesoil",
+     "at": 0.2
+    },
+    {
+     "n": "stinger",
+     "atSeg": [
+      1,
+      0
+     ]
+    }
+   ],
+   "amb": "kitchen"
+  },
+  {
+   "id": "cta",
+   "scene": "question",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Hättest du weitergeredet? Schreib es in die Kommentare.",
+     "sub": "HÄTTEST DU WEITERGEREDET? SCHREIB ES IN DIE *KOMMENTARE.*"
+    }
+   ],
+   "hold": 0.6,
+   "sfx": [
+    {
+     "n": "sparkle",
+     "at": 0
+    }
+   ],
+   "noHeader": true
+  },
+  {
+   "id": "endcard",
+   "scene": "endcard",
+   "segs": [],
+   "hold": 1.8,
+   "noHeader": true
+  }
+ ]
+}

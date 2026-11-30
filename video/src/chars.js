@@ -1064,3 +1064,34 @@ export function glassHand() { const c = cv(256, 256), g = c.getContext('2d'), SK
   P(g, ell(128, 170, 52, 60), SKW, 7, 0.1); for (let k = 0; k < 4; k++) { const x = 92 + k * 24; P(g, rr(x - 9, 30 + Math.abs(k - 1.5) * 12, 18, 110, 9), SKW, 6, 0); }
   P(g, rr(160, 120, 70, 18, 9), SKW, 6, 0); return c; }
 MONSTERS['WAS MACHST DU?'] = () => { const c = cv2(512, 1024), g = c.getContext('2d'); g.drawImage(windowWoman(), 0, 200, 512, 512); return c; };
+
+// ------------------------------------------------------------- Folge 17: Mittagsfrau (detailliertes Titelbild)
+export function mittagsfrauArt(w = 1024, h = 1536, glowEyes = true) { const c = cv(w, h), g = c.getContext('2d'), sx = w / 1024, sy = h / 1536; g.scale(sx, sy);
+  // Kleid: langes, zerrissenes weisses Leinen mit Falten und Erdflecken
+  const dress = g.createLinearGradient(0, 500, 0, 1536); dress.addColorStop(0, '#f2efe6'); dress.addColorStop(0.6, '#d8d2c2'); dress.addColorStop(1, '#8a8270');
+  g.fillStyle = dress; g.beginPath(); g.moveTo(420, 520); g.quadraticCurveTo(512, 480, 604, 520); g.lineTo(700, 1000); g.lineTo(790, 1520);
+  for (let i = 0; i < 12; i++) { const x = 790 - i * 46; g.lineTo(x - 23, 1470 + (i % 3) * 30); g.lineTo(x - 46, 1530); } g.lineTo(234, 1520); g.lineTo(324, 1000); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(90,80,60,.35)'; g.lineWidth = 6; for (let i = 0; i < 9; i++) { const x = 430 + i * 22; g.beginPath(); g.moveTo(x + 10, 560); g.bezierCurveTo(x - 20 + i * 4, 900, x - 80 + i * 18, 1200, x - 150 + i * 36, 1500); g.stroke(); }
+  g.fillStyle = 'rgba(70,55,35,.25)'; for (let i = 0; i < 14; i++) { g.beginPath(); g.ellipse(300 + (i * 97) % 450, 1250 + (i * 53) % 240, 30 + (i % 4) * 10, 12, 0.3, 0, 7); g.fill(); }
+  // duenne, viel zu lange Arme, Sichel
+  const arm = (pts) => { g.lineCap = 'round'; g.strokeStyle = '#1c1512'; g.lineWidth = 30; g.beginPath(); g.moveTo(...pts[0]); pts.slice(1).forEach(p => g.lineTo(...p)); g.stroke(); g.strokeStyle = '#d9d2c4'; g.lineWidth = 20; g.stroke(); };
+  arm([[430, 560], [330, 820], [300, 1080]]); arm([[594, 560], [700, 780], [780, 900]]);
+  for (const [x, y, d] of [[300, 1080, -1], [780, 900, 1]]) for (let k = 0; k < 4; k++) { g.strokeStyle = '#1c1512'; g.lineWidth = 9; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + d * (k * 8 - 6), y + 50, x + d * (k * 12 - 10), y + 90); g.stroke(); g.strokeStyle = '#d0c8b8'; g.lineWidth = 5; g.stroke(); }
+  // Sichel: Holzgriff + gebogene, rostige Klinge mit Glanzkante
+  g.strokeStyle = '#3a2414'; g.lineWidth = 22; g.beginPath(); g.moveTo(790, 960); g.lineTo(760, 760); g.stroke();
+  const bl = g.createLinearGradient(700, 400, 1000, 800); bl.addColorStop(0, '#d8dde2'); bl.addColorStop(0.5, '#8a9096'); bl.addColorStop(1, '#5a4030');
+  g.fillStyle = bl; g.beginPath(); g.moveTo(760, 770); g.bezierCurveTo(720, 560, 900, 420, 1000, 520); g.bezierCurveTo(900, 480, 790, 580, 790, 770); g.closePath(); g.fill(); g.strokeStyle = '#1c1512'; g.lineWidth = 6; g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 4; g.beginPath(); g.moveTo(770, 700); g.bezierCurveTo(745, 560, 880, 450, 980, 515); g.stroke();
+  g.strokeStyle = 'rgba(110,55,25,.6)'; g.lineWidth = 5; for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(790 + i * 26, 640 - i * 18); g.lineTo(782 + i * 26, 668 - i * 18); g.stroke(); }
+  // Kopf unter dem Schleier: dunkles Gesicht, nur Augen glimmen
+  const vg = g.createRadialGradient(512, 360, 20, 512, 380, 170); vg.addColorStop(0, '#1a1612'); vg.addColorStop(1, '#050403'); g.fillStyle = vg; g.beginPath(); g.ellipse(512, 370, 105, 135, 0, 0, 7); g.fill();
+  if (glowEyes) for (const s of [-1, 1]) { const gr = g.createRadialGradient(512 + s * 40, 350, 1, 512 + s * 40, 350, 26); gr.addColorStop(0, '#fffbe0'); gr.addColorStop(0.35, 'rgba(255,240,170,.85)'); gr.addColorStop(1, 'rgba(255,240,170,0)'); g.fillStyle = gr; g.beginPath(); g.arc(512 + s * 40, 350, 26, 0, 7); g.fill(); }
+  g.fillStyle = '#050403'; g.beginPath(); g.moveTo(440, 425); g.quadraticCurveTo(512, 455, 584, 425); g.quadraticCurveTo(512, 490, 440, 425); g.fill(); g.fillStyle = 'rgba(235,228,210,.9)'; for (let i = 0; i < 12; i++) { const x = 448 + i * 11.5, y = 432 + Math.sin(i / 11 * Math.PI) * 14; g.beginPath(); g.moveTo(x - 4, y); g.lineTo(x, y + 13); g.lineTo(x + 4, y); g.fill(); } // Grinsen durch den Schleier
+  // Schleier: halbtransparent, faellt bis ueber die Schultern
+  g.fillStyle = 'rgba(245,242,232,.34)'; g.beginPath(); g.moveTo(512, 190); g.bezierCurveTo(330, 200, 330, 420, 300, 700); for (let i = 0; i < 9; i++) g.lineTo(300 + i * 53 + 26, 690 + (i % 2) * 34); g.lineTo(724, 700); g.bezierCurveTo(694, 420, 694, 200, 512, 190); g.fill();
+  g.strokeStyle = 'rgba(160,150,130,.5)'; g.lineWidth = 4; for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(450 + i * 20, 220); g.quadraticCurveTo(420 + i * 30, 450, 360 + i * 50, 690); g.stroke(); }
+  g.strokeStyle = '#1c1512'; g.lineWidth = 7; g.beginPath(); g.moveTo(512, 190); g.bezierCurveTo(330, 200, 330, 420, 300, 700); g.moveTo(512, 190); g.bezierCurveTo(694, 200, 694, 420, 724, 700); g.stroke();
+  // Strohkranz
+  g.strokeStyle = '#c8a24a'; g.lineWidth = 16; g.beginPath(); g.ellipse(512, 215, 120, 34, 0, Math.PI, 0); g.stroke(); g.strokeStyle = '#8a6a2a'; g.lineWidth = 3; for (let i = 0; i < 14; i++) { g.beginPath(); g.moveTo(400 + i * 16, 210 - Math.sin(i / 13 * Math.PI) * 30); g.lineTo(410 + i * 16, 170 - Math.sin(i / 13 * Math.PI) * 38); g.stroke(); }
+  return c; }
+MONSTERS['MITTAGSFRAU'] = () => { const c = cv2(512, 1024), g = c.getContext('2d'); g.drawImage(mittagsfrauArt(1024, 1536), -85, 0, 682, 1024); return c; };
