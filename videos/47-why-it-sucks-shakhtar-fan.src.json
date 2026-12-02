@@ -1,0 +1,124 @@
+{
+  "title": "Why it sucks being a Shakhtar Donetsk fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "shakh",
+  "clubAt": 2.77,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#f47a20",
+    "stripes": "#111111",
+    "trim": "#111111",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#f47a20",
+    "#111111",
+    "#f47a20",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#f47a20",
+    "#111111"
+  ],
+  "tagLine": "ORANGE & BLACK FOREVER 🧡🖤",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Shakhtar Donetsk fan!",
+      "club": "SHAKHTAR",
+      "seed": 47
+    },
+    {
+      "shot": "sk1",
+      "text": "It starts when you're one. Your club wins the UEFA Cup! You were too busy learning to walk.",
+      "club": "SHAKHTAR",
+      "seed": 47,
+      "cueWords": {
+        "walk": "You"
+      }
+    },
+    {
+      "shot": "sk6",
+      "text": "Age six. Your club has to leave its city. Your stadium is still standing. You just can't go there anymore.",
+      "club": "SHAKHTAR",
+      "seed": 47,
+      "cueWords": {
+        "stand": [
+          "Your",
+          2
+        ],
+        "cant": "You"
+      }
+    },
+    {
+      "shot": "sk10",
+      "text": "Age ten. Half your team is from Brazil. In December, they see snow for the first time. They don't like it.",
+      "club": "SHAKHTAR",
+      "seed": 47,
+      "cueWords": {
+        "snow": "In",
+        "dont": "They"
+      }
+    },
+    {
+      "shot": "sk14",
+      "text": "Age fourteen. Your fastest winger is sold to Chelsea. For a hundred million. He has never been that fast again.",
+      "club": "SHAKHTAR",
+      "seed": 47,
+      "cueWords": {
+        "sold": "sold",
+        "slow": "He"
+      }
+    },
+    {
+      "shot": "sk15",
+      "text": "Age fifteen. A Champions League home game! In Hamburg. Your \"home\" crowd is forty thousand Germans... who just really like football.",
+      "club": "SHAKHTAR",
+      "seed": 47,
+      "cueWords": {
+        "ham": "In",
+        "crowd": "Your"
+      }
+    },
+    {
+      "shot": "sk16",
+      "text": "Age sixteen. Champions of Ukraine! Without a single game in your own stadium. For ten years.",
+      "club": "SHAKHTAR",
+      "seed": 47,
+      "cueWords": {
+        "without": "Without",
+        "ten": "For"
+      }
+    },
+    {
+      "shot": "skthing",
+      "text": "That's the thing about being a Shakhtar fan. Your club has played everywhere... except at home.",
+      "club": "SHAKHTAR",
+      "seed": 47,
+      "cueWords": {
+        "every": "Your",
+        "home": "except"
+      }
+    },
+    {
+      "shot": "skhome",
+      "text": "But wherever they play... it still feels like home.",
+      "club": "SHAKHTAR",
+      "seed": 47,
+      "cueWords": {
+        "home": "it"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Shakhtar fan. Orange and black forever. And which club is next? Drop it in the comments!",
+      "club": "SHAKHTAR",
+      "seed": 47,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ],
+  "titleBg": "#111111"
+}
