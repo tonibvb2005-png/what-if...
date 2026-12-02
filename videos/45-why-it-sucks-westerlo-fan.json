@@ -1,0 +1,391 @@
+{
+  "title": "Why it sucks being a Westerlo fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "wester",
+  "clubAt": 2.63,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffd400",
+    "trim": "#1f4fa0",
+    "pants": "#1f4fa0"
+  },
+  "flatCrowd": [
+    "#ffd400",
+    "#1f4fa0",
+    "#ffd400",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#ffd400",
+    "#1f4fa0"
+  ],
+  "tagLine": "CHEERS! 🍺💛",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Westerlo fan!",
+      "club": "WESTERLO",
+      "seed": 45,
+      "audio": "../audio/45-why-it-sucks-westerlo-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.32,
+        0.5,
+        1.0,
+        1.42,
+        2.64,
+        3.4
+      ],
+      "cues": {
+        "land": 2.64
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "we6",
+      "text": "It starts when you're six. Your club is from a village. Your stadium is called \"the little tub\". Your friends ask: \"Westerlo? Isn't that a beer?\"",
+      "club": "WESTERLO",
+      "seed": 45,
+      "cueWords": {
+        "tub": [
+          "Your",
+          2
+        ],
+        "beer": [
+          "Your",
+          3
+        ]
+      },
+      "audio": "../audio/45-why-it-sucks-westerlo-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.34,
+        0.52,
+        0.78,
+        1.44,
+        1.44,
+        1.76,
+        2.0,
+        2.18,
+        2.34,
+        3.12,
+        3.22,
+        3.54,
+        3.76,
+        4.08,
+        4.38,
+        4.64,
+        5.26,
+        5.34,
+        5.52,
+        6.2,
+        6.92,
+        7.0,
+        7.12,
+        7.26
+      ],
+      "cues": {
+        "tub": 3.12,
+        "beer": 5.26
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "we8",
+      "text": "Age eight. Your dad says: \"We won the cup in 2001!\" He mentions it at Christmas. And at birthdays. And at funerals.",
+      "club": "WESTERLO",
+      "seed": 45,
+      "cueWords": {
+        "xmas": "He",
+        "bday": [
+          "And",
+          1
+        ],
+        "fun": [
+          "And",
+          2
+        ]
+      },
+      "audio": "../audio/45-why-it-sucks-westerlo-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.28,
+        1.08,
+        1.12,
+        1.34,
+        1.94,
+        1.94,
+        2.14,
+        2.3,
+        2.48,
+        2.66,
+        3.82,
+        3.92,
+        4.2,
+        4.42,
+        4.6,
+        4.94,
+        5.6,
+        5.72,
+        6.24,
+        6.86,
+        7.06
+      ],
+      "cues": {
+        "xmas": 3.82,
+        "bday": 4.94,
+        "fun": 6.24
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "we9",
+      "text": "Age nine. Relegated. Your dad says: \"In 2001, this never happened.\"",
+      "club": "WESTERLO",
+      "seed": 45,
+      "cueWords": {
+        "dad": "Your"
+      },
+      "audio": "../audio/45-why-it-sucks-westerlo-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.18,
+        0.94,
+        1.48,
+        1.56,
+        1.76,
+        2.56,
+        2.6,
+        3.78,
+        3.86,
+        4.34
+      ],
+      "cues": {
+        "dad": 1.48
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "we12",
+      "text": "Age twelve. A rich new owner arrives. He promises big things. Your dad buys a new scarf. Just in case.",
+      "club": "WESTERLO",
+      "seed": 45,
+      "cueWords": {
+        "promise": "He",
+        "dad": "Your"
+      },
+      "audio": "../audio/45-why-it-sucks-westerlo-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.54,
+        0.98,
+        1.04,
+        1.24,
+        1.54,
+        1.9,
+        2.84,
+        2.94,
+        3.3,
+        3.86,
+        4.34,
+        4.92,
+        5.14,
+        5.36,
+        5.52,
+        5.64,
+        6.24,
+        6.28,
+        6.44
+      ],
+      "cues": {
+        "promise": 2.84,
+        "dad": 4.34
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "we14",
+      "text": "Age fourteen. Champions of the second division! Promoted! The whole village throws a party. Both streets.",
+      "club": "WESTERLO",
+      "seed": 45,
+      "cueWords": {
+        "party": "The",
+        "both": "Both"
+      },
+      "audio": "../audio/45-why-it-sucks-westerlo-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.63,
+        1.16,
+        1.32,
+        1.68,
+        1.82,
+        2.12,
+        2.9,
+        3.66,
+        3.66,
+        4.04,
+        4.46,
+        4.74,
+        4.94,
+        5.58,
+        5.72
+      ],
+      "cues": {
+        "party": 3.66,
+        "both": 5.58
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "we15",
+      "text": "Age fifteen. Away at Anderlecht. Your supporters' bus is... basically the whole village. Someone has to stay home and feed the cows.",
+      "club": "WESTERLO",
+      "seed": 45,
+      "cueWords": {
+        "bus": "Your",
+        "cows": "Someone"
+      },
+      "audio": "../audio/45-why-it-sucks-westerlo-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.55,
+        1.0,
+        1.32,
+        1.62,
+        2.3,
+        2.38,
+        2.72,
+        3.02,
+        3.34,
+        3.92,
+        4.18,
+        4.34,
+        5.08,
+        5.28,
+        5.48,
+        5.64,
+        5.76,
+        5.94,
+        6.1,
+        6.24,
+        6.68
+      ],
+      "cues": {
+        "bus": 2.3,
+        "cows": 5.08
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "wething",
+      "text": "That's the thing about being a Westerlo fan. You're a real football club. But everyone still thinks you're a beer.",
+      "club": "WESTERLO",
+      "seed": 45,
+      "cueWords": {
+        "real": "You're",
+        "beer": "But"
+      },
+      "audio": "../audio/45-why-it-sucks-westerlo-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.3,
+        0.42,
+        0.56,
+        0.76,
+        0.96,
+        1.18,
+        1.58,
+        2.1,
+        2.24,
+        2.42,
+        2.72,
+        3.12,
+        3.68,
+        3.8,
+        4.06,
+        4.42,
+        4.72,
+        4.98,
+        5.08
+      ],
+      "cues": {
+        "real": 2.1,
+        "beer": 3.68
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "wetub",
+      "text": "But in the little tub... every single seat belongs to a friend. Mostly because there aren't that many seats.",
+      "club": "WESTERLO",
+      "seed": 45,
+      "cueWords": {
+        "every": "every",
+        "mostly": "Mostly"
+      },
+      "audio": "../audio/45-why-it-sucks-westerlo-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.18,
+        0.3,
+        0.42,
+        0.64,
+        1.22,
+        1.5,
+        1.92,
+        2.26,
+        2.68,
+        2.96,
+        3.12,
+        3.6,
+        3.78,
+        4.06,
+        4.22,
+        4.38,
+        4.52,
+        4.68
+      ],
+      "cues": {
+        "every": 1.22,
+        "mostly": 3.6
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Westerlo fan. Cheers! And which club is next? Drop it in the comments!",
+      "club": "WESTERLO",
+      "seed": 45,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/45-why-it-sucks-westerlo-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.26,
+        0.7,
+        1.4,
+        2.02,
+        2.04,
+        2.2,
+        2.4,
+        2.52,
+        3.24,
+        3.34,
+        3.44,
+        3.52,
+        3.62
+      ],
+      "cues": {
+        "next": 2.02
+      },
+      "pad": 0.9
+    }
+  ],
+  "titleBg": "#1f4fa0",
+  "punch": true
+}

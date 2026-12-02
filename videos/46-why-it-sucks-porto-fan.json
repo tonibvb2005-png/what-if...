@@ -1,0 +1,349 @@
+{
+  "title": "Why it sucks being a Porto fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "porto",
+  "clubAt": 2.88,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffffff",
+    "stripes": "#0047ab",
+    "trim": "#0047ab",
+    "pants": "#0047ab"
+  },
+  "flatCrowd": [
+    "#0047ab",
+    "#ffffff",
+    "#0047ab",
+    "#5a8ad6"
+  ],
+  "scarf": [
+    "#0047ab",
+    "#ffffff"
+  ],
+  "tagLine": "AZUL E BRANCO 💙🤍",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Porto fan!",
+      "club": "PORTO",
+      "seed": 46,
+      "audio": "../audio/46-why-it-sucks-porto-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.32,
+        0.48,
+        0.92,
+        1.5,
+        2.9,
+        3.35
+      ],
+      "cues": {
+        "land": 2.9
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "po6",
+      "text": "It starts when you're six. Your dad says: \"We won the Champions League! With a young coach!\" \"He left the next day. For Chelsea.\"",
+      "club": "PORTO",
+      "seed": 46,
+      "cueWords": {
+        "left": "He"
+      },
+      "audio": "../audio/46-why-it-sucks-porto-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.16,
+        0.38,
+        0.6,
+        0.86,
+        1.56,
+        1.58,
+        1.78,
+        2.12,
+        2.4,
+        2.6,
+        2.76,
+        3.14,
+        3.44,
+        3.74,
+        3.88,
+        4.06,
+        4.92,
+        4.96,
+        5.12,
+        5.28,
+        5.44,
+        5.76,
+        6.06
+      ],
+      "cues": {
+        "left": 4.92
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "po7",
+      "text": "Age seven. Your dad says: \"We won the Europa League! With another young coach!\" \"He left too. For Chelsea.\" You notice a pattern.",
+      "club": "PORTO",
+      "seed": 46,
+      "cueWords": {
+        "left": "He",
+        "pattern": "You"
+      },
+      "audio": "../audio/46-why-it-sucks-porto-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.24,
+        1.02,
+        1.06,
+        1.28,
+        1.68,
+        1.98,
+        2.2,
+        2.34,
+        2.64,
+        3.04,
+        3.34,
+        3.64,
+        3.88,
+        4.6,
+        4.7,
+        4.86,
+        5.16,
+        5.5,
+        6.18,
+        6.18,
+        6.4,
+        6.56
+      ],
+      "cues": {
+        "left": 4.6,
+        "pattern": 6.18
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "po13",
+      "text": "Age thirteen. Your best winger leaves for Liverpool. In January. You find out from a meme.",
+      "club": "PORTO",
+      "seed": 46,
+      "cueWords": {
+        "jan": "In",
+        "meme": "You"
+      },
+      "audio": "../audio/46-why-it-sucks-porto-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.59,
+        1.08,
+        1.12,
+        1.36,
+        1.64,
+        1.98,
+        2.18,
+        2.52,
+        3.06,
+        3.84,
+        3.92,
+        4.12,
+        4.36,
+        4.54,
+        4.66
+      ],
+      "cues": {
+        "jan": 2.52,
+        "meme": 3.84
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "po15",
+      "text": "Age fifteen. Your captain is forty-one years old. He's older than your dad's car. He's still your fastest defender.",
+      "club": "PORTO",
+      "seed": 46,
+      "cueWords": {
+        "car": [
+          "He's",
+          1
+        ],
+        "fast": [
+          "He's",
+          2
+        ]
+      },
+      "audio": "../audio/46-why-it-sucks-porto-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.53,
+        0.96,
+        1.1,
+        1.42,
+        1.81,
+        2.2,
+        2.5,
+        3.06,
+        3.26,
+        3.48,
+        3.74,
+        3.88,
+        4.22,
+        4.94,
+        5.18,
+        5.36,
+        5.62,
+        6.04
+      ],
+      "cues": {
+        "car": 3.06,
+        "fast": 4.94
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "po16",
+      "text": "Age sixteen. Your president has been president for forty-two years. He finally loses an election. To the coach who left for Chelsea.",
+      "club": "PORTO",
+      "seed": 46,
+      "cueWords": {
+        "lost": "He",
+        "to": "To"
+      },
+      "audio": "../audio/46-why-it-sucks-porto-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.57,
+        1.04,
+        1.18,
+        1.52,
+        1.82,
+        1.98,
+        2.32,
+        2.71,
+        3.1,
+        4.0,
+        4.06,
+        4.46,
+        4.88,
+        5.14,
+        5.5,
+        5.84,
+        5.96,
+        6.18,
+        6.52,
+        6.68,
+        6.88
+      ],
+      "cues": {
+        "lost": 4.0,
+        "to": 5.5
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "pothing",
+      "text": "That's the thing about being a Porto fan. You build a great team... and Chelsea takes the coach.",
+      "club": "PORTO",
+      "seed": 46,
+      "cueWords": {
+        "build": "You",
+        "take": "and"
+      },
+      "audio": "../audio/46-why-it-sucks-porto-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.26,
+        0.4,
+        0.56,
+        0.76,
+        0.96,
+        1.22,
+        1.34,
+        1.84,
+        1.94,
+        2.14,
+        2.28,
+        2.42,
+        2.82,
+        3.3,
+        3.6,
+        3.84,
+        4.0
+      ],
+      "cues": {
+        "build": 1.84,
+        "take": 2.82
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "polondon",
+      "text": "But every coach who leaves still says Porto was the best job of his life. From London.",
+      "club": "PORTO",
+      "seed": 46,
+      "cueWords": {
+        "london": "From"
+      },
+      "audio": "../audio/46-why-it-sucks-porto-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.18,
+        0.36,
+        0.58,
+        0.78,
+        1.04,
+        1.3,
+        1.6,
+        2.16,
+        2.4,
+        2.56,
+        2.82,
+        3.1,
+        3.26,
+        3.38,
+        3.64,
+        3.88
+      ],
+      "cues": {
+        "london": 3.64
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Porto fan. Azul e branco. And which club is next? Drop it in the comments!",
+      "club": "PORTO",
+      "seed": 46,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/46-why-it-sucks-porto-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.14,
+        0.28,
+        0.56,
+        1.36,
+        1.36,
+        1.36,
+        2.12,
+        2.2,
+        2.36,
+        2.56,
+        2.7,
+        3.36,
+        3.46,
+        3.58,
+        3.66,
+        3.76
+      ],
+      "cues": {
+        "next": 2.12
+      },
+      "pad": 0.9
+    }
+  ],
+  "titleBg": "#0047ab",
+  "punch": true
+}

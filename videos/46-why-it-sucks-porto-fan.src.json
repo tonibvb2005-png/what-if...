@@ -1,0 +1,117 @@
+{
+  "title": "Why it sucks being a Porto fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "porto",
+  "clubAt": 2.88,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffffff",
+    "stripes": "#0047ab",
+    "trim": "#0047ab",
+    "pants": "#0047ab"
+  },
+  "flatCrowd": [
+    "#0047ab",
+    "#ffffff",
+    "#0047ab",
+    "#5a8ad6"
+  ],
+  "scarf": [
+    "#0047ab",
+    "#ffffff"
+  ],
+  "tagLine": "AZUL E BRANCO 💙🤍",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Porto fan!",
+      "club": "PORTO",
+      "seed": 46
+    },
+    {
+      "shot": "po6",
+      "text": "It starts when you're six. Your dad says: \"We won the Champions League! With a young coach!\" \"He left the next day. For Chelsea.\"",
+      "club": "PORTO",
+      "seed": 46,
+      "cueWords": {
+        "left": "He"
+      }
+    },
+    {
+      "shot": "po7",
+      "text": "Age seven. Your dad says: \"We won the Europa League! With another young coach!\" \"He left too. For Chelsea.\" You notice a pattern.",
+      "club": "PORTO",
+      "seed": 46,
+      "cueWords": {
+        "left": "He",
+        "pattern": "You"
+      }
+    },
+    {
+      "shot": "po13",
+      "text": "Age thirteen. Your best winger leaves for Liverpool. In January. You find out from a meme.",
+      "club": "PORTO",
+      "seed": 46,
+      "cueWords": {
+        "jan": "In",
+        "meme": "You"
+      }
+    },
+    {
+      "shot": "po15",
+      "text": "Age fifteen. Your captain is forty-one years old. He's older than your dad's car. He's still your fastest defender.",
+      "club": "PORTO",
+      "seed": 46,
+      "cueWords": {
+        "car": [
+          "He's",
+          1
+        ],
+        "fast": [
+          "He's",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "po16",
+      "text": "Age sixteen. Your president has been president for forty-two years. He finally loses an election. To the coach who left for Chelsea.",
+      "club": "PORTO",
+      "seed": 46,
+      "cueWords": {
+        "lost": "He",
+        "to": "To"
+      }
+    },
+    {
+      "shot": "pothing",
+      "text": "That's the thing about being a Porto fan. You build a great team... and Chelsea takes the coach.",
+      "club": "PORTO",
+      "seed": 46,
+      "cueWords": {
+        "build": "You",
+        "take": "and"
+      }
+    },
+    {
+      "shot": "polondon",
+      "text": "But every coach who leaves still says Porto was the best job of his life. From London.",
+      "club": "PORTO",
+      "seed": 46,
+      "cueWords": {
+        "london": "From"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Porto fan. Azul e branco. And which club is next? Drop it in the comments!",
+      "club": "PORTO",
+      "seed": 46,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ],
+  "titleBg": "#0047ab"
+}

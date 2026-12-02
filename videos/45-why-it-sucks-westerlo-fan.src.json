@@ -1,0 +1,134 @@
+{
+  "title": "Why it sucks being a Westerlo fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "wester",
+  "clubAt": 2.63,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffd400",
+    "trim": "#1f4fa0",
+    "pants": "#1f4fa0"
+  },
+  "flatCrowd": [
+    "#ffd400",
+    "#1f4fa0",
+    "#ffd400",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#ffd400",
+    "#1f4fa0"
+  ],
+  "tagLine": "CHEERS! 🍺💛",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Westerlo fan!",
+      "club": "WESTERLO",
+      "seed": 45
+    },
+    {
+      "shot": "we6",
+      "text": "It starts when you're six. Your club is from a village. Your stadium is called \"the little tub\". Your friends ask: \"Westerlo? Isn't that a beer?\"",
+      "club": "WESTERLO",
+      "seed": 45,
+      "cueWords": {
+        "tub": [
+          "Your",
+          2
+        ],
+        "beer": [
+          "Your",
+          3
+        ]
+      }
+    },
+    {
+      "shot": "we8",
+      "text": "Age eight. Your dad says: \"We won the cup in 2001!\" He mentions it at Christmas. And at birthdays. And at funerals.",
+      "club": "WESTERLO",
+      "seed": 45,
+      "cueWords": {
+        "xmas": "He",
+        "bday": [
+          "And",
+          1
+        ],
+        "fun": [
+          "And",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "we9",
+      "text": "Age nine. Relegated. Your dad says: \"In 2001, this never happened.\"",
+      "club": "WESTERLO",
+      "seed": 45,
+      "cueWords": {
+        "dad": "Your"
+      }
+    },
+    {
+      "shot": "we12",
+      "text": "Age twelve. A rich new owner arrives. He promises big things. Your dad buys a new scarf. Just in case.",
+      "club": "WESTERLO",
+      "seed": 45,
+      "cueWords": {
+        "promise": "He",
+        "dad": "Your"
+      }
+    },
+    {
+      "shot": "we14",
+      "text": "Age fourteen. Champions of the second division! Promoted! The whole village throws a party. Both streets.",
+      "club": "WESTERLO",
+      "seed": 45,
+      "cueWords": {
+        "party": "The",
+        "both": "Both"
+      }
+    },
+    {
+      "shot": "we15",
+      "text": "Age fifteen. Away at Anderlecht. Your supporters' bus is... basically the whole village. Someone has to stay home and feed the cows.",
+      "club": "WESTERLO",
+      "seed": 45,
+      "cueWords": {
+        "bus": "Your",
+        "cows": "Someone"
+      }
+    },
+    {
+      "shot": "wething",
+      "text": "That's the thing about being a Westerlo fan. You're a real football club. But everyone still thinks you're a beer.",
+      "club": "WESTERLO",
+      "seed": 45,
+      "cueWords": {
+        "real": "You're",
+        "beer": "But"
+      }
+    },
+    {
+      "shot": "wetub",
+      "text": "But in the little tub... every single seat belongs to a friend. Mostly because there aren't that many seats.",
+      "club": "WESTERLO",
+      "seed": 45,
+      "cueWords": {
+        "every": "every",
+        "mostly": "Mostly"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Westerlo fan. Cheers! And which club is next? Drop it in the comments!",
+      "club": "WESTERLO",
+      "seed": 45,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ],
+  "titleBg": "#1f4fa0"
+}
