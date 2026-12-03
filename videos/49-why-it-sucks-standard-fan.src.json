@@ -1,0 +1,135 @@
+{
+  "title": "Why it sucks being a Standard Liege fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "stand",
+  "clubAt": 2.63,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#d81e2c",
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#d81e2c",
+    "#d81e2c",
+    "#ffffff",
+    "#ff6a6a"
+  ],
+  "scarf": [
+    "#d81e2c",
+    "#ffffff"
+  ],
+  "tagLine": "ROUCHES FOREVER ❤️🤍",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Standard Liège fan!",
+      "club": "STANDARD LIÈGE",
+      "seed": 49
+    },
+    {
+      "shot": "lg1",
+      "text": "It starts when you're one. Your club wins the league! Your dad says you cried with joy. You were teething.",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "cueWords": {
+        "dad": [
+          "Your",
+          2
+        ],
+        "teeth": [
+          "You",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "lg6",
+      "text": "Age six. Your captain leaves... for Anderlecht. Your dad changes his Wi-Fi password. To something we can't say on TikTok.",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "cueWords": {
+        "pw": [
+          "Your",
+          2
+        ],
+        "say": "To"
+      }
+    },
+    {
+      "shot": "lg8",
+      "text": "Age eight. You win the cup! Your dad says: \"Next year, the title.\" He's still saying it.",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "cueWords": {
+        "dad": "Your",
+        "still": "He's"
+      }
+    },
+    {
+      "shot": "lg12",
+      "text": "Age twelve. Away teams call your stadium \"hell\". You call it... Saturday.",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "cueWords": {
+        "sat": "You"
+      }
+    },
+    {
+      "shot": "lg15",
+      "text": "Age fifteen. American owners buy the club. One year later, they have money problems. Your dad says: \"Americans. They don't understand football.\"",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "cueWords": {
+        "money": "One",
+        "dad": "Your"
+      }
+    },
+    {
+      "shot": "lg17",
+      "text": "Age seventeen. Your best young players are sold. Again. Your dad buys their new shirts. Just to burn them.",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "cueWords": {
+        "buy": [
+          "Your",
+          2
+        ],
+        "burn": "Just"
+      }
+    },
+    {
+      "shot": "lgthing",
+      "text": "That's the thing about being a Standard fan. The loudest stadium in Belgium... and no title since you were one.",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "cueWords": {
+        "loud": [
+          "The",
+          2
+        ],
+        "none": "and"
+      }
+    },
+    {
+      "shot": "lgsat",
+      "text": "But on a Saturday night at Sclessin... there's nowhere else you'd rather be. Except maybe first place.",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "cueWords": {
+        "nowhere": "there's",
+        "except": "Except"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Standard fan. Rouches forever! And which club is next? Drop it in the comments!",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

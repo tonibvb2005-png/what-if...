@@ -1,0 +1,398 @@
+{
+  "title": "Why it sucks being a Bologna fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "bolog",
+  "clubAt": 3.18,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#a6192e",
+    "stripes": "#1a2d6b",
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#a6192e",
+    "#1a2d6b",
+    "#a6192e",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#a6192e",
+    "#1a2d6b"
+  ],
+  "tagLine": "FORZA BOLOGNA ❤️💙",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Bologna fan!",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "audio": "../audio/50-why-it-sucks-bologna-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.36,
+        0.52,
+        0.88,
+        1.24,
+        2.78,
+        3.3
+      ],
+      "cues": {
+        "land": 2.78
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "bl5",
+      "text": "It starts when you're five. Everyone knows your city. For spaghetti bolognese. Which doesn't even exist in Bologna. Nobody knows your football club.",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "cueWords": {
+        "which": "Which",
+        "nobody": "Nobody"
+      },
+      "audio": "../audio/50-why-it-sucks-bologna-fan/02.wav",
+      "wordTimes": [
+        0.05,
+        0.05,
+        0.5,
+        0.66,
+        0.9,
+        1.44,
+        1.72,
+        2.04,
+        2.26,
+        2.88,
+        2.88,
+        3.22,
+        4.08,
+        4.24,
+        4.52,
+        4.68,
+        5.0,
+        5.22,
+        6.02,
+        6.18,
+        6.5,
+        6.72,
+        7.04
+      ],
+      "cues": {
+        "which": 4.08,
+        "nobody": 6.02
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bl6",
+      "text": "Age six. Relegated. Your dad says: \"We were champions seven times!\" The last time was 1964.",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "cueWords": {
+        "dad": "Your",
+        "last": "The"
+      },
+      "audio": "../audio/50-why-it-sucks-bologna-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.86,
+        1.78,
+        1.84,
+        2.04,
+        2.58,
+        2.66,
+        2.8,
+        3.24,
+        3.74,
+        4.8,
+        4.88,
+        5.04,
+        5.38,
+        5.72
+      ],
+      "cues": {
+        "dad": 1.78,
+        "last": 4.8
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bl7",
+      "text": "Age seven. Promoted! Your dad celebrates with tortellini. He celebrates everything with tortellini.",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "cueWords": {
+        "dad": "Your",
+        "every": "He"
+      },
+      "audio": "../audio/50-why-it-sucks-bologna-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.7,
+        1.48,
+        1.54,
+        1.78,
+        2.26,
+        2.5,
+        3.3,
+        3.38,
+        3.72,
+        4.26,
+        4.6
+      ],
+      "cues": {
+        "dad": 1.48,
+        "every": 3.3
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bl16a",
+      "text": "Age sixteen. Champions League! For the first time in sixty years! Your coach is a genius! Juventus think so too. He leaves.",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "cueWords": {
+        "genius": "Your",
+        "juve": "Juventus"
+      },
+      "audio": "../audio/50-why-it-sucks-bologna-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.83,
+        1.56,
+        1.56,
+        2.08,
+        2.16,
+        2.32,
+        2.52,
+        2.8,
+        3.1,
+        3.4,
+        4.24,
+        4.42,
+        4.72,
+        4.98,
+        5.16,
+        6.18,
+        6.42,
+        6.42,
+        6.96,
+        7.46,
+        7.54
+      ],
+      "cues": {
+        "genius": 4.24,
+        "juve": 6.18
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bl16b",
+      "text": "Age sixteen... still. Your two best players leave too. One to Manchester. One to London. Your dad stops buying shirts.",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "cueWords": {
+        "man": [
+          "One",
+          1
+        ],
+        "lon": [
+          "One",
+          2
+        ],
+        "shirts": [
+          "Your",
+          2
+        ]
+      },
+      "audio": "../audio/50-why-it-sucks-bologna-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.97,
+        1.84,
+        2.5,
+        2.5,
+        2.68,
+        2.94,
+        3.3,
+        3.56,
+        4.22,
+        4.34,
+        4.5,
+        5.46,
+        5.54,
+        5.72,
+        6.28,
+        6.34,
+        6.58,
+        6.9,
+        7.24
+      ],
+      "cues": {
+        "man": 4.22,
+        "lon": 5.46,
+        "shirts": 6.28
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "bl17",
+      "text": "Age seventeen. You win the Italian Cup! Against Milan! Your first trophy in fifty years! Your dad cries into his tortellini.",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "cueWords": {
+        "mil": "Against",
+        "first": [
+          "Your",
+          1
+        ],
+        "dad": [
+          "Your",
+          2
+        ]
+      },
+      "audio": "../audio/50-why-it-sucks-bologna-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.64,
+        1.18,
+        1.26,
+        1.5,
+        1.66,
+        2.12,
+        2.44,
+        3.02,
+        3.84,
+        4.0,
+        4.3,
+        4.68,
+        5.01,
+        5.34,
+        6.2,
+        6.32,
+        6.62,
+        7.06,
+        7.34,
+        7.5
+      ],
+      "cues": {
+        "mil": 2.44,
+        "first": 3.84,
+        "dad": 6.2
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "blthing",
+      "text": "That's the thing about being a Bologna fan. The whole world knows your sauce... but not your club.",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "cueWords": {
+        "sauce": [
+          "The",
+          2
+        ],
+        "club": "but"
+      },
+      "audio": "../audio/50-why-it-sucks-bologna-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.32,
+        0.44,
+        0.6,
+        0.8,
+        1.0,
+        1.2,
+        1.48,
+        1.94,
+        2.12,
+        2.4,
+        2.78,
+        3.06,
+        3.34,
+        4.0,
+        4.24,
+        4.46,
+        4.64
+      ],
+      "cues": {
+        "sauce": 1.94,
+        "club": 4.0
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "blanthem",
+      "text": "But now, the Champions League anthem plays in Bologna. Your city finally has something better than pasta. Almost.",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "cueWords": {
+        "better": "Your",
+        "almost": "Almost"
+      },
+      "audio": "../audio/50-why-it-sucks-bologna-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.18,
+        0.78,
+        0.9,
+        1.18,
+        1.54,
+        1.92,
+        2.4,
+        2.64,
+        3.24,
+        3.38,
+        3.6,
+        4.04,
+        4.34,
+        4.6,
+        4.98,
+        5.22,
+        5.9
+      ],
+      "cues": {
+        "better": 3.24,
+        "almost": 5.9
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Bologna fan. Forza Bologna! And which club is next? Drop it in the comments!",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/50-why-it-sucks-bologna-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.14,
+        0.28,
+        0.64,
+        0.94,
+        1.48,
+        2.3,
+        2.38,
+        2.6,
+        2.8,
+        2.94,
+        3.68,
+        3.76,
+        3.86,
+        3.94,
+        4.04
+      ],
+      "cues": {
+        "next": 2.3
+      },
+      "pad": 0.9
+    }
+  ],
+  "titleBg": "#1a2d6b",
+  "punch": true
+}

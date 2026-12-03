@@ -1,0 +1,143 @@
+{
+  "title": "Why it sucks being a Bologna fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "bolog",
+  "clubAt": 3.18,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#a6192e",
+    "stripes": "#1a2d6b",
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#a6192e",
+    "#1a2d6b",
+    "#a6192e",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#a6192e",
+    "#1a2d6b"
+  ],
+  "tagLine": "FORZA BOLOGNA ❤️💙",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Bologna fan!",
+      "club": "BOLOGNA",
+      "seed": 50
+    },
+    {
+      "shot": "bl5",
+      "text": "It starts when you're five. Everyone knows your city. For spaghetti bolognese. Which doesn't even exist in Bologna. Nobody knows your football club.",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "cueWords": {
+        "which": "Which",
+        "nobody": "Nobody"
+      }
+    },
+    {
+      "shot": "bl6",
+      "text": "Age six. Relegated. Your dad says: \"We were champions seven times!\" The last time was 1964.",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "cueWords": {
+        "dad": "Your",
+        "last": "The"
+      }
+    },
+    {
+      "shot": "bl7",
+      "text": "Age seven. Promoted! Your dad celebrates with tortellini. He celebrates everything with tortellini.",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "cueWords": {
+        "dad": "Your",
+        "every": "He"
+      }
+    },
+    {
+      "shot": "bl16a",
+      "text": "Age sixteen. Champions League! For the first time in sixty years! Your coach is a genius! Juventus think so too. He leaves.",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "cueWords": {
+        "genius": "Your",
+        "juve": "Juventus"
+      }
+    },
+    {
+      "shot": "bl16b",
+      "text": "Age sixteen... still. Your two best players leave too. One to Manchester. One to London. Your dad stops buying shirts.",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "cueWords": {
+        "man": [
+          "One",
+          1
+        ],
+        "lon": [
+          "One",
+          2
+        ],
+        "shirts": [
+          "Your",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "bl17",
+      "text": "Age seventeen. You win the Italian Cup! Against Milan! Your first trophy in fifty years! Your dad cries into his tortellini.",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "cueWords": {
+        "mil": "Against",
+        "first": [
+          "Your",
+          1
+        ],
+        "dad": [
+          "Your",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "blthing",
+      "text": "That's the thing about being a Bologna fan. The whole world knows your sauce... but not your club.",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "cueWords": {
+        "sauce": [
+          "The",
+          2
+        ],
+        "club": "but"
+      }
+    },
+    {
+      "shot": "blanthem",
+      "text": "But now, the Champions League anthem plays in Bologna. Your city finally has something better than pasta. Almost.",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "cueWords": {
+        "better": "Your",
+        "almost": "Almost"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Bologna fan. Forza Bologna! And which club is next? Drop it in the comments!",
+      "club": "BOLOGNA",
+      "seed": 50,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ],
+  "titleBg": "#1a2d6b"
+}

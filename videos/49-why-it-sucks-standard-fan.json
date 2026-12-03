@@ -1,0 +1,384 @@
+{
+  "title": "Why it sucks being a Standard Liege fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "stand",
+  "clubAt": 2.63,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#d81e2c",
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#d81e2c",
+    "#d81e2c",
+    "#ffffff",
+    "#ff6a6a"
+  ],
+  "scarf": [
+    "#d81e2c",
+    "#ffffff"
+  ],
+  "tagLine": "ROUCHES FOREVER ❤️🤍",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Standard Liège fan!",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "audio": "../audio/49-why-it-sucks-standard-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.28,
+        0.46,
+        0.94,
+        1.46,
+        2.64,
+        3.2,
+        3.85
+      ],
+      "cues": {
+        "land": 2.64
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "lg1",
+      "text": "It starts when you're one. Your club wins the league! Your dad says you cried with joy. You were teething.",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "cueWords": {
+        "dad": [
+          "Your",
+          2
+        ],
+        "teeth": [
+          "You",
+          2
+        ]
+      },
+      "audio": "../audio/49-why-it-sucks-standard-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.38,
+        0.64,
+        1.04,
+        1.44,
+        1.48,
+        1.82,
+        2.18,
+        2.44,
+        3.14,
+        3.22,
+        3.52,
+        3.8,
+        4.04,
+        4.48,
+        4.76,
+        5.4,
+        5.48,
+        5.62
+      ],
+      "cues": {
+        "dad": 3.14,
+        "teeth": 5.4
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "lg6",
+      "text": "Age six. Your captain leaves... for Anderlecht. Your dad changes his Wi-Fi password. To something we can't say on TikTok.",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "cueWords": {
+        "pw": [
+          "Your",
+          2
+        ],
+        "say": "To"
+      },
+      "audio": "../audio/49-why-it-sucks-standard-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.58,
+        1.06,
+        1.1,
+        1.5,
+        2.04,
+        2.62,
+        3.72,
+        3.82,
+        4.16,
+        4.62,
+        4.88,
+        5.22,
+        5.86,
+        6.24,
+        6.48,
+        6.86,
+        7.34,
+        7.58,
+        7.82
+      ],
+      "cues": {
+        "pw": 3.72,
+        "say": 5.86
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "lg8",
+      "text": "Age eight. You win the cup! Your dad says: \"Next year, the title.\" He's still saying it.",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "cueWords": {
+        "dad": "Your",
+        "still": "He's"
+      },
+      "audio": "../audio/49-why-it-sucks-standard-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.53,
+        0.96,
+        1.08,
+        1.36,
+        1.6,
+        2.12,
+        2.24,
+        2.52,
+        3.14,
+        3.4,
+        4.02,
+        4.14,
+        4.84,
+        5.16,
+        5.36,
+        5.78
+      ],
+      "cues": {
+        "dad": 2.12,
+        "still": 4.84
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "lg12",
+      "text": "Age twelve. Away teams call your stadium \"hell\". You call it... Saturday.",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "cueWords": {
+        "sat": "You"
+      },
+      "audio": "../audio/49-why-it-sucks-standard-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.64,
+        1.18,
+        1.4,
+        1.76,
+        2.06,
+        2.26,
+        2.76,
+        3.68,
+        3.88,
+        4.14,
+        4.52
+      ],
+      "cues": {
+        "sat": 3.68
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "lg15",
+      "text": "Age fifteen. American owners buy the club. One year later, they have money problems. Your dad says: \"Americans. They don't understand football.\"",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "cueWords": {
+        "money": "One",
+        "dad": "Your"
+      },
+      "audio": "../audio/49-why-it-sucks-standard-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        1.06,
+        2.02,
+        2.18,
+        2.68,
+        3.06,
+        3.28,
+        3.9,
+        4.08,
+        4.26,
+        4.84,
+        4.98,
+        5.16,
+        5.48,
+        6.34,
+        6.44,
+        6.68,
+        7.46,
+        8.32,
+        8.4,
+        8.6,
+        9.12
+      ],
+      "cues": {
+        "money": 3.9,
+        "dad": 6.34
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "lg17",
+      "text": "Age seventeen. Your best young players are sold. Again. Your dad buys their new shirts. Just to burn them.",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "cueWords": {
+        "buy": [
+          "Your",
+          2
+        ],
+        "burn": "Just"
+      },
+      "audio": "../audio/49-why-it-sucks-standard-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.74,
+        1.38,
+        1.46,
+        1.84,
+        2.1,
+        2.58,
+        2.82,
+        3.64,
+        4.44,
+        4.56,
+        4.88,
+        5.22,
+        5.42,
+        5.7,
+        6.38,
+        6.6,
+        6.84,
+        7.08
+      ],
+      "cues": {
+        "buy": 4.44,
+        "burn": 6.38
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "lgthing",
+      "text": "That's the thing about being a Standard fan. The loudest stadium in Belgium... and no title since you were one.",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "cueWords": {
+        "loud": [
+          "The",
+          2
+        ],
+        "none": "and"
+      },
+      "audio": "../audio/49-why-it-sucks-standard-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.34,
+        0.52,
+        0.78,
+        1.06,
+        1.28,
+        1.54,
+        1.84,
+        2.42,
+        2.58,
+        3.12,
+        3.38,
+        3.72,
+        4.04,
+        4.6,
+        4.92,
+        5.34,
+        5.62,
+        5.86,
+        5.96
+      ],
+      "cues": {
+        "loud": 2.42,
+        "none": 4.04
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "lgsat",
+      "text": "But on a Saturday night at Sclessin... there's nowhere else you'd rather be. Except maybe first place.",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "cueWords": {
+        "nowhere": "there's",
+        "except": "Except"
+      },
+      "audio": "../audio/49-why-it-sucks-standard-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.24,
+        0.36,
+        0.52,
+        0.84,
+        1.16,
+        1.38,
+        2.18,
+        2.42,
+        2.78,
+        3.26,
+        3.54,
+        3.78,
+        4.44,
+        4.68,
+        5.1,
+        5.48
+      ],
+      "cues": {
+        "nowhere": 2.18,
+        "except": 4.44
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Standard fan. Rouches forever! And which club is next? Drop it in the comments!",
+      "club": "STANDARD LIÈGE",
+      "seed": 49,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/49-why-it-sucks-standard-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.26,
+        0.42,
+        0.82,
+        1.76,
+        2.06,
+        3.1,
+        3.16,
+        3.36,
+        3.58,
+        3.74,
+        4.48,
+        4.6,
+        4.74,
+        4.84,
+        4.96
+      ],
+      "cues": {
+        "next": 3.1
+      },
+      "pad": 0.9
+    }
+  ],
+  "punch": true
+}
