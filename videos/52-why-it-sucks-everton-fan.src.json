@@ -1,0 +1,129 @@
+{
+  "title": "Why it sucks being an Everton fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "ever",
+  "clubAt": 2.97,
+  "article": "AN",
+  "fanKit": {
+    "shirt": "#003399",
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#003399",
+    "#003399",
+    "#ffffff",
+    "#5a7ad6"
+  ],
+  "scarf": [
+    "#003399",
+    "#ffffff"
+  ],
+  "tagLine": "UP THE TOFFEES 💙",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being an... Everton fan!",
+      "club": "EVERTON",
+      "seed": 52
+    },
+    {
+      "shot": "ev5",
+      "text": "It starts when you're five. Your manager leaves... for Manchester United. Twelve years and lots of managers later... he comes back. He's still the best one you've had.",
+      "club": "EVERTON",
+      "seed": 52,
+      "cueWords": {
+        "go": "leaves",
+        "twelve": "Twelve",
+        "back": "he",
+        "best": "He's"
+      }
+    },
+    {
+      "shot": "ev9",
+      "text": "Age nine. Your greatest academy player comes home! He scores against Man City! Then he leaves for America.",
+      "club": "EVERTON",
+      "seed": 52,
+      "cueWords": {
+        "city": "He",
+        "usa": "Then"
+      }
+    },
+    {
+      "shot": "ev14",
+      "text": "Age fourteen. Last few games. You need a win to stay up. Two-nil down. You win three-two! Fans run on the pitch like you've won the league.",
+      "club": "EVERTON",
+      "seed": 52,
+      "cueWords": {
+        "win": [
+          "You",
+          2
+        ],
+        "fans": "Fans"
+      }
+    },
+    {
+      "shot": "ev15",
+      "text": "Age fifteen. Final day. Again. You win one-nil. Safe! Your dad's heart isn't.",
+      "club": "EVERTON",
+      "seed": 52,
+      "cueWords": {
+        "safe": "Safe",
+        "heart": "Your"
+      }
+    },
+    {
+      "shot": "ev16",
+      "text": "Age sixteen. The league takes away points. Ten of them. For spending too much money... on players who weren't very good.",
+      "club": "EVERTON",
+      "seed": 52,
+      "cueWords": {
+        "spend": "For",
+        "bad": "on"
+      }
+    },
+    {
+      "shot": "ev17",
+      "text": "Age seventeen. You leave your old stadium for a new one by the river. Your dad cries. He's cried at Goodison a lot. Mostly for other reasons.",
+      "club": "EVERTON",
+      "seed": 52,
+      "cueWords": {
+        "dad": [
+          "Your",
+          2
+        ],
+        "mostly": "Mostly"
+      }
+    },
+    {
+      "shot": "evthing",
+      "text": "That's the thing about being an Everton fan. Your neighbours collect trophies. You collect survival parties.",
+      "club": "EVERTON",
+      "seed": 52,
+      "cueWords": {
+        "nb": "Your",
+        "party": "You"
+      }
+    },
+    {
+      "shot": "evsing",
+      "text": "But nobody sings louder than you. Nil satis nisi optimum. Nothing but the best. Allegedly.",
+      "club": "EVERTON",
+      "seed": 52,
+      "cueWords": {
+        "motto": "Nil",
+        "alleg": "Allegedly"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag an Everton fan. Up the Toffees! And which club is next? Drop it in the comments!",
+      "club": "EVERTON",
+      "seed": 52,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

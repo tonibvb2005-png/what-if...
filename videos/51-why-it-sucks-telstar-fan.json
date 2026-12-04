@@ -1,0 +1,349 @@
+{
+  "title": "Why it sucks being a Telstar fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "tel",
+  "clubAt": 3.12,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffffff",
+    "trim": "#1e5aa8",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#ffffff",
+    "#1e5aa8",
+    "#ffffff",
+    "#c9ced8"
+  ],
+  "scarf": [
+    "#ffffff",
+    "#1e5aa8"
+  ],
+  "tagLine": "WITTE LEEUWEN 🦁🤍",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Telstar fan!",
+      "club": "TELSTAR",
+      "seed": 51,
+      "audio": "../audio/51-why-it-sucks-telstar-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.32,
+        0.44,
+        0.8,
+        1.18,
+        2.77,
+        3.3
+      ],
+      "cues": {
+        "land": 2.77
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "te6",
+      "text": "It starts when you're six. Your club is named after a satellite. From 1962. The satellite is still up there. Your club is in the second division.",
+      "club": "TELSTAR",
+      "seed": 51,
+      "cueWords": {
+        "sat": "The",
+        "div": [
+          "Your",
+          2
+        ]
+      },
+      "audio": "../audio/51-why-it-sucks-telstar-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.16,
+        0.4,
+        0.58,
+        0.82,
+        1.54,
+        1.54,
+        1.86,
+        2.12,
+        2.32,
+        2.64,
+        2.86,
+        3.38,
+        3.74,
+        5.44,
+        5.44,
+        5.88,
+        6.2,
+        6.44,
+        6.62,
+        7.2,
+        7.2,
+        7.46,
+        7.8,
+        7.9,
+        8.04,
+        8.28
+      ],
+      "cues": {
+        "sat": 5.44,
+        "div": 7.2
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "te8",
+      "text": "Age eight. Your stadium is next to a steel factory. On windy days, the ball goes sideways. So does your season.",
+      "club": "TELSTAR",
+      "seed": 51,
+      "cueWords": {
+        "wind": "On",
+        "season": "So"
+      },
+      "audio": "../audio/51-why-it-sucks-telstar-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.2,
+        0.94,
+        1.0,
+        1.34,
+        1.68,
+        1.86,
+        2.0,
+        2.06,
+        2.34,
+        3.14,
+        3.26,
+        3.66,
+        4.14,
+        4.22,
+        4.4,
+        4.74,
+        5.9,
+        5.96,
+        6.1,
+        6.22
+      ],
+      "cues": {
+        "wind": 3.14,
+        "season": 5.9
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "te10",
+      "text": "Age ten. Your friends support Ajax. Ajax plays in the Champions League. You play against... Jong Ajax. Their kids.",
+      "club": "TELSTAR",
+      "seed": 51,
+      "cueWords": {
+        "jong": "You",
+        "kids": "Their"
+      },
+      "audio": "../audio/51-why-it-sucks-telstar-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.54,
+        0.98,
+        1.0,
+        1.38,
+        1.94,
+        2.86,
+        3.16,
+        3.44,
+        3.62,
+        3.72,
+        4.1,
+        4.68,
+        4.78,
+        5.0,
+        5.42,
+        6.06,
+        7.0,
+        7.2
+      ],
+      "cues": {
+        "jong": 4.68,
+        "kids": 7.0
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "te14",
+      "text": "Age fourteen. Second division. Again. Your grandad has been saying \"next year\" since 1978.",
+      "club": "TELSTAR",
+      "seed": 51,
+      "cueWords": {
+        "gran": "Your"
+      },
+      "audio": "../audio/51-why-it-sucks-telstar-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.62,
+        1.14,
+        1.3,
+        2.02,
+        2.36,
+        2.9,
+        3.44,
+        3.54,
+        3.7,
+        4.08,
+        4.46,
+        4.94,
+        5.32
+      ],
+      "cues": {
+        "gran": 2.36
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "te17",
+      "text": "Age seventeen. Promoted! After forty-seven years! The top league! Your grandad says: \"I told you.\" He was twenty the last time.",
+      "club": "TELSTAR",
+      "seed": 51,
+      "cueWords": {
+        "gran": "Your",
+        "was": "He"
+      },
+      "audio": "../audio/51-why-it-sucks-telstar-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.58,
+        1.06,
+        1.36,
+        2.0,
+        2.64,
+        3.54,
+        3.66,
+        3.94,
+        4.76,
+        4.88,
+        5.38,
+        6.16,
+        6.2,
+        6.42,
+        7.0,
+        7.1,
+        7.37,
+        7.64,
+        7.86,
+        8.04
+      ],
+      "cues": {
+        "gran": 4.76,
+        "was": 7.0
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "tething",
+      "text": "That's the thing about being a Telstar fan. Your club is named after a satellite... and it took forty-seven years to go up.",
+      "club": "TELSTAR",
+      "seed": 51,
+      "cueWords": {
+        "sat": "Your",
+        "up": "and"
+      },
+      "audio": "../audio/51-why-it-sucks-telstar-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.28,
+        0.38,
+        0.52,
+        0.72,
+        0.9,
+        1.1,
+        1.42,
+        1.98,
+        2.1,
+        2.36,
+        2.6,
+        2.8,
+        3.1,
+        3.28,
+        3.7,
+        4.04,
+        4.16,
+        4.57,
+        4.98,
+        5.48,
+        5.76,
+        5.94
+      ],
+      "cues": {
+        "sat": 1.98,
+        "up": 3.7
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "telions",
+      "text": "But now, the White Lions are back. In the top league. Somewhere in space, a satellite is very proud.",
+      "club": "TELSTAR",
+      "seed": 51,
+      "cueWords": {
+        "proud": "Somewhere"
+      },
+      "audio": "../audio/51-why-it-sucks-telstar-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.16,
+        0.8,
+        0.92,
+        1.06,
+        1.38,
+        1.58,
+        2.06,
+        2.16,
+        2.32,
+        2.6,
+        3.18,
+        3.32,
+        3.54,
+        4.24,
+        4.34,
+        4.8,
+        5.16,
+        5.58
+      ],
+      "cues": {
+        "proud": 3.18
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Telstar fan. Witte Leeuwen! And which club is next? Drop it in the comments!",
+      "club": "TELSTAR",
+      "seed": 51,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/51-why-it-sucks-telstar-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.2,
+        0.36,
+        0.72,
+        1.42,
+        1.52,
+        2.36,
+        2.48,
+        2.72,
+        2.96,
+        3.12,
+        3.38,
+        3.98,
+        4.1,
+        4.18,
+        4.28
+      ],
+      "cues": {
+        "next": 2.36
+      },
+      "pad": 0.9
+    }
+  ],
+  "titleBg": "#1e5aa8",
+  "punch": true
+}

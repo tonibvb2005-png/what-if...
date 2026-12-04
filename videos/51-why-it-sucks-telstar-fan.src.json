@@ -1,0 +1,113 @@
+{
+  "title": "Why it sucks being a Telstar fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "tel",
+  "clubAt": 3.12,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffffff",
+    "trim": "#1e5aa8",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#ffffff",
+    "#1e5aa8",
+    "#ffffff",
+    "#c9ced8"
+  ],
+  "scarf": [
+    "#ffffff",
+    "#1e5aa8"
+  ],
+  "tagLine": "WITTE LEEUWEN 🦁🤍",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Telstar fan!",
+      "club": "TELSTAR",
+      "seed": 51
+    },
+    {
+      "shot": "te6",
+      "text": "It starts when you're six. Your club is named after a satellite. From 1962. The satellite is still up there. Your club is in the second division.",
+      "club": "TELSTAR",
+      "seed": 51,
+      "cueWords": {
+        "sat": "The",
+        "div": [
+          "Your",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "te8",
+      "text": "Age eight. Your stadium is next to a steel factory. On windy days, the ball goes sideways. So does your season.",
+      "club": "TELSTAR",
+      "seed": 51,
+      "cueWords": {
+        "wind": "On",
+        "season": "So"
+      }
+    },
+    {
+      "shot": "te10",
+      "text": "Age ten. Your friends support Ajax. Ajax plays in the Champions League. You play against... Jong Ajax. Their kids.",
+      "club": "TELSTAR",
+      "seed": 51,
+      "cueWords": {
+        "jong": "You",
+        "kids": "Their"
+      }
+    },
+    {
+      "shot": "te14",
+      "text": "Age fourteen. Second division. Again. Your grandad has been saying \"next year\" since 1978.",
+      "club": "TELSTAR",
+      "seed": 51,
+      "cueWords": {
+        "gran": "Your"
+      }
+    },
+    {
+      "shot": "te17",
+      "text": "Age seventeen. Promoted! After forty-seven years! The top league! Your grandad says: \"I told you.\" He was twenty the last time.",
+      "club": "TELSTAR",
+      "seed": 51,
+      "cueWords": {
+        "gran": "Your",
+        "was": "He"
+      }
+    },
+    {
+      "shot": "tething",
+      "text": "That's the thing about being a Telstar fan. Your club is named after a satellite... and it took forty-seven years to go up.",
+      "club": "TELSTAR",
+      "seed": 51,
+      "cueWords": {
+        "sat": "Your",
+        "up": "and"
+      }
+    },
+    {
+      "shot": "telions",
+      "text": "But now, the White Lions are back. In the top league. Somewhere in space, a satellite is very proud.",
+      "club": "TELSTAR",
+      "seed": 51,
+      "cueWords": {
+        "proud": "Somewhere"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Telstar fan. Witte Leeuwen! And which club is next? Drop it in the comments!",
+      "club": "TELSTAR",
+      "seed": 51,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ],
+  "titleBg": "#1e5aa8"
+}

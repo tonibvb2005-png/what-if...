@@ -1,0 +1,399 @@
+{
+  "title": "Why it sucks being an Everton fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "ever",
+  "clubAt": 2.97,
+  "article": "AN",
+  "fanKit": {
+    "shirt": "#003399",
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#003399",
+    "#003399",
+    "#ffffff",
+    "#5a7ad6"
+  ],
+  "scarf": [
+    "#003399",
+    "#ffffff"
+  ],
+  "tagLine": "UP THE TOFFEES 💙",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being an... Everton fan!",
+      "club": "EVERTON",
+      "seed": 52,
+      "audio": "../audio/52-why-it-sucks-everton-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.3,
+        0.44,
+        0.92,
+        1.44,
+        2.98,
+        3.5
+      ],
+      "cues": {
+        "land": 2.98
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "ev5",
+      "text": "It starts when you're five. Your manager leaves... for Manchester United. Twelve years and lots of managers later... he comes back. He's still the best one you've had.",
+      "club": "EVERTON",
+      "seed": 52,
+      "cueWords": {
+        "go": "leaves",
+        "twelve": "Twelve",
+        "back": "he",
+        "best": "He's"
+      },
+      "audio": "../audio/52-why-it-sucks-everton-fan/02.wav",
+      "wordTimes": [
+        0.05,
+        0.22,
+        0.46,
+        0.64,
+        0.86,
+        1.2,
+        1.62,
+        1.94,
+        2.36,
+        2.82,
+        3.3,
+        3.72,
+        4.14,
+        4.44,
+        4.68,
+        5.0,
+        5.18,
+        5.46,
+        5.76,
+        6.24,
+        6.44,
+        6.8,
+        7.2,
+        7.38,
+        7.52,
+        7.68,
+        7.88,
+        8.08
+      ],
+      "cues": {
+        "go": 1.94,
+        "twelve": 3.72,
+        "back": 5.76,
+        "best": 6.8
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "ev9",
+      "text": "Age nine. Your greatest academy player comes home! He scores against Man City! Then he leaves for America.",
+      "club": "EVERTON",
+      "seed": 52,
+      "cueWords": {
+        "city": "He",
+        "usa": "Then"
+      },
+      "audio": "../audio/52-why-it-sucks-everton-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.42,
+        0.74,
+        1.2,
+        1.54,
+        1.86,
+        2.24,
+        2.62,
+        3.04,
+        3.68,
+        3.98,
+        4.22,
+        4.48,
+        4.8,
+        5.3,
+        5.42,
+        5.58,
+        5.78
+      ],
+      "cues": {
+        "city": 3.04,
+        "usa": 4.8
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "ev14",
+      "text": "Age fourteen. Last few games. You need a win to stay up. Two-nil down. You win three-two! Fans run on the pitch like you've won the league.",
+      "club": "EVERTON",
+      "seed": 52,
+      "cueWords": {
+        "win": [
+          "You",
+          2
+        ],
+        "fans": "Fans"
+      },
+      "audio": "../audio/52-why-it-sucks-everton-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.54,
+        0.98,
+        1.46,
+        1.68,
+        2.0,
+        2.46,
+        2.62,
+        2.76,
+        2.9,
+        3.06,
+        3.28,
+        3.58,
+        4.08,
+        4.5,
+        4.82,
+        5.08,
+        5.88,
+        6.48,
+        6.76,
+        6.88,
+        6.98,
+        7.18,
+        7.36,
+        7.6,
+        7.76,
+        7.92
+      ],
+      "cues": {
+        "win": 4.5,
+        "fans": 5.88
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "ev15",
+      "text": "Age fifteen. Final day. Again. You win one-nil. Safe! Your dad's heart isn't.",
+      "club": "EVERTON",
+      "seed": 52,
+      "cueWords": {
+        "safe": "Safe",
+        "heart": "Your"
+      },
+      "audio": "../audio/52-why-it-sucks-everton-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.54,
+        0.98,
+        1.44,
+        1.88,
+        2.36,
+        2.88,
+        3.16,
+        3.92,
+        4.56,
+        5.18,
+        5.52,
+        5.72
+      ],
+      "cues": {
+        "safe": 3.92,
+        "heart": 4.56
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "ev16",
+      "text": "Age sixteen. The league takes away points. Ten of them. For spending too much money... on players who weren't very good.",
+      "club": "EVERTON",
+      "seed": 52,
+      "cueWords": {
+        "spend": "For",
+        "bad": "on"
+      },
+      "audio": "../audio/52-why-it-sucks-everton-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.42,
+        0.74,
+        1.2,
+        1.4,
+        1.62,
+        1.86,
+        2.3,
+        2.94,
+        3.1,
+        3.32,
+        3.52,
+        3.78,
+        4.16,
+        4.36,
+        4.7,
+        5.08,
+        5.52,
+        5.96,
+        6.18,
+        6.4
+      ],
+      "cues": {
+        "spend": 3.32,
+        "bad": 4.7
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "ev17",
+      "text": "Age seventeen. You leave your old stadium for a new one by the river. Your dad cries. He's cried at Goodison a lot. Mostly for other reasons.",
+      "club": "EVERTON",
+      "seed": 52,
+      "cueWords": {
+        "dad": [
+          "Your",
+          2
+        ],
+        "mostly": "Mostly"
+      },
+      "audio": "../audio/52-why-it-sucks-everton-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.49,
+        0.88,
+        1.24,
+        1.48,
+        1.6,
+        1.8,
+        2.08,
+        2.38,
+        2.52,
+        2.7,
+        2.88,
+        3.06,
+        3.2,
+        3.44,
+        3.8,
+        4.08,
+        4.58,
+        5.12,
+        5.32,
+        5.5,
+        5.82,
+        5.96,
+        6.24,
+        6.64,
+        6.9,
+        7.14
+      ],
+      "cues": {
+        "dad": 3.44,
+        "mostly": 6.24
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "evthing",
+      "text": "That's the thing about being an Everton fan. Your neighbours collect trophies. You collect survival parties.",
+      "club": "EVERTON",
+      "seed": 52,
+      "cueWords": {
+        "nb": "Your",
+        "party": "You"
+      },
+      "audio": "../audio/52-why-it-sucks-everton-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.68,
+        0.82,
+        1.0,
+        1.18,
+        1.4,
+        1.54,
+        1.74,
+        2.16,
+        2.38,
+        2.72,
+        3.1,
+        3.6,
+        4.28,
+        4.74,
+        5.16
+      ],
+      "cues": {
+        "nb": 2.16,
+        "party": 3.6
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "evsing",
+      "text": "But nobody sings louder than you. Nil satis nisi optimum. Nothing but the best. Allegedly.",
+      "club": "EVERTON",
+      "seed": 52,
+      "cueWords": {
+        "motto": "Nil",
+        "alleg": "Allegedly"
+      },
+      "audio": "../audio/52-why-it-sucks-everton-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.46,
+        0.82,
+        1.14,
+        1.42,
+        1.68,
+        1.98,
+        2.34,
+        2.86,
+        3.26,
+        3.68,
+        4.14,
+        4.34,
+        4.48,
+        4.84
+      ],
+      "cues": {
+        "motto": 1.98,
+        "alleg": 4.84
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag an Everton fan. Up the Toffees! And which club is next? Drop it in the comments!",
+      "club": "EVERTON",
+      "seed": 52,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/52-why-it-sucks-everton-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.38,
+        0.52,
+        0.8,
+        1.24,
+        1.58,
+        1.76,
+        2.3,
+        2.82,
+        3.06,
+        3.24,
+        3.36,
+        3.72,
+        4.18,
+        4.28,
+        4.36,
+        4.46
+      ],
+      "cues": {
+        "next": 2.3
+      },
+      "pad": 0.9
+    }
+  ],
+  "punch": true
+}
