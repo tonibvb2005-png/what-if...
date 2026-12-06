@@ -1,0 +1,407 @@
+{
+  "title": "Why it sucks being an FCSB fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "f",
+  "clubAt": 2.88,
+  "article": "AN",
+  "fanKit": {
+    "shirt": "#d71920",
+    "trim": "#1f3f8a",
+    "pants": "#1f3f8a"
+  },
+  "flatCrowd": [
+    "#d71920",
+    "#1f3f8a",
+    "#d71920",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#d71920",
+    "#1f3f8a"
+  ],
+  "tagLine": "RED & BLUE FOREVER ❤️💙",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being an... FCSB fan!",
+      "club": "FCSB",
+      "seed": 53,
+      "audio": "../audio/53-why-it-sucks-fcsb-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.3,
+        0.44,
+        0.82,
+        1.2,
+        2.9,
+        3.85
+      ],
+      "cues": {
+        "land": 2.9
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "fs5",
+      "text": "It starts when you're five. Your dad tells you about 1986. European Cup final. Penalties. Your keeper saves four in a row! He tells it like he was the keeper.",
+      "club": "FCSB",
+      "seed": 53,
+      "cueWords": {
+        "four": [
+          "Your",
+          2
+        ],
+        "like": "He"
+      },
+      "audio": "../audio/53-why-it-sucks-fcsb-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.16,
+        0.42,
+        0.64,
+        0.92,
+        1.56,
+        1.58,
+        1.8,
+        2.02,
+        2.2,
+        2.4,
+        4.18,
+        4.36,
+        4.64,
+        5.32,
+        6.32,
+        6.34,
+        6.56,
+        6.86,
+        7.2,
+        7.34,
+        7.44,
+        8.02,
+        8.1,
+        8.3,
+        8.48,
+        8.6,
+        8.84,
+        9.0,
+        9.16
+      ],
+      "cues": {
+        "four": 6.32,
+        "like": 8.02
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fs9",
+      "text": "Age nine. Your club loses its own name. In court. Now it's just four letters. Your dad still says the old name. Loudly. On purpose.",
+      "club": "FCSB",
+      "seed": 53,
+      "cueWords": {
+        "court": "In",
+        "now": "Now",
+        "dad": [
+          "Your",
+          2
+        ]
+      },
+      "audio": "../audio/53-why-it-sucks-fcsb-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.9,
+        0.9,
+        1.14,
+        1.52,
+        1.78,
+        2.06,
+        2.68,
+        2.82,
+        3.4,
+        3.56,
+        3.78,
+        3.92,
+        4.18,
+        5.2,
+        5.26,
+        5.5,
+        5.8,
+        6.1,
+        6.26,
+        6.54,
+        7.24,
+        7.8,
+        7.9
+      ],
+      "cues": {
+        "court": 2.68,
+        "now": 3.4,
+        "dad": 5.2
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fs11",
+      "text": "Age eleven. There are now two clubs with your history. One has the name. One has the fans. Guess which one you are.",
+      "club": "FCSB",
+      "seed": 53,
+      "cueWords": {
+        "name": [
+          "One",
+          1
+        ],
+        "fans": [
+          "One",
+          2
+        ],
+        "guess": "Guess"
+      },
+      "audio": "../audio/53-why-it-sucks-fcsb-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.52,
+        0.94,
+        0.96,
+        1.08,
+        1.26,
+        1.54,
+        1.88,
+        2.1,
+        2.3,
+        3.1,
+        3.22,
+        3.44,
+        3.62,
+        4.14,
+        4.36,
+        4.62,
+        4.8,
+        5.62,
+        5.7,
+        5.82,
+        6.04,
+        6.2
+      ],
+      "cues": {
+        "name": 3.1,
+        "fans": 4.14,
+        "guess": 5.62
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fs13",
+      "text": "Age thirteen. Your owner picks the team. Not the coach. The owner. Sometimes during the game. By phone.",
+      "club": "FCSB",
+      "seed": 53,
+      "cueWords": {
+        "not": "Not",
+        "phone": "Sometimes"
+      },
+      "audio": "../audio/53-why-it-sucks-fcsb-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.6,
+        1.1,
+        1.12,
+        1.42,
+        1.72,
+        1.98,
+        2.52,
+        2.64,
+        2.8,
+        3.42,
+        3.5,
+        4.2,
+        4.46,
+        4.8,
+        5.06,
+        5.56,
+        5.74
+      ],
+      "cues": {
+        "not": 2.52,
+        "phone": 4.2
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fs16",
+      "text": "Age sixteen. Champions! Finally! Your owner says it was his tactics. The coach just nods.",
+      "club": "FCSB",
+      "seed": 53,
+      "cueWords": {
+        "own": "Your",
+        "nod": "The"
+      },
+      "audio": "../audio/53-why-it-sucks-fcsb-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.83,
+        1.56,
+        2.26,
+        3.02,
+        3.12,
+        3.36,
+        3.64,
+        3.8,
+        4.04,
+        4.22,
+        5.14,
+        5.26,
+        5.5,
+        5.8
+      ],
+      "cues": {
+        "own": 3.02,
+        "nod": 5.14
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fs17",
+      "text": "Age seventeen. Europa League! You make it to the last sixteen! All of Bucharest is dreaming! Then you play Lyon.",
+      "club": "FCSB",
+      "seed": 53,
+      "cueWords": {
+        "dream": "All",
+        "lyon": "Then"
+      },
+      "audio": "../audio/53-why-it-sucks-fcsb-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.68,
+        1.26,
+        1.56,
+        2.18,
+        2.32,
+        2.48,
+        2.6,
+        2.68,
+        2.8,
+        3.35,
+        3.9,
+        4.18,
+        4.36,
+        4.78,
+        5.02,
+        5.82,
+        6.0,
+        6.14,
+        6.36
+      ],
+      "cues": {
+        "dream": 3.9,
+        "lyon": 5.82
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fsthing",
+      "text": "That's the thing about being an FCSB fan. You won the European Cup... but you're not allowed to say your own name.",
+      "club": "FCSB",
+      "seed": 53,
+      "cueWords": {
+        "cup": "You",
+        "name": "but"
+      },
+      "audio": "../audio/53-why-it-sucks-fcsb-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.32,
+        0.42,
+        0.56,
+        0.78,
+        0.98,
+        1.14,
+        1.82,
+        2.3,
+        2.44,
+        2.72,
+        2.9,
+        3.28,
+        3.9,
+        4.0,
+        4.14,
+        4.32,
+        4.54,
+        4.74,
+        4.9,
+        5.06,
+        5.3
+      ],
+      "cues": {
+        "cup": 2.3,
+        "name": 3.9
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fspens",
+      "text": "But four saved penalties in Seville... no court can ever take that away. Believe me. They tried.",
+      "club": "FCSB",
+      "seed": 53,
+      "cueWords": {
+        "court": "no",
+        "tried": "Believe"
+      },
+      "audio": "../audio/53-why-it-sucks-fcsb-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.14,
+        0.44,
+        0.7,
+        1.08,
+        1.36,
+        2.06,
+        2.26,
+        2.56,
+        2.78,
+        3.02,
+        3.26,
+        3.44,
+        3.94,
+        4.12,
+        4.44,
+        4.52
+      ],
+      "cues": {
+        "court": 2.06,
+        "tried": 3.94
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag an FCSB fan. And which club is next? Drop it in the comments!",
+      "club": "FCSB",
+      "seed": 53,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/53-why-it-sucks-fcsb-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.14,
+        0.34,
+        0.96,
+        1.48,
+        1.58,
+        1.76,
+        1.94,
+        2.08,
+        2.74,
+        2.84,
+        2.96,
+        3.04,
+        3.16
+      ],
+      "cues": {
+        "next": 1.48
+      },
+      "pad": 0.9
+    }
+  ],
+  "punch": true
+}

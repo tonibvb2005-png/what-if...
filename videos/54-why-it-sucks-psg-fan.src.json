@@ -1,0 +1,141 @@
+{
+  "title": "Why it sucks being a PSG fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "p",
+  "clubAt": 2.82,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#004170",
+    "trim": "#da291c",
+    "pants": "#004170"
+  },
+  "flatCrowd": [
+    "#004170",
+    "#004170",
+    "#da291c",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#004170",
+    "#da291c"
+  ],
+  "tagLine": "ICI C'EST PARIS 🔴🔵",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... PSG fan!",
+      "club": "PSG",
+      "seed": 54
+    },
+    {
+      "shot": "pg3",
+      "text": "It starts when you're three. New owners. Suddenly, your club has all the money in the world. You think: \"Champions League. Easy.\"",
+      "club": "PSG",
+      "seed": 54,
+      "cueWords": {
+        "money": "Suddenly",
+        "easy": "You"
+      }
+    },
+    {
+      "shot": "pg8",
+      "text": "Age eight. You win the league. Again. Your dad doesn't even celebrate. He just says: \"Now the Champions League.\"",
+      "club": "PSG",
+      "seed": 54,
+      "cueWords": {
+        "dad": "He"
+      }
+    },
+    {
+      "shot": "pg9a",
+      "text": "Age nine. You beat Barcelona four-nil! Easy! Second leg... you lose six-one. Your dad doesn't talk for a week.",
+      "club": "PSG",
+      "seed": 54,
+      "cueWords": {
+        "second": "Second",
+        "dad": "Your"
+      }
+    },
+    {
+      "shot": "pg9b",
+      "text": "Age nine... still. Your club buys a Brazilian superstar. For two hundred and twenty-two million. He rolls around a lot. Mostly on the grass.",
+      "club": "PSG",
+      "seed": 54,
+      "cueWords": {
+        "roll": "He",
+        "grass": "Mostly"
+      }
+    },
+    {
+      "shot": "pg11",
+      "text": "Age eleven. You lose to a Manchester United team full of teenagers. At home. Your dad unfollows football.",
+      "club": "PSG",
+      "seed": 54,
+      "cueWords": {
+        "home": "At",
+        "dad": "Your"
+      }
+    },
+    {
+      "shot": "pg12",
+      "text": "Age twelve. Champions League final! Finally! You lose... to a player from your own academy.",
+      "club": "PSG",
+      "seed": 54,
+      "cueWords": {
+        "lose": "You",
+        "acad": "to"
+      }
+    },
+    {
+      "shot": "pg13",
+      "text": "Age thirteen. Messi! Neymar! Mbappé! The best attack in history! You go out in the last sixteen.",
+      "club": "PSG",
+      "seed": 54,
+      "cueWords": {
+        "best": "The",
+        "out": "You"
+      }
+    },
+    {
+      "shot": "pg16",
+      "text": "Age sixteen. All three superstars leave. Everyone says: \"It's over for PSG.\" Next season... you win the Champions League. Five-nil in the final.",
+      "club": "PSG",
+      "seed": 54,
+      "cueWords": {
+        "over": "Everyone",
+        "next": "Next",
+        "five": "Five-nil"
+      }
+    },
+    {
+      "shot": "pgthing",
+      "text": "That's the thing about being a PSG fan. You spent billions on superstars... and won it with kids.",
+      "club": "PSG",
+      "seed": 54,
+      "cueWords": {
+        "spent": "You",
+        "kids": "and"
+      }
+    },
+    {
+      "shot": "pgparis",
+      "text": "But now, Paris finally has the big one. Ici c'est Paris. And your dad finally stopped saying \"Now the Champions League.\"",
+      "club": "PSG",
+      "seed": 54,
+      "cueWords": {
+        "ici": "Ici",
+        "dad": "And"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a PSG fan. Ici c'est Paris! And which club is next? Drop it in the comments!",
+      "club": "PSG",
+      "seed": 54,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

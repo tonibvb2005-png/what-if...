@@ -5,7 +5,7 @@
 import json, subprocess, sys, re, difflib, os
 name, src, specin = sys.argv[1:4]
 TOOLS = os.path.dirname(os.path.abspath(__file__)); WORK = os.environ.get('BUILD_TMP', '/tmp')
-spec = json.load(open(specin)); club = spec['clubWord']; tempo = 1.07
+spec = json.load(open(specin)); club = spec['clubWord']; tempo = spec.get('tempo', 1.07)
 os.makedirs(f'audio/{name}', exist_ok=True)
 norm = lambda w: re.sub(r'[^a-z0-9]', '', w.lower())
 def transcribe(path):

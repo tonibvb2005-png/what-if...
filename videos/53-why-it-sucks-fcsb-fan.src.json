@@ -1,0 +1,135 @@
+{
+  "title": "Why it sucks being an FCSB fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "f",
+  "clubAt": 2.88,
+  "article": "AN",
+  "fanKit": {
+    "shirt": "#d71920",
+    "trim": "#1f3f8a",
+    "pants": "#1f3f8a"
+  },
+  "flatCrowd": [
+    "#d71920",
+    "#1f3f8a",
+    "#d71920",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#d71920",
+    "#1f3f8a"
+  ],
+  "tagLine": "RED & BLUE FOREVER ❤️💙",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being an... FCSB fan!",
+      "club": "FCSB",
+      "seed": 53
+    },
+    {
+      "shot": "fs5",
+      "text": "It starts when you're five. Your dad tells you about 1986. European Cup final. Penalties. Your keeper saves four in a row! He tells it like he was the keeper.",
+      "club": "FCSB",
+      "seed": 53,
+      "cueWords": {
+        "four": [
+          "Your",
+          2
+        ],
+        "like": "He"
+      }
+    },
+    {
+      "shot": "fs9",
+      "text": "Age nine. Your club loses its own name. In court. Now it's just four letters. Your dad still says the old name. Loudly. On purpose.",
+      "club": "FCSB",
+      "seed": 53,
+      "cueWords": {
+        "court": "In",
+        "now": "Now",
+        "dad": [
+          "Your",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "fs11",
+      "text": "Age eleven. There are now two clubs with your history. One has the name. One has the fans. Guess which one you are.",
+      "club": "FCSB",
+      "seed": 53,
+      "cueWords": {
+        "name": [
+          "One",
+          1
+        ],
+        "fans": [
+          "One",
+          2
+        ],
+        "guess": "Guess"
+      }
+    },
+    {
+      "shot": "fs13",
+      "text": "Age thirteen. Your owner picks the team. Not the coach. The owner. Sometimes during the game. By phone.",
+      "club": "FCSB",
+      "seed": 53,
+      "cueWords": {
+        "not": "Not",
+        "phone": "Sometimes"
+      }
+    },
+    {
+      "shot": "fs16",
+      "text": "Age sixteen. Champions! Finally! Your owner says it was his tactics. The coach just nods.",
+      "club": "FCSB",
+      "seed": 53,
+      "cueWords": {
+        "own": "Your",
+        "nod": "The"
+      }
+    },
+    {
+      "shot": "fs17",
+      "text": "Age seventeen. Europa League! You make it to the last sixteen! All of Bucharest is dreaming! Then you play Lyon.",
+      "club": "FCSB",
+      "seed": 53,
+      "cueWords": {
+        "dream": "All",
+        "lyon": "Then"
+      }
+    },
+    {
+      "shot": "fsthing",
+      "text": "That's the thing about being an FCSB fan. You won the European Cup... but you're not allowed to say your own name.",
+      "club": "FCSB",
+      "seed": 53,
+      "cueWords": {
+        "cup": "You",
+        "name": "but"
+      }
+    },
+    {
+      "shot": "fspens",
+      "text": "But four saved penalties in Seville... no court can ever take that away. Believe me. They tried.",
+      "club": "FCSB",
+      "seed": 53,
+      "cueWords": {
+        "court": "no",
+        "tried": "Believe"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag an FCSB fan. And which club is next? Drop it in the comments!",
+      "club": "FCSB",
+      "seed": 53,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
