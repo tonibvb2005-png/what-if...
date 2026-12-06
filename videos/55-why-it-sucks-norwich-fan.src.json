@@ -1,0 +1,145 @@
+{
+  "title": "Why it sucks being a Norwich City fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "nor",
+  "clubAt": 2.97,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#fff200",
+    "trim": "#00a650",
+    "pants": "#00a650"
+  },
+  "flatCrowd": [
+    "#fff200",
+    "#00a650",
+    "#fff200",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#fff200",
+    "#00a650"
+  ],
+  "tagLine": "LET'S BE HAVING YOU! 💛💚",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Norwich City fan!",
+      "club": "NORWICH",
+      "seed": 55
+    },
+    {
+      "shot": "nw5",
+      "text": "It starts when you're five. Your dad says: \"We beat Bayern Munich! In Munich!\" \"1993.\" He's still wearing the scarf.",
+      "club": "NORWICH",
+      "seed": 55,
+      "cueWords": {
+        "scarf": "He's"
+      }
+    },
+    {
+      "shot": "nw7",
+      "text": "Age seven. Your owner is a famous TV chef. She once grabbed the microphone at half-time. Twenty years later... it's still a meme.",
+      "club": "NORWICH",
+      "seed": 55,
+      "cueWords": {
+        "mic": "She",
+        "meme": "Twenty"
+      }
+    },
+    {
+      "shot": "nw11",
+      "text": "Age eleven. You beat Manchester City! Three-two! You're going to win everything! You finish last.",
+      "club": "NORWICH",
+      "seed": 55,
+      "cueWords": {
+        "dream": "You're",
+        "last": [
+          "You",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "nw13",
+      "text": "Age thirteen. Promoted. Relegated. Promoted. Relegated. Your dad stops buying Premier League shirts. He just waits.",
+      "club": "NORWICH",
+      "seed": 55,
+      "cueWords": {
+        "p1": [
+          "Promoted",
+          1
+        ],
+        "r1": [
+          "Relegated",
+          1
+        ],
+        "p2": [
+          "Promoted",
+          2
+        ],
+        "r2": [
+          "Relegated",
+          2
+        ],
+        "dad": "Your",
+        "wait": "He"
+      }
+    },
+    {
+      "shot": "nw16",
+      "text": "Age sixteen. Your biggest rival, Ipswich, gets promoted. You lose in the play-offs. Four-nil. Your dad deletes all his social media.",
+      "club": "NORWICH",
+      "seed": 55,
+      "cueWords": {
+        "ips": "Your",
+        "lose": "You",
+        "dad": [
+          "Your",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "nw17",
+      "text": "Age seventeen. Your friends ask: \"Why are you called the Canaries?\" \"Because we're yellow.\" \"And because you keep flying up and down?\"",
+      "club": "NORWICH",
+      "seed": 55,
+      "cueWords": {
+        "ask": "Your",
+        "yellow": "Because",
+        "updown": "And"
+      }
+    },
+    {
+      "shot": "nwthing",
+      "text": "That's the thing about being a Norwich fan. You can beat Bayern. You can beat Man City... just never for a whole season.",
+      "club": "NORWICH",
+      "seed": 55,
+      "cueWords": {
+        "beat": "You",
+        "season": "just"
+      }
+    },
+    {
+      "shot": "nwsong",
+      "text": "But you sing the oldest football song in the world. On the ball, City! Even when you're not.",
+      "club": "NORWICH",
+      "seed": 55,
+      "cueWords": {
+        "song": "On",
+        "even": "Even"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Norwich fan. Let's be having you! And which club is next? Drop it in the comments!",
+      "club": "NORWICH",
+      "seed": 55,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ],
+  "titleBg": "#00a650"
+}

@@ -1,0 +1,145 @@
+{
+  "title": "Why it sucks being a Dortmund fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "dort",
+  "clubAt": 2.74,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#fde100",
+    "trim": "#111111",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#fde100",
+    "#fde100",
+    "#111111",
+    "#fde100"
+  ],
+  "scarf": [
+    "#fde100",
+    "#111111"
+  ],
+  "tagLine": "ECHTE LIEBE 💛🖤",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Dortmund fan!",
+      "club": "DORTMUND",
+      "seed": 56
+    },
+    {
+      "shot": "do3",
+      "text": "It starts when you're three. You win the league. Twice in a row! You think: \"This is normal.\" It isn't.",
+      "club": "DORTMUND",
+      "seed": 56,
+      "cueWords": {
+        "normal": [
+          "You",
+          2
+        ],
+        "isnt": [
+          "It",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "do5",
+      "text": "Age five. Champions League final! Against Bayern. You lose. Then your best young player... joins Bayern.",
+      "club": "DORTMUND",
+      "seed": 56,
+      "cueWords": {
+        "lose": "You",
+        "then": "Then"
+      }
+    },
+    {
+      "shot": "do6",
+      "text": "Age six. Your best striker joins Bayern too. For free. Your dad starts calling Munich \"the shop\".",
+      "club": "DORTMUND",
+      "seed": 56,
+      "cueWords": {
+        "free": "For",
+        "dad": [
+          "Your",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "do9",
+      "text": "Age nine. You find a teenage superstar. He's brilliant! You sell him. For over a hundred million. Then you find another one. And sell him too.",
+      "club": "DORTMUND",
+      "seed": 56,
+      "cueWords": {
+        "sell": [
+          "You",
+          2
+        ],
+        "again": "Then",
+        "sold2": "And"
+      }
+    },
+    {
+      "shot": "do15",
+      "text": "Age fifteen. Last day of the season. Win at home, and you're champions! The whole city is ready! You draw. Bayern win the league. Again.",
+      "club": "DORTMUND",
+      "seed": 56,
+      "cueWords": {
+        "draw": "You",
+        "bay": "Bayern"
+      }
+    },
+    {
+      "shot": "do16",
+      "text": "Age sixteen. Champions League final! At Wembley! Again! You lose. Again.",
+      "club": "DORTMUND",
+      "seed": 56,
+      "cueWords": {
+        "a1": [
+          "Again",
+          1
+        ],
+        "lose": "You",
+        "a2": [
+          "Again",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "dothing",
+      "text": "That's the thing about being a Dortmund fan. You build the best team in Germany... for Bayern.",
+      "club": "DORTMUND",
+      "seed": 56,
+      "cueWords": {
+        "build": "You",
+        "fcb": "for"
+      }
+    },
+    {
+      "shot": "dowall",
+      "text": "But the Yellow Wall still sings. Every single week. Echte Liebe. True love. Very true. Very painful.",
+      "club": "DORTMUND",
+      "seed": 56,
+      "cueWords": {
+        "echte": "Echte",
+        "pain": [
+          "Very",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Dortmund fan. Echte Liebe! And which club is next? Drop it in the comments!",
+      "club": "DORTMUND",
+      "seed": 56,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ],
+  "titleBg": "#111111"
+}

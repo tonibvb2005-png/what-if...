@@ -1,0 +1,398 @@
+{
+  "title": "Why it sucks being a Dortmund fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "dort",
+  "clubAt": 2.74,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#fde100",
+    "trim": "#111111",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#fde100",
+    "#fde100",
+    "#111111",
+    "#fde100"
+  ],
+  "scarf": [
+    "#fde100",
+    "#111111"
+  ],
+  "tagLine": "ECHTE LIEBE 💛🖤",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Dortmund fan!",
+      "club": "DORTMUND",
+      "seed": 56,
+      "audio": "../audio/56-why-it-sucks-dortmund-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.28,
+        0.48,
+        0.9,
+        1.38,
+        2.75,
+        3.3
+      ],
+      "cues": {
+        "land": 2.75
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "do3",
+      "text": "It starts when you're three. You win the league. Twice in a row! You think: \"This is normal.\" It isn't.",
+      "club": "DORTMUND",
+      "seed": 56,
+      "cueWords": {
+        "normal": [
+          "You",
+          2
+        ],
+        "isnt": [
+          "It",
+          2
+        ]
+      },
+      "audio": "../audio/56-why-it-sucks-dortmund-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.12,
+        0.42,
+        0.7,
+        0.92,
+        1.62,
+        1.64,
+        1.84,
+        2.02,
+        2.76,
+        3.0,
+        3.22,
+        3.32,
+        3.96,
+        4.04,
+        4.28,
+        4.78,
+        4.96,
+        5.66,
+        5.74
+      ],
+      "cues": {
+        "normal": 3.96,
+        "isnt": 5.66
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "do5",
+      "text": "Age five. Champions League final! Against Bayern. You lose. Then your best young player... joins Bayern.",
+      "club": "DORTMUND",
+      "seed": 56,
+      "cueWords": {
+        "lose": "You",
+        "then": "Then"
+      },
+      "audio": "../audio/56-why-it-sucks-dortmund-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        1.46,
+        1.46,
+        1.74,
+        2.78,
+        2.94,
+        3.88,
+        4.04,
+        4.9,
+        5.08,
+        5.5,
+        5.86,
+        6.14,
+        6.62,
+        7.24
+      ],
+      "cues": {
+        "lose": 3.88,
+        "then": 4.9
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "do6",
+      "text": "Age six. Your best striker joins Bayern too. For free. Your dad starts calling Munich \"the shop\".",
+      "club": "DORTMUND",
+      "seed": 56,
+      "cueWords": {
+        "free": "For",
+        "dad": [
+          "Your",
+          2
+        ]
+      },
+      "audio": "../audio/56-why-it-sucks-dortmund-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.26,
+        1.14,
+        1.24,
+        1.56,
+        2.0,
+        2.4,
+        2.72,
+        3.48,
+        3.6,
+        4.38,
+        4.5,
+        4.82,
+        5.1,
+        5.48,
+        5.82,
+        6.36
+      ],
+      "cues": {
+        "free": 3.48,
+        "dad": 4.38
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "do9",
+      "text": "Age nine. You find a teenage superstar. He's brilliant! You sell him. For over a hundred million. Then you find another one. And sell him too.",
+      "club": "DORTMUND",
+      "seed": 56,
+      "cueWords": {
+        "sell": [
+          "You",
+          2
+        ],
+        "again": "Then",
+        "sold2": "And"
+      },
+      "audio": "../audio/56-why-it-sucks-dortmund-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.22,
+        0.88,
+        0.96,
+        1.26,
+        1.44,
+        1.8,
+        6.8,
+        6.85,
+        6.9,
+        6.95,
+        7.0,
+        7.05,
+        7.1,
+        7.16,
+        7.21,
+        7.26,
+        7.31,
+        7.36,
+        7.41,
+        7.46,
+        7.68,
+        8.26,
+        8.28,
+        8.58,
+        8.8
+      ],
+      "cues": {
+        "sell": 6.9,
+        "again": 7.31,
+        "sold2": 8.26
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "do15",
+      "text": "Age fifteen. Last day of the season. Win at home, and you're champions! The whole city is ready! You draw. Bayern win the league. Again.",
+      "club": "DORTMUND",
+      "seed": 56,
+      "cueWords": {
+        "draw": "You",
+        "bay": "Bayern"
+      },
+      "audio": "../audio/56-why-it-sucks-dortmund-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        1.0,
+        1.28,
+        1.56,
+        1.72,
+        1.84,
+        2.44,
+        2.6,
+        2.74,
+        3.28,
+        3.44,
+        3.64,
+        4.74,
+        4.92,
+        5.22,
+        5.58,
+        5.82,
+        6.54,
+        6.66,
+        7.76,
+        7.76,
+        7.96,
+        8.12,
+        8.8
+      ],
+      "cues": {
+        "draw": 6.54,
+        "bay": 7.76
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "do16",
+      "text": "Age sixteen. Champions League final! At Wembley! Again! You lose. Again.",
+      "club": "DORTMUND",
+      "seed": 56,
+      "cueWords": {
+        "a1": [
+          "Again",
+          1
+        ],
+        "lose": "You",
+        "a2": [
+          "Again",
+          2
+        ]
+      },
+      "audio": "../audio/56-why-it-sucks-dortmund-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.3,
+        1.84,
+        1.84,
+        2.14,
+        2.98,
+        3.08,
+        4.0,
+        4.88,
+        5.0,
+        5.92
+      ],
+      "cues": {
+        "a1": 4.0,
+        "lose": 4.88,
+        "a2": 5.92
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "dothing",
+      "text": "That's the thing about being a Dortmund fan. You build the best team in Germany... for Bayern.",
+      "club": "DORTMUND",
+      "seed": 56,
+      "cueWords": {
+        "build": "You",
+        "fcb": "for"
+      },
+      "audio": "../audio/56-why-it-sucks-dortmund-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.3,
+        0.44,
+        0.62,
+        0.88,
+        1.1,
+        1.32,
+        1.48,
+        2.24,
+        2.4,
+        2.64,
+        2.88,
+        3.12,
+        3.44,
+        3.64,
+        4.38,
+        4.52
+      ],
+      "cues": {
+        "build": 2.24,
+        "fcb": 4.38
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "dowall",
+      "text": "But the Yellow Wall still sings. Every single week. Echte Liebe. True love. Very true. Very painful.",
+      "club": "DORTMUND",
+      "seed": 56,
+      "cueWords": {
+        "echte": "Echte",
+        "pain": [
+          "Very",
+          2
+        ]
+      },
+      "audio": "../audio/56-why-it-sucks-dortmund-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.22,
+        0.34,
+        0.56,
+        1.0,
+        1.36,
+        2.36,
+        2.66,
+        3.08,
+        4.0,
+        4.26,
+        5.06,
+        5.18,
+        6.1,
+        6.22,
+        6.98,
+        7.26
+      ],
+      "cues": {
+        "echte": 4.0,
+        "pain": 6.98
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Dortmund fan. Echte Liebe! And which club is next? Drop it in the comments!",
+      "club": "DORTMUND",
+      "seed": 56,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/56-why-it-sucks-dortmund-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.16,
+        0.3,
+        0.52,
+        1.28,
+        1.52,
+        2.26,
+        2.3,
+        2.48,
+        2.72,
+        2.84,
+        3.58,
+        3.68,
+        3.82,
+        3.9,
+        4.0
+      ],
+      "cues": {
+        "next": 2.26
+      },
+      "pad": 0.9
+    }
+  ],
+  "titleBg": "#111111",
+  "punch": true
+}
