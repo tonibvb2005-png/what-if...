@@ -3284,10 +3284,10 @@
   CH.ixB = { skin: '#6b4430', shirt: '#0b4ea2', stripes: '#111111', trim: '#111111', number: '9', pants: '#111111', shoes: '#111', hair: 'buzz', hairColor: '#120a05', bw: 1.25, blinkPh: 1.4 };
   const COAT = { shirt: '#2b2f4a', trim: '#2b2f4a', pants: '#2b2f4a', capColor: '#2b2f4a' };
   Object.assign(SHOTS, {
-    ix2: { set: 'flat', flat: bgCar, age: 'AGE 2', captionTop: 1650, cam: [[0, FC], [1, FC]], cast: { boss: { x: -150, scale: .5, y: 1380 }, finn: { x: 300, scale: .36, y: 1380 } },
+    ix2: { set: 'flat', flat: bgCar, age: 'AGE 2', captionTop: 1650, cam: [[0, FC], [1, FC]], cast: { boss: { x: -150, scale: .5, y: 1380 }, finn: { x: 190, scale: .42, y: 1360 } },
       looks: { boss: [[null, 0, COAT]] },
       acts: { boss: [[0, { e: 'happy', p: 'cheer' }], ['cry', .35, { e: 'despair', m: { tremble: .4 } }]], finn: [[0, { e: 'ecstatic', p: 'cheer' }], ['real', .65, { e: 'shock' }]] },
-      front: (lt, t) => { car(-20, 1330); if (lt > cue('cry', .35)) tears(-150, 1100, t); pill(0, 420, 'TREBLE 🏆🏆🏆', eb(P(lt, .1, .4)), '#0b4ea2', '#fff', 40); pill(0, 510, '😭 COACH CRIES IN A CAR', eb(P(lt, cue('cry', .35), cue('cry', .35) + .3)), '#fff', OUT, 32); pill(0, 600, '➡ REAL MADRID (THAT NIGHT)', eb(P(lt, cue('real', .65), cue('real', .65) + .3)), '#e0b84a', OUT, 30); } },
+      front: (lt, t) => { car(20, 1330); if (lt > cue('cry', .35)) tears(-150, 1100, t); pill(0, 420, 'TREBLE 🏆🏆🏆', eb(P(lt, .1, .4)), '#0b4ea2', '#fff', 40); pill(0, 510, '😭 COACH CRIES IN A CAR', eb(P(lt, cue('cry', .35), cue('cry', .35) + .3)), '#fff', OUT, 32); pill(0, 600, '➡ REAL MADRID (THAT NIGHT)', eb(P(lt, cue('real', .65), cue('real', .65) + .3)), '#e0b84a', OUT, 30); } },
     ix8: { set: 'flat', flat: (t, lt) => bgClass(t, (x, y) => { txt('NEW OWNERS 🇨🇳', x, y - 40, 60, '#fff', 900); if (lt > cue('dad', .45)) txt('国际米兰 加油!', x, y + 50, 46, '#ffd400', 900); }), age: 'AGE 8', captionTop: 1600, cam: [[0, FC], [1, FC]], cast: { dad: { x: -230, scale: 1 }, finn: { x: 230, scale: .7 } },
       acts: { dad: [[0, { e: 'neutral' }], ['dad', .45, { e: 'confident', p: 'cheer' }]], finn: [[0, { e: 'happy' }], ['badly', .85, { e: 'smirk', p: 'crossed', m: { lookX: -1 } }]] },
       extra: (lt) => pill(-230, 680, '(BADLY) 😬', eb(P(lt, cue('badly', .85), cue('badly', .85) + .3)), '#fff', OUT, 32) },
@@ -3866,14 +3866,14 @@
         case 'lv17': add(st + .2, 'pop', -15); add(st + C('still', .6), 'cheer', -15); break;
         case 'lvthing': add(st + C('none', .3), 'pop', -15); add(st + C('never', .6), 'sparkle', -14); break;
         case 'lvblue': add(st + C('pers', .45), 'sparkle', -15); add(st + C('tired', .85), 'pop', -15); break;
-        case 'ix2': add(st, 'cheer', -14); add(st + C('cry', .35), 'whoosh_soft', -16); add(st + C('real', .65), 'whoosh_long', -14); break;
+        case 'ix2': add(st, 'cheer', -22); add(st + C('cry', .35), 'whoosh_soft', -16); add(st + C('real', .65), 'whoosh_long', -14); break;
         case 'ix8': add(st + .1, 'pop', -15); add(st + C('dad', .45), 'ding', -15); add(st + C('badly', .85), 'pop', -15); break;
-        case 'ix13': add(st, 'cheer', -14); add(st + C('sell', .5), 'kaching', -14); add(st + C('same', .7), 'kaching', -14); break;
+        case 'ix13': add(st, 'cheer', -22); add(st + C('sell', .5), 'kaching', -14); add(st + C('same', .7), 'kaching', -14); break;
         case 'ix15': for (let x = .2; x < C('lose', .4); x += .8) add(st + x, 'heartbeat', -15); add(st + C('lose', .4), 'thump', -12); add(st + C('dad', .65), 'pop', -15); break;
-        case 'ix16': add(st, 'cheer', -13); add(st + C('star', .4), 'sparkle', -15); add(st + C('move', .7), 'whoosh_soft', -15); break;
-        case 'ix17': add(st, 'cheer', -15); add(st + C('lose', .6), 'thump', -11); add(st + C('stop', .85), 'pop', -15); break;
+        case 'ix16': add(st, 'cheer', -22); add(st + C('star', .4), 'sparkle', -15); add(st + C('move', .7), 'whoosh_soft', -15); break;
+        case 'ix17': add(st, 'cheer', -22); add(st + C('lose', .6), 'thump', -11); add(st + C('stop', .85), 'pop', -15); break;
         case 'ixthing': add(st + C('bore', .4), 'pop', -15); add(st + C('heart', .7), 'heartbeat', -13); break;
-        case 'ixderby': add(st, 'cheer', -12); add(st + C('nothing', .55), 'pop', -15); add(st + C('final', .85), 'pop', -15); break;
+        case 'ixderby': add(st, 'cheer', -22); add(st + C('nothing', .55), 'pop', -15); add(st + C('final', .85), 'pop', -15); break;
         case 'gebuff': add(st + C('buff', .6), 'sparkle', -14); break;
         case 'imate': add(st + .1, 'whoosh_soft', -20); add(st + C('follow', .75) + .1, 'pop', -14); break;
       }
