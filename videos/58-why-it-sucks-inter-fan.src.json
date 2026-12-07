@@ -1,0 +1,124 @@
+{
+  "title": "Why it sucks being an Inter Milan fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "inter",
+  "clubAt": 3.46,
+  "article": "AN",
+  "fanKit": {
+    "shirt": "#0b4ea2",
+    "stripes": "#111111",
+    "trim": "#111111",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#0b4ea2",
+    "#111111",
+    "#0b4ea2",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#0b4ea2",
+    "#111111"
+  ],
+  "tagLine": "FORZA INTER 💙🖤",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being an... Inter Milan fan!",
+      "club": "INTER",
+      "seed": 58
+    },
+    {
+      "shot": "ix2",
+      "text": "It starts when you're two. Your club wins the treble! Then the coach cries in a car... and leaves for Real Madrid. That night.",
+      "club": "INTER",
+      "seed": 58,
+      "cueWords": {
+        "cry": "Then",
+        "real": "and"
+      }
+    },
+    {
+      "shot": "ix8",
+      "text": "Age eight. New owners from China. Your dad learns how to say \"Forza Inter\" in Mandarin. Badly.",
+      "club": "INTER",
+      "seed": 58,
+      "cueWords": {
+        "dad": "Your",
+        "badly": "Badly"
+      }
+    },
+    {
+      "shot": "ix13",
+      "text": "Age thirteen. Champions of Italy! After eleven years! Finally! Then the club sells your two best players. In the same summer.",
+      "club": "INTER",
+      "seed": 58,
+      "cueWords": {
+        "sell": "Then",
+        "same": "In"
+      }
+    },
+    {
+      "shot": "ix15",
+      "text": "Age fifteen. Champions League final! Against Man City. You lose one-nil. Your dad says: \"We played better.\" He still says it.",
+      "club": "INTER",
+      "seed": 58,
+      "cueWords": {
+        "lose": "You",
+        "dad": "Your",
+        "still": "He"
+      }
+    },
+    {
+      "shot": "ix16",
+      "text": "Age sixteen. You win the league. In the derby. Against Milan! The second star! Your Milan friend moves to a different school. Allegedly.",
+      "club": "INTER",
+      "seed": 58,
+      "cueWords": {
+        "star": "The",
+        "move": "Your"
+      }
+    },
+    {
+      "shot": "ix17",
+      "text": "Age seventeen. Champions League final. Again! Against PSG. You lose... five-nil. Your dad stops saying \"We played better.\"",
+      "club": "INTER",
+      "seed": 58,
+      "cueWords": {
+        "lose": "You",
+        "stop": "Your"
+      }
+    },
+    {
+      "shot": "ixthing",
+      "text": "That's the thing about being an Inter fan. You're never boring. Your heart just can't take it.",
+      "club": "INTER",
+      "seed": 58,
+      "cueWords": {
+        "bore": "You're",
+        "heart": "Your"
+      }
+    },
+    {
+      "shot": "ixderby",
+      "text": "But in the derby, when San Siro turns blue and black... there's nothing better. Except winning a final. Someday.",
+      "club": "INTER",
+      "seed": 58,
+      "cueWords": {
+        "nothing": "there's",
+        "final": "Except"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag an Inter fan. Forza Inter! And which club is next? Drop it in the comments!",
+      "club": "INTER",
+      "seed": 58,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ],
+  "titleBg": "#111111"
+}

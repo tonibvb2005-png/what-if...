@@ -1,0 +1,139 @@
+{
+  "title": "Why it sucks being a Levski Sofia fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "lev",
+  "clubAt": 3.03,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#1a4fa0",
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#1a4fa0",
+    "#1a4fa0",
+    "#ffffff",
+    "#5a8ad6"
+  ],
+  "scarf": [
+    "#1a4fa0",
+    "#ffffff"
+  ],
+  "tagLine": "SINITE! 💙",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Levski Sofia fan!",
+      "club": "LEVSKI",
+      "seed": 57
+    },
+    {
+      "shot": "lv1",
+      "text": "It starts when you're one. Your club wins the league! You were busy eating your own socks. It's the last title you will see for a very long time.",
+      "club": "LEVSKI",
+      "seed": 57,
+      "cueWords": {
+        "socks": "You",
+        "last": "It's"
+      }
+    },
+    {
+      "shot": "lv4",
+      "text": "Age four. A small club from a village called Razgrad starts winning. Your dad says: \"Don't worry. It won't last.\" It lasts thirteen years.",
+      "club": "LEVSKI",
+      "seed": 57,
+      "cueWords": {
+        "dad": "Your",
+        "last": "lasts"
+      }
+    },
+    {
+      "shot": "lv10",
+      "text": "Age ten. Your CSKA friend reminds you who has more titles. Every. Single. Day. You remind him you've never been relegated. He changes the subject.",
+      "club": "LEVSKI",
+      "seed": 57,
+      "cueWords": {
+        "never": "You",
+        "change": "He"
+      }
+    },
+    {
+      "shot": "lv12",
+      "text": "Age twelve. Your club has no money. Players aren't paid. The lights might go out. So the fans pay the bills. Your dad gives his birthday money. Your grandma gives her pension.",
+      "club": "LEVSKI",
+      "seed": 57,
+      "cueWords": {
+        "fans": "So",
+        "dad": [
+          "Your",
+          2
+        ],
+        "gran": [
+          "Your",
+          3
+        ]
+      }
+    },
+    {
+      "shot": "lv14",
+      "text": "Age fourteen. Cup final. Against CSKA! You win one-nil! Your dad says it's better than a league title. He hasn't seen one in thirteen years.",
+      "club": "LEVSKI",
+      "seed": 57,
+      "cueWords": {
+        "win": "You",
+        "better": "Your",
+        "hasnt": "He"
+      }
+    },
+    {
+      "shot": "lv16",
+      "text": "Age sixteen. A new season. A new coach. Your dad says: \"This is the year.\" He's said it fifteen times.",
+      "club": "LEVSKI",
+      "seed": 57,
+      "cueWords": {
+        "year": "Your",
+        "times": "He's"
+      }
+    },
+    {
+      "shot": "lv17",
+      "text": "Age seventeen. You finally understand why your dad looks so tired. And why he still goes to every game.",
+      "club": "LEVSKI",
+      "seed": 57,
+      "cueWords": {
+        "still": "And"
+      }
+    },
+    {
+      "shot": "lvthing",
+      "text": "That's the thing about being a Levski fan. No titles for years... but you have never gone down. Not once.",
+      "club": "LEVSKI",
+      "seed": 57,
+      "cueWords": {
+        "none": "No",
+        "never": "but"
+      }
+    },
+    {
+      "shot": "lvblue",
+      "text": "Blue is not just a colour. It's a whole personality. An exhausted one.",
+      "club": "LEVSKI",
+      "seed": 57,
+      "cueWords": {
+        "pers": "It's",
+        "tired": "An"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Levski fan. Sinite! And which club is next? Drop it in the comments!",
+      "club": "LEVSKI",
+      "seed": 57,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ],
+  "titleBg": "#1a4fa0"
+}
