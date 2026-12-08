@@ -1,0 +1,132 @@
+{
+  "title": "Why it sucks being a Napoli fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "napol",
+  "clubAt": 3.23,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#12a0d7",
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#12a0d7",
+    "#12a0d7",
+    "#ffffff",
+    "#7fd0f0"
+  ],
+  "scarf": [
+    "#12a0d7",
+    "#ffffff"
+  ],
+  "tagLine": "FORZA NAPOLI SEMPRE 💙",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Napoli fan!",
+      "club": "NAPOLI",
+      "seed": 60
+    },
+    {
+      "shot": "np4",
+      "text": "It starts when you're four. Your dad shows you a painting of a football player. On a wall. He stops and says a little prayer. Every. Single. Time.",
+      "club": "NAPOLI",
+      "seed": 60,
+      "cueWords": {
+        "pray": "He",
+        "every": "Every"
+      }
+    },
+    {
+      "shot": "np8",
+      "text": "Age eight. Your striker scores thirty-six goals! A record! He's a hero! Then he joins Juventus. Your dad's new doormat has his face on it.",
+      "club": "NAPOLI",
+      "seed": 60,
+      "cueWords": {
+        "juve": "Then",
+        "mat": [
+          "Your",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "np10",
+      "text": "Age ten. Ninety-one points! The title is yours! Then you lose it... while watching another game on TV. In a hotel.",
+      "club": "NAPOLI",
+      "seed": 60,
+      "cueWords": {
+        "lose": "Then",
+        "hotel": "In"
+      }
+    },
+    {
+      "shot": "np15",
+      "text": "Age fifteen. Champions! After thirty-three years! The whole city parties for a week. Your dad paints the house blue. And the dog.",
+      "club": "NAPOLI",
+      "seed": 60,
+      "cueWords": {
+        "paint": "Your",
+        "dog": "And"
+      }
+    },
+    {
+      "shot": "np16",
+      "text": "Age sixteen. The champions of Italy finish... tenth. With three different coaches. In one season.",
+      "club": "NAPOLI",
+      "seed": 60,
+      "cueWords": {
+        "tenth": "tenth",
+        "coach": "With"
+      }
+    },
+    {
+      "shot": "np17",
+      "text": "Age seventeen. New coach. Champions again! Your dad says: \"See? Normal.\" Nothing about this is normal.",
+      "club": "NAPOLI",
+      "seed": 60,
+      "cueWords": {
+        "dad": "Your",
+        "nothing": "Nothing"
+      }
+    },
+    {
+      "shot": "npthing",
+      "text": "That's the thing about being a Napoli fan. Nothing is ever normal. Not even winning.",
+      "club": "NAPOLI",
+      "seed": 60,
+      "cueWords": {
+        "never": "Nothing",
+        "win": "Not"
+      }
+    },
+    {
+      "shot": "npcity",
+      "text": "But the whole city is your stadium. Every street. Every wall. Every pizza. Sorry, the rest of Italy. It's true.",
+      "club": "NAPOLI",
+      "seed": 60,
+      "cueWords": {
+        "street": [
+          "Every",
+          1
+        ],
+        "pizza": [
+          "Every",
+          3
+        ],
+        "sorry": "Sorry"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Napoli fan. Forza Napoli Sempre! And which club is next? Drop it in the comments!",
+      "club": "NAPOLI",
+      "seed": 60,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ],
+  "titleBg": "#0b5f8a"
+}

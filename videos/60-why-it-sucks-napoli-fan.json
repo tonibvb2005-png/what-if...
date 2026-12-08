@@ -1,0 +1,398 @@
+{
+  "title": "Why it sucks being a Napoli fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "napol",
+  "clubAt": 3.23,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#12a0d7",
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#12a0d7",
+    "#12a0d7",
+    "#ffffff",
+    "#7fd0f0"
+  ],
+  "scarf": [
+    "#12a0d7",
+    "#ffffff"
+  ],
+  "tagLine": "FORZA NAPOLI SEMPRE 💙",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Napoli fan!",
+      "club": "NAPOLI",
+      "seed": 60,
+      "audio": "../audio/60-why-it-sucks-napoli-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.3,
+        0.46,
+        0.92,
+        1.34,
+        2.84,
+        3.45
+      ],
+      "cues": {
+        "land": 2.84
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "np4",
+      "text": "It starts when you're four. Your dad shows you a painting of a football player. On a wall. He stops and says a little prayer. Every. Single. Time.",
+      "club": "NAPOLI",
+      "seed": 60,
+      "cueWords": {
+        "pray": "He",
+        "every": "Every"
+      },
+      "audio": "../audio/60-why-it-sucks-napoli-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.14,
+        0.38,
+        0.62,
+        0.86,
+        1.56,
+        1.66,
+        1.9,
+        2.12,
+        2.28,
+        2.4,
+        2.62,
+        2.82,
+        2.96,
+        3.2,
+        3.62,
+        3.92,
+        4.06,
+        4.6,
+        4.66,
+        4.94,
+        5.42,
+        5.58,
+        5.72,
+        5.86,
+        6.24,
+        6.74,
+        7.42
+      ],
+      "cues": {
+        "pray": 4.6,
+        "every": 6.24
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "np8",
+      "text": "Age eight. Your striker scores thirty-six goals! A record! He's a hero! Then he joins Juventus. Your dad's new doormat has his face on it.",
+      "club": "NAPOLI",
+      "seed": 60,
+      "cueWords": {
+        "juve": "Then",
+        "mat": [
+          "Your",
+          2
+        ]
+      },
+      "audio": "../audio/60-why-it-sucks-napoli-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.86,
+        0.86,
+        1.16,
+        1.59,
+        2.02,
+        2.96,
+        3.08,
+        3.98,
+        4.18,
+        4.34,
+        5.22,
+        5.38,
+        5.52,
+        5.78,
+        6.72,
+        6.82,
+        7.12,
+        7.26,
+        7.64,
+        7.9,
+        8.06,
+        8.26,
+        8.48
+      ],
+      "cues": {
+        "juve": 5.22,
+        "mat": 6.72
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "np10",
+      "text": "Age ten. Ninety-one points! The title is yours! Then you lose it... while watching another game on TV. In a hotel.",
+      "club": "NAPOLI",
+      "seed": 60,
+      "cueWords": {
+        "lose": "Then",
+        "hotel": "In"
+      },
+      "audio": "../audio/60-why-it-sucks-napoli-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.57,
+        1.05,
+        1.52,
+        2.52,
+        2.68,
+        3.06,
+        3.42,
+        4.44,
+        4.66,
+        4.82,
+        4.96,
+        5.24,
+        5.64,
+        5.96,
+        6.2,
+        6.44,
+        6.68,
+        6.9,
+        7.4,
+        7.52
+      ],
+      "cues": {
+        "lose": 4.44,
+        "hotel": 6.9
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "np15",
+      "text": "Age fifteen. Champions! After thirty-three years! The whole city parties for a week. Your dad paints the house blue. And the dog.",
+      "club": "NAPOLI",
+      "seed": 60,
+      "cueWords": {
+        "paint": "Your",
+        "dog": "And"
+      },
+      "audio": "../audio/60-why-it-sucks-napoli-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.99,
+        1.88,
+        2.5,
+        2.82,
+        3.14,
+        4.58,
+        4.66,
+        4.92,
+        5.14,
+        5.58,
+        5.86,
+        6.02,
+        6.74,
+        6.74,
+        7.04,
+        7.4,
+        7.56,
+        7.72,
+        8.02,
+        8.44,
+        8.58
+      ],
+      "cues": {
+        "paint": 6.74,
+        "dog": 8.02
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "np16",
+      "text": "Age sixteen. The champions of Italy finish... tenth. With three different coaches. In one season.",
+      "club": "NAPOLI",
+      "seed": 60,
+      "cueWords": {
+        "tenth": "tenth",
+        "coach": "With"
+      },
+      "audio": "../audio/60-why-it-sucks-napoli-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.59,
+        1.08,
+        1.08,
+        1.48,
+        1.74,
+        2.06,
+        2.42,
+        3.3,
+        3.4,
+        3.76,
+        4.04,
+        4.38,
+        4.96,
+        5.28
+      ],
+      "cues": {
+        "tenth": 2.42,
+        "coach": 3.3
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "np17",
+      "text": "Age seventeen. New coach. Champions again! Your dad says: \"See? Normal.\" Nothing about this is normal.",
+      "club": "NAPOLI",
+      "seed": 60,
+      "cueWords": {
+        "dad": "Your",
+        "nothing": "Nothing"
+      },
+      "audio": "../audio/60-why-it-sucks-napoli-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.65,
+        1.2,
+        1.3,
+        2.58,
+        2.58,
+        3.52,
+        3.62,
+        3.82,
+        4.36,
+        5.26,
+        5.98,
+        5.98,
+        6.34,
+        6.52,
+        6.68
+      ],
+      "cues": {
+        "dad": 3.52,
+        "nothing": 5.98
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "npthing",
+      "text": "That's the thing about being a Napoli fan. Nothing is ever normal. Not even winning.",
+      "club": "NAPOLI",
+      "seed": 60,
+      "cueWords": {
+        "never": "Nothing",
+        "win": "Not"
+      },
+      "audio": "../audio/60-why-it-sucks-napoli-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.3,
+        0.44,
+        0.64,
+        0.86,
+        1.04,
+        1.18,
+        1.54,
+        2.18,
+        2.44,
+        2.86,
+        3.22,
+        3.82,
+        3.96,
+        4.12
+      ],
+      "cues": {
+        "never": 2.18,
+        "win": 3.82
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "npcity",
+      "text": "But the whole city is your stadium. Every street. Every wall. Every pizza. Sorry, the rest of Italy. It's true.",
+      "club": "NAPOLI",
+      "seed": 60,
+      "cueWords": {
+        "street": [
+          "Every",
+          1
+        ],
+        "pizza": [
+          "Every",
+          3
+        ],
+        "sorry": "Sorry"
+      },
+      "audio": "../audio/60-why-it-sucks-napoli-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.2,
+        0.3,
+        0.56,
+        0.9,
+        1.26,
+        1.42,
+        2.22,
+        2.22,
+        2.92,
+        3.12,
+        3.98,
+        4.1,
+        4.82,
+        5.22,
+        5.3,
+        5.4,
+        5.56,
+        6.04,
+        6.12
+      ],
+      "cues": {
+        "street": 2.22,
+        "pizza": 3.98,
+        "sorry": 4.82
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Napoli fan. Forza Napoli Sempre! And which club is next? Drop it in the comments!",
+      "club": "NAPOLI",
+      "seed": 60,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/60-why-it-sucks-napoli-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.24,
+        0.56,
+        1.16,
+        1.42,
+        1.86,
+        2.72,
+        2.86,
+        3.08,
+        3.28,
+        3.42,
+        4.14,
+        4.22,
+        4.34,
+        4.42,
+        4.54
+      ],
+      "cues": {
+        "next": 2.72
+      },
+      "pad": 0.9
+    }
+  ],
+  "titleBg": "#0b5f8a",
+  "punch": true
+}

@@ -1,0 +1,132 @@
+{
+  "title": "Why it sucks being an Academica fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "acad",
+  "clubAt": 2.93,
+  "article": "AN",
+  "fanKit": {
+    "shirt": "#111111",
+    "trim": "#ffffff",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#111111",
+    "#111111",
+    "#ffffff",
+    "#555555"
+  ],
+  "scarf": [
+    "#111111",
+    "#ffffff"
+  ],
+  "tagLine": "BRIOSA FOREVER 🖤",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being an... Académica fan!",
+      "club": "ACADÉMICA",
+      "seed": 59
+    },
+    {
+      "shot": "am4",
+      "text": "It starts when you're four. Your club wins the Portuguese Cup! Against Sporting! Your dad cries in his student cape. He graduated twenty years ago.",
+      "club": "ACADÉMICA",
+      "seed": 59,
+      "cueWords": {
+        "cry": [
+          "Your",
+          2
+        ],
+        "grad": "He"
+      }
+    },
+    {
+      "shot": "am6",
+      "text": "Age six. Your dad explains: \"Our players used to be real students.\" \"Some had exams on matchday.\" You think he's joking. He's not.",
+      "club": "ACADÉMICA",
+      "seed": 59,
+      "cueWords": {
+        "exam": "Some",
+        "joke": "You",
+        "not": "He's"
+      }
+    },
+    {
+      "shot": "am8",
+      "text": "Age eight. Relegated. Your team plays in all black. Like a funeral. Your dad says that's not funny. It's a little funny.",
+      "club": "ACADÉMICA",
+      "seed": 59,
+      "cueWords": {
+        "fun": "Like",
+        "dad": [
+          "Your",
+          2
+        ],
+        "little": "It's"
+      }
+    },
+    {
+      "shot": "am10",
+      "text": "Age ten. Second division. Your dad says: \"One season. Then we're back.\" He's still saying it.",
+      "club": "ACADÉMICA",
+      "seed": 59,
+      "cueWords": {
+        "dad": "Your",
+        "still": "He's"
+      }
+    },
+    {
+      "shot": "am14",
+      "text": "Age fourteen. Relegated. Again. Third division. Your away trips are now to places Google Maps can't find.",
+      "club": "ACADÉMICA",
+      "seed": 59,
+      "cueWords": {
+        "maps": "Your"
+      }
+    },
+    {
+      "shot": "am17",
+      "text": "Age seventeen. Promoted! Back to the second division! Coimbra goes crazy! Well. The students do. The rest are studying.",
+      "club": "ACADÉMICA",
+      "seed": 59,
+      "cueWords": {
+        "well": "Well",
+        "rest": [
+          "The",
+          3
+        ]
+      }
+    },
+    {
+      "shot": "amthing",
+      "text": "That's the thing about being an Académica fan. Your club is older than most universities' football teams... and still doing its homework.",
+      "club": "ACADÉMICA",
+      "seed": 59,
+      "cueWords": {
+        "old": "Your",
+        "home": "and"
+      }
+    },
+    {
+      "shot": "amcape",
+      "text": "But when the whole stadium sings in black capes... there's nothing like it in Portugal. Even if the scoreboard disagrees.",
+      "club": "ACADÉMICA",
+      "seed": 59,
+      "cueWords": {
+        "nothing": "there's",
+        "even": "Even"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag an Académica fan. Briosa forever! And which club is next? Drop it in the comments!",
+      "club": "ACADÉMICA",
+      "seed": 59,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ],
+  "titleBg": "#111111"
+}
