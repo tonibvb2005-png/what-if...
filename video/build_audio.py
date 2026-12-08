@@ -631,6 +631,33 @@ def R_scrapesoil(): d = 1.6; x = bp(noise(d), 400, 3500) * (0.5 + 0.5 * np.sin(2
 def R_churchbell(): return R_toll()
 def R_sticker(): return S_pop()
 
+
+# ---------------------------------------------------------------- NACHTSICHT 1: Babyphone
+def R_bbbeep():   # App-Alarm: drei helle Toene
+    x = np.zeros(int(0.9 * SR), np.float32)
+    for k, f in enumerate([1760, 2350, 1760]):
+        d = 0.11; b = (np.sin(2 * np.pi * f * t_(d)) + 0.25 * np.sin(4 * np.pi * f * t_(d))) * env(int(d * SR), 0.003, 0.03) * 0.32; i = int(k * 0.17 * SR); x[i:i + len(b)] += b
+    return x
+def R_camswitch():  # Relais-Klick + Rauschstoss
+    x = np.zeros(int(0.9 * SR), np.float32); c = hp(noise(0.015), 1800) * np.linspace(1, 0, int(0.015 * SR)) * 0.9; x[:len(c)] += c
+    n = bp(noise(0.7), 500, 7000) * env(int(0.7 * SR), 0.005, 0.4) * 0.35; x[int(0.02 * SR):int(0.02 * SR) + len(n)] += n; return x
+def R_bones():   # knackende Wirbel beim Kopfdrehen
+    x = np.zeros(int(2.4 * SR), np.float32)
+    for k in range(9):
+        c = bp(noise(0.03), 900, 5000) * env(int(0.03 * SR), 0.001, 0.02, 2) * rng.uniform(0.4, 0.9); i = int((0.15 + k * 0.24 + rng.uniform(-0.05, 0.05)) * SR); x[i:i + len(c)] += c[: len(x) - i]
+    return reverb(x, 0.8, 0.2)
+def A_babycam(d):   # Rauschen des Babyphone-Lautsprechers + leises Brummen
+    tt = t_(d); h = bp(noise(d), 1500, 7000) * 0.018 * (0.85 + 0.15 * np.sin(2 * np.pi * 0.3 * tt)); hum = np.sin(2 * np.pi * 50 * tt) * 0.004 + np.sin(2 * np.pi * 150 * tt) * 0.002
+    cr = np.zeros(len(tt), np.float32)
+    for k in range(int(d * 3)):
+        i = int(rng.uniform(0, d - 0.02) * SR); c = hp(noise(0.004), 2000) * 0.08; cr[i:i + len(c)] += c[: len(cr) - i]
+    return (h + hum + cr).astype(np.float32)
+def _speaker(x, crush=0.3):   # klingt wie aus dem Babyphone-Lautsprecher
+    x = ffx(x, f"highpass=f=320,lowpass=f=3400,acompressor=threshold=0.08:ratio=5:attack=3:release=60,acrusher=bits=8:mix={crush}")
+    x = np.tanh(x / (np.abs(x).max() + 1e-9) * 1.8) * 0.7; n = len(x)
+    return (x + bp(noise(n / SR), 1500, 6000)[:n] * 0.02).astype(np.float32)
+
+
 SFX = {k[2:]: v for k, v in globals().items() if k.startswith("S_")}
 SFX.update({k[2:]: v for k, v in globals().items() if k.startswith("R_")})
 
@@ -682,7 +709,7 @@ def A_dawn(d):
     w = lp(noise(len(b) / SR), 400) * 0.06; m = min(len(b), len(w)); return (b[:m] + w[:m]).astype(np.float32)
 
 
-AMB = {"bunker": A_bunker, "fire": A_fire, "winter": A_winter, "snow": A_snow, "hearth": A_hearth, "wc": A_wc, "class": A_class, "metro": A_metro, "wagon": A_wagon, "street": A_street, "bed": A_bed, "pc": A_pc, "pc_off": A_pc_off, "kitchen": A_kitchen, "day": A_day, "day_fade": A_day_fade, "room": A_room, "night": A_night, "dawn": A_dawn, "forest": A_forest, "car": A_car, "dusk": A_dusk, "bedroom": A_bedroom, "woods": A_woods, "village": A_village, "tvroom": A_tvroom, "station": A_station, "shop": A_shop, "shop_quiet": A_shop_quiet, "blizzard": A_blizzard, "summer": A_summer, "heat": A_heat}
+AMB = {"bunker": A_bunker, "fire": A_fire, "winter": A_winter, "snow": A_snow, "hearth": A_hearth, "wc": A_wc, "class": A_class, "metro": A_metro, "wagon": A_wagon, "street": A_street, "bed": A_bed, "pc": A_pc, "pc_off": A_pc_off, "kitchen": A_kitchen, "day": A_day, "day_fade": A_day_fade, "room": A_room, "night": A_night, "dawn": A_dawn, "forest": A_forest, "car": A_car, "dusk": A_dusk, "bedroom": A_bedroom, "woods": A_woods, "village": A_village, "tvroom": A_tvroom, "station": A_station, "shop": A_shop, "shop_quiet": A_shop_quiet, "blizzard": A_blizzard, "summer": A_summer, "heat": A_heat, "babycam": A_babycam}
 
 
 def drone(d):
@@ -787,6 +814,13 @@ def voice(shot, k, seg):
                 x = ffx(x, SIL.format(d=0.4) + ",asetrate=44100*0.9,aresample=44100,atempo=0.95,highpass=f=90,lowpass=f=6000")
                 x = x + np.roll(x, int(0.018 * SR)) * 0.35
                 return norm(reverb(x, 1.8, 0.35, 0.03), 0.85), len(x) / SR
+            if seg["v"] == "bruder":   # kleines Kind, durch den Babyphone-Lautsprecher
+                x = ffx(x, SIL.format(d=0.3) + ",atempo=1.0")
+                return norm(reverb(_speaker(x, 0.25), 0.5, 0.12), 0.75), len(x) / SR
+            if seg["v"] == "wesen":    # tiefes, heiseres Fluestern durch den Lautsprecher
+                x = ffx(x, SIL.format(d=0.4) + ",asetrate=44100*0.86,aresample=44100,atempo=0.9")
+                x = x + np.roll(x, int(0.023 * SR)) * 0.3
+                return norm(reverb(_speaker(x, 0.45), 0.9, 0.25), 0.85), len(x) / SR
             if seg["v"] == "mama":     # hinter der Wohnungstuer: leicht gedaempft
                 x = ffx(x, SIL.format(d=0.3) + ",atempo=1.05,highpass=f=140,lowpass=f=4200")
                 return norm(reverb(x, 1.0, 0.25), 0.78), len(x) / SR
@@ -805,6 +839,14 @@ def voice(shot, k, seg):
         x = tts("de_thorsten.onnx", txt, base + "_v2.wav", 1.05, 0.3)
         x = ffx(trim(x), "asetrate=44100*0.72,aresample=44100,atempo=1.25,lowpass=f=1800")
         return norm(reverb(x, 2.6, 0.55, 0.05), 0.8), len(x) / SR
+    if v == "bruder":
+        x = tts("de_kerstin.onnx", txt, base + ".wav", 1.05, 0.5)
+        x = ffx(trim(x), "asetrate=44100*1.22,aresample=44100,atempo=0.9")
+        return norm(reverb(_speaker(x, 0.25), 0.5, 0.12), 0.75), len(x) / SR
+    if v == "wesen":
+        x = tts("de_thorsten.onnx", txt, base + ".wav", 1.3, 0.7)
+        x = ffx(trim(x), "asetrate=44100*0.78,aresample=44100,atempo=0.95")
+        return norm(reverb(_speaker(x, 0.45), 0.9, 0.25), 0.85), len(x) / SR
     if v == "mama":
         x = tts("de_kerstin.onnx", txt, base + ".wav", 1.0, 0.5)
         x = ffx(trim(x), "highpass=f=140,lowpass=f=4200")
@@ -910,7 +952,7 @@ def main():
     ramp = np.linspace(0.65, 1.5, len(d)) * env(len(d), 1.2, 0.35)
     i = int(t_lock * SR); mus[i:i + len(d)] += (d * ramp)[: N - i]
     # roulette music under the hook: pulsing low synth
-    hk = drone(t_lock + 0.3) * 0.9 * (0.6 + 0.4 * (np.sin(2 * np.pi * 2 * t_(t_lock + 0.3)) > 0))
+    hk = drone(t_lock + 0.3) * (0 if data.get("noRoulette") else 1) * 0.9 * (0.6 + 0.4 * (np.sin(2 * np.pi * 2 * t_(t_lock + 0.3)) > 0))
     mus[: len(hk)] += lp(hk, 600) * env(len(hk), 0.05, 0.3)
 
     # ducking of beds under the voice

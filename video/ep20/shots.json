@@ -1,0 +1,455 @@
+{
+ "monster": "NACHTSICHT",
+ "noRoulette": true,
+ "tempo": 1.12,
+ "pause": 0.18,
+ "shots": [
+  {
+   "id": "hook",
+   "scene": "hook",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Schau mal in die linke Ecke.",
+     "sub": "SCHAU MAL IN DIE *LINKE ECKE.*"
+    }
+   ],
+   "hold": 1.5,
+   "sfx": [
+    {
+     "n": "static_low",
+     "at": 0
+    },
+    {
+     "n": "glitch",
+     "atEnd": -0.3
+    }
+   ],
+   "noHeader": true,
+   "amb": "babycam",
+   "ts": "02:14:51"
+  },
+  {
+   "id": "title",
+   "scene": "title",
+   "segs": [],
+   "hold": 1.7,
+   "sfx": [
+    {
+     "n": "static_high",
+     "at": 0
+    },
+    {
+     "n": "glitch",
+     "at": 0.05
+    },
+    {
+     "n": "hit_soft",
+     "at": 0.05
+    }
+   ],
+   "noHeader": true
+  },
+  {
+   "id": "babysit",
+   "scene": "babysit",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Du passt heute auf deinen kleinen Bruder auf. Max. Er ist vier.",
+     "sub": "DU PASST AUF DEINEN *KLEINEN BRUDER* AUF. MAX. ER IST VIER."
+    }
+   ],
+   "hold": 0.2,
+   "sfx": [],
+   "noHeader": true,
+   "amb": "tvroom"
+  },
+  {
+   "id": "chat",
+   "scene": "chat",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Eure Eltern sind auf einer Hochzeit. Bis drei Uhr nachts.",
+     "sub": "EURE ELTERN SIND AUF EINER HOCHZEIT. BIS *DREI UHR* NACHTS."
+    }
+   ],
+   "hold": 0.2,
+   "sfx": [
+    {
+     "n": "msg",
+     "at": 0.3
+    },
+    {
+     "n": "msg",
+     "at": 1.4
+    }
+   ],
+   "noHeader": true,
+   "amb": "tvroom"
+  },
+  {
+   "id": "sleep",
+   "scene": "sleep",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Max schläft. Das Babyphone rauscht leise vor sich hin.",
+     "sub": "MAX SCHLÄFT. DAS BABYPHONE RAUSCHT LEISE VOR SICH HIN."
+    }
+   ],
+   "hold": 0.2,
+   "sfx": [],
+   "noHeader": true,
+   "amb": "babycam",
+   "ts": "00:31:12"
+  },
+  {
+   "id": "beep",
+   "scene": "beep",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Um zwei Uhr dreizehn piept es.",
+     "sub": "UM *2:13 UHR* PIEPT ES."
+    }
+   ],
+   "hold": 0.3,
+   "sfx": [
+    {
+     "n": "bbbeep",
+     "at": 0.15
+    }
+   ],
+   "noHeader": true,
+   "amb": "babycam",
+   "ts": "02:13:04"
+  },
+  {
+   "id": "sit",
+   "scene": "sit",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Max sitzt aufrecht im Bett. Und starrt in die Ecke.",
+     "sub": "MAX SITZT AUFRECHT IM BETT. UND *STARRT IN DIE ECKE.*"
+    }
+   ],
+   "hold": 0.2,
+   "sfx": [],
+   "noHeader": true,
+   "amb": "babycam",
+   "ts": "02:13:09"
+  },
+  {
+   "id": "who",
+   "scene": "who",
+   "segs": [
+    {
+     "v": "bruder",
+     "t": "Wer bist du?",
+     "sub": "„WER BIST DU?“"
+    }
+   ],
+   "hold": 0.5,
+   "sfx": [],
+   "noHeader": true,
+   "amb": "babycam",
+   "ts": "02:13:15"
+  },
+  {
+   "id": "empty",
+   "scene": "empty",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Du zoomst ran. Da ist nichts.",
+     "sub": "DU ZOOMST RAN. DA IST *NICHTS.*"
+    }
+   ],
+   "hold": 0.3,
+   "sfx": [],
+   "noHeader": true,
+   "amb": "babycam",
+   "ts": "02:13:19"
+  },
+  {
+   "id": "flicker",
+   "scene": "flicker",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Dann flackert das Bild.",
+     "sub": "DANN FLACKERT DAS BILD."
+    }
+   ],
+   "hold": 1.3,
+   "sfx": [
+    {
+     "n": "static_mid",
+     "atEnd": -2.0
+    },
+    {
+     "n": "camswitch",
+     "atEnd": -1.14
+    },
+    {
+     "n": "boom",
+     "atEnd": -1.14
+    }
+   ],
+   "noHeader": true,
+   "amb": "babycam",
+   "ts": "02:13:24"
+  },
+  {
+   "id": "sagt",
+   "scene": "sagt",
+   "segs": [
+    {
+     "v": "bruder",
+     "t": "Er sagt, du sollst nicht hochkommen.",
+     "sub": "„ER SAGT, DU SOLLST *NICHT HOCHKOMMEN.*“"
+    }
+   ],
+   "hold": 0.6,
+   "sfx": [],
+   "noHeader": true,
+   "amb": "babycam",
+   "ts": "02:13:31"
+  },
+  {
+   "id": "run",
+   "scene": "run",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Du rennst trotzdem hoch.",
+     "sub": "DU RENNST *TROTZDEM* HOCH."
+    }
+   ],
+   "hold": 0.4,
+   "sfx": [
+    {
+     "n": "run",
+     "at": 0
+    },
+    {
+     "n": "heart",
+     "at": 0.2
+    }
+   ],
+   "noHeader": true,
+   "amb": "bedroom"
+  },
+  {
+   "id": "door",
+   "scene": "door",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Du reißt die Tür auf. Die Ecke ist leer.",
+     "sub": "DU REISST DIE TÜR AUF. DIE ECKE IST *LEER.*"
+    }
+   ],
+   "hold": 0.3,
+   "sfx": [
+    {
+     "n": "creak",
+     "at": 0
+    }
+   ],
+   "noHeader": true,
+   "amb": "bedroom"
+  },
+  {
+   "id": "asleep",
+   "scene": "asleep",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Max schläft. Tief und fest. Als wäre nichts gewesen.",
+     "sub": "MAX SCHLÄFT. TIEF UND FEST. ALS WÄRE NICHTS GEWESEN."
+    }
+   ],
+   "hold": 0.3,
+   "sfx": [],
+   "noHeader": true,
+   "amb": "bedroom"
+  },
+  {
+   "id": "back",
+   "scene": "back",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Du gehst wieder runter.",
+     "sub": "DU GEHST WIEDER RUNTER."
+    },
+    {
+     "v": "narr",
+     "t": "Und schaust aufs Handy.",
+     "sub": "UND SCHAUST AUFS HANDY."
+    }
+   ],
+   "hold": 0.7,
+   "sfx": [
+    {
+     "n": "static_mid",
+     "at": 0
+    },
+    {
+     "n": "camswitch",
+     "atEnd": -0.69
+    },
+    {
+     "n": "boom",
+     "atEnd": -0.69
+    }
+   ],
+   "noHeader": true,
+   "amb": "tvroom"
+  },
+  {
+   "id": "bed",
+   "scene": "bed",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Es steht direkt neben seinem Bett.",
+     "sub": "ES STEHT *DIREKT NEBEN* SEINEM BETT."
+    }
+   ],
+   "hold": 0.3,
+   "sfx": [],
+   "noHeader": true,
+   "amb": "babycam",
+   "ts": "02:21:40"
+  },
+  {
+   "id": "turn",
+   "scene": "turn",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Ganz langsam dreht es den Kopf. Zur Kamera.",
+     "sub": "GANZ LANGSAM DREHT ES DEN KOPF. *ZUR KAMERA.*"
+    }
+   ],
+   "hold": 0.5,
+   "sfx": [
+    {
+     "n": "bones",
+     "at": 0.3
+    }
+   ],
+   "noHeader": true,
+   "amb": "babycam",
+   "ts": "02:21:46"
+  },
+  {
+   "id": "whisper",
+   "scene": "whisper",
+   "segs": [
+    {
+     "v": "wesen",
+     "t": "Ich sehe dich auch.",
+     "sub": "„ICH SEHE *DICH* AUCH.“"
+    }
+   ],
+   "hold": 0.4,
+   "sfx": [
+    {
+     "n": "static_low",
+     "at": 0
+    }
+   ],
+   "noHeader": true,
+   "amb": "babycam",
+   "ts": "02:21:52"
+  },
+  {
+   "id": "sw",
+   "scene": "sw",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Dann springt das Bild um. Kamera zwei. Wohnzimmer.",
+     "sub": "DANN SPRINGT DAS BILD UM. *KAMERA ZWEI.* WOHNZIMMER."
+    }
+   ],
+   "hold": 0.9,
+   "sfx": [
+    {
+     "n": "camswitch",
+     "atEnd": -0.94
+    },
+    {
+     "n": "glitch",
+     "atEnd": -0.94
+    }
+   ],
+   "noHeader": true,
+   "amb": "babycam",
+   "ts": "02:21:57"
+  },
+  {
+   "id": "nocam",
+   "scene": "nocam",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Aber ihr habt keine zweite Kamera.",
+     "sub": "ABER IHR HABT *KEINE ZWEITE KAMERA.*"
+    }
+   ],
+   "hold": 2.3,
+   "sfx": [
+    {
+     "n": "riser",
+     "atEnd": -2.6
+    },
+    {
+     "n": "stinger",
+     "atEnd": -0.4
+    },
+    {
+     "n": "camswitch",
+     "atEnd": -0.4
+    }
+   ],
+   "noHeader": true,
+   "amb": "babycam",
+   "ts": "02:22:03"
+  },
+  {
+   "id": "cta",
+   "scene": "question",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Würdest du dich umdrehen? Schreib es in die Kommentare.",
+     "sub": "WÜRDEST DU DICH *UMDREHEN?* SCHREIB ES IN DIE KOMMENTARE."
+    }
+   ],
+   "hold": 0.4,
+   "sfx": [],
+   "noHeader": true
+  },
+  {
+   "id": "endcard",
+   "scene": "endcard2",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Folg mir für Folge zwei.",
+     "sub": "FOLG MIR FÜR *FOLGE ZWEI.*"
+    }
+   ],
+   "hold": 0.8,
+   "sfx": [],
+   "noHeader": true
+  }
+ ]
+}
