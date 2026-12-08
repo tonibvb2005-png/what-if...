@@ -174,7 +174,7 @@ function buildWorld() {
   rbx(1.58, 0.18, 0.82, 0.05, white, 1.15, 0.44, -1.35, B);
   const pillow = rbx(0.38, 0.12, 0.58, 0.05, std(0xf4f0e8), 1.72, 0.58, -1.35, B); pillow.rotation.z = 0.12;
   const mBl = std(0xffffff, { map: T.blanket, side: THREE.DoubleSide, roughness: 0.95 });
-  A.blLie = mesh(blanketGeo('lie'), mBl, 0.9, 0.5, -1.35, B); A.blSit = mesh(blanketGeo('sit'), mBl, 1.0, 0.5, -1.35, B);
+  A.blLie = mesh(blanketGeo('lie'), mBl, 0.97, 0.5, -1.35, B); A.blSit = mesh(blanketGeo('sit'), mBl, 1.0, 0.5, -1.35, B);
   // Kinderzeichnungen, Sternengirlande, Regal, Spielzeug
   const pic = (t, x, y, z, ry, w = 0.32, P = K) => { const m = mesh(new THREE.PlaneGeometry(w, w * 1.25), std(0xffffff, { map: t }), x, y, z, P); m.rotation.y = ry; return m; };
   pic(T.draw1, 0.55, 1.45, -1.79, 0); pic(T.draw1, 1.25, 1.55, -1.79, 0.05, 0.26); A.draw2 = pic(T.draw2, -1.45, 1.35, -1.79, -0.04);
@@ -245,7 +245,7 @@ export function build() { return { D: buildWorld() }; }
 // mode: 'ir' (Babyphone-Nachtsicht, Licht aus der Kamera) | 'room' (Taschenlampe, Mondlicht)
 function base(A, mode, irPos = CAMP) {
   A.cr.visible = false; A.max.visible = false; A.maxLie.visible = false; A.you.visible = false; A.phone.visible = false;
-  A.blLie.visible = true; A.blSit.visible = false; A.door.rotation.y = 0; A.ted.position.set(1.45, 0.52, -1.08); A.ted.rotation.set(0, -1.2, 0.3);
+  A.blLie.visible = true; A.blSit.visible = false; A.door.rotation.y = 0; A.ted.position.set(1.38, 0.6, -1.66); A.ted.rotation.set(0, -0.4, 0.2);
   A.ir.visible = mode === 'ir'; A.flash.visible = mode === 'room'; A.moon.visible = mode === 'room'; A.nl.visible = true;
   A.hemi.intensity = mode === 'ir' ? 0.05 : 0.12; A.ir.position.copy(irPos); A.tvLight.visible = mode === 'ir2';
   if (mode === 'ir2') { A.ir.visible = true; A.ir.intensity = 26; }
@@ -253,30 +253,49 @@ function base(A, mode, irPos = CAMP) {
   A.camLed.visible = true; A.camDev.visible = mode === 'room';
 }
 function irAim(A, target) { A.ir.target.position.copy(target); A.ir.target.updateMatrixWorld(); }
+// Koerperteile unter der Decke ausblenden, damit nichts durch Decke/Matratze sticht
+function parts(M) { const U = M.userData; if (U.parts) return U.parts; const J = U.J; const under = (o, g) => { for (let x = o; x; x = x.parent) if (x === g) return true; return false; };
+  U.parts = { head: [], legs: [], body: [] }; M.traverse(o => { if (!o.isMesh || !o.visible) return; if (under(o, J.neck)) U.parts.head.push(o); else if (under(o, J.hipL) || under(o, J.hipR) || o.parent === J.hips) U.parts.legs.push(o); else U.parts.body.push(o); }); return U.parts; }
+function showParts(M, legs, body) { const P = parts(M); P.legs.forEach(o => o.visible = legs); P.body.forEach(o => o.visible = body); P.head.forEach(o => o.visible = true); }
+// Mund passend zur Stimme: Lautstaerke-Huellkurve aus timeline.json
+function envAt(t) { const E = window.TL.env; if (!E) return 0; const i = t * 30, a = Math.floor(i); return L(E[a] || 0, E[a + 1] || 0, i - a); }
+function speaking(sh, t, i = 0) { return t >= segT(sh, i) - 0.02 && t < segE(sh, i) + 0.05; }
+const MOUTHS = {};
+function mouthTex(skin, open, mood) { const k = `${skin}|${open}|${mood}`; if (MOUTHS[k]) return MOUTHS[k];
+  const c = cvs(1024, 512, g => { g.fillStyle = skin; g.fillRect(0, 0, 1024, 512); const cx = 256, my = 330, o = open / 5;
+    g.fillStyle = 'rgba(200,120,110,.18)'; g.beginPath(); g.ellipse(cx - 92, my - 46, 26, 13, 0, 0, 7); g.ellipse(cx + 92, my - 46, 26, 13, 0, 0, 7); g.fill();
+    if (mood === 'flat') { g.fillStyle = 'rgba(60,60,90,.22)'; g.beginPath(); g.ellipse(cx - 70, my - 90, 32, 14, 0, 0, 7); g.ellipse(cx + 70, my - 90, 32, 14, 0, 0, 7); g.fill(); }
+    const w = mood === 'scared' ? 30 - o * 4 : 36 - o * 8, h = 3 + o * (mood === 'scared' ? 46 : 34), dy = mood === 'scared' ? 6 : 0;
+    if (open === 0) { g.strokeStyle = '#7a3a34'; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx - w, my + dy); g.quadraticCurveTo(cx, my + dy + (mood === 'scared' ? -6 : 4), cx + w, my + dy); g.stroke(); return; }
+    g.fillStyle = '#2a0b0c'; g.beginPath(); g.ellipse(cx, my + dy + h * 0.3, w, h, 0, 0, 7); g.fill(); g.save(); g.clip();
+    g.fillStyle = '#f2ede4'; g.fillRect(cx - w, my + dy + h * 0.3 - h - 2, w * 2, Math.min(12, h * 0.35)); g.fillStyle = '#b84a52'; g.beginPath(); g.ellipse(cx, my + dy + h * 1.15, w * 0.7, h * 0.45, 0, 0, 7); g.fill(); g.restore();
+    g.strokeStyle = '#8a3c3a'; g.lineWidth = 6; g.beginPath(); g.ellipse(cx, my + dy + h * 0.3, w, h, 0, 0, 7); g.stroke(); });
+  const t = tex(c); MOUTHS[k] = t; return t; }
+function mouth(M, open, mood) { RG.setFace(M, mouthTex(M.userData.skinCss, Math.max(0, Math.min(5, Math.round(open * 5))), mood)); }
 // Max liegend im Bett (nur Kopf schaut aus der Decke)
 function maxLie(A, t, o = {}) { A.maxLie.visible = true; const M = A.max; if (M.parent !== A.maxLie) A.maxLie.add(M); M.visible = true; RG.rest(M);
   M.position.set(0, 0, 0); M.rotation.set(0, -Math.PI / 2, 0); A.maxLie.position.set(0.84, 0.7 + Math.sin(t * 1.4) * 0.004, -1.35);
   const J = M.userData.J; J.head.rotation.set(0, 0, 0); J.neck.rotation.x = -0.1; J.head.rotation.y = o.headY ?? 0.35; J.shL.rotation.x = J.shR.rotation.x = 0; J.shL.rotation.z = -0.15; J.shR.rotation.z = 0.15;
-  RG.expr(M, 'blink'); A.blLie.visible = true; A.blSit.visible = false; return M; }
+  RG.expr(M, 'blink'); mouth(M, 0.2, 'calm'); showParts(M, false, false); A.blLie.visible = true; A.blSit.visible = false; return M; }
 // Max sitzt aufrecht im Bett
 function maxSit(A, t, o = {}) { const M = A.max; if (M.parent !== A.S) A.S.add(M); M.visible = true; RG.rest(M); const J = M.userData.J;
   M.position.set(1.42, 0.53 - J.hips.position.y + 0.08, -1.35); M.rotation.set(0, o.ry ?? -Math.PI / 2 - 0.35, 0);
   J.hipL.rotation.x = J.hipR.rotation.x = -1.5; J.kneeL.rotation.x = J.kneeR.rotation.x = 0.1; J.chest.rotation.x = o.lean ?? 0.06;
-  J.shL.rotation.set(-0.5, 0, -0.25); J.shR.rotation.set(-0.5, 0, 0.25); J.elL.rotation.x = J.elR.rotation.x = -0.6;
-  J.chest.rotation.y = o.cy || 0; J.head.rotation.set(o.hx ?? 0, o.hy ?? 0, o.hz ?? 0); RG.expr(M, o.expr || 'worried', { pup: o.pup ?? 0.6, lookX: o.lookX || 0, lookY: o.lookY || 0, lid: o.lid });
+  J.shL.rotation.set(-0.75, 0, -0.12); J.shR.rotation.set(-0.75, 0, 0.12); J.elL.rotation.x = J.elR.rotation.x = -1.15; showParts(M, false, true);
+  J.chest.rotation.y = o.cy || 0; J.head.rotation.set(o.hx ?? 0, o.hy ?? 0, o.hz ?? 0); RG.expr(M, o.expr || 'worried', { pup: o.pup ?? 0.6, lookX: o.lookX || 0, lookY: o.lookY || 0, lid: o.lid, brow: o.brow, by: o.by }); mouth(M, o.open ?? 0, o.mood || 'scared');
   A.blLie.visible = false; A.blSit.visible = true; A.ted.position.set(1.25, 0.54, -1.0); A.ted.rotation.set(0, 0.6, 1.3); return M; }
 const CORNER = V(-1.45, 0, -1.25);
 function crCorner(A, t, o = {}) { const R = A.cr; R.visible = true; R.position.copy(CORNER); R.rotation.set(0, o.ry ?? 0.45, 0);
-  crPose(R, { t, bend: 0.35, bend2: 0.45, neck: -0.5, headX: -0.05, tilt: o.tilt ?? 0.5, knee: 0.55, crouch: 0.3, armX: 0.2, elX: -0.35, eyes: o.eyes ?? 1, twitch: 0.08, curl: 0.5, lean: 0.12 }); return R; }
+  crPose(R, { t, bend: 0.35, bend2: 0.45, neck: -0.5, headX: -0.05, tilt: o.tilt ?? 0.5, knee: 0.55, crouch: 0.3, armX: -1.05, elX: -0.35, eyes: o.eyes ?? 1, twitch: 0.08, curl: 0.5, lean: 0.12 }); return R; }
 // ueber Max gebeugt, neben dem Bett
-function crBed(A, t, o = {}) { const R = A.cr; R.visible = true; R.position.set(0.12, 0, -1.22); R.rotation.set(0, Math.PI / 2, 0);
-  crPose(R, { t, bend: 0.8, bend2: 0.6, neck: -0.1 + (o.neckX || 0), headX: 0.2, headY: o.headY || 0, tilt: o.tilt ?? 0.25, knee: 0.4, crouch: 0.16, eyes: o.eyes ?? 0.9, mouth: o.mouth, twitch: 0.12, curl: 0.5,
-    arms: J => { J.shL.rotation.set(1.25, 0, -0.18); J.elL.rotation.x = -0.05; J.shR.rotation.set(0.55, 0, 0.1); J.elR.rotation.x = -0.75; J.wrR.rotation.x = -0.4; } }); return R; }
-function crCouch(A, t, k = 1, o = {}) { const R = A.cr; R.visible = true; R.position.set(LX + 0.3, 0, 1.45); R.rotation.set(0, Math.PI, 0);
+function crBed(A, t, o = {}) { const R = A.cr; R.visible = true; R.position.set(-0.08, 0, -1.22); R.rotation.set(0, Math.PI / 2, 0);
+  crPose(R, { t, bend: 0.85, bend2: 0.65, neck: -0.1 + (o.neckX || 0), headX: 0.2, headY: o.headY || 0, tilt: o.tilt ?? 0.25, knee: 0.4, crouch: 0.16, eyes: o.eyes ?? 0.9, mouth: o.mouth, twitch: 0.12, curl: 0.5,
+    arms: J => { J.shL.rotation.set(-1.45, 0, -0.22); J.elL.rotation.x = -0.05; J.shR.rotation.set(-2.0, 0, 0.12); J.elR.rotation.x = -0.45; J.wrR.rotation.x = -1.9; } }); return R; }
+function crCouch(A, t, k = 1, o = {}) { const R = A.cr; R.visible = true; R.position.set(LX + 0.3, 0, 1.55); R.rotation.set(0, Math.PI, 0);
   crPose(R, { t, bend: L(0.15, 0.8, k), bend2: L(0.2, 0.5, k), neck: L(-0.15, 0.05, k), headX: 0.3, headY: o.headY || 0, tilt: 0.3, knee: L(0.9, 0.35, k), crouch: L(0.75, 0.15, k), eyes: o.eyes ?? 1, twitch: 0.1, curl: 0.55, mouth: o.mouth,
-    arms: J => { J.shL.rotation.set(L(0, -0.75, k), 0, -0.12); J.shR.rotation.set(L(0, -0.85, k), 0, 0.12); J.elL.rotation.x = L(-0.1, -0.5, k); J.elR.rotation.x = L(-0.1, -0.45, k); } }); return R; }
+    arms: J => { J.shL.rotation.set(L(-0.3, -1.0, k), 0, -0.12); J.shR.rotation.set(L(-0.3, -1.0, k), 0, 0.12); J.elL.rotation.x = L(-0.1, -1.8, k); J.elR.rotation.x = L(-0.1, -1.8, k); } }); return R; }
 function youCouch(A, t) { const Y = A.you; Y.visible = true; RG.rest(Y); const J = Y.userData.J; const s = Y.userData.s;
-  Y.position.set(LX + 0.3, 0.42 + 0.066 * s - 0.78 * s + 0.12, 0.42); Y.rotation.set(0, Math.PI, 0);
+  Y.position.set(LX + 0.3, 0.42 + 0.066 * s - 0.78 * s + 0.02, 0.42); Y.rotation.set(0, Math.PI, 0);
   J.hipL.rotation.x = J.hipR.rotation.x = -1.55; J.kneeL.rotation.x = J.kneeR.rotation.x = 1.45; J.chest.rotation.x = 0.12; J.neck.rotation.x = 0.3; J.head.rotation.x = 0.25;
   J.shL.rotation.set(-0.75, 0, 0.25); J.shR.rotation.set(-0.75, 0, -0.25); J.elL.rotation.x = J.elR.rotation.x = -1.15;
   Y.updateMatrixWorld(true); const p = V(0, 0, 0); J.handR.getWorldPosition(p); const q = V(0, 0, 0); J.handL.getWorldPosition(q); A.phone.visible = true; A.phone.position.copy(p.add(q).multiplyScalar(0.5)).add(V(0, 0.05, -0.02)); A.phone.rotation.set(-0.9, 0, 0); return Y; }
@@ -385,12 +404,11 @@ export const SHOTS = {
     return { world: A, vig: 0.35, post2d: g => { irLook(g, t); camUI(g, t, sh); } }; },
   beep(W, p, t, sh) { const A = W.D; base(A, 'ir'); irAim(A, ROOMT); maxLie(A, t, { headY: L(0.35, 0.1, sm(0.6, 1, p)) }); irCam(A, V(0.9, 0.75, -1.15), 54);
     return { world: A, vig: 0.35, post2d: g => { irLook(g, t); camUI(g, t, sh); banner(g, t - sh.s - 0.15); } }; },
-  sit(W, p, t, sh) { const A = W.D; base(A, 'ir'); irAim(A, ROOMT); maxSit(A, t, { hy: 0.5, hx: -0.12, lookX: 0.4 }); irCam(A, lerpV(V(1.0, 0.85, -1.3), V(1.3, 0.9, -1.35), ease(p)), L(40, 30, ease(p)));
+  sit(W, p, t, sh) { const A = W.D; base(A, 'ir'); irAim(A, ROOMT); maxSit(A, t, { cy: 0.25, hy: 0.7, hx: -0.12, lookX: 0.8, lid: -0.5, pup: 0.45, brow: 0.38, by: 0.08, open: 0.25 }); irCam(A, lerpV(V(1.0, 0.85, -1.3), V(1.3, 0.9, -1.35), ease(p)), L(40, 30, ease(p)));
     return { world: A, vig: 0.35, post2d: g => { irLook(g, t, { px: 1.6 }); camUI(g, t, sh, { zoom: '2.0x' }); } }; },
-  who(W, p, t, sh) { const A = W.D; base(A, 'ir'); irAim(A, ROOMT); const M = maxSit(A, t, { hy: 0.55, hx: -0.12, lookX: 0.45 });
-    if (t >= segT(sh, 0) && t < segE(sh, 0)) { RG.expr(M, Math.floor(t * 9) % 2 ? 'scared' : 'worried', { pup: 0.6, lookX: 0.45 }); }
-    irCam(A, V(1.32, 0.95, -1.35), 26);
-    return { world: A, vig: 0.35, post2d: g => { irLook(g, t, { px: 2.2 }); camUI(g, t, sh, { zoom: '3.0x' }); } }; },
+  who(W, p, t, sh) { const A = W.D; base(A, 'ir'); irAim(A, ROOMT); const M = maxSit(A, t, { cy: 0.3, hy: 0.75, hx: -0.12, lookX: 0.8, lid: -0.45, pup: 0.5, brow: 0.35, by: 0.07, open: speaking(sh, t) ? 0.15 + envAt(t) * 0.85 : 0.2, mood: 'scared' });
+    irCam(A, V(1.34, 0.98, -1.37), 15);
+    return { world: A, vig: 0.35, post2d: g => { irLook(g, t, { px: 1.4 }); camUI(g, t, sh, { zoom: '6.0x' }); } }; },
   empty(W, p, t, sh) { const A = W.D; base(A, 'ir'); irAim(A, V(-1, 1, -1.2)); maxSit(A, t, { hy: 0.55 }); irCam(A, lerpV(V(-0.9, 1.0, -1.1), V(-1.55, 1.35, -1.45), ease(p)), L(44, 26, ease(p)));
     return { world: A, vig: 0.35, post2d: g => { irLook(g, t, { px: L(1.4, 2.6, p) }); camUI(g, t, sh, { zoom: p < 0.5 ? '2.0x' : '4.0x' }); } }; },
   // Bild flackert -> plotzlich steht es in der Ecke
@@ -399,8 +417,7 @@ export const SHOTS = {
     irCam(A, on ? faceP(A).lerp(V(CORNER.x, 1.1, CORNER.z), 0.35) : V(-1.4, 1.5, -1.3), on ? 34 : 28);
     return { world: A, vig: 0.35, shake: on && t - tr < 0.3 ? 0.012 : 0, post2d: g => { irLook(g, t, { px: 2.4 }); camUI(g, t, sh, { zoom: '4.0x' }); const d = Math.abs(t - tr); glitch(g, t, d < 0.35 ? 1 - d / 0.35 : (t < tr && t > tr - 1.2 ? 0.35 : 0)); if (d < 0.08) staticFull(g, t, 0.9); } }; },
   // Max dreht sich zur Kamera; hinten in der Ecke steht es weiter
-  sagt(W, p, t, sh) { const A = W.D; base(A, 'ir'); irAim(A, ROOMT); const tk = sm(0, 0.3, p); const M = maxSit(A, t, { cy: L(0, 0.75, tk), hy: L(0.55, 1.25, tk), hx: L(-0.1, -0.4, tk), hz: -0.15 * tk, expr: 'neutral', pup: 0.45, lid: -0.4, lookY: 0.4 });
-    if (t >= segT(sh, 0) && t < segE(sh, 0) && Math.floor(t * 8) % 2) RG.expr(M, 'scared', { pup: 0.45, lid: -0.4, lookY: 0.4 });
+  sagt(W, p, t, sh) { const A = W.D; base(A, 'ir'); irAim(A, ROOMT); const tk = sm(0, 0.3, p); const M = maxSit(A, t, { cy: L(0, 0.75, tk), hy: L(0.55, 1.25, tk), hx: L(-0.1, -0.4, tk), hz: -0.15 * tk, expr: 'neutral', pup: 0.38, lid: -0.05, brow: -0.08, by: -0.02, lookY: 0.45, open: speaking(sh, t) ? envAt(t) * 0.8 : 0, mood: 'flat' });
     crCorner(A, t, { tilt: 0.5 + p * 0.25, ry: 0.85 });
     irCam(A, lerpV(V(0.4, 0.95, -1.2), V(1.15, 0.9, -1.3), ease(p)), L(52, 40, ease(p)));
     return { world: A, vig: 0.35, post2d: g => { irLook(g, t, { px: 1.6 }); camUI(g, t, sh, { zoom: '2.0x' }); glitch(g, t, hsh(Math.floor(t * 30)) > 0.9 ? 0.4 : 0); } }; },
@@ -431,7 +448,7 @@ export const SHOTS = {
     irCam(A, lerpV(V(0.9, 1.45, -0.7), h, ease(p) * 0.9), L(40, 22, ease(p)));
     return { world: A, vig: 0.35, post2d: g => { irLook(g, t, { px: L(1.6, 2.6, p) }); camUI(g, t, sh, { zoom: p < 0.5 ? '2.0x' : '4.0x' }); glitch(g, t, hsh(Math.floor(t * 30) + 2) > 0.88 ? 0.35 : 0); } }; },
   whisper(W, p, t, sh) { const A = W.D; base(A, 'ir'); irAim(A, ROOMT); maxLie(A, t); const sp = t >= segT(sh, 0) && t < segE(sh, 0);
-    crBed(A, t, { neckX: -0.25, headY: -1.5 + Math.sin(t * 31) * 0.01, tilt: 0.45 + Math.sin(t * 1.3) * 0.05, mouth: sp ? 1.2 + Math.abs(Math.sin(t * 14)) * 0.5 : 1.35 });
+    crBed(A, t, { neckX: -0.25, headY: -1.5 + Math.sin(t * 31) * 0.01, tilt: 0.45 + Math.sin(t * 1.3) * 0.05, mouth: 1.1 + envAt(t) * 0.9 });
     const h = faceP(A); irCam(A, h, L(13, 9, p));
     return { world: A, vig: 0.3, post2d: g => { irLook(g, t, { px: 3.2, noise: 0.1 }); camUI(g, t, sh, { zoom: '8.0x' }); glitch(g, t, sp ? 0.25 + hsh(Math.floor(t * 30)) * 0.3 : 0.1); } }; },
   // Umschalten: Kamera 2 – Wohnzimmer, du von hinten

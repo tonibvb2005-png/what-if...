@@ -961,7 +961,10 @@ def main():
     mix = vox * 1.0 + fx * 0.85 + (amb + mus) * duck
     mix = np.tanh(mix * 1.05) * 0.97
     wavfile.write(os.path.join(B, "audio.wav"), SR, (mix * 32767).astype(np.int16))
-    json.dump({"total": round(total, 3), "monster": data["monster"], "shots": tl},
+    # Lautstaerke-Huellkurve der Stimmen (30 fps) fuer Mundbewegungen
+    hop = SR // 30; nfr = len(vox) // hop; ev = np.sqrt(np.mean(vox[:nfr * hop].reshape(nfr, hop) ** 2, axis=1)); ev = ev / (np.percentile(ev[ev > 0.01], 95) + 1e-9) if (ev > 0.01).any() else ev
+    envl = [round(float(min(1.0, v)), 2) for v in ev]
+    json.dump({"total": round(total, 3), "monster": data["monster"], "shots": tl, "env": envl},
               open(os.path.join(B, "timeline.json"), "w"), ensure_ascii=False, indent=1)
     print(f"Laenge: {total:.2f}s, Shots: {len(tl)}")
     for sh in tl:
