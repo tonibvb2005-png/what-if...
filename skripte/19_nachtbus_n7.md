@@ -2,34 +2,57 @@
 
 Neuer Stil nach den Referenzvideos: Ego-Perspektive mit Fischauge, schwarze Konturen, Glubschaugen-Figuren, farbige Untertitel je Sprecher, Nachrichten auf dem eigenen Handy. Am Ende eine Auswahl-Karte „WEM VERTRAUST DU?“ (Kommentare = Teil 2).
 
-## Stimmen (ElevenLabs v3)
+## A) Sprechskript für ElevenLabs (Modell: Eleven v3 · Stability: Natural)
 
-Dateinamen: `<shot>_<nr>.mp3`. Jede Zeile kann auch als eigene Datei kommen; ich schneide sie selbst.
+### 1) Erzähler → `erzaehler.mp3` · Stimme: Leon Stern
+```
+[low, tense] Letzter Nachtbus. Kurz vor Mitternacht. [pause] Und dann kommt diese Nachricht.
+[long pause]
+[whispering] Steigst du mit Lea aus? [pause] Oder bleibst du sitzen? [normal] Schreib es in die Kommentare.
+```
 
-**ERZÄHLER** (schnell, ruhig, düster)
-- hook_0: [low, tense] Letzter Nachtbus. Kurz vor Mitternacht. [pause] Und dann kommt diese Nachricht.
-- choice_0: [whispers] Steigst du mit Lea aus? [pause] Oder bleibst du sitzen? [normal] Schreib es in die Kommentare.
+### 2) Du → `du.mp3` · Stimme: Chris Beck (junger Mann, ca. 20)
+```
+[reading quietly, confused] „Steig nicht aus, wenn der Bus hält.“
+[long pause]
+[shrugs, casual] Keine Ahnung. Unbekannte Nummer.
+[long pause]
+[casual] Da vorne ist unsere Haltestelle.
+[long pause]
+[shouting, annoyed] Hallo?! Wir müssen hier raus!
+[long pause]
+[whispering, nervous] „Schau dir den Mann in der letzten Reihe an.“
+[long pause]
+[scared, breathing fast] Wo sind die anderen alle hin?
+[long pause]
+[whispering, terrified] „Er ist nicht der Fahrer.“
+[long pause]
+[whispering, shaking] „Bleib sitzen. Egal, was sie sagt.“
+```
 
-**DU** (junger Mann, ~20, erst genervt, dann panisch)
-- msg1_0: [reading quietly, confused] „Steig nicht aus, wenn der Bus hält.“
-- lea_1: [shrugs] Keine Ahnung. Unbekannte Nummer.
-- stop_0: [casual] Da vorne ist unsere Haltestelle.
-- press_0: [shouting, annoyed] Hallo?! Wir müssen hier raus!
-- msg2_0: [whispers, nervous] „Schau dir den Mann in der letzten Reihe an.“
-- flicker_0: [scared, breathing fast] Wo sind die anderen alle hin?
-- msg3_0: [whispers, terrified] „Er ist nicht der Fahrer.“
-- msg4_0: [whispers, shaking] „Bleib sitzen. Egal, was sie sagt.“
+### 3) Lea → `lea.mp3` · Stimme: junge Frau, ca. 20
+(Voice Design: *„Junge Frau, 20 Jahre, freundlich, natürlich, Standarddeutsch“*)
+```
+[curious, teasing] Wer schreibt dir denn so spät?
+[long pause]
+[uneasy] Moment. Er wird gar nicht langsamer.
+[long pause]
+[whispering, scared] Der saß da eben noch nicht.
+[long pause]
+[panicked, urgent] Komm schon! Wir hauen ab. Jetzt!
+[long pause]
+[suddenly calm, too sweet] Was ist? [pause] Komm endlich.
+```
 
-**LEA** (junge Frau, ~20, Freundin)
-- lea_0: [curious, teasing] Wer schreibt dir denn so spät?
-- stop_1: [uneasy] Moment. Er wird gar nicht langsamer.
-- back_0: [whispers, scared] Der saß da eben noch nicht.
-- stand_0: [panicked, urgent] Komm schon! Wir hauen ab. Jetzt!
-- twist_0: [suddenly calm, too sweet] Was ist? [pause] Komm endlich.
+### 4) Busfahrer → `fahrer.mp3` · Stimme: älterer Mann
+(Voice Design: *„Älterer Mann, 60 Jahre, tiefe ruhige Stimme, freundlich aber unheimlich, langsam, Standarddeutsch“*)
+```
+[calm, slow, slightly amused] Heute fahren wir die lange Strecke.
+[long pause]
+[flat, slow] Endstation. [pause] Alle aussteigen.
+```
 
-**FAHRER** (älterer Mann, tief, ruhig, freundlich-unheimlich)
-- mirror_0: [calm, slow, slightly amused] Heute fahren wir die lange Strecke.
-- halt_0: [flat, slow] Endstation. [pause] Alle aussteigen.
+**Reihenfolge im Video:** Erzähler (Intro) → Du: Nachricht 1 → Lea: „Wer schreibt …“ → Du: „Keine Ahnung …“ → Du: „Da vorne …“ → Lea: „Moment …“ → Du: „Hallo?! …“ → Fahrer: „Heute fahren …“ → Du: Nachricht 2 → Lea: „Der saß da …“ → Du: „Wo sind …“ → Du: Nachricht 3 → Fahrer: „Endstation …“ → Lea: „Komm schon! …“ → Du: Nachricht 4 → Lea: „Was ist? …“ → Erzähler (Frage)
 
 ## Ablauf
 
