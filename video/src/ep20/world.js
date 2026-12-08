@@ -513,7 +513,7 @@ export const SHOTS = {
     return { world: A, vig: 0.35, post2d: g => { irLook(g, t, { px: two ? 1 : 3.2 }); camUI(g, t, sh, two ? { label: 'KAMERA 2 · WOHNZIMMER' } : { zoom: '8.0x' }); const d = Math.abs(t - tr); glitch(g, t, d < 0.5 ? 1 - d / 0.5 : 0); if (d < 0.12) staticFull(g, t, 1); } }; },
   // Ihr habt keine zweite Kamera. Hinter dem Sofa richtet es sich auf.
   nocam(W, p, t, sh) { const A = W.D; base(A, 'ir2', CAM2P); irAim(A, V(LX + 0.2, 0.8, 0.3)); youCouch(A, t); const tr = segE(sh, 0, -0.4); const k = ease(clamp((t - tr) / 1.6));
-    crCouch(A, t, k, { eyes: k, headY: 0.4 * sm(0.8, 1, k), mouth: 1 + 0.4 * k }); const end = sh.e - 0.35;
+    if (t >= tr) crCouch(A, t, k, { eyes: k, headY: 0.4 * sm(0.8, 1, k), mouth: 1 + 0.4 * k }); const end = sh.e - 0.35;
     const zoom = sm(0.75, 1, k); irCam(A, lerpV(V(LX + 0.25, 0.95, 0.2), V(LX + 0.3, 1.6, 0.9), zoom), L(56, 34, zoom), CAM2P);
     return { world: A, vig: 0.35, shake: t > end - 0.2 ? 0.02 : 0, post2d: g => { irLook(g, t, { px: L(1, 1.8, zoom) }); camUI(g, t, sh, { label: 'KAMERA 2 · WOHNZIMMER', zoom: zoom > 0.3 ? '2.0x' : null }); glitch(g, t, t > end - 0.3 ? 1 : 0); if (t > end) { g.fillStyle = '#000'; g.fillRect(0, 0, CW, CH); txt(g, 'VERBINDUNG GETRENNT', CW / 2, CH / 2, 44, '#fff', 'center'); } } }; },
 };
