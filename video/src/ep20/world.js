@@ -72,45 +72,78 @@ function blanketGeo(kind) { const g = new THREE.PlaneGeometry(1.3, 1.25, 48, 30)
   g.computeVertexNormals(); return g; }
 
 // ------------------------------------------------------------------ Die Kreatur (2,9 m, duerr, bleich, ueberlange Arme)
+// ------------------------------------------------------------------ Durchgehende Koerper: verformbare Schlaeuche (SkinnedMesh) statt Einzelteile
+// pts: [{o: Objekt (Gelenkposition), b: Knochen des folgenden Abschnitts, r: Radius}]. Gelenke werden weich ueberblendet.
+function skinner(R) { const items = [], bones = []; const bi = b => { let k = bones.indexOf(b); if (k < 0) { bones.push(b); k = bones.length - 1; } return k; };
+  const V3 = THREE.Vector3;
+  function tube(pts, mat, o = {}) { R.updateMatrixWorld(true); const inv = R.matrixWorld.clone().invert(); const P = pts.map(q => q.o.getWorldPosition(new V3()).applyMatrix4(inv));
+    const n = P.length, seg = o.seg || 14, zs = o.zs || 1, dens = o.dens || 60, bl = o.blend ?? 0.6;
+    const S = []; // Stuetzstellen
+    for (let i = 0; i < n - 1; i++) { const len = P[i].distanceTo(P[i + 1]), m = Math.max(3, Math.ceil(len * dens)), dI = P[i + 1].clone().sub(P[i]).normalize();
+      for (let j = i ? 1 : 0; j <= m; j++) { const u = j / m; const pos = P[i].clone().lerp(P[i + 1], u); let r = L(pts[i].r, pts[i + 1].r, u);
+        const ws = new Map(); const add = (b, w) => { if (w > 0) ws.set(bi(b), (ws.get(bi(b)) || 0) + w); };
+        const bR = Math.min(0.5, (o.blendLen ?? 0.06) / len) * bl / 0.6; let wp = 0, wn = 0;
+        if (i > 0) wp = 0.5 * (1 - sm(0, bR, u)); if (i < n - 2) wn = 0.5 * sm(1 - bR, 1, u);
+        add(pts[i].b, 1 - wp - wn); if (wp) add(pts[i - 1].b, wp); if (wn) add(pts[i + 1].b, wn);
+        let dir = dI.clone(); if (i < n - 2 && wn) dir.lerp(P[i + 2].clone().sub(P[i + 1]).normalize(), wn).normalize(); if (i > 0 && wp) dir.lerp(P[i].clone().sub(P[i - 1]).normalize(), wp).normalize();
+        const sArc = (S.length ? S[S.length - 1].s + S[S.length - 1].p.distanceTo(pos) : 0);
+        if (o.prof) r *= o.prof(i, u, sArc);
+        S.push({ p: pos, r, ws, dir, s: sArc }); } }
+    // Kappen
+    const capS = (k, sgn) => { const a = S[k]; return { p: a.p.clone().addScaledVector(a.dir, sgn * a.r * 0.9), r: 0.0001, ws: a.ws, dir: a.dir, s: a.s }; };
+    const capA = [0.55, 0.85].map(f => ({ ...S[0], p: S[0].p.clone().addScaledVector(S[0].dir, -S[0].r * f * 0.75), r: S[0].r * Math.sqrt(1 - f * f) }));
+    const last = S[S.length - 1]; const capB = [0.55, 0.85].map(f => ({ ...last, p: last.p.clone().addScaledVector(last.dir, last.r * f * 0.75), r: last.r * Math.sqrt(1 - f * f) }));
+    const all = [capS(0, -1), capA[1], capA[0], ...S, capB[0], capB[1], capS(S.length - 1, 1)];
+    const pos = [], uv = [], si = [], sw = [], idx = []; let nrm = null;
+    all.forEach((a, k) => { let t = a.dir; if (!nrm) { nrm = Math.abs(t.y) < 0.9 ? new V3(0, 1, 0).cross(t).normalize() : new V3(1, 0, 0).cross(t).normalize(); } else { nrm.addScaledVector(t, -nrm.dot(t)).normalize(); }
+      const bn = t.clone().cross(nrm).normalize(); const ent = [...a.ws.entries()].sort((x, y) => y[1] - x[1]).slice(0, 4); const tot = ent.reduce((q, e) => q + e[1], 0);
+      for (let v = 0; v <= seg; v++) { const ang = v / seg * Math.PI * 2; const off = nrm.clone().multiplyScalar(Math.cos(ang) * a.r).addScaledVector(bn, Math.sin(ang) * a.r); off.z *= zs; if (o.ox) off.x *= o.ox;
+        pos.push(a.p.x + off.x, a.p.y + off.y, a.p.z + off.z); uv.push(v / seg, a.s * 2);
+        for (let q = 0; q < 4; q++) { si.push(ent[q] ? ent[q][0] : 0); sw.push(ent[q] ? ent[q][1] / tot : 0); } } });
+    for (let k = 0; k < all.length - 1; k++) for (let v = 0; v < seg; v++) { const a = k * (seg + 1) + v, b = a + seg + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.SkinnedMesh(g, mat); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.userData.kind = o.kind || 'body'; items.push(m); return m; }
+  function finish() { R.updateMatrixWorld(true); const sk = new THREE.Skeleton(bones); for (const m of items) { R.add(m); m.updateMatrixWorld(true); m.bind(sk, m.matrixWorld); } return items; }
+  return { tube, finish }; }
+const anchor = (P, x, y, z) => { const a = new THREE.Object3D(); a.position.set(x, y, z); P.add(a); return a; };
+
+// Die Kreatur (2,9 m, duerr, bleich, ueberlange Arme) – ein durchgehender Koerper
 function creature() {
   const skT = tex(cvs(512, 512, (g) => { g.fillStyle = '#cfc7b8'; g.fillRect(0, 0, 512, 512);
     for (let i = 0; i < 140; i++) { const x = hsh(i) * 512, y = hsh(i + 50) * 512, r = 8 + hsh(i + 9) * 40; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${90 + hsh(i) * 40},${80 + hsh(i + 1) * 30},70,.35)`); gr.addColorStop(1, 'rgba(90,80,70,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }
     g.strokeStyle = 'rgba(60,70,90,.45)'; g.lineWidth = 1.6; for (let i = 0; i < 26; i++) { let x = hsh(i + 200) * 512, y = hsh(i + 300) * 512; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 8; k++) { x += (hsh(i * 9 + k) - 0.5) * 50; y += 18 + hsh(i + k) * 20; g.lineTo(x, y); } g.stroke(); } }));
+  skT.wrapS = skT.wrapT = THREE.RepeatWrapping;
   const R = new THREE.Group(), J = {}; const skin = std(0xffffff, { roughness: 0.65, map: skT }), dark = std(0x050405, { roughness: 1 }), shine = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const limb = (len, r0, r1, P) => { const g = new THREE.CylinderGeometry(r0, r1, len, 12, 6); g.translate(0, -len / 2, 0);
-    const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = -p.getY(i) / len; const k = 1 + Math.sin(y * Math.PI) * 0.12 - Math.sin(y * Math.PI * 3) * 0.04; p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } g.computeVertexNormals();
-    const m = mesh(g, skin, 0, 0, 0, P); return m; };
-  const ball = (r, P, x = 0, y = 0, z = 0) => mesh(new THREE.SphereGeometry(r, 14, 10), skin, x, y, z, P);
   const grp = (P, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); P.add(g); return g; };
-  J.hips = grp(R, 0, 1.72, 0);
-  const pel = ball(1, J.hips); pel.scale.set(0.12, 0.08, 0.085);
+  const SK = skinner(R);
+  J.hips = grp(R, 0, 1.72, 0); J.spine = grp(J.hips, 0, 0.02, 0); J.chest = grp(J.spine, 0, 0.32, 0); J.neck = grp(J.chest, 0, 0.45, 0.01); J.head = grp(J.neck, 0, 0.24, 0);
+  // Rumpf: Becken -> eingefallener Bauch -> Rippen -> Hals -> in den Kopf
+  const ribs = (i, u, s) => { const y = s; let k = 1; if (y > 0.42 && y < 0.78) k += Math.max(0, Math.sin((y - 0.42) * 120)) * 0.06; return k; };
+  SK.tube([{ o: anchor(J.hips, 0, -0.08, 0), b: J.hips, r: 0.07 }, { o: anchor(J.hips, 0, 0.01, 0), b: J.spine, r: 0.105 }, { o: anchor(J.spine, 0, 0.2, 0.005), b: J.spine, r: 0.07 }, { o: J.chest, b: J.chest, r: 0.085 },
+    { o: anchor(J.chest, 0, 0.18, 0.01), b: J.chest, r: 0.14 }, { o: anchor(J.chest, 0, 0.36, 0.01), b: J.chest, r: 0.13 }, { o: anchor(J.chest, 0, 0.44, 0.01), b: J.chest, r: 0.075 },
+    { o: J.neck, b: J.neck, r: 0.04 }, { o: anchor(J.neck, 0, 0.16, 0), b: J.neck, r: 0.032 }, { o: anchor(J.head, 0, 0.05, 0.01), b: J.head, r: 0.04 }], skin, { zs: 0.66, prof: ribs, seg: 20, dens: 80 });
+  // Schulterbruecke (Schluesselbeine), damit die Arme in den Rumpf uebergehen
   for (const sd of [-1, 1]) { const k = sd < 0 ? 'L' : 'R';
-    const hip = grp(J.hips, sd * 0.085, -0.02, 0); J['hip' + k] = hip; limb(0.84, 0.05, 0.034, hip); ball(0.042, hip, 0, -0.84, 0);
-    const knee = grp(hip, 0, -0.84, 0); J['knee' + k] = knee; limb(0.84, 0.036, 0.024, knee); ball(0.03, knee, 0, -0.84, 0);
-    const foot = ball(1, knee, 0, -0.86, 0.07); foot.scale.set(0.045, 0.028, 0.15);
-    for (let f = 0; f < 4; f++) { const toe = mesh(new THREE.CapsuleGeometry(0.008, 0.06, 3, 6), skin, (f - 1.5) * 0.018, -0.875, 0.2, knee); toe.rotation.x = Math.PI / 2 + 0.25; } }
-  // Wirbelsaeule in zwei Teilen, Bauch eingefallen, Rippen sichtbar
-  J.spine = grp(J.hips, 0, 0.02, 0);
-  const ab = new THREE.CylinderGeometry(0.075, 0.07, 0.34, 14, 6); ab.translate(0, 0.17, 0); mesh(ab, skin, 0, 0, 0, J.spine).scale.z = 0.7;
-  J.chest = grp(J.spine, 0, 0.32, 0);
-  const pts = []; for (let i = 0; i <= 40; i++) { const y = i / 40 * 0.46; const base = 0.085 + Math.sin(i / 40 * Math.PI) * 0.06 - (i > 34 ? (i - 34) * 0.012 : 0); pts.push(new THREE.Vector2(base + (i < 30 ? Math.max(0, Math.sin(i * 1.6)) * 0.008 : 0), y)); }
-  const rib = mesh(new THREE.LatheGeometry(pts, 20), skin, 0, 0, 0, J.chest); rib.scale.z = 0.62;
-  const spineBumps = []; for (let i = 0; i < 9; i++) spineBumps.push(ball(0.016, J.chest, 0, 0.03 + i * 0.05, -0.085));
-  const clav = mesh(new THREE.CapsuleGeometry(0.018, 0.28, 4, 8), skin, 0, 0.43, 0.02, J.chest); clav.rotation.z = Math.PI / 2;
-  for (const sd of [-1, 1]) { const k = sd < 0 ? 'L' : 'R';
-    const sh = grp(J.chest, sd * 0.17, 0.41, 0); J['sh' + k] = sh; ball(0.04, sh); limb(0.8, 0.038, 0.026, sh); ball(0.03, sh, 0, -0.8, 0);
-    const el = grp(sh, 0, -0.8, 0); J['el' + k] = el; limb(0.78, 0.03, 0.02, el); ball(0.022, el, 0, -0.78, 0);
-    const wr = grp(el, 0, -0.78, 0); J['wr' + k] = wr; const palm = mesh(new RoundedBoxGeometry(0.075, 0.11, 0.025, 2, 0.01), skin, 0, -0.06, 0, wr);
+    const hip = grp(J.hips, sd * 0.085, -0.02, 0); J['hip' + k] = hip; const knee = grp(hip, 0, -0.84, 0); J['knee' + k] = knee;
+    SK.tube([{ o: anchor(J.hips, sd * 0.06, 0.02, 0), b: J.hips, r: 0.06 }, { o: hip, b: hip, r: 0.052 }, { o: anchor(hip, 0, -0.45, 0.005), b: hip, r: 0.04 }, { o: knee, b: knee, r: 0.04 },
+      { o: anchor(knee, 0, -0.4, -0.005), b: knee, r: 0.03 }, { o: anchor(knee, 0, -0.82, 0), b: knee, r: 0.022 }, { o: anchor(knee, 0, -0.86, 0.12), b: knee, r: 0.02 }, { o: anchor(knee, 0, -0.875, 0.24), b: knee, r: 0.012 }], skin, { kind: 'legs' });
+    const sh = grp(J.chest, sd * 0.17, 0.41, 0); J['sh' + k] = sh; const el = grp(sh, 0, -0.8, 0); J['el' + k] = el; const wr = grp(el, 0, -0.78, 0); J['wr' + k] = wr;
+    SK.tube([{ o: anchor(J.chest, sd * 0.02, 0.43, 0.02), b: J.chest, r: 0.03 }, { o: sh, b: sh, r: 0.04 }, { o: anchor(sh, 0, -0.4, 0), b: sh, r: 0.03 }, { o: el, b: el, r: 0.03 },
+      { o: anchor(el, 0, -0.4, 0), b: el, r: 0.022 }, { o: wr, b: wr, r: 0.019 }, { o: anchor(wr, 0, -0.1, 0), b: wr, r: 0.03 }], skin, { ox: 1 });
     J['fing' + k] = [];
-    for (let f = 0; f < 4; f++) { const f1 = grp(wr, (f - 1.5) * 0.019, -0.11, 0); f1.rotation.z = (f - 1.5) * -0.06; limb(0.15, 0.008, 0.006, f1); ball(0.007, f1, 0, -0.15, 0);
-      const f2 = grp(f1, 0, -0.15, 0); limb(0.13 - f * 0.005, 0.0065, 0.003, f2); J['fing' + k].push([f1, f2]); }
-    const th = grp(wr, sd * -0.04, -0.04, 0.01); th.rotation.z = sd * 0.6; limb(0.12, 0.008, 0.005, th); }
-  J.neck = grp(J.chest, 0, 0.45, 0.01); const nk = new THREE.CylinderGeometry(0.03, 0.04, 0.24, 10, 4); nk.translate(0, 0.12, 0); mesh(nk, skin, 0, 0, 0, J.neck);
-  J.head = grp(J.neck, 0, 0.24, 0);
+    for (let f = 0; f < 4; f++) { const f1 = grp(wr, (f - 1.5) * 0.019, -0.11, 0); f1.rotation.z = (f - 1.5) * -0.06; const f2 = grp(f1, 0, -0.15, 0);
+      SK.tube([{ o: anchor(wr, (f - 1.5) * 0.012, -0.06, 0), b: wr, r: 0.011 }, { o: f1, b: f1, r: 0.0085 }, { o: f2, b: f2, r: 0.0072 }, { o: anchor(f2, 0, -0.13 + f * 0.005, 0), b: f2, r: 0.0035 }], skin, { seg: 8, dens: 120, blendLen: 0.02 });
+      J['fing' + k].push([f1, f2]); }
+    const th = grp(wr, sd * -0.035, -0.035, 0.01); th.rotation.z = sd * 0.6; SK.tube([{ o: anchor(wr, sd * -0.02, -0.02, 0.005), b: wr, r: 0.011 }, { o: th, b: th, r: 0.008 }, { o: anchor(th, 0, -0.11, 0), b: th, r: 0.004 }], skin, { seg: 8, dens: 120, blendLen: 0.02 }); }
+  // Wirbel auf dem Ruecken (kleine Hoecker)
+  for (let i = 0; i < 9; i++) { const b = mesh(new THREE.SphereGeometry(0.014, 10, 8), skin, 0, 0.04 + i * 0.05, -0.078 - Math.sin(i / 8 * Math.PI) * 0.015, J.chest); b.scale.z = 0.6; }
+  SK.finish();
+  // Kopf
   const hd = new THREE.SphereGeometry(0.11, 32, 24); const hp = hd.attributes.position;
   for (let i = 0; i < hp.count; i++) { let x = hp.getX(i), y = hp.getY(i), z = hp.getZ(i); const ny = y / 0.11;
-    y *= 1.55; if (ny < 0) { x *= 1 - (-ny) * 0.45; z *= 1 - (-ny) * 0.2; } // langes, spitz zulaufendes Kinn
-    if (z > 0.06 && Math.abs(x) > 0.025 && ny > 0.05 && ny < 0.45) z -= 0.018 * Math.sin((ny - 0.05) / 0.4 * Math.PI); // eingefallene Augenhoehlen
+    y *= 1.55; if (ny < 0) { x *= 1 - (-ny) * 0.45; z *= 1 - (-ny) * 0.2; }
+    if (z > 0.06 && Math.abs(x) > 0.025 && ny > 0.05 && ny < 0.45) z -= 0.018 * Math.sin((ny - 0.05) / 0.4 * Math.PI);
     if (z > 0.04 && ny < -0.05 && ny > -0.6) { x *= 0.9; }
     hp.setXYZ(i, x, y, z); }
   hd.computeVertexNormals(); const head = mesh(hd, skin, 0, 0.14, 0.01, J.head); head.scale.z = 1.05;
@@ -140,6 +173,28 @@ function realistic(R) { const conv = new Map();
     if (o.material.isMeshToonMaterial) { if (!conv.has(o.material)) conv.set(o.material, std(o.material.color, { map: o.material.map, side: o.material.side, roughness: 0.75 })); o.material = conv.get(o.material); }
     o.castShadow = true; o.receiveShadow = true; });
   const J = R.userData.J; J.faceMat = conv.get(J.faceMat) || J.faceMat; return R; }
+// rig.js-Figur in einen durchgehenden Koerper umbauen: Beine, Becken, Rumpf, Hals und Arme als verformbare Schlaeuche
+function smoothHuman(R, o) { const J = R.userData.J, s = R.userData.s, kid = !!o.kid;
+  const legR = 0.065 * s, armR = 0.052 * s, torsoR = (kid ? 0.15 : 0.16) * s, torsoLen = (kid ? 0.22 : 0.34) * s, legL = (kid ? 0.34 : 0.42) * s, armL = (kid ? 0.24 : 0.29) * s, shY = torsoLen + torsoR * 1.15, headR = J.headR;
+  const keep = new Set(); const mark = g => g.traverse(x => keep.add(x)); mark(J.head); mark(J.handL); mark(J.handR);
+  R.traverse(x => { if (!x.isMesh || keep.has(x) || !x.visible) return; const gp = x.geometry.parameters || {};
+    if (x.parent && x.parent.scale.z > 1.5) return; // Schuhe
+    if (x.geometry.type === 'CapsuleGeometry' && gp.radius < armR * 0.5) return; // Daumen
+    x.visible = false; });
+  const mTop = std(o.top, { roughness: 0.9 }), mPants = std(o.pants, { roughness: 0.9 }), mSkin = std(o.skin, { roughness: 0.7 });
+  const SK = skinner(R);
+  SK.tube([{ o: anchor(J.hips, 0, -legR * 0.9, 0), b: J.hips, r: torsoR * 0.6 }, { o: anchor(J.hips, 0, legR * 0.2, 0), b: J.hips, r: torsoR * 0.98 }, { o: anchor(J.hips, 0, legR * 1.4, 0), b: J.hips, r: torsoR * 0.95 }], mPants, { zs: 0.74, seg: 20, kind: 'legs' });
+  SK.tube([{ o: anchor(J.chest, 0, -legR * 0.4, 0), b: J.chest, r: torsoR * 0.96 }, { o: anchor(J.chest, 0, torsoLen * 0.5 + torsoR * 0.3, 0), b: J.chest, r: torsoR * 1.02 }, { o: anchor(J.chest, 0, shY - 0.02 * s, 0), b: J.chest, r: torsoR * 0.9 },
+    { o: anchor(J.chest, 0, shY + 0.03 * s, 0), b: J.chest, r: torsoR * 0.5 }], mTop, { zs: 0.74, seg: 22 });
+  SK.tube([{ o: anchor(J.chest, 0, shY - 0.02 * s, 0), b: J.chest, r: 0.05 * s }, { o: J.neck, b: J.neck, r: 0.05 * s }, { o: anchor(J.head, 0, -headR * 0.45, 0), b: J.head, r: 0.048 * s }], mSkin, { seg: 14 });
+  for (const sd of [-1, 1]) { const k = sd < 0 ? 'L' : 'R';
+    SK.tube([{ o: anchor(J.hips, sd * 0.07 * s, legR * 0.3, 0), b: J.hips, r: legR * 1.05 }, { o: J['hip' + k], b: J['hip' + k], r: legR * 1.02 }, { o: J['knee' + k], b: J['knee' + k], r: legR * 0.92 },
+      { o: anchor(J['knee' + k], 0, -legL * 0.92 - legR * 0.9, 0), b: J['knee' + k], r: legR * 0.78 }], mPants, { kind: 'legs' });
+    SK.tube([{ o: anchor(J.chest, sd * torsoR * 0.55, shY - 0.05 * s, 0), b: J.chest, r: armR * 1.25 }, { o: J['sh' + k], b: J['sh' + k], r: armR * 1.1 }, { o: J['el' + k], b: J['el' + k], r: armR * 0.95 },
+      { o: anchor(J['el' + k], 0, -armL * 0.85 - armR * 1.1, 0), b: J['el' + k], r: armR * 0.8 }], mTop);
+    SK.tube([{ o: anchor(J['el' + k], 0, -armL * 0.85 - armR * 0.9, 0), b: J['el' + k], r: armR * 0.72 }, { o: anchor(J['el' + k], 0, -armL * 0.85 - armR * 1.8, 0), b: J['el' + k], r: armR * 0.7 }], mSkin);
+  }
+  SK.finish(); return R; }
 
 // ------------------------------------------------------------------ Welt
 const LX = 30;                               // Wohnzimmer
@@ -225,9 +280,9 @@ function buildWorld() {
   const lrug = mesh(new THREE.PlaneGeometry(2.6, 1.8), std(0x8a7a66, { roughness: 1 }), LX, 0.006, -0.5, Lr); lrug.rotation.x = -Math.PI / 2; lrug.receiveShadow = true;
   for (let i = 0; i < 3; i++) { const f = mesh(new THREE.PlaneGeometry(0.5, 0.4), std(0xffffff, { map: T.photo }), LX - 1.2 + i * 1.0, 1.7, 3.0, Lr); f.rotation.y = Math.PI; }
   // ---------------- Figuren
-  A.max = realistic(RG.human({ h: 1.05, kid: true, skin: 0xf2cfae, top: 0x8fb3d9, pants: 0x8fb3d9, shoes: 0xf2cfae, hair: 0x8a5a2a, iris: 0x3a5a7a }));
+  A.max = smoothHuman(realistic(RG.human({ h: 1.05, kid: true, skin: 0xf2cfae, top: 0x8fb3d9, pants: 0x8fb3d9, shoes: 0xf2cfae, hair: 0x8a5a2a, iris: 0x3a5a7a })), { kid: true, top: 0x8fb3d9, pants: 0x8fb3d9, skin: 0xf2cfae });
   A.maxLie = new THREE.Group(); K.add(A.maxLie); A.maxLie.rotation.z = -Math.PI / 2;
-  A.you = realistic(RG.human({ h: 1.66, skin: 0xe8c0a0, top: 0x4b525e, pants: 0x2a3040, hair: 0x2a1c14, iris: 0x4a2e1a })); Lr.add(A.you);
+  A.you = smoothHuman(realistic(RG.human({ h: 1.66, skin: 0xe8c0a0, top: 0x4b525e, pants: 0x2a3040, hair: 0x2a1c14, iris: 0x4a2e1a })), { top: 0x4b525e, pants: 0x2a3040, skin: 0xe8c0a0 }); Lr.add(A.you);
   A.phone = mesh(new THREE.BoxGeometry(0.075, 0.15, 0.01), new THREE.MeshBasicMaterial({ color: 0xffffff }), 0, 0, 0, S);
   A.cr = creature(); S.add(A.cr);
   // ---------------- Licht
@@ -255,7 +310,7 @@ function base(A, mode, irPos = CAMP) {
 function irAim(A, target) { A.ir.target.position.copy(target); A.ir.target.updateMatrixWorld(); }
 // Koerperteile unter der Decke ausblenden, damit nichts durch Decke/Matratze sticht
 function parts(M) { const U = M.userData; if (U.parts) return U.parts; const J = U.J; const under = (o, g) => { for (let x = o; x; x = x.parent) if (x === g) return true; return false; };
-  U.parts = { head: [], legs: [], body: [] }; M.traverse(o => { if (!o.isMesh || !o.visible) return; if (under(o, J.neck)) U.parts.head.push(o); else if (under(o, J.hipL) || under(o, J.hipR) || o.parent === J.hips) U.parts.legs.push(o); else U.parts.body.push(o); }); return U.parts; }
+  U.parts = { head: [], legs: [], body: [] }; M.traverse(o => { if (!o.isMesh || !o.visible) return; if (o.userData.kind === 'legs') U.parts.legs.push(o); else if (under(o, J.neck)) U.parts.head.push(o); else if (under(o, J.hipL) || under(o, J.hipR) || o.parent === J.hips) U.parts.legs.push(o); else U.parts.body.push(o); }); return U.parts; }
 function showParts(M, legs, body) { const P = parts(M); P.legs.forEach(o => o.visible = legs); P.body.forEach(o => o.visible = body); P.head.forEach(o => o.visible = true); }
 // Mund passend zur Stimme: Lautstaerke-Huellkurve aus timeline.json
 function envAt(t) { const E = window.TL.env; if (!E) return 0; const i = t * 30, a = Math.floor(i); return L(E[a] || 0, E[a + 1] || 0, i - a); }
