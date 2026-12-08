@@ -71,9 +71,9 @@ function textures() {
 const SOFT = (() => { const d = new Uint8Array([120, 120, 120, 255, 175, 175, 175, 255, 220, 220, 220, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 4, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; })();
 function soften(R) { R.traverse(o => { if (o.isMesh) { o.castShadow = true; if (o.material && o.material.isMeshToonMaterial) { o.material.gradientMap = SOFT; o.material.needsUpdate = true; } } }); }
 function googly(R, o = {}) { const J = R.userData.J, hr = J.headR;
-  for (const e of J.eyes) { e.E.scale.setScalar(o.es || 1.9); e.E.position.set(e.sd * hr * 0.37, hr * 0.12, hr * 0.74);
+  const es = o.es || 1.25; for (const e of J.eyes) { e.E.scale.setScalar(es); e.E.position.set(e.sd * hr * 0.34, hr * 0.1, hr * 0.8);
     e.iris.children[0].material = new THREE.MeshBasicMaterial({ color: o.iris ?? 0x3d72b8 });
-    e.brow.scale.set(1.15, 0.75, 0.75); e.brow.position.set(e.sd * hr * 0.4, hr * 0.68, hr * 0.84); e.brow.userData.y0 = hr * 0.68; }
+    const by = hr * (0.18 + 0.21 * es + 0.1); e.brow.scale.set(1.0, 0.75, 0.75); e.brow.position.set(e.sd * hr * 0.36, by, hr * 0.88); e.brow.userData.y0 = by; }
   for (const k of ['L', 'R']) J['sh' + k].children[0].scale.setScalar(0.72);   // Schulterkugeln kleiner
   return R; }
 // Mund-Textur: Stimmung + Mundform (Viseme) + Oeffnung
@@ -126,7 +126,7 @@ function alive(M, t, seed = 0, amt = 1) { const J = M.userData.J, sw = swayAt(t)
 function lea() { const R = googly(RG.human({ h: 1.64, skin: 0xe2b896, top: 0xc8322e, pants: 0x2f3a55, hair: 0x6a3e22, hairStyle: 'long', shoes: 0xe8e4dc }), { iris: 0x3a76c0 });
   const J = R.userData.J; const col = mesh(new THREE.TorusGeometry(0.075, 0.022, 8, 20), RG.toon(0xf2efe8), 0, 0.5, 0, J.chest); col.rotation.x = Math.PI / 2; col.scale.set(1, 0.75, 1);
   soften(R); return R; }
-function driver() { const R = googly(RG.human({ h: 1.8, skin: 0xd8ae8a, top: 0x1d2a4c, pants: 0x1d2a4c, hair: 0x3a3330 }), { iris: 0x30302e, es: 1.7 });
+function driver() { const R = googly(RG.human({ h: 1.8, skin: 0xd8ae8a, top: 0x1d2a4c, pants: 0x1d2a4c, hair: 0x3a3330 }), { iris: 0x30302e, es: 1.15 });
   const J = R.userData.J, hr = J.headR;
   const capG = new THREE.Group(); capG.position.y = hr * 0.72; J.head.add(capG); capG.add(RG.part(new THREE.CylinderGeometry(hr * 1.02, hr * 0.98, hr * 0.5, 22), RG.toon(0x1a2440), 0.008));
   const brim = RG.part(new THREE.CylinderGeometry(hr * 0.75, hr * 0.75, hr * 0.06, 20, 1, false, -Math.PI / 2, Math.PI), RG.toon(0x101010), 0.006); brim.position.set(0, -hr * 0.22, hr * 0.38); brim.scale.z = 1.2; capG.add(brim);
@@ -135,7 +135,7 @@ function driver() { const R = googly(RG.human({ h: 1.8, skin: 0xd8ae8a, top: 0x1
   for (const e of J.eyes) mesh(new THREE.TorusGeometry(e.er * 1.12, e.er * 0.07, 6, 24), basic(0x151515), 0, 0, e.er * 0.8, e.E);
   mesh(new THREE.PlaneGeometry(0.035, 0.2), basic(0xa02a2a), 0, 0.34, 0.118, J.chest); mesh(new THREE.PlaneGeometry(0.09, 0.22), RG.toon(0xe8e6e0), 0, 0.35, 0.117, J.chest);
   soften(R); return R; }
-function tallMan() { const R = googly(RG.human({ h: 2.35, skin: 0xcdc4b8, top: 0x5f636b, pants: 0x4c5058, hair: 0x141414, shoes: 0x111111 }), { iris: 0x0a0a0a, es: 2.1 });
+function tallMan() { const R = googly(RG.human({ h: 2.35, skin: 0xcdc4b8, top: 0x5f636b, pants: 0x4c5058, hair: 0x141414, shoes: 0x111111 }), { iris: 0x0a0a0a, es: 1.4 });
   const J = R.userData.J; for (const e of J.eyes) e.iris.children[0].scale.setScalar(0.5);
   mesh(new THREE.PlaneGeometry(0.1, 0.24), RG.toon(0xdedbd4), 0, 0.38, 0.118, J.chest); mesh(new THREE.PlaneGeometry(0.035, 0.22), basic(0x111111), 0, 0.37, 0.12, J.chest);
   for (const k of ['L', 'R']) { J['sh' + k].scale.set(1, 1.25, 1); }   // zu lange Arme
@@ -469,7 +469,7 @@ export const SHOTS = {
     const k = sm(0, 1, p), look = ease(sm(0.05, 0.35, p)); DJ.neck.rotation.x = -0.12; DJ.head.rotation.set(-0.22, 0.32 + Math.sin(t * 0.6) * 0.01, 0);
     const tk = talk(sh, t, 0); DJ.head.rotation.x += tk.on ? (tk.e - 0.3) * 0.06 : 0;
     face(A.drv, { lid: L(0.1, 0.38, sm(0.5, 0.8, p)), lidTilt: 0.15, pup: L(0.8, 0.5, sm(0.5, 0.7, p)), lookX: L(-0.8, 0, look), lookY: 0, brow: -0.25, open: tk.open, shape: tk.shape, mood: tk.on ? 'calm' : 'smile' });
-    const dh = drvHead(A); aim(A, V(-0.5, dh.y + 0.16, dh.z + 1.0), dh.clone().add(V(0, -0.02, 0)), L(46, 38, ease(k)), t, 0.15);
+    const dh = drvHead(A); aim(A, V(-0.5, dh.y + 0.16, dh.z + 1.0), dh.clone().add(V(0, -0.02, 0)), L(56, 46, ease(k)), t, 0.15);
     return { world: A, render: renderInk(A, { K: 0.2 }), vig: 0.6, post2d: g => mirrorFrame(g) }; },
   phone3: phoneShot(2),
   back: (W, p, t, sh) => { const A = W.D; base(A, t, { man: true }); const k = sm(0, 0.3, p), z = sm(0.35, 0.9, p);
