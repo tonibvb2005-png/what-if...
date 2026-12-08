@@ -28,7 +28,7 @@ window.renderAt = (t) => {
   } else {
     const r = SHOTS[shot.scene](worlds, p, t, shot);
     const cam = r.world.cam; SHOTS._billboard(cam); if (r.shake) SHOTS._shake(cam, r.shake, t);
-    R.render(r.world.S, cam);
+    if (r.render) r.render(R, cam); else R.render(r.world.S, cam);
     g.drawImage(R.domElement, 0, 0, W, H);
     fx = { vig: r.vig ?? 0.55, tint: Math.max(fx.tint, r.tint || 0), flash: r.flash || 0 };
     if (r.measure) {
@@ -44,7 +44,7 @@ window.renderAt = (t) => {
   if (window._last && window._last._m && !TWO[shot.scene] && SHOTS[shot.scene] && window._last.measure) O.measure(g, window._last._m[0], window._last._m[1], window._last.measureLabel, window._last.measureP);
   if (!shot.noHeader) O.header(g, TL.monster, shot.clock);
   O.card(g, t, shot.card, shot); O.rule(g, t, shot.rule);
-  O.subtitles(g, t, TL);
+  if (MOD.subtitles) MOD.subtitles(g, t, TL); else O.subtitles(g, t, TL);
 };
 window.frame = (t, q = 0.92) => { window.renderAt(t); return out.toDataURL('image/jpeg', q); };
 window.done = true;

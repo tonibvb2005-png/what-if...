@@ -1,0 +1,320 @@
+{
+ "monster": "NACHTBUS N7",
+ "noRoulette": true,
+ "tempo": 1.12,
+ "pause": 0.18,
+ "shots": [
+  {
+   "id": "hook",
+   "scene": "phone1",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Letzter Nachtbus. Kurz vor Mitternacht. Und dann kommt diese Nachricht.",
+     "sub": "Letzter Nachtbus. Kurz vor Mitternacht. Und dann kommt diese Nachricht."
+    }
+   ],
+   "noHeader": true,
+   "amb": "bus",
+   "hold": 0.2,
+   "sfx": [
+    {
+     "n": "vibrate",
+     "atEnd": -0.6
+    }
+   ]
+  },
+  {
+   "id": "msg1",
+   "scene": "phone2",
+   "segs": [
+    {
+     "v": "du",
+     "t": "„Steig nicht aus, wenn der Bus hält.“",
+     "sub": "„Steig nicht aus, wenn der Bus hält.“"
+    }
+   ],
+   "noHeader": true,
+   "amb": "bus",
+   "hold": 0.5,
+   "sfx": [
+    {
+     "n": "msg",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "id": "lea",
+   "scene": "lea",
+   "segs": [
+    {
+     "v": "lea",
+     "t": "Wer schreibt dir denn so spät?",
+     "sub": "Wer schreibt dir denn so spät?"
+    },
+    {
+     "v": "du",
+     "t": "Keine Ahnung. Unbekannte Nummer.",
+     "sub": "Keine Ahnung. Unbekannte Nummer."
+    }
+   ],
+   "noHeader": true,
+   "amb": "bus",
+   "hold": 0.2,
+   "sfx": []
+  },
+  {
+   "id": "stop",
+   "scene": "front",
+   "segs": [
+    {
+     "v": "du",
+     "t": "Da vorne ist unsere Haltestelle.",
+     "sub": "Da vorne ist unsere Haltestelle."
+    },
+    {
+     "v": "lea",
+     "t": "Moment. Er wird gar nicht langsamer.",
+     "sub": "Moment. Er wird gar nicht langsamer."
+    }
+   ],
+   "noHeader": true,
+   "amb": "bus",
+   "hold": 0.3,
+   "sfx": [
+    {
+     "n": "chime",
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "id": "press",
+   "scene": "press",
+   "segs": [
+    {
+     "v": "du",
+     "t": "Hallo?! Wir müssen hier raus!",
+     "sub": "Hallo?! Wir müssen hier raus!"
+    }
+   ],
+   "noHeader": true,
+   "amb": "bus",
+   "hold": 0.6,
+   "sfx": [
+    {
+     "n": "dingdong",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "id": "mirror",
+   "scene": "mirror",
+   "segs": [
+    {
+     "v": "fahrer",
+     "t": "Heute fahren wir die lange Strecke.",
+     "sub": "Heute fahren wir die lange Strecke."
+    }
+   ],
+   "noHeader": true,
+   "amb": "bus",
+   "hold": 0.6,
+   "sfx": [
+    {
+     "n": "hit_soft",
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "id": "msg2",
+   "scene": "phone3",
+   "segs": [
+    {
+     "v": "du",
+     "t": "„Schau dir den Mann in der letzten Reihe an.“",
+     "sub": "„Schau dir den Mann in der letzten Reihe an.“"
+    }
+   ],
+   "noHeader": true,
+   "amb": "bus",
+   "hold": 0.3,
+   "sfx": [
+    {
+     "n": "msg",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "scene": "back",
+   "segs": [
+    {
+     "v": "lea",
+     "t": "Der saß da eben noch nicht.",
+     "sub": "Der saß da eben noch nicht."
+    }
+   ],
+   "noHeader": true,
+   "amb": "bus",
+   "hold": 1.0,
+   "sfx": [
+    {
+     "n": "heart",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "id": "flicker",
+   "scene": "flicker",
+   "segs": [
+    {
+     "v": "du",
+     "t": "Wo sind die anderen alle hin?",
+     "sub": "Wo sind die anderen alle hin?"
+    }
+   ],
+   "noHeader": true,
+   "amb": "bus",
+   "hold": 0.5,
+   "sfx": [
+    {
+     "n": "flicker",
+     "at": 0.0
+    },
+    {
+     "n": "glitch",
+     "at": 0.9
+    }
+   ]
+  },
+  {
+   "id": "msg3",
+   "scene": "phone4",
+   "segs": [
+    {
+     "v": "du",
+     "t": "„Er ist nicht der Fahrer.“",
+     "sub": "„Er ist nicht der Fahrer.“"
+    }
+   ],
+   "noHeader": true,
+   "amb": "bus",
+   "hold": 0.6,
+   "sfx": [
+    {
+     "n": "msg",
+     "at": 0.05
+    },
+    {
+     "n": "riser",
+     "atEnd": -1.2
+    }
+   ]
+  },
+  {
+   "id": "halt",
+   "scene": "halt",
+   "segs": [
+    {
+     "v": "fahrer",
+     "t": "Endstation. Alle aussteigen.",
+     "sub": "Endstation. Alle aussteigen."
+    }
+   ],
+   "noHeader": true,
+   "amb": "bus",
+   "hold": 0.4,
+   "sfx": [
+    {
+     "n": "brakes",
+     "at": 0.0
+    },
+    {
+     "n": "doorhiss",
+     "at": 1.5
+    }
+   ]
+  },
+  {
+   "id": "stand",
+   "scene": "stand",
+   "segs": [
+    {
+     "v": "lea",
+     "t": "Komm schon! Wir hauen ab. Jetzt!",
+     "sub": "Komm schon! Wir hauen ab. Jetzt!"
+    }
+   ],
+   "noHeader": true,
+   "amb": "bus",
+   "hold": 0.4,
+   "sfx": [
+    {
+     "n": "stinger",
+     "at": 0.25
+    }
+   ]
+  },
+  {
+   "id": "msg4",
+   "scene": "phone5",
+   "segs": [
+    {
+     "v": "du",
+     "t": "„Bleib sitzen. Egal, was sie sagt.“",
+     "sub": "„Bleib sitzen. Egal, was sie sagt.“"
+    }
+   ],
+   "noHeader": true,
+   "amb": "bus",
+   "hold": 0.4,
+   "sfx": [
+    {
+     "n": "msg",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "id": "twist",
+   "scene": "twist",
+   "segs": [
+    {
+     "v": "lea",
+     "t": "Was ist? Komm endlich.",
+     "sub": "Was ist? Komm endlich."
+    }
+   ],
+   "noHeader": true,
+   "amb": "bus",
+   "hold": 1.4,
+   "sfx": [
+    {
+     "n": "hit_soft",
+     "atEnd": -0.9
+    }
+   ]
+  },
+  {
+   "id": "choice",
+   "scene": "choice",
+   "segs": [
+    {
+     "v": "narr",
+     "t": "Steigst du mit Lea aus? Oder bleibst du sitzen? Schreib es in die Kommentare.",
+     "sub": "Steigst du mit Lea aus? Oder bleibst du sitzen? Schreib es in die Kommentare."
+    }
+   ],
+   "noHeader": true,
+   "amb": "bus",
+   "hold": 2.0,
+   "sfx": []
+  }
+ ]
+}

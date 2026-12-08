@@ -658,6 +658,18 @@ def _speaker(x, crush=0.3):   # klingt wie aus dem Babyphone-Lautsprecher
     return (x + bp(noise(n / SR), 1500, 6000)[:n] * 0.02).astype(np.float32)
 
 
+# ---------------------------------------------------------------- NACHTBUS
+def R_doorhiss():
+    d = 1.6; n = int(SR * d); tt = np.arange(n) / SR
+    x = hp(np.random.randn(n).astype(np.float32), 1800) * np.exp(-tt * 2.2) * 0.35
+    clunk = lp(np.random.randn(int(SR * 0.12)).astype(np.float32), 300) * np.exp(-np.arange(int(SR * 0.12)) / SR * 30)
+    x[:len(clunk)] += clunk * 0.9; x[int(SR * 1.2):int(SR * 1.2) + len(clunk)] += clunk * 0.7
+    return reverb(x, 0.6, 0.15)
+def A_bus(d):
+    n = int(SR * d); tt = np.arange(n) / SR
+    eng = lp(signal.sawtooth(2 * np.pi * 38 * tt).astype(np.float32), 160) * 0.35 + lp(np.random.randn(n).astype(np.float32), 220) * 0.5
+    rattle = hp(np.random.randn(n).astype(np.float32), 2500) * (0.5 + 0.5 * np.sin(2 * np.pi * 1.7 * tt)) ** 4 * 0.05
+    return ((eng * (0.85 + 0.15 * np.sin(2 * np.pi * 0.21 * tt)) + rattle) * 0.14).astype(np.float32)
 SFX = {k[2:]: v for k, v in globals().items() if k.startswith("S_")}
 SFX.update({k[2:]: v for k, v in globals().items() if k.startswith("R_")})
 
@@ -709,7 +721,7 @@ def A_dawn(d):
     w = lp(noise(len(b) / SR), 400) * 0.06; m = min(len(b), len(w)); return (b[:m] + w[:m]).astype(np.float32)
 
 
-AMB = {"bunker": A_bunker, "fire": A_fire, "winter": A_winter, "snow": A_snow, "hearth": A_hearth, "wc": A_wc, "class": A_class, "metro": A_metro, "wagon": A_wagon, "street": A_street, "bed": A_bed, "pc": A_pc, "pc_off": A_pc_off, "kitchen": A_kitchen, "day": A_day, "day_fade": A_day_fade, "room": A_room, "night": A_night, "dawn": A_dawn, "forest": A_forest, "car": A_car, "dusk": A_dusk, "bedroom": A_bedroom, "woods": A_woods, "village": A_village, "tvroom": A_tvroom, "station": A_station, "shop": A_shop, "shop_quiet": A_shop_quiet, "blizzard": A_blizzard, "summer": A_summer, "heat": A_heat, "babycam": A_babycam}
+AMB = {"bunker": A_bunker, "fire": A_fire, "winter": A_winter, "snow": A_snow, "hearth": A_hearth, "wc": A_wc, "class": A_class, "metro": A_metro, "wagon": A_wagon, "street": A_street, "bed": A_bed, "pc": A_pc, "pc_off": A_pc_off, "kitchen": A_kitchen, "day": A_day, "day_fade": A_day_fade, "room": A_room, "night": A_night, "dawn": A_dawn, "forest": A_forest, "car": A_car, "dusk": A_dusk, "bedroom": A_bedroom, "woods": A_woods, "village": A_village, "tvroom": A_tvroom, "station": A_station, "shop": A_shop, "shop_quiet": A_shop_quiet, "blizzard": A_blizzard, "summer": A_summer, "heat": A_heat, "babycam": A_babycam, "bus": A_bus}
 
 
 def drone(d):
@@ -814,6 +826,12 @@ def voice(shot, k, seg):
                 x = ffx(x, SIL.format(d=0.4) + ",asetrate=44100*0.9,aresample=44100,atempo=0.95,highpass=f=90,lowpass=f=6000")
                 x = x + np.roll(x, int(0.018 * SR)) * 0.35
                 return norm(reverb(x, 1.8, 0.35, 0.03), 0.85), len(x) / SR
+            if seg["v"] in ("du", "lea"):
+                x = ffx(x, SIL.format(d=0.28) + ",atempo=1.06,highpass=f=110")
+                return norm(reverb(x, 0.5, 0.1), 0.8), len(x) / SR
+            if seg["v"] == "fahrer":   # ruhig, etwas zu tief, leicht durch den Bus-Lautsprecher
+                x = ffx(x, SIL.format(d=0.35) + ",asetrate=44100*0.94,aresample=44100,atempo=1.0,highpass=f=120,lowpass=f=4500")
+                return norm(reverb(x, 1.1, 0.25, 0.02), 0.8), len(x) / SR
             if seg["v"] == "bruder":   # kleines Kind, durch den Babyphone-Lautsprecher
                 x = ffx(x, SIL.format(d=0.3) + ",atempo=1.0")
                 return norm(reverb(_speaker(x, 0.25), 0.5, 0.12), 0.75), len(x) / SR
@@ -839,6 +857,18 @@ def voice(shot, k, seg):
         x = tts("de_thorsten.onnx", txt, base + "_v2.wav", 1.05, 0.3)
         x = ffx(trim(x), "asetrate=44100*0.72,aresample=44100,atempo=1.25,lowpass=f=1800")
         return norm(reverb(x, 2.6, 0.55, 0.05), 0.8), len(x) / SR
+    if v == "du":
+        x = tts("de_thorsten.onnx", txt, base + ".wav", 0.88, 0.6)
+        x = ffx(trim(x), "asetrate=44100*1.1,aresample=44100,atempo=0.95,highpass=f=110")
+        return norm(x, 0.8), len(x) / SR
+    if v == "lea":
+        x = tts("de_kerstin.onnx", txt, base + ".wav", 0.92, 0.6)
+        x = ffx(trim(x), "highpass=f=120")
+        return norm(reverb(x, 0.5, 0.1), 0.8), len(x) / SR
+    if v == "fahrer":
+        x = tts("de_thorsten.onnx", txt, base + ".wav", 1.15, 0.4)
+        x = ffx(trim(x), "asetrate=44100*0.86,aresample=44100,atempo=1.05,highpass=f=120,lowpass=f=4500")
+        return norm(reverb(x, 1.1, 0.25, 0.02), 0.8), len(x) / SR
     if v == "bruder":
         x = tts("de_kerstin.onnx", txt, base + ".wav", 1.05, 0.5)
         x = ffx(trim(x), "asetrate=44100*1.22,aresample=44100,atempo=0.9")
@@ -901,7 +931,7 @@ def main():
             NARR_TEMPO = seg.get("tempo", sh.get("tempo", data.get("tempo", 1.15)))
             x, d = voice(sh, k, seg)
             vox_parts.append((cur, x))
-            segs.append({"v": seg["v"], "s": round(cur, 3), "e": round(cur + d, 3), "chunks": chunks(seg["sub"], cur, d)})
+            segs.append({"v": seg["v"], "s": round(cur, 3), "e": round(cur + d, 3), "chunks": chunks(seg["sub"], cur, d), "t": seg["sub"].replace("*", "")})
             cur += d + (0.22 if k < len(sh["segs"]) - 1 else 0.14)
         cur += sh.get("hold", 0.0)
         e = {k: v for k, v in sh.items() if k not in ("segs",)}
