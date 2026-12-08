@@ -120,7 +120,7 @@ function sacc(t, seed = 0) { const i = Math.floor(t / 0.9 + seed), f = clamp((t 
 // Lebendigkeit: Atmen, Schaukeln mit dem Bus, Kopf-Drift, Bremsen
 function alive(M, t, seed = 0, amt = 1) { const J = M.userData.J, sw = swayAt(t), br = brakeAt(t), bp = bumpAt(t);
   J.chest.rotation.x += Math.sin(t * 1.6 + seed) * 0.014 * amt + br * 0.18; J.chest.rotation.z += sw * 1.3;
-  J.neck.rotation.z -= sw * 0.7; J.head.rotation.x += Math.sin(t * 0.6 + seed) * 0.02 * amt + bp * 0.012; J.head.rotation.y += nz(t * 0.4, seed) * 0.05 * amt;
+  J.neck.rotation.z -= sw * 1.1; J.head.rotation.x += Math.sin(t * 0.6 + seed) * 0.008 * amt + bp * 0.005; J.head.rotation.y += nz(t * 0.3, seed) * 0.02 * amt;
   J.hips.position.y += bp * 0.004; }
 
 function lea() { const R = googly(RG.human({ h: 1.64, skin: 0xe2b896, top: 0xc8322e, pants: 0x2f3a55, hair: 0x6a3e22, hairStyle: 'long', shoes: 0xe8e4dc }), { iris: 0x3a76c0 });
@@ -425,7 +425,7 @@ function wp(o) { o.updateMatrixWorld(true); return o.getWorldPosition(V(0, 0, 0)
 const leaHead = A => wp(A.lea.userData.J.head), manHead = A => wp(A.man.userData.J.head), drvHead = A => wp(A.drv.userData.J.head);
 // Lea redet: Mund, Kopfnicken, Handgeste
 function leaTalk(A, sh, t, i, o = {}) { const tk = talk(sh, t, i), J = A.lea.userData.J;
-  if (tk.on) { J.head.rotation.x += (tk.e - 0.35) * 0.1; J.head.rotation.z += Math.sin(t * 2.3) * 0.04;
+  if (tk.on) { J.head.rotation.x += (tk.e - 0.35) * 0.025; J.head.rotation.z += Math.sin(t * 1.2) * 0.01;
     if (o.gesture !== false) { const gst = sm(segT(sh, i), segT(sh, i) + 0.35, t) * (1 - sm(segE(sh, i) - 0.2, segE(sh, i) + 0.3, t)); J.shR.rotation.x -= gst * 0.35; J.elR.rotation.x -= gst * (0.7 + tk.e * 0.25); J.elR.rotation.y = gst * 0.4; } }
   return tk; }
 function phoneShot(n, o = {}) { return (W, p, t, sh) => { const A = W.D; base(A, t, o.base || {}); if (o.pre) o.pre(A, t, sh);
@@ -467,7 +467,7 @@ export const SHOTS = {
   mirror: (W, p, t, sh) => { const A = W.D; base(A, t, { disp: 'N7  ·  Nächster Halt: Lindenplatz' }); const DJ = A.drv.userData.J;
     // "durch den Spiegel": Augen wandern zu dir, Lider sinken, ruhiges Laecheln
     const k = sm(0, 1, p), look = ease(sm(0.05, 0.35, p)); DJ.neck.rotation.x = -0.12; DJ.head.rotation.set(-0.22, 0.32 + Math.sin(t * 0.6) * 0.01, 0);
-    const tk = talk(sh, t, 0); DJ.head.rotation.x += tk.on ? (tk.e - 0.3) * 0.06 : 0;
+    const tk = talk(sh, t, 0); DJ.head.rotation.x += tk.on ? (tk.e - 0.3) * 0.015 : 0;
     face(A.drv, { lid: L(0.1, 0.38, sm(0.5, 0.8, p)), lidTilt: 0.15, pup: L(0.8, 0.5, sm(0.5, 0.7, p)), lookX: L(-0.8, 0, look), lookY: 0, brow: -0.25, open: tk.open, shape: tk.shape, mood: tk.on ? 'calm' : 'smile' });
     const dh = drvHead(A); aim(A, V(-0.5, dh.y + 0.16, dh.z + 1.0), dh.clone().add(V(0, -0.02, 0)), L(56, 46, ease(k)), t, 0.15);
     return { world: A, render: renderInk(A, { K: 0.2 }), vig: 0.6, post2d: g => mirrorFrame(g) }; },
