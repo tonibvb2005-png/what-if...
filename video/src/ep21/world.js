@@ -468,7 +468,7 @@ export const SHOTS = {
     return { world: A, render: renderInk(A), vig: 0.25 }; },
   front: (W, p, t, sh) => { const A = W.D; base(A, t, { disp: 'N7  ·  Nächster Halt: Lindenplatz' });
     // in den Gang lehnen, nach vorne, dann aus dem Fenster: die Haltestelle zieht vorbei
-    const lean = ease(sm(0, 0.18, p)); const bk = ease(sm(segT(sh, 1) - 0.5, segT(sh, 1), t)); const pos = lerpV(POV, V(0.2, 1.38, -1.5), lean * (1 - bk));
+    const lean = ease(sm(-0.12, 0.14, p)); const bk = ease(sm(segT(sh, 1) - 0.5, segT(sh, 1), t)); const pos = lerpV(POV, V(0.2, 1.38, -1.5), lean * (1 - bk));
     const lh = leaHead(A); const tgt = turn(turn(V(0.2, 1.55, ZF), V(4, 1.0, 1.0), sm(0.3, 0.5, p)), lh.clone().add(V(-0.1, -0.1, 0)), bk);
     aim(A, pos, tgt, 100, t);
     const tk = leaTalk(A, sh, t, 1, { gesture: false }); faceCam(A.lea, pos, bk * speakAmt(sh, t, 1)); if (bk > 0) face(A.lea, { lid: 0, lookX: 0, lookY: 0, open: tk.open, shape: tk.shape, mood: 'scared', pup: 0.75, brow: 0.5, by: 0.08 });
