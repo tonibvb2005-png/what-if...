@@ -27,7 +27,7 @@ const segE = (sh, i, o = 0) => sh.segs[i] ? sh.segs[i].e + o : 1e9;
 
 // ------------------------------------------------------------------ Masse des Busses
 const X0 = 1.25, HT = 2.25, ZF = 5.4, ZB = -6.2;   // Breite/2, Hoehe, Front, Heck
-const POV = V(0.6, 1.2, -1.85);                     // eigener Platz (Gangplatz, Blick nach hinten)
+const POV = V(0.5, 1.2, -1.85);                     // eigener Platz (Gangplatz, Blick nach hinten)
 const GY = -0.32;                                   // Strassenhoehe
 
 // ------------------------------------------------------------------ Fahrt: zurueckgelegte Strecke als Funktion der Zeit (stetig ueber alle Schnitte)
@@ -143,21 +143,26 @@ function tallMan() { const R = googly(RG.human({ h: 2.35, skin: 0xcdc4b8, top: 0
 function passenger(o) { const R = googly(RG.human(o), { iris: o.iris2 || 0x4a6a3a }); soften(R); return R; }
 
 // sitzen: Huefte auf Sitzflaeche, Oberschenkel waagerecht, Haende auf den Oberschenkeln
+const BB = new THREE.Box3();
 function sit(M, pos, ry, o = {}) { RG.rest(M); const J = M.userData.J; M.position.copy(pos); M.rotation.set(0, ry, 0);
   J.hips.position.y = o.hy ?? 0.5; J.hips.position.x = 0; J.hipL.rotation.x = J.hipR.rotation.x = -1.5; J.kneeL.rotation.x = J.kneeR.rotation.x = 1.5;
   J.hipL.rotation.z = -0.07; J.hipR.rotation.z = 0.07; J.chest.rotation.x = o.lean ?? -0.04;
-  J.shL.rotation.set(-0.22, 0.25, -0.04); J.shR.rotation.set(-0.22, -0.25, 0.04); J.elL.rotation.set(-1.05, 0, 0); J.elR.rotation.set(-1.05, 0, 0); return J; }
+  J.shL.rotation.set(-0.22, 0.25, -0.04); J.shR.rotation.set(-0.22, -0.25, 0.04); J.elL.rotation.set(-1.05, 0, 0); J.elR.rotation.set(-1.05, 0, 0); fitFeet(M, pos.y); return J; }
+// Unterschenkel nach vorne strecken, bis die Schuhe genau auf dem Boden stehen (nichts steckt im Boden)
+function footMin(M) { const J = M.userData.J; M.updateMatrixWorld(true); let mn = Infinity; for (const k of [J.kneeL, J.kneeR]) { BB.setFromObject(k.children[1]); mn = Math.min(mn, BB.min.y); } return mn; }
+function fitFeet(M, floorY) { const J = M.userData.J; if (footMin(M) >= floorY) return; let a = 0.2, b = J.kneeL.rotation.x;
+  for (let i = 0; i < 12; i++) { const m = (a + b) / 2; J.kneeL.rotation.x = J.kneeR.rotation.x = m; if (footMin(M) < floorY) b = m; else a = m; } J.kneeL.rotation.x = J.kneeR.rotation.x = a; }
 // aufstehen mit Ausholbewegung: erst nach vorne lehnen, dann hoch
 function standUp(M, u, hipUp, o = {}) { const J = M.userData.J; const ue = ease(clamp((u - 0.25) / 0.75)), lean = Math.sin(clamp(u / 0.8) * Math.PI) * (o.lean ?? 0.5);
-  J.hips.position.y = L(o.hy ?? 0.5, hipUp, ue); J.hipL.rotation.x = J.hipR.rotation.x = L(-1.5, o.hipEnd ?? 0, ue); J.kneeL.rotation.x = J.kneeR.rotation.x = L(1.5, o.kneeEnd ?? 0, ue);
+  const k0 = J.kneeL.rotation.x; J.hips.position.y = L(o.hy ?? 0.5, hipUp, ue); J.hipL.rotation.x = J.hipR.rotation.x = L(-1.5, o.hipEnd ?? 0, ue); J.kneeL.rotation.x = J.kneeR.rotation.x = L(k0, o.kneeEnd ?? 0, ue);
   J.chest.rotation.x = lean + L(-0.04, o.chestEnd ?? 0, ue); return ue; }
 
 // ------------------------------------------------------------------ Bus bauen
 function seat(P, x, z, face, mat) { const G = new THREE.Group(); G.position.set(x, 0, z); G.rotation.y = face > 0 ? 0 : Math.PI; P.add(G);
   const shell = lam(0x8d939c); cyl(0.025, 0.025, 0.42, lam(0x505560), 0, 0.21, 0, G, 8);
-  rbx(0.44, 0.08, 0.44, 0.03, shell, 0, 0.42, 0, G); rbx(0.42, 0.09, 0.42, 0.04, mat, 0, 0.49, 0.01, G);
+  rbx(0.42, 0.08, 0.44, 0.03, shell, 0, 0.42, 0, G); rbx(0.4, 0.09, 0.42, 0.04, mat, 0, 0.49, 0.01, G);
   const bk = new THREE.Group(); bk.position.set(0, 0.47, -0.2); bk.rotation.x = -0.12; G.add(bk);
-  rbx(0.44, 0.7, 0.08, 0.035, shell, 0, 0.33, -0.03, bk); rbx(0.4, 0.62, 0.06, 0.03, mat, 0, 0.34, 0.025, bk);
+  rbx(0.42, 0.7, 0.08, 0.035, shell, 0, 0.33, -0.03, bk); rbx(0.38, 0.62, 0.06, 0.03, mat, 0, 0.34, 0.025, bk);
   rbx(0.2, 0.07, 0.07, 0.03, lam(0xb8bcc2), 0, 0.71, -0.02, bk); return G; }
 function buildWorld() {
   textures(); const S = new THREE.Scene();
@@ -199,13 +204,13 @@ function buildWorld() {
   rbx(0.42, 0.18, 0.04, 0.02, mDark, 0, 0, 0.01, A.mirror); cyl(0.012, 0.012, 0.2, mDark, 0, 0.16, 0.01, A.mirror, 6);
   // Haltestangen (gelb), Deckenstangen, Halteknoepfe
   A.buttons = [];
-  for (const sd of [-1, 1]) { bx(0.035, 0.035, len - 1.2, mYel, sd * 0.42, HT - 0.26, zc - 0.3, S);
-    for (const z of [3.2, 1.6, -0.6, -2.6, -4.4]) { if (sd > 0 && (z === 1.6 || z === -2.6)) continue; cyl(0.022, 0.022, HT - 0.26, mYel, sd * 0.42, (HT - 0.26) / 2, z, S, 10);
+  for (const sd of [-1, 1]) { bx(0.035, 0.035, 4.5 - (ZB + 1.55), mYel, sd * 0.42, HT - 0.26, (4.5 + ZB + 1.55) / 2, S);
+    for (const z0 of [3.4, 1.78, -0.6, -2.2, -4.62]) { if (sd > 0 && (z0 === 1.78 || z0 === -2.2)) continue; const z = sd > 0 && z0 === -0.6 ? -0.9 : z0; cyl(0.022, 0.022, HT - 0.26, mYel, sd * 0.42, (HT - 0.26) / 2, z, S, 10);
       A.buttons.push(rbx(0.06, 0.08, 0.05, 0.015, mRed, sd * 0.42, 1.15, z - 0.035, S)); } }
   // Sitze
   const rows = [[-1, 3.0], [-1, 2.2], [-1, 1.4], [-1, 0.6], [-1, -0.2], [-1, -1.0], [-1, -2.6], [-1, -3.4], [1, 3.0], [1, 2.2], [1, -0.4], [1, -4.3]];
-  for (const [sd, z] of rows) for (const xx of [0.6, 1.02]) seat(S, sd * xx, z, 1, mSeat);
-  for (const xx of [0.6, 1.02]) { seat(S, xx, -1.85, -1, mSeat); seat(S, xx, -3.15, 1, mSeat); }
+  for (const [sd, z] of rows) for (const xx of [0.49, 0.92]) seat(S, sd * xx, z, 1, mSeat);
+  for (const xx of [0.49, 0.92]) { seat(S, xx, -1.85, -1, mSeat); seat(S, xx, -3.15, 1, mSeat); }
   const bench = new THREE.Group(); bench.position.set(0, 0.25, ZB + 0.45); S.add(bench); for (const xx of [-1.0, -0.55, -0.1, 0.35, 0.8]) seat(bench, xx + 0.1, 0, 1, mSeat);
   bx(2 * X0, 0.62, 0.1, mWall, 0, 0.31, ZB, S); bx(2 * X0, 0.6, 0.1, mWall, 0, HT - 0.3, ZB, S); for (const sd of [-1, 1]) bx(0.32, HT, 0.1, mWall, sd * (X0 - 0.16), HT / 2, ZB, S);   // Heckscheibe offen
   // Schatten: alles im Innenraum empfaengt; werfen nur Dinge unterhalb der Decke
@@ -334,15 +339,15 @@ function base(A, t, o = {}) {
   A.disp.material.map = dispTex(o.disp || 'N7  ·  Nächster Halt: Lindenplatz'); A.disp.material.needsUpdate = true;
   A.doors[0].position.z = A.doorZ - 0.3 - (o.door || 0) * 0.5; A.doors[1].position.z = A.doorZ + 0.3 + (o.door || 0) * 0.5;
   A.buttons.forEach(b => { if (b.material === LIT) b.material = b.userData.m0; b.userData.m0 = b.userData.m0 || b.material; });
-  sit(A.lea, V(1.02, 0, -3.15), 0); alive(A.lea, t, 1);
+  sit(A.lea, V(0.9, 0, -3.15), 0); alive(A.lea, t, 1);
   const sc = sacc(t, 1); face(A.lea, { lid: Math.max(0.1, blink(t, 1)), lookX: -0.3 + sc.x, lookY: -0.1 + sc.y, brow: 0.05 });
   sit(A.drv, V(-0.75, 0, ZF - 0.85), 0); const DJ = A.drv.userData.J; DJ.shL.rotation.set(-1.05, 0, 0.12); DJ.shR.rotation.set(-1.05, 0, -0.12); DJ.elL.rotation.x = -0.65; DJ.elR.rotation.x = -0.65; alive(A.drv, t, 4, 0.6);
   face(A.drv, { lid: Math.max(0.25, blink(t, 4)), pup: 0.8 });
-  A.man.visible = !!o.man; if (o.man) { sit(A.man, V(0.0, 0.25, ZB + 0.45), 0, { hy: 0.52 }); const MJ = A.man.userData.J; MJ.shL.rotation.set(-0.3, 0, 0.05); MJ.shR.rotation.set(-0.3, 0, -0.05); MJ.elL.rotation.x = MJ.elR.rotation.x = -0.5;
+  A.man.visible = !!o.man; if (o.man) { sit(A.man, V(0.0, 0.25, ZB + 0.45), 0, { hy: 0.52 }); const MJ = A.man.userData.J; MJ.shL.rotation.set(-0.7, 0, 0.12); MJ.shR.rotation.set(-0.7, 0, -0.12); MJ.elL.rotation.x = MJ.elR.rotation.x = -0.85;
     manTwitch(A.man, t); face(A.man, { lid: 0, pup: 0.45, mood: 'grin', gw: 0.55, brows: false }); }
   A.p1.visible = A.p2.visible = o.others ?? true;
-  sit(A.p1, V(-1.02, 0, 2.2), 0, { lean: 0.15 }); const P1 = A.p1.userData.J; alive(A.p1, t, 7, 0.5); P1.neck.rotation.z = -0.4 + bumpAt(t) * 0.05; P1.head.rotation.x = 0.25 + Math.sin(t * 0.5) * 0.04; face(A.p1, { lid: 0.92, mood: 'calm' });
-  sit(A.p2, V(-0.6, 0, -0.2), 0); alive(A.p2, t, 3, 0.7); A.p2.userData.J.head.rotation.x += 0.25; face(A.p2, { lid: Math.max(0.35, blink(t, 3)), lookY: -0.6 });
+  sit(A.p1, V(-0.92, 0, 2.2), 0, { lean: 0.15 }); const P1 = A.p1.userData.J; alive(A.p1, t, 7, 0.5); P1.neck.rotation.z = -0.4 + bumpAt(t) * 0.05; P1.head.rotation.x = 0.25 + Math.sin(t * 0.5) * 0.04; face(A.p1, { lid: 0.92, mood: 'calm' });
+  sit(A.p2, V(-0.49, 0, -0.2), 0); alive(A.p2, t, 3, 0.7); A.p2.userData.J.head.rotation.x += 0.25; face(A.p2, { lid: Math.max(0.35, blink(t, 3)), lookY: -0.6 });
 }
 // grosser Mann: Kopf ruckt in kleinen, unnatuerlichen Spruengen
 function manTwitch(M, t) { const J = M.userData.J; const i = Math.floor(t * 1.3), f = clamp((t * 1.3 - i) / 0.06); const a = L(hsh(i * 3.3) - 0.5, hsh((i + 1) * 3.3) - 0.5, f);
@@ -428,6 +433,16 @@ function leaTalk(A, sh, t, i, o = {}) { const tk = talk(sh, t, i), J = A.lea.use
   if (tk.on) { J.head.rotation.x += (tk.e - 0.35) * 0.025; J.head.rotation.z += Math.sin(t * 1.2) * 0.01;
     if (o.gesture !== false) { const gst = sm(segT(sh, i), segT(sh, i) + 0.35, t) * (1 - sm(segE(sh, i) - 0.2, segE(sh, i) + 0.3, t)); J.shR.rotation.x -= gst * 0.35; J.elR.rotation.x -= gst * (0.7 + tk.e * 0.25); J.elR.rotation.y = gst * 0.4; } }
   return tk; }
+// Figur dreht Kopf/Hals zur Kamera (Blickkontakt beim Reden); amt 0..1
+function faceCam(M, cam, amt) { if (amt <= 0) return; const J = M.userData.J; const n = wp(J.neck), d = cam.clone().sub(n);
+  let y = Math.atan2(d.x, d.z) - M.rotation.y; while (y > Math.PI) y -= 2 * Math.PI; while (y < -Math.PI) y += 2 * Math.PI; y = Math.max(-1.3, Math.min(1.3, y));
+  const x = -Math.atan2(d.y, Math.hypot(d.x, d.z)) - J.chest.rotation.x * 0.6;
+  J.neck.rotation.y = L(J.neck.rotation.y, y * 0.55, amt); J.head.rotation.y = L(J.head.rotation.y, y * 0.45, amt);
+  J.head.rotation.x = L(J.head.rotation.x, Math.max(-0.5, Math.min(0.5, x)) * 0.8, amt); J.head.rotation.z *= 1 - amt * 0.5; }
+// weich ein/aus um ein Sprachsegment
+const speakAmt = (sh, t, i) => sm(segT(sh, i) - 0.45, segT(sh, i) - 0.05, t) * (1 - sm(segE(sh, i) + 0.25, segE(sh, i) + 0.7, t));
+// Fuesse auf den Boden stellen (Schuhe = kneeX.children[1])
+function groundFeet(M, floorY, amt = 1) { M.position.y += (floorY - footMin(M)) * amt; }
 function phoneShot(n, o = {}) { return (W, p, t, sh) => { const A = W.D; base(A, t, o.base || {}); if (o.pre) o.pre(A, t, sh);
     const k = ease(clamp(p / 0.18)); holdPhone(A, k, MSG.slice(0, n), t);
     face(A.lea, { lid: Math.max(0.05, blink(t, 1)), lookX: -0.2, lookY: -0.5, brow: 0.3, mood: o.leaMood || 'calm' });
@@ -442,8 +457,10 @@ export const SHOTS = {
   phone2: phoneShot(1),
   lea: (W, p, t, sh) => { const A = W.D; base(A, t); const tk = leaTalk(A, sh, t, 0);
     const ask = t < segE(sh, 0) + 0.2;
-    face(A.lea, ask ? { lid: Math.max(0.05, blink(t, 1)), lookX: -0.3, lookY: -0.05, open: tk.open, shape: tk.shape, mood: 'smile', brow: -0.05, by: 0.06 } : { lid: Math.max(0.2, blink(t, 1)), lookX: -0.3, brow: 0.35, by: 0.03, mood: 'frown' });
-    if (!ask) A.lea.userData.J.head.rotation.z += 0.12 * sm(segT(sh, 1), segT(sh, 1) + 0.5, t);
+    const ft = Math.max(speakAmt(sh, t, 0), speakAmt(sh, t, 1)) * sm(0, 0.12, p);
+    face(A.lea, ask ? { lid: Math.max(0.08, blink(t, 1)), lookX: 0, lookY: 0, open: tk.open, shape: tk.shape, mood: 'calm', brow: 0.4, by: 0.05, pup: 0.9 } : { lid: Math.max(0.15, blink(t, 1)), lookX: 0, lookY: 0, brow: 0.5, by: 0.07, mood: 'frown', pup: 0.85 });
+    if (!ask) A.lea.userData.J.head.rotation.z += 0.06 * sm(segT(sh, 1), segT(sh, 1) + 0.5, t);
+    faceCam(A.lea, POV, ft);
     const lh = leaHead(A); holdPhone(A, 0.1 * (1 - sm(0, 0.15, p)), MSG.slice(0, 1), t);
     aim(A, POV, turn(V(0.75, 0.55, -2.8), lh.clone().add(V(-0.12, -0.12, 0)), sm(0, 0.15, p)), 98, t);
     return { world: A, render: renderInk(A), vig: 0.25 }; },
@@ -452,12 +469,12 @@ export const SHOTS = {
     const lean = ease(sm(0, 0.18, p)); const bk = ease(sm(segT(sh, 1) - 0.5, segT(sh, 1), t)); const pos = lerpV(POV, V(0.2, 1.38, -1.5), lean * (1 - bk));
     const lh = leaHead(A); const tgt = turn(turn(V(0.2, 1.55, ZF), V(4, 1.0, 1.0), sm(0.3, 0.5, p)), lh.clone().add(V(-0.1, -0.1, 0)), bk);
     aim(A, pos, tgt, 100, t);
-    const tk = leaTalk(A, sh, t, 1, { gesture: false }); if (bk > 0) face(A.lea, { lid: 0, lookX: -0.4, lookY: 0.05, open: tk.open, shape: tk.shape, mood: 'scared', pup: 0.75, brow: 0.5, by: 0.08 });
+    const tk = leaTalk(A, sh, t, 1, { gesture: false }); faceCam(A.lea, pos, bk * speakAmt(sh, t, 1)); if (bk > 0) face(A.lea, { lid: 0, lookX: 0, lookY: 0, open: tk.open, shape: tk.shape, mood: 'scared', pup: 0.75, brow: 0.5, by: 0.08 });
     return { world: A, render: renderInk(A), vig: 0.25 }; },
   press: (W, p, t, sh) => { const A = W.D; base(A, t); const Ar = A.arms.L; const k = ease(sm(0.05, 0.4, p)), push = sm(0.4, 0.47, p) * (1 - sm(0.55, 0.65, p));
-    const btn = A.buttons.find(b => b.position.x > 0 && Math.abs(b.position.z + 0.635) < 0.1) || A.buttons[0]; const bp = btn.position.clone();
+    const btn = A.buttons.find(b => b.position.x > 0 && Math.abs(b.position.z + 0.935) < 0.1) || A.buttons[0]; const bp = btn.position.clone();
     const pos = lerpV(POV, V(0.3, 1.38, -1.15), k); const a = aim2(pos, bp.clone().add(V(-0.05, 0.05, 0))); head(A, pos, a.y, a.x, 98, t);
-    A.cam.updateMatrixWorld(true); const tl = A.cam.worldToLocal(bp.clone().add(V(0, 0, -0.03)));
+    A.cam.updateMatrixWorld(true); const tl = A.cam.worldToLocal(bp.clone().add(V(0, 0, -0.045)));
     const start = V(-0.2, -0.5, -0.25), tip = lerpV(start, tl, k * (0.94 + push * 0.06)); const dir = tip.clone().sub(V(-0.3, -0.55, 0.15)).normalize();
     armPose(Ar, V(0, 0, 0), V(0, 0, 0), 1.2, 0.9); Ar.position.copy(tip).addScaledVector(dir, -0.13);
     Ar.lookAt(A.cam.localToWorld(tip.clone())); Ar.rotateY(Math.PI); Ar.rotateZ(-1.3);
@@ -473,8 +490,8 @@ export const SHOTS = {
     return { world: A, render: renderInk(A, { K: 0.2 }), vig: 0.6, post2d: g => mirrorFrame(g) }; },
   phone3: phoneShot(2),
   back: (W, p, t, sh) => { const A = W.D; base(A, t, { man: true }); const k = sm(0, 0.3, p), z = sm(0.35, 0.9, p);
-    const J = A.lea.userData.J; J.neck.rotation.y = 0.35 * ease(sm(0.05, 0.25, p)); const tk = leaTalk(A, sh, t, 0, { gesture: false });
-    face(A.lea, { lid: 0, lookX: 0.6, lookY: 0.15, open: tk.open * 0.6, shape: tk.shape, mood: 'scared', pup: 0.6, brow: 0.55, by: 0.1 });
+    const J = A.lea.userData.J; J.neck.rotation.y = 0.35 * ease(sm(0.05, 0.25, p)); const tk = leaTalk(A, sh, t, 0, { gesture: false }); const fb = speakAmt(sh, t, 0); faceCam(A.lea, POV, fb);
+    face(A.lea, { lid: 0, lookX: L(0.6, 0, fb), lookY: L(0.15, 0, fb), open: tk.open * 0.6, shape: tk.shape, mood: 'scared', pup: 0.6, brow: 0.55, by: 0.1 });
     face(A.man, { lid: 0, pup: 0.4, mood: 'grin', gw: L(0.5, 0.8, z), brows: false }); A.man.userData.J.head.rotation.z += 0.15 * z;
     const mh = manHead(A), lh = leaHead(A);
     aim(A, POV, turn(lh.clone().add(V(-0.1, -0.1, 0)), mh, k), L(98, L(80, 42, ease(z)), sm(0, 0.3, p)), t, 0.7);
@@ -496,28 +513,29 @@ export const SHOTS = {
   stand: (W, p, t, sh) => { const A = W.D; base(A, t, { others: false, man: true, disp: 'ENDSTATION', door: 1, light: 0.78 });
     const M = A.man, J = M.userData.J; const u = sm(0.03, 0.33, p);
     // aufstehen: viel zu gross fuer den Bus, Kopf unter dem Dach abgeknickt
-    const up = standUp(M, u, 0.86, { hy: 0.52, hipEnd: -0.6, kneeEnd: 0.95, chestEnd: 0.55, lean: 0.4 }); M.position.z = ZB + 0.45 + up * 0.25;
+    const up = standUp(M, u, 0.86, { hy: 0.52, hipEnd: -1.05, kneeEnd: 1.55, chestEnd: 0.85, lean: 0.4 }); M.position.z = ZB + 0.45 + up * 0.25;
     J.neck.rotation.set(L(0, -0.2, up), 0, L(0, 0.75, up)); J.head.rotation.set(L(0, -0.55, up), 0, L(0, 0.35, up)); manTwitch(M, t);
-    J.shL.rotation.set(L(-0.3, 0.2, up), 0, L(0.05, -0.1, up)); J.shR.rotation.set(L(-0.3, 0.2, up), 0, L(-0.05, 0.1, up)); J.elL.rotation.x = J.elR.rotation.x = L(-0.5, -0.1, up);
+    J.shL.rotation.set(L(-0.7, 0.2, up), 0, L(0.12, -0.1, up)); J.shR.rotation.set(L(-0.7, 0.2, up), 0, L(-0.12, 0.1, up)); J.elL.rotation.x = J.elR.rotation.x = L(-0.85, -0.1, up);
     face(M, { lid: 0, pup: 0.35, mood: 'grin', gw: L(0.55, 0.9, up), open: sm(0.3, 0.5, p) * 0.5, brows: false });
     // Lea springt auf und streckt dir die Hand hin
     const Lj = A.lea.userData.J; const lu = sm(0.33, 0.6, p);
-    if (lu > 0) { const ue = standUp(A.lea, lu, 0.92, { lean: 0.45 }); A.lea.position.set(L(1.02, 0.78, ue), 0, L(-3.15, -3.0, ue)); A.lea.rotation.y = L(0, 0.3, ue);
-      Lj.shL.rotation.set(L(-0.32, -1.25, ue), 0, L(0.16, 0.25, ue)); Lj.elL.rotation.x = L(-0.6, -0.2, ue); Lj.shR.rotation.set(L(-0.32, 0.1, ue), 0, -0.1); Lj.elR.rotation.x = L(-0.6, -0.3, ue); }
-    const tk = leaTalk(A, sh, t, 0, { gesture: false });
-    face(A.lea, { lid: 0, lookX: lu > 0.5 ? 0 : 0.5, lookY: lu > 0.5 ? -0.5 : 0, open: tk.open, shape: tk.shape, mood: 'scared', pup: 0.65, brow: 0.55, by: 0.1 });
+    if (lu > 0) { const ue = standUp(A.lea, lu, 0.92, { lean: 0.45 }); A.lea.position.set(L(0.9, 0.72, ue), 0, L(-3.15, -3.0, ue)); A.lea.rotation.y = L(0, 0.3, ue);
+      Lj.shL.rotation.set(L(-0.32, -1.25, ue), 0, L(0.16, 0.25, ue)); Lj.elL.rotation.x = L(-0.6, -0.2, ue); Lj.shR.rotation.set(L(-0.32, 0.1, ue), 0, L(0.04, -0.34, ue)); Lj.elR.rotation.x = L(-0.6, -0.3, ue); }
+    if (lu > 0) groundFeet(A.lea, 0); groundFeet(M, 0.25);
+    const tk = leaTalk(A, sh, t, 0, { gesture: false }); const fs = speakAmt(sh, t, 0); faceCam(A.lea, POV, fs);
+    face(A.lea, { lid: 0, lookX: L(lu > 0.5 ? 0 : 0.5, 0, fs), lookY: L(lu > 0.5 ? -0.5 : 0, 0, fs), open: tk.open, shape: tk.shape, mood: 'scared', pup: 0.65, brow: 0.55, by: 0.1 });
     const mh = manHead(A), lh = leaHead(A); const lk = turn(mh, lh.clone().add(V(-0.05, -0.15, 0)), sm(0.32, 0.52, p));
     aim(A, POV, lk, L(L(100, 55, sm(0.02, 0.1, p)), 100, ease(sm(0.32, 0.52, p))), t, 1.3);
     return { world: A, render: renderInk(A), vig: 0.4, shake: sm(0.05, 0.12, p) * (1 - sm(0.12, 0.3, p)) * 0.01 }; },
   phone5: phoneShot(4, { base: { others: false, man: true, disp: 'ENDSTATION', door: 1, light: 0.78 }, pre: (A) => { A.man.visible = false; A.lea.visible = false; } }),
   twist: (W, p, t, sh) => { const A = W.D; base(A, t, { others: false, man: false, disp: 'ENDSTATION', door: 1, light: 0.72 });
-    const Lj = A.lea.userData.J; RG.rest(A.lea); A.lea.position.set(0.78, 0, -3.0); A.lea.rotation.set(0, 0.3, 0);
+    const Lj = A.lea.userData.J; RG.rest(A.lea); A.lea.position.set(0.72, 0, -3.0); A.lea.rotation.set(0, 0.3, 0);
     // Gewicht verlagern, Hand hinhalten, dann wird das Laecheln zu breit und sie hoert auf zu blinzeln
     Lj.hips.position.x = Math.sin(t * 1.1) * 0.015; Lj.chest.rotation.z = Math.sin(t * 1.1) * 0.03; Lj.chest.rotation.x = 0.06 + Math.sin(t * 1.6) * 0.012;
-    Lj.shL.rotation.set(-1.25 + Math.sin(t * 2.2) * 0.04, 0, 0.25); Lj.elL.rotation.x = -0.2; Lj.shR.rotation.set(0.05, 0, -0.08); Lj.elR.rotation.x = -0.2;
+    Lj.shL.rotation.set(-1.25 + Math.sin(t * 2.2) * 0.04, 0, 0.25); Lj.elL.rotation.x = -0.2; Lj.shR.rotation.set(0.05, 0, -0.34); Lj.elR.rotation.x = -0.2;
     const gk = sm(0.5, 0.85, p); const tk = talk(sh, t, 0);
-    face(A.lea, { lid: gk > 0 ? L(0.05, 0.28, gk) : Math.max(0.05, blink(t, 1)), lidTilt: -0.12 * gk, pup: L(1, 0.35, gk), lookX: -0.05, lookY: -0.5, brow: L(0.15, -0.2, gk), open: gk > 0.05 ? 0 : tk.open, shape: tk.shape, mood: gk > 0.05 ? 'grin' : 'smile', gw: L(0.15, 1, gk) });
-    Lj.head.rotation.z = ease(gk) * 0.25; Lj.head.rotation.x = -0.08 * gk;
+    face(A.lea, { lid: gk > 0 ? L(0.05, 0.28, gk) : Math.max(0.05, blink(t, 1)), lidTilt: -0.12 * gk, pup: L(1, 0.35, gk), lookX: 0, lookY: 0, brow: L(0.15, -0.2, gk), open: gk > 0.05 ? 0 : tk.open, shape: tk.shape, mood: gk > 0.05 ? 'grin' : 'smile', gw: L(0.15, 1, gk) });
+    faceCam(A.lea, POV, 1); groundFeet(A.lea, 0); Lj.head.rotation.z += ease(gk) * 0.25;
     const lh = leaHead(A); aim(A, POV, lh.clone().add(V(0, -0.2 + gk * 0.12, 0)), L(100, 62, ease(gk)), t, 0.8);
     return { world: A, render: renderInk(A, { K: L(0.42, 0.5, gk) }), vig: L(0.3, 0.7, gk), post2d: g => flash(g, sm(0.95, 1, p)) }; },
   _billboard: () => {}, _shake: (cam, a, t) => { cam.rotation.z += Math.sin(t * 61) * a; cam.rotation.x += Math.sin(t * 47 + 1) * a; },
