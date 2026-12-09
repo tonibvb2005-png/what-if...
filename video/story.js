@@ -44,7 +44,7 @@ export const STORY = {
         'At least 140 were killed at it.',
       ],
       question: 'Would *you* have run?',
-      brand: 'WHAT IF…',
+      brand: 'POINT OF NO RETURN',
     },
   },
   de: {
@@ -91,7 +91,7 @@ export const STORY = {
         'an ihr getötet.',
       ],
       question: 'Wärst *du* gerannt?',
-      brand: 'WHAT IF…',
+      brand: 'POINT OF NO RETURN',
     },
   },
 };

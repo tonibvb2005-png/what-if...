@@ -1136,7 +1136,7 @@ function drawOverlay(t, lang, info) {
     const qy = 590 + E.body.length * 27 + 42;
     drawRich(E.question, W / 2, qy, 26, sstep(58.4, 59.2, t) * (1 - sstep(63, 64, t)), 0);
     const ba = sstep(59.0, 59.8, t) * (1 - sstep(63, 64, t));
-    ctx.save(); ctx.globalAlpha = ba; ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(W / 2 - 74, qy + 50, 3.5, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.globalAlpha = ba; ctx.fillStyle = RED; ctx.font = `800 13px ${SANS}`; ctx.letterSpacing = '4.5px'; const bw = ctx.measureText(E.brand).width; ctx.letterSpacing = '0px'; ctx.beginPath(); ctx.arc(W / 2 + 8 - bw / 2 - 14, qy + 50, 3.5, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     spaced(E.brand, W / 2 + 8, qy + 55, 13, 800, 'rgba(255,255,255,0.85)', 4.5, 'center', ba);
   }
 }
@@ -1153,3 +1153,18 @@ window.renderFrame = renderFrame;
 window.DURATION = DURATION;
 Promise.all([document.fonts.load(`30px ${SERIF}`), document.fonts.load(`700 15px ${SANS}`), document.fonts.load(`800 15px ${SANS}`)])
   .then(() => { window.sceneReady = true; });
+
+// ---------------------------------------------------------------- stills for channel art (no overlay)
+export async function renderCustom(t, w, h, pos, look, fov = 50) {
+  update(t);
+  [armR, armL].forEach(a => { a.sleeve.visible = a.cuff.visible = a.hand.visible = false; });
+  camera.position.set(...pos); camera.up.set(0, 1, 0); camera.lookAt(V(...look));
+  camera.fov = fov; camera.aspect = w / h; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  sky.position.copy(camera.position); updateSnow(t, camera.position);
+  renderer.setSize(w, h); composer.setSize(w, h);
+  composer.render();
+  const url = renderer.domElement.toDataURL('image/png');
+  renderer.setSize(W, H); composer.setSize(W, H); camera.fov = 74; camera.aspect = W / H; camera.updateProjectionMatrix();
+  return url;
+}
+window.renderCustom = renderCustom;
