@@ -1,0 +1,16 @@
+{
+  "name": "what-if-east-berlin",
+  "version": "1.0.0",
+  "description": "Low-poly POV short: escaping East Berlin",
+  "main": "scene.js",
+  "scripts": {
+    "build": "./build.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "type": "module"
+}
