@@ -69,7 +69,9 @@ function textures() {
 
 // ------------------------------------------------------------------ Figuren: Glubschaugen mit Lidern + Brauen, weiches Toon, dicke Kontur
 const SOFT = (() => { const d = new Uint8Array([120, 120, 120, 255, 175, 175, 175, 255, 220, 220, 220, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 4, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; })();
-function soften(R) { R.traverse(o => { if (o.isMesh) { o.castShadow = true; if (o.material && o.material.isMeshToonMaterial) { o.material.gradientMap = SOFT; o.material.needsUpdate = true; } } }); }
+// schmalerer Oberkoerper, damit haengende Arme nicht im Rumpf stecken
+function slim(R) { R.userData.J.chest.children[0].scale.x = 0.84; }
+function soften(R) { slim(R); R.traverse(o => { if (o.isMesh) { o.castShadow = true; if (o.material && o.material.isMeshToonMaterial) { o.material.gradientMap = SOFT; o.material.needsUpdate = true; } } }); }
 function googly(R, o = {}) { const J = R.userData.J, hr = J.headR;
   const es = o.es || 1.25; for (const e of J.eyes) { e.E.scale.setScalar(es); e.E.position.set(e.sd * hr * 0.34, hr * 0.1, hr * 0.8);
     e.iris.children[0].material = new THREE.MeshBasicMaterial({ color: o.iris ?? 0x3d72b8 });
@@ -145,7 +147,7 @@ function passenger(o) { const R = googly(RG.human(o), { iris: o.iris2 || 0x4a6a3
 // sitzen: Huefte auf Sitzflaeche, Oberschenkel waagerecht, Haende auf den Oberschenkeln
 const BB = new THREE.Box3();
 function sit(M, pos, ry, o = {}) { RG.rest(M); const J = M.userData.J; M.position.copy(pos); M.rotation.set(0, ry, 0);
-  J.hips.position.y = o.hy ?? 0.5; J.hips.position.x = 0; J.hipL.rotation.x = J.hipR.rotation.x = -1.5; J.kneeL.rotation.x = J.kneeR.rotation.x = 1.5;
+  J.hips.position.y = o.hy ?? 0.6; J.hips.position.x = 0; J.hipL.rotation.x = J.hipR.rotation.x = o.hip ?? -1.5; J.kneeL.rotation.x = J.kneeR.rotation.x = -(o.hip ?? -1.5);
   J.hipL.rotation.z = -0.07; J.hipR.rotation.z = 0.07; J.chest.rotation.x = o.lean ?? -0.04;
   J.shL.rotation.set(-0.22, 0.25, -0.04); J.shR.rotation.set(-0.22, -0.25, 0.04); J.elL.rotation.set(-1.05, 0, 0); J.elR.rotation.set(-1.05, 0, 0); fitFeet(M, pos.y); return J; }
 // Unterschenkel nach vorne strecken, bis die Schuhe genau auf dem Boden stehen (nichts steckt im Boden)
@@ -154,7 +156,7 @@ function fitFeet(M, floorY) { const J = M.userData.J; if (footMin(M) >= floorY) 
   for (let i = 0; i < 12; i++) { const m = (a + b) / 2; J.kneeL.rotation.x = J.kneeR.rotation.x = m; if (footMin(M) < floorY) b = m; else a = m; } J.kneeL.rotation.x = J.kneeR.rotation.x = a; }
 // aufstehen mit Ausholbewegung: erst nach vorne lehnen, dann hoch
 function standUp(M, u, hipUp, o = {}) { const J = M.userData.J; const ue = ease(clamp((u - 0.25) / 0.75)), lean = Math.sin(clamp(u / 0.8) * Math.PI) * (o.lean ?? 0.5);
-  const k0 = J.kneeL.rotation.x; J.hips.position.y = L(o.hy ?? 0.5, hipUp, ue); J.hipL.rotation.x = J.hipR.rotation.x = L(-1.5, o.hipEnd ?? 0, ue); J.kneeL.rotation.x = J.kneeR.rotation.x = L(k0, o.kneeEnd ?? 0, ue);
+  const k0 = J.kneeL.rotation.x, h0 = J.hipL.rotation.x; J.hips.position.y = L(o.hy ?? 0.6, hipUp, ue); J.hipL.rotation.x = J.hipR.rotation.x = L(h0, o.hipEnd ?? 0, ue); J.kneeL.rotation.x = J.kneeR.rotation.x = L(k0, o.kneeEnd ?? 0, ue);
   J.chest.rotation.x = lean + L(-0.04, o.chestEnd ?? 0, ue); return ue; }
 
 // ------------------------------------------------------------------ Bus bauen
@@ -341,9 +343,9 @@ function base(A, t, o = {}) {
   A.buttons.forEach(b => { if (b.material === LIT) b.material = b.userData.m0; b.userData.m0 = b.userData.m0 || b.material; });
   sit(A.lea, V(0.9, 0, -3.15), 0); alive(A.lea, t, 1);
   const sc = sacc(t, 1); face(A.lea, { lid: Math.max(0.1, blink(t, 1)), lookX: -0.3 + sc.x, lookY: -0.1 + sc.y, brow: 0.05 });
-  sit(A.drv, V(-0.75, 0, ZF - 0.85), 0); const DJ = A.drv.userData.J; DJ.shL.rotation.set(-1.05, 0, 0.12); DJ.shR.rotation.set(-1.05, 0, -0.12); DJ.elL.rotation.x = -0.65; DJ.elR.rotation.x = -0.65; alive(A.drv, t, 4, 0.6);
+  sit(A.drv, V(-0.75, 0, ZF - 0.85), 0, { hy: 0.5 }); const DJ = A.drv.userData.J; DJ.shL.rotation.set(-1.05, 0, 0.12); DJ.shR.rotation.set(-1.05, 0, -0.12); DJ.elL.rotation.x = -0.65; DJ.elR.rotation.x = -0.65; alive(A.drv, t, 4, 0.6);
   face(A.drv, { lid: Math.max(0.25, blink(t, 4)), pup: 0.8 });
-  A.man.visible = !!o.man; if (o.man) { sit(A.man, V(0.0, 0.25, ZB + 0.45), 0, { hy: 0.52 }); const MJ = A.man.userData.J; MJ.shL.rotation.set(-0.7, 0, 0.12); MJ.shR.rotation.set(-0.7, 0, -0.12); MJ.elL.rotation.x = MJ.elR.rotation.x = -0.85;
+  A.man.visible = !!o.man; if (o.man) { sit(A.man, V(0.0, 0.25, ZB + 0.45), 0, { hy: 0.63, hip: -1.75 }); const MJ = A.man.userData.J; MJ.shL.rotation.set(-0.7, 0, -0.22); MJ.shR.rotation.set(-0.7, 0, 0.22); MJ.elL.rotation.x = MJ.elR.rotation.x = -0.85;
     manTwitch(A.man, t); face(A.man, { lid: 0, pup: 0.45, mood: 'grin', gw: 0.55, brows: false }); }
   A.p1.visible = A.p2.visible = o.others ?? true;
   sit(A.p1, V(-0.92, 0, 2.2), 0, { lean: 0.15 }); const P1 = A.p1.userData.J; alive(A.p1, t, 7, 0.5); P1.neck.rotation.z = -0.4 + bumpAt(t) * 0.05; P1.head.rotation.x = 0.25 + Math.sin(t * 0.5) * 0.04; face(A.p1, { lid: 0.92, mood: 'calm' });
@@ -513,14 +515,14 @@ export const SHOTS = {
   stand: (W, p, t, sh) => { const A = W.D; base(A, t, { others: false, man: true, disp: 'ENDSTATION', door: 1, light: 0.78 });
     const M = A.man, J = M.userData.J; const u = sm(0.03, 0.33, p);
     // aufstehen: viel zu gross fuer den Bus, Kopf unter dem Dach abgeknickt
-    const up = standUp(M, u, 0.86, { hy: 0.52, hipEnd: -1.05, kneeEnd: 1.55, chestEnd: 0.85, lean: 0.4 }); M.position.z = ZB + 0.45 + up * 0.25;
+    const up = standUp(M, u, 0.86, { hy: 0.63, hipEnd: -1.05, kneeEnd: 1.55, chestEnd: 0.85, lean: 0.4 }); M.position.z = ZB + 0.45 + up * 0.25;
     J.neck.rotation.set(L(0, -0.2, up), 0, L(0, 0.75, up)); J.head.rotation.set(L(0, -0.55, up), 0, L(0, 0.35, up)); manTwitch(M, t);
-    J.shL.rotation.set(L(-0.7, 0.2, up), 0, L(0.12, -0.1, up)); J.shR.rotation.set(L(-0.7, 0.2, up), 0, L(-0.12, 0.1, up)); J.elL.rotation.x = J.elR.rotation.x = L(-0.85, -0.1, up);
+    J.shL.rotation.set(L(-0.7, 0.2, up), 0, L(-0.22, -0.24, up)); J.shR.rotation.set(L(-0.7, 0.2, up), 0, L(0.22, 0.24, up)); J.elL.rotation.x = J.elR.rotation.x = L(-0.85, -0.1, up);
     face(M, { lid: 0, pup: 0.35, mood: 'grin', gw: L(0.55, 0.9, up), open: sm(0.3, 0.5, p) * 0.5, brows: false });
     // Lea springt auf und streckt dir die Hand hin
     const Lj = A.lea.userData.J; const lu = sm(0.33, 0.6, p);
     if (lu > 0) { const ue = standUp(A.lea, lu, 0.92, { lean: 0.45 }); A.lea.position.set(L(0.9, 0.72, ue), 0, L(-3.15, -3.0, ue)); A.lea.rotation.y = L(0, 0.3, ue);
-      Lj.shL.rotation.set(L(-0.32, -1.25, ue), 0, L(0.16, 0.25, ue)); Lj.elL.rotation.x = L(-0.6, -0.2, ue); Lj.shR.rotation.set(L(-0.32, 0.1, ue), 0, L(0.04, -0.34, ue)); Lj.elR.rotation.x = L(-0.6, -0.3, ue); }
+      Lj.shL.rotation.set(L(-0.32, -1.25, ue), 0, L(-0.1, 0.25, ue)); Lj.elL.rotation.x = L(-0.6, -0.2, ue); Lj.shR.rotation.set(L(-0.32, 0.1, ue), 0, L(0.04, 0.22, ue)); Lj.elR.rotation.x = L(-0.6, -0.3, ue); }
     if (lu > 0) groundFeet(A.lea, 0); groundFeet(M, 0.25);
     const tk = leaTalk(A, sh, t, 0, { gesture: false }); const fs = speakAmt(sh, t, 0); faceCam(A.lea, POV, fs);
     face(A.lea, { lid: 0, lookX: L(lu > 0.5 ? 0 : 0.5, 0, fs), lookY: L(lu > 0.5 ? -0.5 : 0, 0, fs), open: tk.open, shape: tk.shape, mood: 'scared', pup: 0.65, brow: 0.55, by: 0.1 });
@@ -532,7 +534,7 @@ export const SHOTS = {
     const Lj = A.lea.userData.J; RG.rest(A.lea); A.lea.position.set(0.72, 0, -3.0); A.lea.rotation.set(0, 0.3, 0);
     // Gewicht verlagern, Hand hinhalten, dann wird das Laecheln zu breit und sie hoert auf zu blinzeln
     Lj.hips.position.x = Math.sin(t * 1.1) * 0.015; Lj.chest.rotation.z = Math.sin(t * 1.1) * 0.03; Lj.chest.rotation.x = 0.06 + Math.sin(t * 1.6) * 0.012;
-    Lj.shL.rotation.set(-1.25 + Math.sin(t * 2.2) * 0.04, 0, 0.25); Lj.elL.rotation.x = -0.2; Lj.shR.rotation.set(0.05, 0, -0.34); Lj.elR.rotation.x = -0.2;
+    Lj.shL.rotation.set(-1.25 + Math.sin(t * 2.2) * 0.04, 0, 0.25); Lj.elL.rotation.x = -0.2; Lj.shR.rotation.set(0.05, 0, 0.22); Lj.elR.rotation.x = -0.2;
     const gk = sm(0.5, 0.85, p); const tk = talk(sh, t, 0);
     face(A.lea, { lid: gk > 0 ? L(0.05, 0.28, gk) : Math.max(0.05, blink(t, 1)), lidTilt: -0.12 * gk, pup: L(1, 0.35, gk), lookX: 0, lookY: 0, brow: L(0.15, -0.2, gk), open: gk > 0.05 ? 0 : tk.open, shape: tk.shape, mood: gk > 0.05 ? 'grin' : 'smile', gw: L(0.15, 1, gk) });
     faceCam(A.lea, POV, 1); groundFeet(A.lea, 0); Lj.head.rotation.z += ease(gk) * 0.25;
