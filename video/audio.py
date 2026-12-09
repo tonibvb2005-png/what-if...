@@ -167,7 +167,7 @@ for s0, s1 in [(19.8, 24.5), (27.9, 39.5)]:
         add(crunch(0.1, 1800 + rng.uniform(-300, 300)), tt, 0.30, 0.25 if n % 2 else -0.25)
         add(thud(0.15, 220), tt, 0.18)
 # brother's steps, a bit softer and offset
-for s0, s1 in [(19.7, 24.6), (26.2, 34.4)]:
+for s0, s1 in [(19.7, 24.6), (26.2, 34.9)]:
     tt = s0
     while tt < s1:
         add(crunch(0.08, 2200), tt + 0.11, 0.1, -0.5); tt += 1 / (STEP_HZ * 1.15)
@@ -205,6 +205,26 @@ def bark():
     return s * env_ar(n, 0.008, 0.06)
 for tb in [28.6, 28.95, 31.9, 32.25, 35.4, 35.7, 38.8, 39.15, 41.0, 41.3]:
     add(bark(), tb, 0.22, -0.6, 0.6)
+for tb in [26.8, 27.1, 27.35, 30.2, 30.5, 33.8, 34.05, 34.3, 36.2, 37.6, 37.85]:  # kennel dog, closer
+    add(bark(), tb, 0.3, -0.25, 0.4)
+
+# patrol jeep engine (drives in from the right 27-37.5, idles after)
+eng_f = 38 + 14 * sstep(27, 29, T) * (1 - sstep(36.5, 37.5, T))
+eng = np.sign(np.sin(2 * np.pi * np.cumsum(eng_f) / SR)) * 0.5 + lp_fft(noise(N), 300, 1) * 0.6
+eng = lp_fft(eng, 500, 2)
+eng_env = 0.10 * sstep(26.6, 28.5, T) * (1 - sstep(49.9, 50.3, T)) * (0.6 + 0.4 * (1 - sstep(37, 38, T)))
+L += eng * eng_env * 0.5; R += eng * eng_env
+
+# patrol footsteps on the road before the alarm (distant, crunchy)
+tt = 0.6
+while tt < 24:
+    add(crunch(0.07, 1600), tt, 0.035, 0.3); tt += 0.62
+
+# West traffic at the end: soft car passes
+for tp in [46.2, 52.8, 57.5, 61.0]:
+    n = idx(3.0); x = t_axis(n)
+    s_ = lp_fft(noise(n), 700, 1) * np.exp(-((x - 1.5) / 0.6) ** 2)
+    add(s_, tp, 0.08, 0.5 if tp % 2 > 1 else -0.5, 0.2)
 
 # gunshots + impacts
 SHOTS = [31.0, 31.55, 32.4, 33.25, 35.9, 37.0, 38.3, 42.3, 43.6]
@@ -228,9 +248,12 @@ for i, ts in enumerate(SHOTS):
 def knock(f=210):
     n = idx(0.18); tt = t_axis(n)
     return (np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * f * 2.7 * tt)) * np.exp(-tt / 0.035) + bp_fft(noise(n), 1500, 1) * np.exp(-tt / 0.01)
-add(knock(170), 35.25, 0.45, -0.2); add(knock(190), 35.35, 0.3, -0.2)
+add(knock(170), 35.45, 0.45, -0.1); add(knock(190), 35.55, 0.3, -0.1)
+for k in range(4):
+    add(scrape(0.25), 35.6 + k * 0.32, 0.12, -0.1)
+add(knock(160), 36.9, 0.5, -0.1); add(knock(240), 36.98, 0.25, -0.1)
 for k in range(6):
-    add(knock(230 + 10 * k), 35.5 + k * 0.36, 0.18, -0.3)
+    add(knock(230 + 10 * k), 37.05 + k * 0.28, 0.18, -0.1)
 for k in range(7):
     tt = 39.6 + (k + 0.62) * 4.6 / 7
     add(knock(200 + 7 * k), tt, 0.35, 0.15 if k % 2 else -0.15)

@@ -177,13 +177,14 @@ for (const y of [0.28, 0.5]) {
 }
 
 // lamps along the strip
-const lampLights = [];
+const lampLights = []; let flickLamp;
 for (const z of [-26.5, -50]) {
-  for (let x = -84; x <= 84; x += 14) {
+  for (let x0 = -84; x0 <= 84; x0 += 14) {
+    const x = z < -40 ? x0 + 7 : x0;
     box(0.14, 7, 0.14, mat('#3d3f45'), x, 3.5, z, scene);
     box(0.12, 0.12, 1.2, mat('#3d3f45'), x, 7, z + 0.5, scene);
     const head = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.14, 0.5), basic(6, 3.6, 1.4)); head.position.set(x, 6.92, z + 1.0); scene.add(head);
-    glow(1.6, 0.85, 0.35, 3.2, scene, V(x, 6.8, z + 1.0));
+    const lg = glow(1.6, 0.85, 0.35, 3.2, scene, V(x, 6.8, z + 1.0)); if (x === -28 && z === -26.5) flickLamp = lg;
     const pool = new THREE.Mesh(new THREE.CircleGeometry(6.5, 24).rotateX(-Math.PI / 2),
       new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: true, opacity: 0.22 }));
     pool.material.color.setRGB(1.0, 0.55, 0.22);
@@ -303,9 +304,9 @@ function pose(p, o) {
   p.root.rotation.set(o.tilt || 0, o.rotY || 0, 0);
   p.hips.position.y = (o.hipY ?? 0.9) + run * 0.06 * Math.abs(Math.sin(ph));
   p.torso.rotation.x = o.lean ?? -0.28 * run;
-  p.head.rotation.x = o.headX || 0;
+  p.head.rotation.set(o.headX || 0, o.headY || 0, 0);
   const s = Math.sin(ph) * run;
-  p.legL.rotation.x = (o.legs ?? 0) + 0.85 * s; p.legR.rotation.x = (o.legs ?? 0) - 0.85 * s;
+  p.legL.rotation.x = (o.legs ?? 0) + (o.legL || 0) + 0.85 * s; p.legR.rotation.x = (o.legs ?? 0) + (o.legR || 0) - 0.85 * s;
   p.armL.rotation.set((o.armL ?? 0) - 0.9 * s, 0, o.armLz || 0.08);
   p.armR.rotation.set((o.armR ?? 0) + 0.9 * s, 0, o.armRz || -0.08);
 }
@@ -407,8 +408,8 @@ const CK = [
   [5.0, [0.3, 2.5, 0.45], [0.2, 1.4, -10]],
   [6.0, [0.3, 2.65, -0.05], [0.6, 0.6, -12]],
   [7.0, [0.3, 1.0, -1.0], [1.5, 0.8, -14]],
-  [9.2, [0.2, 0.95, -1.9], [-2.4, 0.15, -6.2]],
-  [11.4, [0.1, 0.95, -2.6], [-2.2, 0.3, -7.5]],
+  [9.2, [0.2, 0.95, -1.9], [-3.6, 0.2, -5.2]],
+  [11.4, [0.1, 0.95, -2.6], [-3.4, 0.3, -7.2]],
   [12.8, [0.0, 0.95, -3.0], [12, 6, -30]],
   [14.4, [0.0, 0.9, -3.5], [7, 3.5, -28]],
   [15.2, [0.0, 0.45, -3.8], [3, 1.8, -22]],
@@ -436,8 +437,8 @@ const CK2 = [
   [50.4, [0.9, 1.0, -57.9], [0.9, -1.5, -62]],
 ];
 const CK3 = [
-  [50.4, [1.6, 0.55, -64.5], [-0.2, 3.6, -55]],
-  [64.0, [1.3, 0.6, -65.2], [-0.1, 4.2, -55]],
+  [50.4, [2.6, 0.6, -65.5], [-2.5, 3.4, -55]],
+  [64.0, [2.3, 0.65, -66.2], [-2.3, 4.0, -55]],
 ];
 function interpKeys(keys, t) {
   if (t <= keys[0][0]) return [V(...keys[0][1]), V(...keys[0][2])];
@@ -466,9 +467,9 @@ function camState(t) {
 }
 
 // ---------------------------------------------------------------- brother
-const BRO_CLIMB0 = 35.4, BRO_CLIMB1 = 37.6;
+const BRO_CLIMB0 = 37.0, BRO_CLIMB1 = 38.7;
 function carriedLadder(bpos) {
-  ladder.position.set(bpos.x + 0.38, 0.95, bpos.z + 2.0); ladder.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
+  ladder.position.set(bpos.x + 0.38, 1.0, bpos.z - 2.0); ladder.rotation.set(Math.PI / 2, Math.PI / 2, 0);
 }
 function updateBrother(t) {
   const p = V(), o = { rotY: 0 };
@@ -480,33 +481,60 @@ function updateBrother(t) {
     p.set(-0.95, 1.95 * Math.sin(Math.PI * clamp(k * 1.1)), lerp(0.45, -0.75, ease(k)));
     Object.assign(o, { hipY: 0.8, legs: 0.6 + 0.4 * Math.sin(k * 9), lean: -0.7, armL: Math.PI - 0.6 * k * 3, armR: Math.PI - 0.6 * k * 3 });
   } else if (t < 14.4) {
-    const k = sstep(6.0, 14.4, t);
-    p.set(lerp(-1.0, -1.3, k), 0, lerp(-0.9, -4.6, k));
-    Object.assign(o, { hipY: 0.5, legs: 1.25, lean: -0.5, armL: 0.6, armR: 0.6 + 0.2 * Math.sin(t * 3), headX: -0.2, rotY: 0.15 });
+    // lands, then crawls on hands and knees toward the hidden ladder, pauses to watch the tower
+    const k0 = sstep(5.6, 6.6, t);
+    const mv = sstep(6.6, 7.0, t) * (1 - sstep(11.9, 12.4, t));
+    const cz = lerp(-1.6, -5.0, clamp((t - 6.6) / 5.8));
+    const cph = (t - 6.6) * 5.4;
+    p.set(lerp(-1.0, -2.0, clamp((t - 6) / 3)), 0, cz + 0.035 * Math.sin(cph * 2) * mv);
+    Object.assign(o, {
+      hipY: lerp(0.5, 0.62, k0) + 0.025 * Math.abs(Math.sin(cph)) * mv,
+      lean: lerp(-0.5, -1.38, k0),
+      legs: lerp(1.25, -0.95, k0), legL: 0.28 * Math.sin(cph) * mv, legR: -0.28 * Math.sin(cph) * mv,
+      armL: lerp(0.6, 1.38, k0) - 0.38 * Math.sin(cph) * mv, armR: lerp(0.6, 1.38, k0) + 0.38 * Math.sin(cph) * mv,
+      headX: lerp(-0.2, 1.05, k0) + (t > 12.4 ? 0.15 : 0), headY: t > 12.2 ? -0.6 * sstep(12.2, 12.8, t) : 0, rotY: 0.08,
+    });
   } else if (t < 19.0) {
-    const k = sstep(14.4, 15.0, t);
-    p.set(-1.3, 0.12 * k, lerp(-4.6, -6.0, k));
-    Object.assign(o, { tilt: -1.5 * k, hipY: 0.9 - 0.4 * (1 - k), legs: 1.25 * (1 - k), lean: -0.5 * (1 - k), armL: 2.6 * k, armR: 2.6 * k, headX: -1.0 * k });
+    const k = sstep(14.4, 15.1, t);
+    p.set(-2.0, 0.12 * k, lerp(-5.0, -4.4, k));
+    Object.assign(o, { tilt: -1.5 * k, hipY: lerp(0.62, 0.9, k), legs: lerp(-0.95, 0, k), lean: lerp(-1.38, 0, k), armL: lerp(1.38, 2.6, k), armR: lerp(1.38, 2.6, k), headX: lerp(1.05, 0.9, k) });
   } else if (t < 19.7) {
     const k = sstep(19.0, 19.7, t);
-    p.set(-1.3, 0.12 * (1 - k), lerp(-6.0, -5.6, k));
-    Object.assign(o, { tilt: -1.5 * (1 - k), hipY: 0.5 + 0.4 * k, legs: 0, armL: 2.6 * (1 - k), armR: 2.6 * (1 - k) });
+    p.set(lerp(-2.0, -1.4, k), 0.12 * (1 - k), lerp(-4.4, -4.8, k));
+    Object.assign(o, { tilt: -1.5 * (1 - k), hipY: 0.5 + 0.4 * k, legs: 0, armL: 2.6 * (1 - k), armR: 2.6 * (1 - k), headX: 0.9 * (1 - k) });
     ladderMode = k > 0.6 ? 'carry' : 'ground';
-  } else if (t < BRO_CLIMB0) {
-    // running: piecewise speed profile
+  } else if (t < 34.9) {
+    // running with the ladder
     let z;
-    if (t < 24.6) z = lerp(-5.6, -18.2, (t - 19.7) / 4.9);
+    if (t < 24.6) z = lerp(-4.8, -18.2, (t - 19.7) / 4.9);
     else if (t < 26.2) z = lerp(-18.2, -19.4, ease((t - 24.6) / 1.6));
-    else if (t < 34.4) z = lerp(-19.4, -54.0, (t - 26.2) / 8.2);
-    else z = -54.0;
-    const x = t < 26.2 ? lerp(-1.3, -1.0, clamp((t - 19.7) / 5)) : lerp(-1.0, -0.55, clamp((t - 26.2) / 8));
+    else z = lerp(-19.4, -52.6, (t - 26.2) / 8.7);
+    const x = t < 26.2 ? lerp(-1.3, -1.0, clamp((t - 19.7) / 5)) : lerp(-1.0, -0.08, clamp((t - 26.2) / 8.7));
     p.set(x, 0, z);
-    const running = (t < 24.9 || (t > 26.0 && t < 34.4)) ? 1 : 0.15;
-    Object.assign(o, { run: running, phase: phase * 1.15, headX: (t > 24.9 && t < 26.2) ? 0.8 : 0 });
+    const running = (t < 24.9 || t > 26.0) ? 1 - 0.6 * sstep(34.4, 34.9, t) : 0.15;
+    Object.assign(o, { run: running, phase: phase * 1.15, headX: (t > 24.9 && t < 26.2) ? 0.8 : 0, armR: -0.3, armRz: -0.5 });
     if (t > 24.9 && t < 26.2) o.rotY = 0.3;
-    ladderMode = t < 34.4 ? 'carry' : 'placing';
-    if (ladderMode === 'carry') { o.armR = -0.3; o.armRz = -0.5; }
-    if (ladderMode === 'placing') Object.assign(o, { armL: Math.PI - 0.4, armR: Math.PI - 0.4, run: 0 });
+    ladderMode = 'carry';
+  } else if (t < 35.5) {
+    // drops the foot of the ladder at the wall and walks back to its top end
+    const k = sstep(34.9, 35.5, t);
+    const th = lerp(Math.PI / 2, 1.33, k);
+    ladder.position.copy(V(-0.08 + 0.38, 1.0, -54.6).lerp(LAD_BOTTOM, k)); ladder.rotation.set(th, Math.PI / 2, 0);
+    p.set(lerp(-0.08, 0.3, k), 0, lerp(-52.6, -50.45, k));
+    Object.assign(o, { run: 0.5 * Math.sin(Math.PI * k), phase: t * 14, armL: 0.9, armR: 0.9, lean: -0.35 * k, rotY: 0 });
+    ladderMode = 'custom';
+  } else if (t < BRO_CLIMB0) {
+    // walks the ladder up, hand over hand, until it leans on the wall
+    const k = sstep(35.5, 36.9, t);
+    const th = lerp(1.33, LAD_ANGLE, k);
+    ladder.position.copy(LAD_BOTTOM); ladder.rotation.set(th, Math.PI / 2 * (1 - sstep(0.3, 0.9, k)), 0);
+    const u = clamp(2.0 / (4 * Math.max(0.05, Math.cos(th))), 0.5, 1);
+    const H = LAD_BOTTOM.clone().add(V(0, Math.cos(th), Math.sin(th)).multiplyScalar(4 * u));
+    const sw = Math.sin(t * 16);
+    p.set(0.3, 0, Math.max(-54.35, H.z + 0.32));
+    const up = lerp(0.9, Math.PI - 0.25, clamp((H.y - 0.9) / 1.15));
+    Object.assign(o, { armL: up + 0.12 * sw, armR: up - 0.12 * sw, lean: lerp(-0.35, 0.05, k), run: 0.35 * (1 - k), phase: t * 12, headX: 0.5 * k });
+    ladderMode = 'custom';
   } else if (t < BRO_CLIMB1) {
     const k = (t - BRO_CLIMB0) / (BRO_CLIMB1 - BRO_CLIMB0);
     const f = LAD_BOTTOM.clone().addScaledVector(LAD_DIR, 3.0 * k); f.z += 0.3; f.x = 0.25;
@@ -514,7 +542,7 @@ function updateBrother(t) {
     Object.assign(o, { armL: Math.PI - 0.3 + 0.35 * Math.sin(t * 9), armR: Math.PI - 0.3 - 0.35 * Math.sin(t * 9), legs: 0.3, phase: t * 9, run: 0.4, lean: -0.25 });
   } else if (t < 45.6) {
     // lies flat on the wall top, reaching down for you
-    const k = sstep(BRO_CLIMB1, 38.5, t);
+    const k = sstep(BRO_CLIMB1, 39.4, t);
     p.copy(V(0.25, 2.9, -55.2).lerp(V(-1.45, 4.12, -56.0), k)); ladderMode = 'placed';
     const reach = sstep(40.6, 41.6, t) * (1 - sstep(44.7, 45.3, t));
     Object.assign(o, { tilt: -1.5 * k, rotY: -Math.PI / 2 * k, legs: 0, lean: 0, armL: lerp(2.6, 1.3, k), armR: lerp(2.6, Math.PI / 2, k), armRz: lerp(0.1, 0.55 + 0.1 * Math.sin(t * 2.5), reach), headX: 0.6 * k });
@@ -530,13 +558,10 @@ function updateBrother(t) {
     Object.assign(o, { rotY: Math.PI * 0.85, headX: -0.6, armL: 0.1, armR: 0.3, hipY: 0.55, legs: 1.3, lean: -0.1 });
   }
   bro.root.position.copy(p); pose(bro, o);
-  if (ladderMode === 'ground') { ladder.position.set(-1.9, 0.08, -4.0); ladder.rotation.set(-Math.PI / 2, 0, 0.15); }
+  if (ladderMode === 'ground') { ladder.position.set(-2.7, 0.08, -3.4); ladder.rotation.set(-Math.PI / 2, 0, 0.1); }
   else if (ladderMode === 'carry') carriedLadder(p);
-  else if (ladderMode === 'placing') {
-    carriedLadder(p); const q0 = ladder.quaternion.clone(), p0 = ladder.position.clone();
-    ladderPlaced(); const k = sstep(34.4, 35.3, t);
-    ladder.position.copy(p0.lerp(ladder.position, k)); ladder.quaternion.copy(q0.slerp(ladder.quaternion, k));
-  } else ladderPlaced();
+  else if (ladderMode === 'custom') { /* set above */ }
+  else ladderPlaced();
 }
 
 // ---------------------------------------------------------------- guards & dog
@@ -568,6 +593,273 @@ function flarePos(t) {
   const d = t - 26.6; return V(7 + d * 0.2 + Math.sin(d * 0.8) * 0.3, Math.max(6, 32 - d * 0.75), -32 + d * 0.1);
 }
 function flareAmount(t) { return sstep(FLARE_T, FLARE_T + 0.6, t) * (1 - 0.55 * sstep(52, 60, t)); }
+
+// ---------------------------------------------------------------- living world
+const softTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  const r = rng(77);
+  for (let i = 0; i < 60; i++) {
+    const x = 30 + r() * 196, y = 60 + r() * 136, rad = 30 + r() * 60;
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, 'rgba(255,255,255,0.22)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+const smokeTex = radialTex([[0, 'rgba(255,255,255,0.8)'], [0.5, 'rgba(255,255,255,0.35)'], [1, 'rgba(255,255,255,0)']]);
+
+// third watchtower far right with its own sweeping light
+const TOWER3 = V(64, 0, -38); tower(TOWER3.x, TOWER3.z);
+const SPOT3_O = V(TOWER3.x, 11.9, TOWER3.z);
+const spot3 = new THREE.SpotLight(C('#e4ecff'), 2600, 140, 0.09, 0.5, 2); scene.add(spot3); scene.add(spot3.target);
+const beam3 = makeBeam(C('#b9c8f0')); glow(2.5, 2.6, 3, 2.6, scene, SPOT3_O);
+
+// snow caps + barbed wire on the hinterland wall
+box(200, 0.06, 0.36, mat('#d6deeb'), 0, 2.31, WALL1_Z, scene).castShadow = false;
+{
+  const pts = [];
+  for (let x = -60; x < 60; x += 0.25) {
+    const y = 2.55 + 0.08 * Math.sin(x * 9.3), z = WALL1_Z + 0.05 * Math.cos(x * 13.1);
+    const y2 = 2.55 + 0.08 * Math.sin((x + 0.25) * 9.3), z2 = WALL1_Z + 0.05 * Math.cos((x + 0.25) * 13.1);
+    pts.push(x, y, z, x + 0.25, y2, z2, x, y + 0.12, z, x + 0.25, y2 + 0.12, z2);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  const m = new THREE.LineBasicMaterial({ color: '#7c7f86' }); scene.add(new THREE.LineSegments(g, m));
+  for (let x = -60; x < 60; x += 3) { const b = box(0.04, 0.45, 0.04, mat('#3a3a3e'), x, 2.5, WALL1_Z, scene); b.castShadow = false; }
+}
+
+// bare winter trees
+function tree(x, z, h, seed) {
+  const r = rng(seed), g = new THREE.Group(); g.position.set(x, 0, z);
+  const m = mat('#2a2421');
+  const trunk = box(0.25, h, 0.25, m, 0, h / 2, 0, g); trunk.rotation.z = (r() - 0.5) * 0.1;
+  for (let i = 0; i < 7; i++) {
+    const y = h * (0.45 + r() * 0.5), l = 0.8 + r() * 1.6;
+    const b = new THREE.Group(); b.position.set(0, y, 0); b.rotation.set((r() - 0.5) * 1.2, r() * 6.3, 0.7 + r() * 0.5); g.add(b);
+    box(0.1, l, 0.1, m, 0, l / 2, 0, b);
+    const tw = box(0.06, l * 0.5, 0.06, m, 0, l * 0.8, 0, b); tw.rotation.z = -0.6; tw.position.x = 0.1;
+    const sn = box(0.12, 0.03, 0.12, mat('#cfd7e6'), 0, l * 0.98, 0, b); sn.castShadow = false;
+  }
+  scene.add(g); return g;
+}
+{
+  const r = rng(21);
+  for (let i = 0; i < 22; i++) tree(-40 + r() * 80, 4 + r() * 12, 5 + r() * 4, i + 100);
+  for (let i = 0; i < 18; i++) tree(-50 + r() * 100, -61 - r() * 3 - (i % 2) * 11, 5 + r() * 5, i + 300);
+}
+
+// low-poly cars
+function car(color, x, z, rotY) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY;
+  box(3.4, 0.6, 1.5, mat(color), 0, 0.55, 0, g);
+  box(1.8, 0.5, 1.35, mat(color), -0.2, 1.1, 0, g);
+  box(1.6, 0.4, 1.38, basic(0.04, 0.05, 0.08), -0.2, 1.1, 0, g).castShadow = false;
+  box(1.85, 0.05, 1.4, mat('#cfd7e6'), -0.2, 1.37, 0, g).castShadow = false; // snow on roof
+  const wheels = [];
+  for (const [wx, wz] of [[1.1, 0.72], [1.1, -0.72], [-1.1, 0.72], [-1.1, -0.72]]) {
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.2, 8).rotateX(Math.PI / 2), mat('#141414')); w.position.set(wx, 0.3, wz); g.add(w); wheels.push(w);
+  }
+  g.userData.wheels = wheels;
+  scene.add(g); return g;
+}
+// parked Trabants in the East
+car('#8a9a8c', -11, 6.2, 0.05); car('#b9a77a', -4.6, 6.4, -0.03); car('#6d7f9a', 7.5, 6.0, 0.02);
+// old East street lamp behind you
+box(0.12, 5, 0.12, mat('#2a2a2e'), -8.5, 2.5, 4.2, scene);
+glow(1.4, 1.0, 0.55, 3.0, scene, V(-8.5, 5.0, 4.2));
+{ const pl = new THREE.PointLight(C('#ffc080'), 35, 18, 2); pl.position.set(-8.5, 4.8, 4.2); scene.add(pl); }
+
+// West street traffic
+const westCars = [['#c23a2e', -68.4, 1, 0], ['#e6e3da', -71.6, -1, 0.35], ['#2f5fae', -68.4, 1, 0.6], ['#f0c23a', -71.6, -1, 0.85]].map(([col, z, dir, off]) => {
+  const c = car(col, 0, z, dir > 0 ? Math.PI : 0);
+  const hl = glow(2.4, 2.2, 1.6, 1.8), tl = glow(2.2, 0.15, 0.1, 1.0);
+  return { c, z, dir, off, hl, tl };
+});
+box(400, 0.02, 7, mat('#2c2d33'), 0, 0.01, -70, scene).castShadow = false;
+
+// observation platform in the West with people watching
+const PX = -3.4, PZ = -59.7;
+{
+  const m = mat('#5b4632');
+  box(3.2, 0.15, 2.0, m, PX, 2.2, PZ, scene);
+  for (const [dx, dz] of [[-1.5, -0.9], [1.5, -0.9], [-1.5, 0.9], [1.5, 0.9]]) box(0.12, 2.2, 0.12, m, PX + dx, 1.1, PZ + dz, scene);
+  box(3.2, 0.08, 0.08, m, PX, 3.2, PZ + 0.95, scene);
+  for (let i = 0; i < 6; i++) box(1.0, 0.08, 0.35, m, PX - 2.1, 0.35 * i + 0.2, PZ - 0.9 - i * 0.36, scene);
+}
+const watchers = [[PX - 0.9, '#4a5a7a'], [PX + 0.1, '#7a4a42'], [PX + 1.0, '#5a6a50']].map(([x, col], i) => {
+  const w = person({ coat: col, pants: '#2e3138', hatCol: '#2a2a2a', hat: i === 1 ? 'helmet' : 'cap' });
+  w.root.position.set(x, 2.28, PZ + 0.3); return w;
+});
+const watcherTorch = glow(3, 2.8, 2.2, 1.0);
+
+// factory chimney with blinking aircraft light and smoke
+box(3, 46, 3, mat('#3b3a40'), 88, 23, -150, scene);
+const chimLight = glow(4, 0.3, 0.2, 3.5, scene, V(88, 46.5, -150));
+const smokes = [];
+function smokeColumn(base, n, scale, seed) {
+  const r = rng(seed);
+  for (let i = 0; i < n; i++) {
+    const m = new THREE.SpriteMaterial({ map: smokeTex, transparent: true, depthWrite: false, fog: true });
+    m.color.set('#59627a');
+    const s = new THREE.Sprite(m); scene.add(s);
+    smokes.push({ s, base, off: i / n, scale, wob: r() * 6 });
+  }
+}
+smokeColumn(V(88, 46, -150), 16, 7, 1);
+for (const [x, z] of [[-30, -96], [12, -94], [44, -128], [-62, -130]]) {
+  box(0.8, 2.2, 0.8, mat('#3b3a40'), x, 20, z, scene);
+  smokeColumn(V(x, 21, z), 10, 3.2, x + 500);
+}
+for (const [x, z] of [[-24, 26], [10, 24], [33, 28]]) { box(0.8, 2.5, 0.8, mat('#3b3a40'), x, 22, z, scene); smokeColumn(V(x, 23.5, z), 10, 3.2, x + 900); }
+
+// drifting ground mist
+const mists = [];
+{
+  const r = rng(33);
+  for (let i = 0; i < 16; i++) {
+    const m = new THREE.MeshBasicMaterial({ map: softTex, transparent: true, depthWrite: false, opacity: 0.09, fog: true });
+    m.color.setRGB(0.75, 0.82, 1.0);
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(26, 7), m);
+    pl.rotation.x = -Math.PI / 2 + 0.05;
+    const z = 6 - i * 5.0;
+    scene.add(pl); mists.push({ pl, x0: r() * 60 - 30, y: 0.15 + r() * 0.3, z, sp: 0.4 + r() * 0.5 });
+  }
+}
+
+// aircraft passing high above
+const plane = glow(2, 2, 2, 1.4), planeRed = glow(3, 0.2, 0.2, 1.2);
+
+// flickering windows: TVs and lights switching
+const tvWins = [];
+{
+  const r = rng(61), geo = new THREE.PlaneGeometry(1.1, 1.4);
+  for (let i = 0; i < 26; i++) {
+    const west = i % 2 === 0;
+    const m = new THREE.MeshBasicMaterial(); const p = new THREE.Mesh(geo, m);
+    if (west) p.position.set(-60 + r() * 120, 1.8 + Math.floor(r() * 5) * 2.8, -86.9);
+    else { p.position.set(-60 + r() * 120, 1.8 + Math.floor(r() * 4) * 2.8, 16.9); p.rotation.y = Math.PI; }
+    p.position.x = Math.round(p.position.x / 2.2) * 2.2 + 0.4;
+    scene.add(p); tvWins.push({ m, kind: r() < 0.5 ? 'tv' : 'switch', seed: r() * 100, west });
+  }
+}
+
+// border patrol walking the road with flashlights before the alarm
+const patrol = [0, 1].map(() => person({ coat: '#5d6650', pants: '#4b5242', hat: 'helmet', hatCol: '#4e5644' }));
+patrol.forEach(g => { const rif = box(0.06, 0.06, 0.9, mat('#1e1e20'), 0, -0.5, -0.3, g.armL); rif.rotation.x = 0.2; });
+const torches = patrol.map(() => {
+  const l = new THREE.SpotLight(C('#fff2d0'), 60, 22, 0.32, 0.6, 2); scene.add(l); scene.add(l.target);
+  return { l, b: makeBeam(C('#fff2d0')), g: glow(3, 2.8, 2.2, 0.9) };
+});
+
+// kennel run dog on a cable
+const dog2 = dog.clone(true); scene.add(dog2);
+dog2.userData.legs = dog2.children.filter(c => c.type === 'Group');
+{ const w = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 30, 4).rotateZ(Math.PI / 2), basic(0.4, 0.4, 0.45)); w.position.set(-12, 2.2, -43); scene.add(w); }
+const leash = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1, 3).translate(0, 0.5, 0), basic(0.3, 0.3, 0.3)); scene.add(leash);
+
+// patrol jeep with headlights
+const jeep = car('#4d5544', 60, -21.2, 0); jeep.scale.set(1.15, 1.2, 1.15);
+const jeepLights = [-0.5, 0.5].map(dz => {
+  const l = new THREE.SpotLight(C('#fff0c8'), 220, 45, 0.33, 0.55, 2); scene.add(l); scene.add(l.target);
+  return { l, dz, g: glow(4, 3.6, 2.6, 1.6), b: makeBeam(C('#ffe9c0')) };
+});
+const jeepTail = [glow(3, 0.2, 0.1, 0.9), glow(3, 0.2, 0.1, 0.9)];
+const jeepBlue = glow(0.3, 0.7, 4, 1.5);
+
+function jeepX(t) { const k = clamp((t - 27.0) / 10.5); return lerp(62, 7, 1 - Math.pow(1 - k, 2.2)); }
+
+function updateWorld(t, fa) {
+  // third tower beam
+  const a3 = V(40 + 22 * Math.sin(0.27 * t + 2), 0, -32 + 14 * Math.sin(0.19 * t + 1));
+  setBeam(beam3, spot3, SPOT3_O, a3, 0.09, 0.55);
+  // tower guard follows his searchlight
+  tguard.root.rotation.y = Math.atan2(-(spot.target.position.x - TOWER.x), -(spot.target.position.z - TOWER.z));
+
+  // smoke
+  for (const sm of smokes) {
+    const age = (t * 0.06 + sm.off) % 1;
+    sm.s.position.set(sm.base.x + age * 14 + Math.sin(age * 5 + sm.wob) * 0.8, sm.base.y + age * 12, sm.base.z + age * 3);
+    sm.s.scale.setScalar(sm.scale * (0.5 + age * 2.2));
+    sm.s.material.opacity = 0.5 * Math.min(1, age * 6) * (1 - age);
+  }
+  // mist drift
+  for (const m of mists) {
+    const x = ((m.x0 + t * m.sp + 60) % 120) - 60;
+    m.pl.position.set(camera.position.x + x * 0.5, m.y + 0.1 * Math.sin(t * 0.3 + m.x0), m.z);
+    m.pl.material.opacity = (0.07 + 0.03 * Math.sin(t * 0.4 + m.x0)) * (1 - sstep(1.4, 2.6, camera.position.y));
+  }
+  // aircraft blink
+  const pp = V(-220 + 7 * t, 95, -300 + 1.5 * t);
+  plane.position.copy(pp); planeRed.position.copy(pp).add(V(1.2, 0, 0));
+  plane.visible = (t % 1.3) < 0.12; planeRed.visible = ((t + 0.6) % 1.3) < 0.15;
+  chimLight.visible = (t % 2.0) < 1.0;
+  // windows
+  for (const w of tvWins) {
+    if (w.kind === 'tv') {
+      const f = 0.55 + 0.45 * Math.abs(Math.sin(t * 7.3 + w.seed) * Math.sin(t * 2.1 + w.seed * 2));
+      w.m.color.setRGB(0.35 * f, 0.55 * f, 1.4 * f);
+    } else {
+      const on = Math.sin(t * 0.21 + w.seed) > 0.1;
+      if (w.west) w.m.color.setRGB(on ? 1.3 : 0.03, on ? 0.8 : 0.04, on ? 0.35 : 0.07);
+      else w.m.color.setRGB(on ? 0.85 : 0.03, on ? 0.8 : 0.04, on ? 0.55 : 0.07);
+    }
+  }
+  // West traffic
+  for (const wc of westCars) {
+    const x = ((wc.off * 160 + t * 9 * wc.dir) % 160 + 160) % 160 - 80;
+    wc.c.position.set(x, 0, wc.z);
+    wc.c.userData.wheels.forEach(w => w.rotation.z = -t * 30 * wc.dir);
+    wc.hl.position.set(x + wc.dir * 1.8, 0.6, wc.z); wc.tl.position.set(x - wc.dir * 1.8, 0.6, wc.z);
+  }
+  // watchers on the platform: one waves a torch once the flare is up
+  watchers.forEach((w, i) => {
+    const excited = sstep(26, 28, t);
+    pose(w, { rotY: 0, armR: i === 1 ? lerp(0.2, Math.PI - 0.4 + 0.5 * Math.sin(t * 6), excited) : 0.15 + 0.1 * Math.sin(t + i), armL: i === 0 ? 1.2 * excited : 0.1, headX: -0.15 });
+  });
+  watchers[1].armR.userData.hand.updateMatrixWorld(); watchers[1].armR.userData.hand.getWorldPosition(watcherTorch.position);
+  watcherTorch.visible = t > 26;
+
+  // patrol on the road: strolls right, turns back and runs at the alarm
+  patrol.forEach((g, i) => {
+    let x, rotY, run = 0, ph = t * Math.PI * 1.6 + i;
+    if (t < 24) { x = lerp(-6, 26, t / 24) + i * 1.4; rotY = -Math.PI / 2; run = 0.45; }
+    else if (t < 26.5) { x = 26 + i * 1.4; rotY = -Math.PI / 2 + Math.PI * sstep(25.4, 26.3, t); }
+    else { x = lerp(26, 9, clamp((t - 26.5) / 9)) + i * 1.4; rotY = Math.PI / 2; run = t < 35.5 ? 1 : 0; ph = t * Math.PI * 2.8 + i; }
+    const z = -22.6 + i * 0.7;
+    g.root.position.set(x, 0, z);
+    pose(g, { rotY, run, phase: ph, armR: run < 0.6 ? 1.1 : undefined });
+    const tc = torches[i];
+    const fwd = V(-Math.sin(rotY), 0, -Math.cos(rotY));
+    const o = V(x, 1.25, z).addScaledVector(fwd, 0.4);
+    const aim = o.clone().addScaledVector(fwd, 6).add(V(1.8 * Math.sin(t * 1.3 + i * 2), -1.25, 1.5 * Math.cos(t * 0.9 + i)));
+    if (t > 35.5) aim.copy(V(camera.position.x, 0, camera.position.z));
+    setBeam(tc.b, tc.l, o, aim, 0.3, 0.35);
+    tc.g.position.copy(o);
+  });
+
+  // kennel dog
+  const dxk = -12 + 9 * Math.sin(t * (t > 26 ? 1.1 : 0.35));
+  dog2.position.set(dxk, 0, -43); dog2.rotation.y = Math.cos(t * (t > 26 ? 1.1 : 0.35)) > 0 ? 0 : Math.PI;
+  dog2.userData.legs.forEach((l, i) => l.rotation.z = Math.sin(t * (t > 26 ? 22 : 9) + (i % 2) * Math.PI) * 0.6);
+  leash.position.set(dxk + 0.4 * (dog2.rotation.y ? -1 : 1), 0.75, -43); leash.scale.set(1, 1.45, 1);
+
+  // patrol jeep
+  const jx = jeepX(t), moving = t > 27 && t < 37.5;
+  jeep.position.set(jx, 0, -21.2); jeep.rotation.y = 0; jeep.visible = t > 26.5;
+  jeep.userData.wheels.forEach(w => w.rotation.z = moving ? t * 25 : 0);
+  jeepLights.forEach(j => {
+    const o = V(jx - 2.0, 0.75, -21.2 + j.dz);
+    const turn = sstep(36.5, 38.5, t);
+    const aim = V(jx - 22, 0, -21.2 + j.dz).lerp(V(camera.position.x, 0.5, camera.position.z), turn * 0.6);
+    setBeam(j.b, j.l, o, aim, 0.33, jeep.visible ? 0.4 : 0);
+    j.l.intensity = jeep.visible ? 220 : 0;
+    j.g.position.copy(o); j.g.visible = jeep.visible;
+  });
+  jeepTail.forEach((g, i) => { g.position.set(jx + 2.0, 0.7, -21.2 + (i ? 0.55 : -0.55)); g.visible = jeep.visible; });
+  jeepBlue.position.set(jx, 1.75, -21.2); jeepBlue.visible = jeep.visible && (t * 2.5) % 1 < 0.5;
+
+  // one tired lamp flickers
+  flickLamp.visible = !(Math.sin(t * 13.1) * Math.sin(t * 3.7) > 0.55);
+}
 
 // ---------------------------------------------------------------- update
 const tmpL = V(), tmpR = V();
@@ -614,7 +906,7 @@ export function update(t) {
   const A = t < 25 ? 16 : lerp(16, 2.2, sstep(25, 27, t));
   let aim = V(base.x + A * Math.sin(0.42 * (t - 16.4)), 0, base.z - 1 + 3 * Math.sin(0.3 * t));
   if (t > 25) {
-    const chase = V(base.x + 2.4 * Math.sin(1.1 * t), 0.0, base.z - 1.0 + 2.2 * Math.cos(0.8 * t));
+    const chase = V(base.x + 3.4 * Math.sin(1.1 * t), 0.0, base.z - 1.5 + 2.6 * Math.cos(0.8 * t));
     aim.lerp(chase, sstep(25, 27, t));
   }
   if (t > 39.5 && t < 50.4) aim = V(4.2 + 3.2 * Math.sin(t * 0.8), 1.2 + Math.sin(t * 0.7), -55.4);
@@ -626,6 +918,7 @@ export function update(t) {
   // ---- characters
   updateBrother(t);
   updateGuards(t);
+  updateWorld(t, fa);
 
   // ---- shots, muzzle flash, impacts
   muzzle.visible = false;
@@ -786,7 +1079,7 @@ function drawOverlay(t, lang, info) {
   ctx.drawImage(renderer.domElement, 0, 0);
   // searchlight glare when the beam is on you
   const camG = V(camera.position.x, 0, camera.position.z);
-  const glare = clamp(1 - info.aim.distanceTo(camG) / 4.5) * (t < 25 ? 1 : 0.55) * (t > 39.5 && t < 50.4 ? 0.6 : 1);
+  const glare = clamp(1 - info.aim.distanceTo(camG) / 4.5) * (t < 25 ? 1 : 0.3) * (t > 39.5 && t < 50.4 ? 0.6 : 1);
   if (glare > 0.01) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(190,210,255,${0.5 * glare})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   // shot flash
   for (const ts of SHOTS) { const d = t - ts; if (d > 0 && d < 0.12) { ctx.fillStyle = `rgba(255,230,200,${0.12 * (1 - d / 0.12)})`; ctx.fillRect(0, 0, W, H); } }
