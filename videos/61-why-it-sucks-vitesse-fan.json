@@ -1,0 +1,415 @@
+{
+  "title": "Why it sucks being a Vitesse fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "vit",
+  "clubAt": 2.85,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffd400",
+    "stripes": "#111111",
+    "trim": "#111111",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#ffd400",
+    "#111111",
+    "#ffd400",
+    "#111111"
+  ],
+  "scarf": [
+    "#ffd400",
+    "#111111"
+  ],
+  "tagLine": "GEEL-ZWART 💛🖤",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Vitesse fan!",
+      "club": "VITESSE",
+      "seed": 61,
+      "audio": "../audio/61-why-it-sucks-vitesse-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.34,
+        0.54,
+        0.9,
+        1.32,
+        2.87,
+        3.45
+      ],
+      "cues": {
+        "land": 2.87
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "vi7",
+      "text": "It starts when you're seven. Your stadium has a pitch that slides outside... to get some sunlight. Your friends think you're lying. You're not.",
+      "club": "VITESSE",
+      "seed": 61,
+      "cueWords": {
+        "sun": "to",
+        "friends": [
+          "Your",
+          2
+        ],
+        "not": [
+          "You're",
+          3
+        ]
+      },
+      "audio": "../audio/61-why-it-sucks-vitesse-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.12,
+        0.36,
+        0.56,
+        0.78,
+        1.48,
+        1.48,
+        1.74,
+        2.0,
+        2.16,
+        2.34,
+        2.54,
+        2.9,
+        3.44,
+        3.94,
+        4.04,
+        4.2,
+        4.88,
+        4.9,
+        5.1,
+        5.32,
+        5.5,
+        6.14,
+        6.16
+      ],
+      "cues": {
+        "sun": 3.44,
+        "friends": 4.88,
+        "not": 6.14
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "vi9a",
+      "text": "Age nine. Your best players are all on loan from Chelsea. They stay one year. Then they go back. Your club is basically a Chelsea youth hostel.",
+      "club": "VITESSE",
+      "seed": 61,
+      "cueWords": {
+        "back": "Then",
+        "hostel": [
+          "Your",
+          2
+        ]
+      },
+      "audio": "../audio/61-why-it-sucks-vitesse-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.94,
+        0.96,
+        1.14,
+        1.5,
+        1.72,
+        2.04,
+        2.24,
+        2.44,
+        2.7,
+        3.4,
+        3.48,
+        3.66,
+        3.92,
+        4.5,
+        4.62,
+        4.74,
+        4.86,
+        5.36,
+        5.44,
+        5.64,
+        5.82,
+        6.28,
+        6.6,
+        6.94,
+        7.2
+      ],
+      "cues": {
+        "back": 4.5,
+        "hostel": 5.36
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "vi9b",
+      "text": "Age nine... still. You win the Dutch Cup! Your first big trophy in a hundred and twenty-five years! Your grandad says: \"Worth the wait.\" He waited his whole life.",
+      "club": "VITESSE",
+      "seed": 61,
+      "cueWords": {
+        "gran": [
+          "Your",
+          2
+        ],
+        "life": "He"
+      },
+      "audio": "../audio/61-why-it-sucks-vitesse-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.22,
+        1.04,
+        1.52,
+        1.58,
+        1.72,
+        1.88,
+        2.12,
+        2.78,
+        2.88,
+        3.2,
+        3.44,
+        3.82,
+        4.03,
+        4.24,
+        4.46,
+        4.67,
+        4.88,
+        6.14,
+        6.26,
+        6.66,
+        7.54,
+        7.56,
+        7.78,
+        8.26,
+        8.32,
+        8.52,
+        8.72,
+        8.94
+      ],
+      "cues": {
+        "gran": 6.14,
+        "life": 8.26
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "vi15",
+      "text": "Age fifteen. Money problems. The league takes away eighteen points. Your dad checks the table. Then he checks it again. Still last.",
+      "club": "VITESSE",
+      "seed": 61,
+      "cueWords": {
+        "ded": "The",
+        "check": "Your",
+        "again": "Then",
+        "still": "Still"
+      },
+      "audio": "../audio/61-why-it-sucks-vitesse-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.61,
+        1.12,
+        1.24,
+        2.14,
+        2.24,
+        2.44,
+        2.7,
+        3.05,
+        3.4,
+        3.8,
+        4.38,
+        4.64,
+        4.9,
+        5.1,
+        5.74,
+        5.82,
+        5.92,
+        6.08,
+        6.24,
+        6.94,
+        7.04
+      ],
+      "cues": {
+        "ded": 2.14,
+        "check": 3.8,
+        "again": 5.74,
+        "still": 6.94
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "vi16",
+      "text": "Age sixteen. Relegated. Not by your opponents. By the accountants.",
+      "club": "VITESSE",
+      "seed": 61,
+      "cueWords": {
+        "not": "Not",
+        "by": "By"
+      },
+      "audio": "../audio/61-why-it-sucks-vitesse-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.54,
+        0.98,
+        1.64,
+        1.78,
+        1.94,
+        2.06,
+        2.86,
+        3.02,
+        3.16
+      ],
+      "cues": {
+        "not": 1.64,
+        "by": 2.86
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "vi17",
+      "text": "Age seventeen. Second division. Every week, someone new wants to buy the club. Every week, nobody actually does.",
+      "club": "VITESSE",
+      "seed": 61,
+      "cueWords": {
+        "some": [
+          "Every",
+          1
+        ],
+        "nobody": [
+          "Every",
+          2
+        ]
+      },
+      "audio": "../audio/61-why-it-sucks-vitesse-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.63,
+        1.16,
+        1.3,
+        2.0,
+        2.14,
+        2.42,
+        2.76,
+        3.06,
+        3.3,
+        3.48,
+        3.62,
+        3.8,
+        4.26,
+        4.5,
+        5.04,
+        5.18,
+        5.66
+      ],
+      "cues": {
+        "some": 2.0,
+        "nobody": 4.26
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "vithing",
+      "text": "That's the thing about being a Vitesse fan. Your stadium has a sliding pitch... and your club keeps sliding too.",
+      "club": "VITESSE",
+      "seed": 61,
+      "cueWords": {
+        "pitch": "Your",
+        "slide": "and"
+      },
+      "audio": "../audio/61-why-it-sucks-vitesse-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.3,
+        0.42,
+        0.6,
+        0.82,
+        1.02,
+        1.2,
+        1.54,
+        1.98,
+        2.1,
+        2.44,
+        2.7,
+        2.86,
+        3.2,
+        3.92,
+        4.1,
+        4.24,
+        4.54,
+        4.82,
+        5.18
+      ],
+      "cues": {
+        "pitch": 1.98,
+        "slide": 3.92
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "viyellow",
+      "text": "But yellow and black still fill the stands every week. Vitesse forever. Whoever owns it this week.",
+      "club": "VITESSE",
+      "seed": 61,
+      "cueWords": {
+        "forever": "Vitesse",
+        "who": "Whoever"
+      },
+      "audio": "../audio/61-why-it-sucks-vitesse-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.2,
+        0.4,
+        0.62,
+        0.92,
+        1.36,
+        1.62,
+        1.8,
+        2.14,
+        2.62,
+        3.04,
+        3.4,
+        4.2,
+        4.38,
+        4.66,
+        4.86,
+        5.0
+      ],
+      "cues": {
+        "forever": 3.04,
+        "who": 4.2
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Vitesse fan. Geel-zwart! And which club is next? Drop it in the comments!",
+      "club": "VITESSE",
+      "seed": 61,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/61-why-it-sucks-vitesse-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.26,
+        0.38,
+        0.56,
+        0.92,
+        2.26,
+        2.26,
+        2.56,
+        2.8,
+        2.94,
+        3.7,
+        3.76,
+        3.86,
+        3.94,
+        4.06
+      ],
+      "cues": {
+        "next": 2.26
+      },
+      "pad": 0.9
+    }
+  ],
+  "titleBg": "#111111",
+  "punch": true
+}

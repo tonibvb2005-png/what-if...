@@ -1,0 +1,387 @@
+{
+  "title": "Why it sucks being a Fiorentina fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "fio",
+  "clubAt": 2.83,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#4f2683",
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#4f2683",
+    "#4f2683",
+    "#ffffff",
+    "#8a6ad0"
+  ],
+  "scarf": [
+    "#4f2683",
+    "#ffffff"
+  ],
+  "tagLine": "FORZA VIOLA 💜",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Fiorentina fan!",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "audio": "../audio/62-why-it-sucks-fiorentina-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.3,
+        0.48,
+        0.9,
+        1.42,
+        2.85,
+        3.65
+      ],
+      "cues": {
+        "land": 2.85
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "fi5",
+      "text": "It starts when you're five. Your dad tells you about 1990. The club sold its best player to Juventus. The whole city rioted. Your dad still gets angry telling the story.",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "cueWords": {
+        "riot": [
+          "The",
+          2
+        ],
+        "angry": [
+          "Your",
+          2
+        ]
+      },
+      "audio": "../audio/62-why-it-sucks-fiorentina-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.18,
+        0.38,
+        0.58,
+        0.82,
+        1.5,
+        1.56,
+        1.8,
+        2.1,
+        2.28,
+        2.5,
+        3.66,
+        3.72,
+        3.9,
+        4.18,
+        4.4,
+        4.66,
+        4.9,
+        5.12,
+        6.0,
+        6.12,
+        6.46,
+        6.92,
+        7.74,
+        7.82,
+        8.06,
+        8.38,
+        8.58,
+        8.88,
+        9.08,
+        9.28
+      ],
+      "cues": {
+        "riot": 6.0,
+        "angry": 7.74
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fi9",
+      "text": "Age nine. Your best player joins Juventus.",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "cueWords": {
+        "go": "joins"
+      },
+      "audio": "../audio/62-why-it-sucks-fiorentina-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.43,
+        0.76,
+        0.86,
+        1.06,
+        1.36,
+        1.72
+      ],
+      "cues": {
+        "go": 1.36
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fi12",
+      "text": "Age twelve. Your new best player... joins Juventus. Your dad stops buying shirts with names on them.",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "cueWords": {
+        "go": "joins",
+        "dad": [
+          "Your",
+          2
+        ]
+      },
+      "audio": "../audio/62-why-it-sucks-fiorentina-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.56,
+        1.02,
+        1.1,
+        1.36,
+        1.62,
+        2.0,
+        2.64,
+        3.58,
+        3.68,
+        3.92,
+        4.2,
+        4.54,
+        4.9,
+        5.1,
+        5.32,
+        5.56
+      ],
+      "cues": {
+        "go": 2.0,
+        "dad": 3.58
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fi13",
+      "text": "Age thirteen. Your newest best player joins Juventus. In January. Your dad just sighs. He's used to it.",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "cueWords": {
+        "go": "joins",
+        "dad": "He's"
+      },
+      "audio": "../audio/62-why-it-sucks-fiorentina-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.6,
+        1.1,
+        1.22,
+        1.58,
+        1.86,
+        2.16,
+        2.52,
+        3.44,
+        3.58,
+        4.38,
+        4.46,
+        4.68,
+        4.92,
+        5.72,
+        5.86,
+        6.0,
+        6.0
+      ],
+      "cues": {
+        "go": 2.16,
+        "dad": 5.72
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fi15",
+      "text": "Age fifteen. Two finals in one season! Cup final! Lost! European final! Lost. In the ninetieth minute.",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "cueWords": {
+        "l1": [
+          "Lost",
+          1
+        ],
+        "euro": "European",
+        "l2": [
+          "Lost",
+          2
+        ]
+      },
+      "audio": "../audio/62-why-it-sucks-fiorentina-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.59,
+        1.08,
+        1.28,
+        1.68,
+        1.92,
+        2.16,
+        3.16,
+        3.24,
+        4.08,
+        4.76,
+        5.08,
+        5.94,
+        6.2,
+        6.72,
+        6.84,
+        7.24
+      ],
+      "cues": {
+        "l1": 4.08,
+        "euro": 4.76,
+        "l2": 5.94
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fi16",
+      "text": "Age sixteen. Another European final! Extra time! You lose in the hundred and sixteenth minute. Your dad doesn't even react anymore.",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "cueWords": {
+        "lose": "You",
+        "dad": "Your"
+      },
+      "audio": "../audio/62-why-it-sucks-fiorentina-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.63,
+        1.16,
+        1.44,
+        1.96,
+        2.98,
+        3.18,
+        4.0,
+        4.08,
+        4.38,
+        4.66,
+        4.93,
+        5.19,
+        5.46,
+        5.98,
+        6.32,
+        6.44,
+        6.62,
+        6.88,
+        7.04,
+        7.4
+      ],
+      "cues": {
+        "lose": 4.0,
+        "dad": 6.32
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fithing",
+      "text": "That's the thing about being a Fiorentina fan. You raise stars... for Juventus. And you collect silver medals.",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "cueWords": {
+        "juve": "for",
+        "silver": "And"
+      },
+      "audio": "../audio/62-why-it-sucks-fiorentina-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.34,
+        0.48,
+        0.7,
+        0.96,
+        1.16,
+        1.34,
+        1.74,
+        2.28,
+        2.38,
+        2.66,
+        3.06,
+        3.68,
+        4.02,
+        4.64,
+        4.76,
+        5.04,
+        5.4
+      ],
+      "cues": {
+        "juve": 3.06,
+        "silver": 4.02
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fiart",
+      "text": "But you live in the most beautiful city in the world. Forza Viola! Even your losses look like art.",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "cueWords": {
+        "forza": "Forza",
+        "art": "Even"
+      },
+      "audio": "../audio/62-why-it-sucks-fiorentina-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.16,
+        0.28,
+        0.5,
+        0.74,
+        0.84,
+        0.96,
+        1.24,
+        1.54,
+        1.72,
+        1.82,
+        2.24,
+        2.24,
+        3.18,
+        3.36,
+        3.56,
+        3.94,
+        4.2,
+        4.42
+      ],
+      "cues": {
+        "forza": 2.24,
+        "art": 3.18
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Fiorentina fan. Forza Viola! And which club is next? Drop it in the comments!",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/62-why-it-sucks-fiorentina-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.2,
+        0.34,
+        0.8,
+        1.5,
+        1.5,
+        2.4,
+        2.5,
+        2.64,
+        2.82,
+        2.98,
+        3.24,
+        3.76,
+        3.86,
+        3.94,
+        4.04
+      ],
+      "cues": {
+        "next": 2.4
+      },
+      "pad": 0.9
+    }
+  ],
+  "titleBg": "#4f2683",
+  "punch": true
+}

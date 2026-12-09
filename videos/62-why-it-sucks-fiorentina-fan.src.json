@@ -1,0 +1,137 @@
+{
+  "title": "Why it sucks being a Fiorentina fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "fio",
+  "clubAt": 2.83,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#4f2683",
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#4f2683",
+    "#4f2683",
+    "#ffffff",
+    "#8a6ad0"
+  ],
+  "scarf": [
+    "#4f2683",
+    "#ffffff"
+  ],
+  "tagLine": "FORZA VIOLA 💜",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Fiorentina fan!",
+      "club": "FIORENTINA",
+      "seed": 62
+    },
+    {
+      "shot": "fi5",
+      "text": "It starts when you're five. Your dad tells you about 1990. The club sold its best player to Juventus. The whole city rioted. Your dad still gets angry telling the story.",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "cueWords": {
+        "riot": [
+          "The",
+          2
+        ],
+        "angry": [
+          "Your",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "fi9",
+      "text": "Age nine. Your best player joins Juventus.",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "cueWords": {
+        "go": "joins"
+      }
+    },
+    {
+      "shot": "fi12",
+      "text": "Age twelve. Your new best player... joins Juventus. Your dad stops buying shirts with names on them.",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "cueWords": {
+        "go": "joins",
+        "dad": [
+          "Your",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "fi13",
+      "text": "Age thirteen. Your newest best player joins Juventus. In January. Your dad just sighs. He's used to it.",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "cueWords": {
+        "go": "joins",
+        "dad": "He's"
+      }
+    },
+    {
+      "shot": "fi15",
+      "text": "Age fifteen. Two finals in one season! Cup final! Lost! European final! Lost. In the ninetieth minute.",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "cueWords": {
+        "l1": [
+          "Lost",
+          1
+        ],
+        "euro": "European",
+        "l2": [
+          "Lost",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "fi16",
+      "text": "Age sixteen. Another European final! Extra time! You lose in the hundred and sixteenth minute. Your dad doesn't even react anymore.",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "cueWords": {
+        "lose": "You",
+        "dad": "Your"
+      }
+    },
+    {
+      "shot": "fithing",
+      "text": "That's the thing about being a Fiorentina fan. You raise stars... for Juventus. And you collect silver medals.",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "cueWords": {
+        "juve": "for",
+        "silver": "And"
+      }
+    },
+    {
+      "shot": "fiart",
+      "text": "But you live in the most beautiful city in the world. Forza Viola! Even your losses look like art.",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "cueWords": {
+        "forza": "Forza",
+        "art": "Even"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Fiorentina fan. Forza Viola! And which club is next? Drop it in the comments!",
+      "club": "FIORENTINA",
+      "seed": 62,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ],
+  "titleBg": "#4f2683"
+}
