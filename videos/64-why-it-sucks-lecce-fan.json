@@ -1,0 +1,410 @@
+{
+  "title": "Why it sucks being a Lecce fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "le",
+  "clubAt": 2.72,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffd400",
+    "stripes": "#d0021b",
+    "trim": "#d0021b",
+    "pants": "#1a2d6b"
+  },
+  "flatCrowd": [
+    "#ffd400",
+    "#d0021b",
+    "#ffd400",
+    "#1a2d6b"
+  ],
+  "scarf": [
+    "#ffd400",
+    "#d0021b"
+  ],
+  "tagLine": "FORZA LECCE 💛❤️",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Lecce fan!",
+      "club": "LECCE",
+      "seed": 64,
+      "audio": "../audio/64-why-it-sucks-lecce-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.28,
+        0.44,
+        0.88,
+        1.46,
+        2.73,
+        3.3
+      ],
+      "cues": {
+        "land": 2.73
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "lc5",
+      "text": "It starts when you're five. Your club gets sent to the third division. For seven years. Your dad says you'll be back soon. You're twelve when it happens.",
+      "club": "LECCE",
+      "seed": 64,
+      "cueWords": {
+        "dad": [
+          "Your",
+          2
+        ],
+        "twelve": [
+          "You're",
+          2
+        ]
+      },
+      "audio": "../audio/64-why-it-sucks-lecce-fan/02.wav",
+      "wordTimes": [
+        0.05,
+        0.28,
+        0.52,
+        0.72,
+        1.0,
+        1.24,
+        1.66,
+        1.88,
+        2.08,
+        2.24,
+        2.36,
+        2.46,
+        2.68,
+        3.06,
+        3.4,
+        3.84,
+        4.36,
+        4.76,
+        4.98,
+        5.26,
+        5.46,
+        5.54,
+        5.76,
+        6.08,
+        6.46,
+        6.84,
+        7.22,
+        7.34
+      ],
+      "cues": {
+        "dad": 4.36,
+        "twelve": 6.08
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "lc10",
+      "text": "Age ten. Promoted! Age eleven. Promoted again! Serie A! Two in a row! Age twelve. Relegated. Speedrun.",
+      "club": "LECCE",
+      "seed": 64,
+      "cueWords": {
+        "p1": [
+          "Promoted",
+          1
+        ],
+        "p2": [
+          "Promoted",
+          2
+        ],
+        "rel": "Relegated",
+        "speed": "Speedrun"
+      },
+      "audio": "../audio/64-why-it-sucks-lecce-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.49,
+        0.88,
+        1.62,
+        2.07,
+        2.52,
+        3.06,
+        3.48,
+        3.98,
+        4.46,
+        4.96,
+        5.08,
+        5.18,
+        5.68,
+        6.14,
+        6.6,
+        7.2
+      ],
+      "cues": {
+        "p1": 0.88,
+        "p2": 2.52,
+        "rel": 6.6,
+        "speed": 7.2
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "lc14",
+      "text": "Age fourteen. Promoted. Again. Your dad stops buying new scarves. He just turns the old one around.",
+      "club": "LECCE",
+      "seed": 64,
+      "cueWords": {
+        "flip": "He"
+      },
+      "audio": "../audio/64-why-it-sucks-lecce-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.56,
+        1.02,
+        1.6,
+        2.26,
+        2.66,
+        2.9,
+        3.14,
+        3.48,
+        3.74,
+        4.34,
+        4.72,
+        4.86,
+        5.18,
+        5.36,
+        5.52,
+        5.68
+      ],
+      "cues": {
+        "flip": 4.34
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "lc15",
+      "text": "Age fifteen. Away at Milan. The bus takes nine hours. You lose in ninety minutes. The bus home takes nine hours again.",
+      "club": "LECCE",
+      "seed": 64,
+      "cueWords": {
+        "lose": "You",
+        "back": [
+          "The",
+          2
+        ]
+      },
+      "audio": "../audio/64-why-it-sucks-lecce-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.61,
+        1.12,
+        1.62,
+        1.76,
+        2.1,
+        2.46,
+        2.7,
+        2.96,
+        3.42,
+        3.92,
+        4.5,
+        4.82,
+        5.18,
+        5.54,
+        5.92,
+        6.34,
+        6.48,
+        6.8,
+        7.26,
+        7.5,
+        7.74
+      ],
+      "cues": {
+        "lose": 3.92,
+        "back": 5.92
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "lc16",
+      "text": "Age sixteen. Last day of the season. You survive! Your dad celebrates like you won the Champions League! You finished sixteenth.",
+      "club": "LECCE",
+      "seed": 64,
+      "cueWords": {
+        "safe": [
+          "You",
+          1
+        ],
+        "dad": "Your",
+        "six": [
+          "You",
+          3
+        ]
+      },
+      "audio": "../audio/64-why-it-sucks-lecce-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.52,
+        0.94,
+        1.48,
+        1.76,
+        1.88,
+        2.02,
+        2.38,
+        2.76,
+        3.22,
+        3.84,
+        4.1,
+        4.58,
+        4.78,
+        4.9,
+        5.06,
+        5.18,
+        5.62,
+        5.9,
+        6.28,
+        6.62
+      ],
+      "cues": {
+        "safe": 2.38,
+        "dad": 3.22,
+        "six": 5.9
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "lc17",
+      "text": "Age seventeen. Last day of the season. Again. You survive. Again. Your dad's heart doctor sends a Christmas card.",
+      "club": "LECCE",
+      "seed": 64,
+      "cueWords": {
+        "safe": "You",
+        "doc": "Your"
+      },
+      "audio": "../audio/64-why-it-sucks-lecce-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.46,
+        0.82,
+        1.32,
+        1.6,
+        1.68,
+        1.82,
+        2.14,
+        2.7,
+        3.08,
+        3.44,
+        4.02,
+        4.42,
+        4.72,
+        4.92,
+        5.26,
+        5.5,
+        5.68,
+        5.94
+      ],
+      "cues": {
+        "safe": 2.7,
+        "doc": 4.02
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "lcthing",
+      "text": "That's the thing about being a Lecce fan. You live in paradise... and every season is a survival show.",
+      "club": "LECCE",
+      "seed": 64,
+      "cueWords": {
+        "para": "You",
+        "show": "and"
+      },
+      "audio": "../audio/64-why-it-sucks-lecce-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.44,
+        0.56,
+        0.72,
+        0.9,
+        1.12,
+        1.28,
+        1.54,
+        1.86,
+        2.16,
+        2.44,
+        2.7,
+        3.28,
+        3.84,
+        4.24,
+        4.66,
+        4.98,
+        5.12,
+        5.44
+      ],
+      "cues": {
+        "para": 1.86,
+        "show": 3.28
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "lcparty",
+      "text": "But when you stay up... the whole of Salento parties till sunrise. They'd party anyway. But still.",
+      "club": "LECCE",
+      "seed": 64,
+      "cueWords": {
+        "party": "the",
+        "anyway": "They'd"
+      },
+      "audio": "../audio/64-why-it-sucks-lecce-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.34,
+        0.5,
+        0.62,
+        0.86,
+        1.1,
+        1.36,
+        1.8,
+        2.04,
+        2.56,
+        2.96,
+        3.24,
+        4.3,
+        4.48,
+        4.64,
+        5.12,
+        5.34
+      ],
+      "cues": {
+        "party": 1.1,
+        "anyway": 4.3
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Lecce fan. Forza Lecce! And which club is next? Drop it in the comments!",
+      "club": "LECCE",
+      "seed": 64,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/64-why-it-sucks-lecce-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.56,
+        0.7,
+        0.96,
+        1.32,
+        2.0,
+        2.34,
+        2.74,
+        2.94,
+        3.14,
+        3.26,
+        3.62,
+        4.02,
+        4.14,
+        4.22,
+        4.32
+      ],
+      "cues": {
+        "next": 2.34
+      },
+      "pad": 0.9
+    }
+  ],
+  "titleBg": "#d0021b",
+  "punch": true
+}

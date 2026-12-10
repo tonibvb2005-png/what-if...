@@ -1,0 +1,146 @@
+{
+  "title": "Why it sucks being a Lecce fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "le",
+  "clubAt": 2.72,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffd400",
+    "stripes": "#d0021b",
+    "trim": "#d0021b",
+    "pants": "#1a2d6b"
+  },
+  "flatCrowd": [
+    "#ffd400",
+    "#d0021b",
+    "#ffd400",
+    "#1a2d6b"
+  ],
+  "scarf": [
+    "#ffd400",
+    "#d0021b"
+  ],
+  "tagLine": "FORZA LECCE 💛❤️",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Lecce fan!",
+      "club": "LECCE",
+      "seed": 64
+    },
+    {
+      "shot": "lc5",
+      "text": "It starts when you're five. Your club gets sent to the third division. For seven years. Your dad says you'll be back soon. You're twelve when it happens.",
+      "club": "LECCE",
+      "seed": 64,
+      "cueWords": {
+        "dad": [
+          "Your",
+          2
+        ],
+        "twelve": [
+          "You're",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "lc10",
+      "text": "Age ten. Promoted! Age eleven. Promoted again! Serie A! Two in a row! Age twelve. Relegated. Speedrun.",
+      "club": "LECCE",
+      "seed": 64,
+      "cueWords": {
+        "p1": [
+          "Promoted",
+          1
+        ],
+        "p2": [
+          "Promoted",
+          2
+        ],
+        "rel": "Relegated",
+        "speed": "Speedrun"
+      }
+    },
+    {
+      "shot": "lc14",
+      "text": "Age fourteen. Promoted. Again. Your dad stops buying new scarves. He just turns the old one around.",
+      "club": "LECCE",
+      "seed": 64,
+      "cueWords": {
+        "flip": "He"
+      }
+    },
+    {
+      "shot": "lc15",
+      "text": "Age fifteen. Away at Milan. The bus takes nine hours. You lose in ninety minutes. The bus home takes nine hours again.",
+      "club": "LECCE",
+      "seed": 64,
+      "cueWords": {
+        "lose": "You",
+        "back": [
+          "The",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "lc16",
+      "text": "Age sixteen. Last day of the season. You survive! Your dad celebrates like you won the Champions League! You finished sixteenth.",
+      "club": "LECCE",
+      "seed": 64,
+      "cueWords": {
+        "safe": [
+          "You",
+          1
+        ],
+        "dad": "Your",
+        "six": [
+          "You",
+          3
+        ]
+      }
+    },
+    {
+      "shot": "lc17",
+      "text": "Age seventeen. Last day of the season. Again. You survive. Again. Your dad's heart doctor sends a Christmas card.",
+      "club": "LECCE",
+      "seed": 64,
+      "cueWords": {
+        "safe": "You",
+        "doc": "Your"
+      }
+    },
+    {
+      "shot": "lcthing",
+      "text": "That's the thing about being a Lecce fan. You live in paradise... and every season is a survival show.",
+      "club": "LECCE",
+      "seed": 64,
+      "cueWords": {
+        "para": "You",
+        "show": "and"
+      }
+    },
+    {
+      "shot": "lcparty",
+      "text": "But when you stay up... the whole of Salento parties till sunrise. They'd party anyway. But still.",
+      "club": "LECCE",
+      "seed": 64,
+      "cueWords": {
+        "party": "the",
+        "anyway": "They'd"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Lecce fan. Forza Lecce! And which club is next? Drop it in the comments!",
+      "club": "LECCE",
+      "seed": 64,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ],
+  "titleBg": "#d0021b"
+}
