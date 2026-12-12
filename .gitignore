@@ -1,4 +1,4 @@
 node_modules/
 out/
 *.mp4
-!final/*.mp4
+!video/final/*.mp4
