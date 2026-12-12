@@ -20,7 +20,7 @@ export default {
   title: 'Fahrerflucht',
   voice: 'de-DE-ConradNeural',
   rate: '+16%',
-  music: { mood: 'tense', bpm: 68 },
+  music: { off: true, mood: 'tense', bpm: 68 }, // no music: the sad TikTok sound is added in the app
   lines: [
     { text: 'Dein Sohn hat letzte Nacht ein Kind angefahren.', shots: [
       { setup: 'world', args: { v: 'car' }, cam: 'carFront', punch: true, sfx: ['boom', 'rain'] },

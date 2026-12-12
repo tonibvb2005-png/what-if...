@@ -156,32 +156,48 @@ export function character(o = {}) {
   return ch;
 }
 
+// Smooth, simple hair: one closed shell that hugs the skull, with a clean hairline that is high at the
+// forehead, drops over the temples and reaches the nape at the back. No tufts or stacked layers.
+function hairShell(R, { front = 0.84, side = 1.42, back = 1.95, scale = 1.05, fringe = 0, part = 0.35 } = {}) {
+  const geo = new THREE.SphereGeometry(R * scale, 72, 48);
+  const pos = geo.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    const r = v.length(), phi = Math.atan2(v.x, v.z); // phi 0 = front of face
+    let th = Math.acos(THREE.MathUtils.clamp(v.y / r, -1, 1));
+    const f = Math.cos(phi); // 1 front, -1 back
+    let lim = f >= 0 ? side + (front - side) * f * f : side + (back - side) * f * f;
+    if (fringe) lim += fringe * Math.exp(-((phi - part) ** 2) / 0.12) * Math.max(0, f); // soft side-swept fringe
+    // tiny bit of volume on the crown, slightly flatter at the sides
+    const k = th > lim ? 1 - 0.035 : 1 + 0.025 * Math.cos(th);
+    th = Math.min(th, lim);
+    const sp = Math.sin(th);
+    v.set(Math.sin(phi) * sp, Math.cos(th), Math.cos(phi) * sp).multiplyScalar(r * k);
+    pos.setXYZ(i, v.x, v.y, v.z);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
 function addHair(head, cfg, R) {
   const c = cfg.hairColor;
   if (cfg.hair === 'bald' || cfg.hat === 'police') return;
-  if (cfg.hair === 'curly') {
-    for (let i = 0; i < 28; i++) {
-      const a = (i / 28) * Math.PI * 2, th = 0.35 + (i % 2) * 0.45;
-      const b = sph(0.17, c, { outline: 0.05 });
-      b.position.set(Math.sin(a) * R * Math.sin(th), R * Math.cos(th), Math.cos(a) * R * Math.sin(th));
-      if (b.position.z > R * 0.5 && b.position.y < R * 0.7) continue;
-      head.add(b);
-    }
-    const top = sph(R * 0.75, c, { outline: 0.04 }); top.position.y = R * 0.45; top.scale.set(1.1, 0.7, 1.1); head.add(top);
-    return;
-  }
-  const hair = mesh(new THREE.SphereGeometry(R * 1.06, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.42), c, { outline: 0.03 });
-  hair.rotation.x = -0.38; hair.position.set(0, 0.02, -0.02); head.add(hair);
-  head.add(mesh(new THREE.SphereGeometry(R * 1.05, 32, 16, Math.PI * 1.1, Math.PI * 0.8, 0.2, Math.PI * 0.45), c, { outline: 0.03 }));
-  // fringe tuft like the references (swept to one side)
-  if (cfg.hair !== 'buzz') { const q = sph(0.24, c, { outline: 0.05 }); q.position.set(0.18, R * 0.9, 0.2); q.scale.set(1.5, 0.62, 1.0); q.rotation.z = -0.25; head.add(q); }
-  if (cfg.hair === 'bun') { const b = sph(0.2, c, { outline: 0.05 }); b.position.set(0, R * 0.85, -R * 0.55); head.add(b); }
-  if (cfg.hair === 'long' || cfg.hair === 'pigtails') {
-    const l = mesh(new THREE.CylinderGeometry(R * 1.02, R * 1.12, 0.9, 32, 1, true, Math.PI * 0.55, Math.PI * 0.9), mat(c, { side: THREE.DoubleSide }), { outline: 0 });
-    l.position.y = -0.35; if (cfg.hair === 'long') head.add(l);
+  const style = {
+    short: { front: 0.96, side: 1.38, back: 1.9, scale: 1.05, fringe: 0.12 },
+    buzz: { front: 0.98, side: 1.36, back: 1.85, scale: 1.025 },
+    curly: { front: 0.94, side: 1.4, back: 1.95, scale: 1.09, fringe: 0.1 },
+    bun: { front: 0.96, side: 1.45, back: 2.0, scale: 1.045 },
+    long: { front: 0.94, side: 1.62, back: 2.2, scale: 1.055, fringe: 0.16 },
+    pigtails: { front: 0.96, side: 1.5, back: 2.0, scale: 1.045, fringe: 0.1 },
+  }[cfg.hair] || { front: 0.82, side: 1.38, back: 1.9, scale: 1.05 };
+  head.add(mesh(hairShell(R, style), c, { outline: 0.025 }));
+  if (cfg.hair === 'bun') { const b = sph(0.19, c, { outline: 0.05 }); b.position.set(0, R * 0.72, -R * 0.72); head.add(b); }
+  if (cfg.hair === 'long') {
+    // straight hair falling behind the shoulders
+    const l = cap(R * 0.86, 0.25, c, { outline: 0.03 }); l.position.set(0, -0.42, -0.24); l.scale.set(1.02, 1, 0.5); head.add(l);
   }
   if (cfg.hair === 'pigtails') for (const s of [-1, 1]) {
-    const p = sph(0.2, c, { outline: 0.05 }); p.position.set(s * R * 1.05, 0.05, -0.1); p.scale.set(0.8, 1.3, 0.8); head.add(p);
-    const tie = sph(0.07, cfg.tie || 0xf2c94c); tie.position.set(s * R * 0.98, 0.25, -0.05); head.add(tie);
+    const p = cap(0.11, 0.2, c, { outline: 0.05 }); p.position.set(s * R * 0.92, -0.22, -0.2); p.rotation.z = s * 0.25; head.add(p);
+    const tie = sph(0.065, cfg.tie || 0xf2c94c, { outline: 0.05 }); tie.position.set(s * R * 0.86, 0.0, -0.2); head.add(tie);
   }
 }

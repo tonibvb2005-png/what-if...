@@ -88,12 +88,16 @@ export function windowIn({ w = 1.6, h = 1.3, frame = 0xf4f1ea, mullions = true, 
 }
 
 // door leaf on a hinge; place at opening (x, 0); open: radians (negative swings inward)
-export function doorLeaf({ w = 1.0, h = 2.1, color = 0x7a4b2e, open = 0, window = false } = {}) {
-  const g = new THREE.Group(), pivot = new THREE.Group(); pivot.position.x = -w / 2; g.add(pivot);
-  const leaf = box(w, h, 0.07, color, { outline: 0.01 }); leaf.position.set(w / 2, h / 2, 0); pivot.add(leaf);
-  for (const y of [0.55, 1.45]) { const p = box(w * 0.7, 0.55, 0.02, new THREE.Color(color).offsetHSL(0, 0, -0.05).getHex()); p.position.set(w / 2, y, 0.045); pivot.add(p); }
-  if (window) { const gw = box(0.3, 0.5, 0.02, new THREE.MeshStandardMaterial({ color: 0xffe7b0, emissive: 0xffd58a, emissiveIntensity: 0.5 })); gw.position.set(w / 2, 1.6, 0.04); pivot.add(gw); }
-  const knob = sph(0.05, 0xd9b45a); knob.position.set(w - 0.12, 1.02, 0.07); pivot.add(knob);
+export function doorLeaf({ w = 1.0, h = 2.1, color = 0x7a4b2e, open = 0, window = false, gap = 0.035 } = {}) {
+  // The leaf is a little smaller than the opening (like a real door) so its faces never coincide with the
+  // jambs / lintel (coplanar faces z-fight and flicker). The hinge sits just inside the opening edge.
+  const g = new THREE.Group(), pivot = new THREE.Group(); pivot.position.x = -w / 2 + gap; g.add(pivot);
+  const lw = w - gap * 2, lh = h - gap;
+  const leaf = box(lw, lh, 0.07, color, { outline: 0.006 }); leaf.position.set(lw / 2, lh / 2, 0); pivot.add(leaf);
+  const pc = new THREE.Color(color).offsetHSL(0, 0, -0.05).getHex();
+  for (const y of [lh * 0.2, lh * 0.5]) { const p = box(lw * 0.7, lh * 0.2, 0.02, pc); p.position.set(lw / 2, y, 0.047); pivot.add(p); }
+  if (window) { const gw = box(0.3, 0.5, 0.02, new THREE.MeshStandardMaterial({ color: 0xffe7b0, emissive: 0xffd58a, emissiveIntensity: 0.5 })); gw.position.set(lw / 2, lh * 0.8, 0.046); pivot.add(gw); }
+  const knob = sph(0.05, 0xd9b45a); knob.position.set(lw - 0.12, Math.min(1.02, lh * 0.45), 0.075); pivot.add(knob);
   pivot.rotation.y = open; g.userData.pivot = pivot;
   return g;
 }

@@ -171,7 +171,8 @@ def main():
     for s in plan.get('sfx', []):
         place(fx, sfx(s['type']), s['at'], s.get('gain', 1.0))
     m = plan.get('music', {})
-    mus = music(dur, m.get('bpm', 72), m.get('mood', 'sad'))
+    # music: {off: true} -> no music bed (the user adds a TikTok sound on upload)
+    mus = np.zeros(n) if m.get('off') else music(dur, m.get('bpm', 72), m.get('mood', 'sad'))
     # duck music under voice (simple envelope follower)
     lv = np.abs(voice); win = int(0.25 * SR)
     follow = np.convolve(lv, np.ones(win) / win, 'same')
