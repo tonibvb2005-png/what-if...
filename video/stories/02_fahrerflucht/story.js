@@ -2,9 +2,9 @@
 // Dein Sohn hat betrunken ein Kind angefahren. Die Polizei steht vor der Tür. Er schüttelt den Kopf.
 
 const YOU = { skin: 'mid', hair: 'short', hairColor: 0x3b2619, shirt: 0x5b6f8f, pants: 0x3a4257, seed: 1.3 };
-const SON = { skin: 'light', hair: 'short', hairColor: 0x17110d, shirt: 0xb23a3a, pants: 0x262b36, shoes: 0x1c1c1c, seed: 4.1 };
-const MIA = { skin: 'light', hair: 'pigtails', hairColor: 0x7a4a26, shirt: 0xf29bc0, pants: 0x6fa8dc, shoes: 0xf2f2f2, scale: 0.56, tie: 0xffd23f, seed: 2.7 };
-const MOM = { skin: 'light', hair: 'long', hairColor: 0xc99a52, shirt: 0x7fb6a0, pants: 0x3c4a63, seed: 0.6 };
+const SON = { skin: 'light', hair: 'short', hoodie: true, hairColor: 0x17110d, shirt: 0xb23a3a, pants: 0x262b36, shoes: 0x1c1c1c, seed: 4.1 };
+const MIA = { skin: 'light', hair: 'pigtails', tee: true, noBelt: true, hairColor: 0x7a4a26, shirt: 0xf29bc0, pants: 0x6fa8dc, shoes: 0xf2f2f2, scale: 0.56, tie: 0xffd23f, seed: 2.7 };
+const MOM = { skin: 'light', hair: 'long', sweater: true, hairColor: 0xc99a52, shirt: 0x7fb6a0, pants: 0x3c4a63, seed: 0.6 };
 const COP = { skin: 'tan', hat: 'police', shirt: 0x2c4a7a, pants: 0x1f2c45, shoes: 0x141414, vest: 0x1b2d4f, seed: 3.3 };
 
 const LABELS = {
@@ -23,67 +23,69 @@ export default {
   music: { off: true, mood: 'tense', bpm: 68 }, // no music: the sad TikTok sound is added in the app
   lines: [
     { text: 'Dein Sohn hat letzte Nacht ein Kind angefahren.', shots: [
-      { setup: 'world', args: { v: 'car' }, cam: 'carFront', punch: true, sfx: ['boom'] },
-      { at: 5, setup: 'world', args: { v: 'talk' }, cam: 'sonClose', whip: 'right', faces: { son: 'scared' }, anim: { son: { shiver: 1, arms: 'cross', lookAt: 'you' } } },
+      { setup: 'world', args: { v: 'car' }, cam: 'carFront', move: ['pushIn', 'handheld'], punch: true, sfx: ['boom'] },
+      { at: 5, setup: 'world', args: { v: 'talk' }, cam: 'sonClose', move: 'slowPush', whip: 'right', faces: { son: 'scared' }, anim: { son: { shiver: 1, arms: 'cross', lookAt: 'you' } } },
     ] },
     { text: 'Und ist einfach weitergefahren.', shots: [
       { setup: 'world', args: { v: 'drive' }, cam: 'drive', grade: 'cold', whip: 'left', sfx: 'car' },
     ] },
     { text: 'Um drei Uhr hörst du die Haustür.', shots: [
-      { setup: 'world', args: { v: 'return' }, cam: 'hallDoor', sfx: [{ type: 'creak', delay: 0.05 }, { type: 'rain', delay: 0.15, gain: 0.8 }], overlay: { clock: { text: '03:12', delay: 0.1 } },
+      { setup: 'world', args: { v: 'return' }, cam: 'hallDoor', move: ['slowPush', 'handheld'], sfx: [{ type: 'creak', delay: 0.05 }, { type: 'rain', delay: 0.15, gain: 0.8 }], overlay: { clock: { text: '03:12', delay: 0.1 } },
         anim: { son: { pose: 'walk', path: { from: [-2.0, 0, -6.4], to: [-2.0, 0, -3.6] }, pathStart: 0.5, pathDur: 1.8, shiver: 0.5 } }, faces: { son: 'scared' } },
     ] },
     { text: 'Er ist klatschnass. Er zittert.', shots: [
-      { setup: 'world', args: { v: 'talk' }, cam: 'sonBody', whip: 'in', faces: { son: 'scared' }, anim: { son: { shiver: 1, arms: 'cross', lookAt: 'you', headDown: 0.15 } } },
-      { at: 3, setup: 'world', args: { v: 'talk' }, cam: 'sonClose', faces: { son: { preset: 'scared', look: [0.3, 0.4] } }, anim: { son: { shiver: 1.6, arms: 'cross', headDown: 0.25 } } },
+      { setup: 'world', args: { v: 'talk' }, cam: 'sonBody', move: 'tiltUp', whip: 'in', faces: { son: 'scared' }, anim: { son: { shiver: 1, arms: 'cross', lookAt: 'you', headDown: 0.15 } } },
+      { at: 3, setup: 'world', args: { v: 'talk' }, cam: 'sonHands', move: ['snap', 'handheld'], faces: { son: { preset: 'scared', look: [0.3, 0.4] } }, anim: { son: { shiver: 1.6, arms: 'cross', headDown: 0.25 } } },
     ] },
     { text: 'Die Stoßstange ist eingedrückt. Am Scheinwerfer: Blut.', shots: [
-      { setup: 'world', args: { v: 'car' }, cam: 'carSide', whip: 'right' },
-      { at: 4, setup: 'world', args: { v: 'car' }, cam: 'carBlood', punch: true, sfx: 'thud' },
+      { setup: 'world', args: { v: 'car' }, cam: 'carSide', move: 'truckL', whip: 'right' },
+      { at: 3, setup: 'world', args: { v: 'car' }, cam: 'carFront', move: ['snap', 'pushIn'] },
+      { at: 4, setup: 'world', args: { v: 'car' }, cam: 'carBlood', move: ['snap', 'pushIn'], punch: true, sfx: 'thud' },
     ] },
     { text: 'Er flüstert:', shots: [
-      { setup: 'world', args: { v: 'talk' }, cam: 'sonECU', faces: { son: [{ preset: 'scared' }, { at: 0.4, preset: 'cry' }] }, anim: { son: { shiver: 0.6, lookAt: 'you' } } },
+      { setup: 'world', args: { v: 'talk' }, cam: 'sonECU', move: 'slowPush', faces: { son: [{ preset: 'scared' }, { at: 0.4, preset: 'cry' }] }, anim: { son: { shiver: 0.6, lookAt: 'you' } } },
     ] },
     { text: 'Papa, ich hatte getrunken. Bitte. Die sperren mich zehn Jahre weg.', shots: [
-      { setup: 'world', args: { v: 'talk' }, cam: 'sonClose', talk: 'son', faces: { son: 'plead' }, anim: { son: { arms: 'plead', lookAt: 'you', shiver: 0.4 } } },
-      { at: 5, setup: 'world', args: { v: 'talk' }, cam: 'youClose', faces: { you: [{ preset: 'shock' }, { at: 0.8, preset: 'numb', blend: 0.6 }] }, anim: { you: { lookAt: 'son' } } },
-      { at: 9, setup: 'world', args: { v: 'talk' }, cam: 'sonECU', talk: 'son', faces: { son: { preset: 'plead', tearBoth: true } }, anim: { son: { arms: 'plead', lookAt: 'you' } } },
+      { setup: 'world', args: { v: 'talk' }, cam: 'sonClose', move: 'orbitL', talk: 'son', faces: { son: 'plead' }, anim: { son: { arms: 'plead', lookAt: 'you', shiver: 0.4 } } },
+      { at: 4, setup: 'world', args: { v: 'talk' }, cam: 'sonHands', move: 'snap', talk: 'son', faces: { son: 'plead' }, anim: { son: { arms: 'plead', lookAt: 'you', shiver: 0.4 } } },
+      { at: 5, setup: 'world', args: { v: 'talk' }, cam: 'youClose', move: 'snap', rack: { from: 'son', at: 0.1, dur: 0.5 }, faces: { you: [{ preset: 'shock' }, { at: 0.8, preset: 'numb', blend: 0.6 }] }, anim: { you: { lookAt: 'son' } } },
+      { at: 9, setup: 'world', args: { v: 'talk' }, cam: 'sonECU', move: 'pushIn', talk: 'son', faces: { son: { preset: 'plead', tearBoth: true } }, anim: { son: { arms: 'plead', lookAt: 'you' } } },
     ] },
     { text: 'Am Morgen: Blaulicht vor dem Nachbarhaus.', shots: [
-      { setup: 'world', args: { v: 'morning' }, cam: 'window', whip: 'right', sfx: 'siren', faces: { you: 'worried' }, anim: { you: { lookAt: [2, 1.2, -13] } } },
-      { at: 4, setup: 'world', args: { v: 'morning' }, cam: 'scene', faces: { cop2: 'stern' } },
+      { setup: 'world', args: { v: 'morning' }, cam: 'window', move: 'pushIn', whip: 'right', sfx: 'siren', faces: { you: 'worried' }, anim: { you: { lookAt: [2, 1.2, -13] } } },
+      { at: 4, setup: 'world', args: { v: 'morning' }, cam: 'scene', move: 'slowPush', faces: { cop2: 'stern' } },
     ] },
     { text: 'Es ist Mia. Sechs Jahre alt.', shots: [
-      { setup: 'world', args: { v: 'morning' }, cam: 'bike', punch: true },
-      { at: 3, setup: 'world', args: { v: 'flashMia' }, cam: 'miaClose', grade: 'flashback', flash: true, faces: { mia: 'happy' }, anim: { mia: { arms: 'tray', lookAt: 'you' } } },
+      { setup: 'world', args: { v: 'morning' }, cam: 'bike', move: 'pushIn', punch: true },
+      { at: 3, setup: 'world', args: { v: 'flashMia' }, cam: 'miaClose', move: 'orbitR', grade: 'flashback', flash: true, faces: { mia: 'happy' }, anim: { mia: { arms: 'tray', lookAt: 'you' } } },
     ] },
     { text: 'Letzte Woche hat sie dir noch Kekse gebracht.', shots: [
-      { setup: 'world', args: { v: 'flashMia' }, cam: 'otsMia', grade: 'flashback', faces: { mia: 'smile', you: 'smile' }, anim: { mia: { arms: 'tray', lookAt: 'you' }, you: { lookAt: 'mia', headDown: 0.1 } } },
-      { at: 5, setup: 'world', args: { v: 'flashMia' }, cam: 'cookies', grade: 'flashback', faces: { mia: 'happy' }, anim: { mia: { arms: 'tray', lookAt: 'you' } } },
+      { setup: 'world', args: { v: 'flashMia' }, cam: 'otsMia', move: 'truckR', grade: 'flashback', faces: { mia: 'smile', you: 'smile' }, anim: { mia: { arms: 'tray', lookAt: 'you' }, you: { lookAt: 'mia', headDown: 0.1 } } },
+      { at: 5, setup: 'world', args: { v: 'flashMia' }, cam: 'cookies', move: 'pushIn', grade: 'flashback', faces: { mia: 'happy' }, anim: { mia: { arms: 'tray', lookAt: 'you' } } },
     ] },
     { text: 'Jetzt liegt sie im Koma.', shots: [
-      { setup: 'icu', cam: 'wide', sfx: 'beep', whip: 'in', overlay: { stamp: { text: 'KOMA', delay: 0.5 } } },
-      { at: 3, setup: 'icu', cam: 'face' },
+      { setup: 'icu', cam: 'wide', move: 'craneDown', sfx: 'beep', whip: 'in', overlay: { stamp: { text: 'KOMA', delay: 0.5 } } },
+      { at: 3, setup: 'icu', cam: 'face', move: 'slowPush' },
     ] },
     { text: 'Ihre Mutter weint in die Kameras: Wer hat etwas gesehen?', shots: [
-      { setup: 'world', args: { v: 'news' }, cam: 'momClose', faces: { mom: 'cry' }, anim: { mom: { lookAt: 'cam', headDown: 0.1 } }, overlay: { news: { title: '6-Jährige angefahren', sub: 'Fahrer flüchtig – Polizei sucht Zeugen' } } },
-      { at: 6, setup: 'world', args: { v: 'news' }, cam: 'momECU', talk: 'mom', faces: { mom: { preset: 'plead', tearBoth: true } }, anim: { mom: { lookAt: 'cam' } }, overlay: { news: { title: '6-Jährige angefahren', sub: 'Fahrer flüchtig – Polizei sucht Zeugen' } } },
+      { setup: 'world', args: { v: 'news' }, cam: 'momClose', move: 'handheld', faces: { mom: 'cry' }, anim: { mom: { lookAt: 'cam', headDown: 0.1 } }, overlay: { news: { title: '6-Jährige angefahren', sub: 'Fahrer flüchtig – Polizei sucht Zeugen' } } },
+      { at: 6, setup: 'world', args: { v: 'news' }, cam: 'momECU', move: ['handheld', 'pushIn'], talk: 'mom', faces: { mom: { preset: 'plead', tearBoth: true } }, anim: { mom: { lookAt: 'cam' } }, overlay: { news: { title: '6-Jährige angefahren', sub: 'Fahrer flüchtig – Polizei sucht Zeugen' } } },
     ] },
     { text: 'Dann klingelt es. Die Polizei.', shots: [
-      { setup: 'world', args: { v: 'door', open: false }, cam: 'hallDoor', sfx: 'doorbell', whip: 'left', faces: { you: 'worried' } },
-      { at: 3, setup: 'world', args: { v: 'door', open: true }, cam: 'otsCop', punch: true, faces: { cop: 'stern', you: 'worried' }, anim: { cop: { lookAt: 'you' }, you: { lookAt: 'cop' } } },
+      { setup: 'world', args: { v: 'door', open: false }, cam: 'hallDoor', move: 'pushIn', sfx: 'doorbell', whip: 'left', faces: { you: 'worried' } },
+      { at: 3, setup: 'world', args: { v: 'door', open: true }, cam: 'otsCop', move: 'snap', punch: true, faces: { cop: 'stern', you: 'worried' }, anim: { cop: { lookAt: 'you' }, you: { lookAt: 'cop' } } },
     ] },
     { text: 'Haben Sie letzte Nacht etwas gehört?', shots: [
-      { setup: 'world', args: { v: 'door', open: true }, cam: 'copClose', talk: 'cop', faces: { cop: 'stern' }, anim: { cop: { lookAt: 'you', arms: 'clipboard' } } },
+      { setup: 'world', args: { v: 'door', open: true }, cam: 'copClose', move: 'slowPush', talk: 'cop', faces: { cop: 'stern' }, anim: { cop: { lookAt: 'you', arms: 'clipboard' } } },
     ] },
     { text: 'Hinter dir auf der Treppe steht dein Sohn.', shots: [
-      { setup: 'world', args: { v: 'door', open: true }, cam: 'reveal', whip: 'right', faces: { son: 'scared', you: 'numb' }, anim: { son: { lookAt: 'you', shiver: 0.5 }, you: { lookAt: 'cop' } } },
+      { setup: 'world', args: { v: 'door', open: true }, cam: 'reveal', move: 'slowPush', rack: { from: 'you', at: 0.5, dur: 0.8 }, whip: 'right', faces: { son: 'scared', you: 'numb' }, anim: { son: { lookAt: 'you', shiver: 0.5 }, you: { lookAt: 'cop' } } },
     ] },
     { text: 'Er schüttelt langsam den Kopf.', shots: [
-      { setup: 'world', args: { v: 'door', open: true }, cam: 'sonStairs', faces: { son: { preset: 'plead', tearBoth: true } }, anim: { son: [{ lookAt: 'you' }, { at: 0.35, shake: 0.7, lookAt: 'you' }] } },
+      { setup: 'world', args: { v: 'door', open: true }, cam: 'sonStairs', move: 'pushIn', faces: { son: { preset: 'plead', tearBoth: true } }, anim: { son: [{ lookAt: 'you' }, { at: 0.35, shake: 0.7, lookAt: 'you' }] } },
     ] },
     { text: 'Lügst du für ihn… oder lieferst du ihn aus?', hold: 3.6, shots: [
-      { setup: 'world', args: { v: 'door', open: true }, cam: 'youECU', faces: { you: [{ preset: 'numb' }, { at: 0.6, preset: 'cry', blend: 0.8 }] }, anim: { you: { lookAt: 'cop', headDown: 0.1 } } },
+      { setup: 'world', args: { v: 'door', open: true }, cam: 'youECU', move: ['slowPush', 'handheld'], faces: { you: [{ preset: 'numb' }, { at: 0.6, preset: 'cry', blend: 0.8 }] }, anim: { you: { lookAt: 'cop', headDown: 0.1 } } },
       { at: 4, sfx: 'boom', split: {
         top: { setup: 'world', args: { v: 'door', open: true }, cam: 'splitCop', faces: { cop: 'stern', you: 'cry' }, anim: { cop: { lookAt: 'you', arms: 'clipboard' }, you: { lookAt: 'cop' } } },
         bottom: { setup: 'world', args: { v: 'door', open: true }, cam: 'sonStairs', faces: { son: { preset: 'cry', tearBoth: true } }, anim: { son: { lookAt: 'you', arms: 'plead' } } },
@@ -145,6 +147,7 @@ export default {
         Object.assign(cams, {
           carFront: { pos: [5.3, 1.4, -3.7], look: [6.9, 0.55, -5.7], fov: 46, push: 0.18 },
           carSide: { pos: [8.9, 1.3, -4.3], look: [6.9, 0.6, -5.9], fov: 46, push: 0.15 },
+          dent: { pos: [5.5, 1.0, -3.7], look: [6.55, 0.42, -5.6], fov: 38, push: 0.12, aperture: 0.0025 },
           carBlood: { pos: [6.9, 0.9, -4.45], look: [7.18, 0.45, -5.55], fov: 42, push: 0.2, aperture: 0.005 },
         });
         const torch = new THREE.SpotLight(0xffffff, 25, 8, 0.4, 0.5, 1.2); torch.position.set(6.2, 1.6, -3.8); torch.target.position.set(7.2, 0.6, -5.6); scene.add(torch, torch.target);
@@ -166,6 +169,7 @@ export default {
           Object.assign(cams, {
             sonClose: kit.camOn(son, { dist: 3.0, side: 0.9, fov: 46 }),
             sonECU: kit.camOn(son, { dist: 2.2, side: 0.35, fov: 44, push: 0.15 }),
+            sonHands: kit.camOn(son, { dist: 1.7, side: 0.5, dy: -0.55, lookDy: -0.7, fov: 42, push: 0.1, aperture: 0.006 }),
             sonBody: kit.camOn(son, { dist: 5.2, side: 1.3, dy: -0.5, lookDy: -0.8, fov: 46, push: 0.15 }),
             youClose: kit.camOn(chars.you, { dist: 3.0, side: -0.9, fov: 46 }),
           });
@@ -203,8 +207,16 @@ export default {
         const plate = new THREE.Group();
         plate.add(kit.cyl(0.28, 0.28, 0.03, 0xffffff, { outline: 0.05 }));
         for (let i = 0; i < 6; i++) { const ck = kit.cyl(0.08, 0.08, 0.035, 0xc98b4a, { outline: 0.06 }); ck.position.set(Math.cos(i) * 0.14, 0.03 + (i % 2) * 0.03, Math.sin(i) * 0.14); plate.add(ck); }
-        // rests on both hands of the 'tray' arm pose (hand centres ≈ (±0.2, 0.61, 0.53) in upper space)
-        plate.position.set(0, 0.7, 0.56); mia.upper.add(plate);
+        // rests on top of both hands, recomputed every frame from the real hand positions
+        mia.upper.add(plate);
+        const hv = [new THREE.Vector3(), new THREE.Vector3()];
+        const prevU = update;
+        update = (t, local) => {
+          prevU?.(t, local);
+          mia.root.updateMatrixWorld(true);
+          mia.hands.forEach((h, i) => { h.getWorldPosition(hv[i]); mia.upper.worldToLocal(hv[i]); });
+          plate.position.set((hv[0].x + hv[1].x) / 2, Math.max(hv[0].y, hv[1].y) + 0.1, (hv[0].z + hv[1].z) / 2 + 0.06);
+        };
         Object.assign(cams, {
           miaClose: kit.camOn(mia, { dist: 2.0, side: 0.8, dy: 0.35, lookDy: 0, fov: 46 }),
           otsMia: kit.overShoulder(you, mia, { back: 1.0, side: -1.05, up: 0.55, fov: 46, lookDy: -0.2 }),
@@ -224,7 +236,10 @@ export default {
         const placeClip = () => {
           if (cop.state?.arms === 'clipboard') {
             if (clip.parent !== cop.upper) cop.upper.add(clip);
-            clip.position.set(0, 0.53, 0.5); clip.rotation.set(-1.15, 0, 0);
+            cop.root.updateMatrixWorld(true);
+            const a = new THREE.Vector3(), b = new THREE.Vector3();
+            cop.hands[0].getWorldPosition(a); cop.hands[1].getWorldPosition(b); cop.upper.worldToLocal(a); cop.upper.worldToLocal(b);
+            clip.position.set((a.x + b.x) / 2, (a.y + b.y) / 2 + 0.09, (a.z + b.z) / 2 + 0.04); clip.rotation.set(-1.2, 0, 0);
           } else {
             if (clip.parent !== cop.hands[1]) cop.hands[1].add(clip);
             clip.position.set(0.02, -0.2, 0.1); clip.rotation.set(0, Math.PI / 2, 0);

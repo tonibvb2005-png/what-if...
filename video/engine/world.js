@@ -221,7 +221,11 @@ export function car({ color = 0x2f5d8a, dent = false, blood = false, headlights 
   }
   const bump = box(W * 1.02, 0.18, 0.14, 0x2a2a2e, { outline: 0.03 }); bump.position.set(0, 0.36, L / 2 + 0.04); g.add(bump);
   const rb = bump.clone(); rb.position.z = -L / 2 - 0.04; g.add(rb);
-  const plate = box(0.5, 0.12, 0.02, 0xf4f4f4); plate.position.set(0, 0.36, L / 2 + 0.12); g.add(plate);
+  // German-style licence plate (texture, not a bare white box that blooms into a glowing bar)
+  const pm = decal(256, 56, (x) => { x.fillStyle = '#e9e7df'; x.fillRect(0, 0, 256, 56); x.fillStyle = '#1d3f9a'; x.fillRect(0, 0, 26, 56); x.strokeStyle = '#222'; x.lineWidth = 4; x.strokeRect(2, 2, 252, 52);
+    x.fillStyle = '#1a1a1a'; x.font = 'bold 38px sans-serif'; x.textBaseline = 'middle'; x.fillText(police ? 'BP 1-110' : 'HB-K 482', 36, 30); });
+  pm.color = new THREE.Color(0xbdbbb4);
+  const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.12), pm); plate.position.set(0, 0.36, L / 2 + 0.115); g.add(plate);
   if (headlights) for (const s of [-1, 1]) { const l = new THREE.SpotLight(0xfff0c8, 14, 16, 0.5, 0.5, 1.2); l.position.set(s * 0.6, 0.7, L / 2); l.target.position.set(s * 0.6, 0, L / 2 + 8); g.add(l, l.target); }
   if (tail) { const l = new THREE.PointLight(0xff2020, 2, 4, 1.5); l.position.set(0, 0.7, -L / 2 - 0.4); g.add(l); }
   if (dent) {

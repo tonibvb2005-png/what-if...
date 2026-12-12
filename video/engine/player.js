@@ -6,6 +6,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 const { THREE } = kit;
 
 const q = new URLSearchParams(location.search);
@@ -23,10 +24,15 @@ function makeView(id, w, h) {
   const cam = new THREE.PerspectiveCamera(40, w / h, 0.05, 300);
   const comp = new EffectComposer(r);
   const rp = new RenderPass(new THREE.Scene(), cam); comp.addPass(rp);
+  // ambient occlusion: soft contact darkening in creases, under chins, where bodies meet floors and walls
+  const ao = new GTAOPass(rp.scene, cam, w, h);
+  ao.updateGtaoMaterial({ radius: 0.45, distanceExponent: 1.4, thickness: 1.2, scale: 1.0, samples: 12 });
+  ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 });
+  ao.blendIntensity = 0.85; comp.addPass(ao);
   const bokeh = new BokehPass(rp.scene, cam, { focus: 3, aperture: 0.004, maxblur: 0.01 }); comp.addPass(bokeh);
   const bloom = new UnrealBloomPass(new THREE.Vector2(w / 2, h / 2), 0.35, 0.6, 0.82); comp.addPass(bloom);
   comp.addPass(new OutputPass());
-  return { canvas, r, cam, comp, rp, bokeh, bloom, w, h };
+  return { canvas, r, cam, comp, rp, ao, bokeh, bloom, w, h };
 }
 const views = [makeView('c0', W, H), makeView('c1', W, H / 2), makeView('c2', W, H / 2)];
 const mb = document.getElementById('mb'); mb.width = W; mb.height = H; const mbg = mb.getContext('2d');
@@ -40,6 +46,8 @@ function getSet(name, args = {}) {
     const env = story.setups[name](kit, scene, args) || {};
     const ups = [];
     scene.traverse(o => { if (o.userData.update) ups.push(o.userData.update); });
+    // shading: less flat ambient light so key/rim lights model the round forms
+    scene.traverse(o => { if (o.isHemisphereLight) o.intensity *= 0.42; if (o.isDirectionalLight && o.castShadow) { o.shadow.mapSize.set(2048, 2048); o.shadow.radius = 4; o.shadow.bias = -0.0004; o.shadow.normalBias = 0.02; } });
     built.set(key, { scene, chars: {}, cams: {}, ...env, _updaters: ups });
   }
   return built.get(key);
@@ -74,9 +82,34 @@ function resolveCam(set, cam) {
   return { ...base, ...cam };
 }
 
+// Narrative camera moves, applied on top of a named camera: shot.move = 'pushIn' | ['tiltUp', 'handheld'] ...
+const MOVES = {
+  pushIn: () => ({ push: 0.3, ease: 'io' }),
+  slowPush: () => ({ push: 0.14, ease: 'io' }),
+  pullOut: (C) => ({ pos: lerp3(C.pos, C.look, 0.32), toPos: C.pos, toLook: C.look, ease: 'io' }),
+  craneDown: (C) => ({ pos: [C.pos[0], C.pos[1] + 1.3, C.pos[2]], toPos: lerp3(C.pos, C.look, 0.08), look: [C.look[0], C.look[1] + 0.5, C.look[2]], toLook: C.look, ease: 'io' }),
+  craneUp: (C) => ({ pos: [C.pos[0], C.pos[1] - 0.7, C.pos[2]], toPos: [C.pos[0], C.pos[1] + 0.7, C.pos[2]], toLook: C.look, ease: 'io' }),
+  tiltUp: (C) => ({ look: [C.look[0], C.look[1] - 1.4, C.look[2]], toLook: C.look, toPos: lerp3(C.pos, C.look, 0.12), ease: 'io' }),
+  tiltDown: (C) => ({ look: [C.look[0], C.look[1] + 1.0, C.look[2]], toLook: C.look, toPos: C.pos, ease: 'io' }),
+  orbitL: () => ({ orbit: 0.5, ease: 'io' }),
+  orbitR: () => ({ orbit: -0.5, ease: 'io' }),
+  truckL: (C) => truck(C, 1), truckR: (C) => truck(C, -1),
+  handheld: () => ({ shake: 0.035 }),
+  snap: () => ({ snap: 0.45 }),
+};
+function truck(C, d) {
+  const f = [C.look[0] - C.pos[0], C.look[2] - C.pos[2]], n = Math.hypot(...f) || 1, r = [-f[1] / n, f[0] / n];
+  const off = (k) => [C.pos[0] + r[0] * k, C.pos[1], C.pos[2] + r[1] * k];
+  return { pos: off(-0.7 * d), toPos: off(0.7 * d), toLook: C.look, ease: 'io' };
+}
+function applyMoves(C, move) {
+  for (const m of [].concat(move || [])) Object.assign(C, MOVES[m]?.(C) || {});
+  return C;
+}
+
 function drawShot(view, shot, t, local, dur) {
   const set = getSet(shot.setup, shot.args);
-  const C = resolveCam(set, shot.cam);
+  const C = applyMoves(resolveCam(set, shot.cam), shot.move);
   const k = (C.ease === 'io' ? easeIO : easeOut)(clamp01(local / Math.max(dur, 0.01)));
   let pos = C.pos, look = C.look;
   if (C.toPos || C.toLook) { pos = lerp3(pos, C.toPos || pos, k); look = lerp3(look, C.toLook || look, k); }
@@ -88,7 +121,7 @@ function drawShot(view, shot, t, local, dur) {
   const wh = shot.whip, WD = 0.3;
   const whipK = wh && local < WD ? 1 - easeOut(local / WD) : 0;
   const c = view.cam;
-  c.fov = C.fov || 40; c.aspect = view.w / view.h; c.updateProjectionMatrix();
+  c.fov = (C.fov || 40) * (1 + (C.snap || 0) * (1 - easeOut(clamp01(local / 0.22)))); c.aspect = view.w / view.h; c.updateProjectionMatrix();
   const sh = C.shake ?? 0.014;
   c.position.set(pos[0] + noise(t, 1) * sh, pos[1] + noise(t, 2) * sh, pos[2] + noise(t, 3) * sh * 0.5);
   const L = new THREE.Vector3(look[0] + noise(t, 4) * sh * 0.6, look[1] + noise(t, 5) * sh * 0.6, look[2]);
@@ -125,17 +158,37 @@ function drawShot(view, shot, t, local, dur) {
     ch.root.updateMatrixWorld(true);
     ch.update(t);
   }
-  if (!set.fillLight) { set.fillLight = new THREE.DirectionalLight(0xfff4ea, set.fill ?? 0.9); set.scene.add(set.fillLight, set.fillLight.target); }
-  set.fillLight.position.set(pos[0] + 0.6, pos[1] + 1.2, pos[2]);
-  set.fillLight.target.position.set(look[0], look[1], look[2]);
+  // camera-relative lighting rig (like a film set): a soft key from the side and above gives every face and
+  // body a light and a shadow side, a weak frontal fill keeps the shadow side readable, a rim separates
+  // characters from the background.
+  if (!set.rig) {
+    const mk = (c) => { const l = new THREE.DirectionalLight(c, 1); set.scene.add(l, l.target); return l; };
+    set.rig = { key: mk(0xfff1e0), fill: mk(0xdde8ff), rim: mk(0xffe2c4) };
+  }
+  {
+    const P = new THREE.Vector3(...pos), L = new THREE.Vector3(...look);
+    const fwd = L.clone().sub(P).setY(0).normalize(), right = new THREE.Vector3(-fwd.z, 0, fwd.x);
+    const side = shot.keySide ?? C.keySide ?? set.keySide ?? 1, F = set.fill ?? 0.9;
+    const put = (l, v, k) => { l.position.copy(L).add(v); l.target.position.copy(L); l.intensity = k; };
+    put(set.rig.key, right.clone().multiplyScalar(4 * side).add(fwd.clone().multiplyScalar(-2.5)).add(new THREE.Vector3(0, 4.5, 0)), F * 1.7);
+    put(set.rig.fill, fwd.clone().multiplyScalar(-4).add(right.clone().multiplyScalar(-1.5 * side)).add(new THREE.Vector3(0, 1, 0)), F * 0.22);
+    put(set.rig.rim, fwd.clone().multiplyScalar(4).add(right.clone().multiplyScalar(-2 * side)).add(new THREE.Vector3(0, 3, 0)), F * (set.rim ?? 0.8));
+  }
   set._updaters.forEach(u => u(t, local));
   set.update?.(t, local, shot, dur);
-  view.rp.scene = set.scene; view.bokeh.scene = set.scene;
+  view.rp.scene = set.scene; view.bokeh.scene = set.scene; view.ao.scene = set.scene;
   view.bloom.strength = shot.bloom ?? set.bloom ?? 0.35;
   const dofOn = C.dof ?? set.dof ?? true;
   view.bokeh.enabled = dofOn;
   if (dofOn) {
-    view.bokeh.uniforms.focus.value = c.position.distanceTo(new THREE.Vector3(...(C.focus || look)));
+    // rack focus: shot.rack = { from: [x,y,z] | charName, at, dur } pulls focus from `from` to the camera's subject
+    let fp = new THREE.Vector3(...(C.focus || look));
+    const rk = shot.rack || C.rack;
+    if (rk) {
+      const from = new THREE.Vector3(...(typeof rk.from === 'string' ? kit.headPos(set.chars[rk.from]) : rk.from));
+      fp = from.lerp(fp, easeIO(clamp01((local - (rk.at ?? 0.3)) / (rk.dur ?? 0.6))));
+    }
+    view.bokeh.uniforms.focus.value = c.position.distanceTo(fp);
     view.bokeh.uniforms.aperture.value = C.aperture ?? set.aperture ?? 0.003;
     view.bokeh.uniforms.maxblur.value = 0.012;
   }
