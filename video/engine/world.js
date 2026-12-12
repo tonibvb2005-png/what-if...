@@ -52,8 +52,10 @@ export function room({ w = 8, d = 8, h = 3.4, wall = 0xa8cdbf, lower = 0x6e9a90,
     for (const o of holes) {
       const t = exterior ? 0.42 : 0.2, zc = exterior ? -0.08 : 0;
       const jm = mat(trim);
-      for (const s of [-1, 1]) { const j = box(0.06, o.h, t, jm, { outline: 0 }); j.position.set(o.x + s * (o.w / 2 + 0.03), o.y + o.h / 2, zc); wg.add(j); }
-      const top = box(o.w + 0.12, 0.06, t, jm); top.position.set(o.x, o.y + o.h + 0.03, zc); wg.add(top);
+      // trim reaches 1 cm into the opening so its inner faces never coincide with the wall's hole faces (z-fighting)
+      const IN = 0.01;
+      for (const s of [-1, 1]) { const j = box(0.06, o.h + 0.02, t + 0.004, jm, { outline: 0 }); j.position.set(o.x + s * (o.w / 2 + 0.03 - IN), o.y + o.h / 2 + 0.01, zc); wg.add(j); }
+      const top = box(o.w + 0.12, 0.06, t + 0.006, jm); top.position.set(o.x, o.y + o.h + 0.03 - IN, zc); wg.add(top);
       if (o.y > 0.05) { const sill = box(o.w + 0.24, 0.06, t + 0.12, jm, { outline: 0.02 }); sill.position.set(o.x, o.y - 0.03, zc + 0.05); wg.add(sill); }
     }
     g.add(wg);
@@ -88,11 +90,11 @@ export function windowIn({ w = 1.6, h = 1.3, frame = 0xf4f1ea, mullions = true, 
 }
 
 // door leaf on a hinge; place at opening (x, 0); open: radians (negative swings inward)
-export function doorLeaf({ w = 1.0, h = 2.1, color = 0x7a4b2e, open = 0, window = false, gap = 0.035 } = {}) {
+export function doorLeaf({ w = 1.0, h = 2.1, color = 0x7a4b2e, open = 0, window = false, gap = 0.04 } = {}) {
   // The leaf is a little smaller than the opening (like a real door) so its faces never coincide with the
   // jambs / lintel (coplanar faces z-fight and flicker). The hinge sits just inside the opening edge.
-  const g = new THREE.Group(), pivot = new THREE.Group(); pivot.position.x = -w / 2 + gap; g.add(pivot);
-  const lw = w - gap * 2, lh = h - gap;
+  const g = new THREE.Group(), pivot = new THREE.Group(); pivot.position.x = -w / 2 + gap + 0.04; g.add(pivot);
+  const lw = w - gap * 2 - 0.04, lh = h - gap - 0.01;
   const leaf = box(lw, lh, 0.07, color, { outline: 0.006 }); leaf.position.set(lw / 2, lh / 2, 0); pivot.add(leaf);
   const pc = new THREE.Color(color).offsetHSL(0, 0, -0.05).getHex();
   for (const y of [lh * 0.2, lh * 0.5]) { const p = box(lw * 0.7, lh * 0.2, 0.02, pc); p.position.set(lw / 2, y, 0.047); pivot.add(p); }

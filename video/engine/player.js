@@ -112,6 +112,13 @@ function drawShot(view, shot, t, local, dur) {
     if (a.path) {
       const pk = (a.pathEase === 'linear' ? (x) => x : easeIO)(clamp01((local - (a.pathStart || 0)) / (a.pathDur || dur)));
       ch.root.position.set(...lerp3(a.path.from, a.path.to, pk));
+      // legs only move while the character actually travels; before/after the path they stand still,
+      // and the stride grows/shrinks with the eased speed so there is no walking on the spot.
+      if (st.pose === 'walk' || st.pose === 'run') {
+        const u = (local - (a.pathStart || 0)) / (a.pathDur || dur);
+        if (u <= 0 || u >= 1) st.pose = 'stand';
+        else st.gait = Math.min(1, (a.pathEase === 'linear' ? 1 : 6 * u * (1 - u) / 1.5) * 1.35);
+      }
     }
     if (a.ry !== undefined) ch.root.rotation.y = a.ry;
     ch.state = st;

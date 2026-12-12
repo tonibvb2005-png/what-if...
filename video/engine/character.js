@@ -105,10 +105,10 @@ export function character(o = {}) {
       upper.rotation.z = Math.sin(t * 0.55 + seed) * 0.018;
       upper.rotation.x = (st.lean || 0);
       if (pose === 'walk' || pose === 'run') {
-        const sp = pose === 'run' ? 11 : 6.5, amp = pose === 'run' ? 0.85 : 0.5;
+        const g = st.gait ?? 1, sp = pose === 'run' ? 11 : 6.5, amp = (pose === 'run' ? 0.85 : 0.5) * g;
         const w = t * sp + seed;
         legs[0].rotation.x = Math.sin(w) * amp; legs[1].rotation.x = -Math.sin(w) * amp;
-        body.position.y = Math.abs(Math.cos(w)) * (pose === 'run' ? 0.09 : 0.05);
+        body.position.y = Math.abs(Math.cos(w)) * (pose === 'run' ? 0.09 : 0.05) * g;
         upper.rotation.y = Math.sin(w) * 0.07;
         upper.rotation.x += pose === 'run' ? 0.18 : 0.05;
         upper.rotation.z = Math.sin(w) * 0.025;
@@ -129,7 +129,7 @@ export function character(o = {}) {
       arms.forEach((a, i) => {
         if ((st.arms || 'walk') === 'walk' && (pose === 'walk' || pose === 'run')) {
           const w = t * (pose === 'run' ? 11 : 6.5) + seed;
-          a.rotation.set((i ? 1 : -1) * Math.sin(w) * (pose === 'run' ? 0.9 : 0.45), 0, (i ? 1 : -1) * 0.12);
+          a.rotation.set((i ? 1 : -1) * Math.sin(w) * (pose === 'run' ? 0.9 : 0.45) * (st.gait ?? 1), 0, (i ? 1 : -1) * 0.12);
         } else {
           a.rotation.set(A[i][0] + Math.sin(t * 1.1 + i + seed) * 0.03, 0, A[i][1] + (i ? 1 : -1) * breath * 0.01);
         }

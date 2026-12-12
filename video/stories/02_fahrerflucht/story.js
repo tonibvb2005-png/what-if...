@@ -23,15 +23,15 @@ export default {
   music: { off: true, mood: 'tense', bpm: 68 }, // no music: the sad TikTok sound is added in the app
   lines: [
     { text: 'Dein Sohn hat letzte Nacht ein Kind angefahren.', shots: [
-      { setup: 'world', args: { v: 'car' }, cam: 'carFront', punch: true, sfx: ['boom', 'rain'] },
+      { setup: 'world', args: { v: 'car' }, cam: 'carFront', punch: true, sfx: ['boom'] },
       { at: 5, setup: 'world', args: { v: 'talk' }, cam: 'sonClose', whip: 'right', faces: { son: 'scared' }, anim: { son: { shiver: 1, arms: 'cross', lookAt: 'you' } } },
     ] },
     { text: 'Und ist einfach weitergefahren.', shots: [
       { setup: 'world', args: { v: 'drive' }, cam: 'drive', grade: 'cold', whip: 'left', sfx: 'car' },
     ] },
     { text: 'Um drei Uhr hörst du die Haustür.', shots: [
-      { setup: 'world', args: { v: 'return' }, cam: 'hallDoor', sfx: [{ type: 'creak', delay: 0.5 }], overlay: { clock: { text: '03:12', delay: 0.1 } },
-        anim: { son: { pose: 'walk', path: { from: [-2.0, 0, -6.4], to: [-2.0, 0, -3.3] }, pathStart: 0.6, pathDur: 1.4, shiver: 0.5 } }, faces: { son: 'scared' } },
+      { setup: 'world', args: { v: 'return' }, cam: 'hallDoor', sfx: [{ type: 'creak', delay: 0.05 }, { type: 'rain', delay: 0.15, gain: 0.8 }], overlay: { clock: { text: '03:12', delay: 0.1 } },
+        anim: { son: { pose: 'walk', path: { from: [-2.0, 0, -6.4], to: [-2.0, 0, -3.6] }, pathStart: 0.5, pathDur: 1.8, shiver: 0.5 } }, faces: { son: 'scared' } },
     ] },
     { text: 'Er ist klatschnass. Er zittert.', shots: [
       { setup: 'world', args: { v: 'talk' }, cam: 'sonBody', whip: 'in', faces: { son: 'scared' }, anim: { son: { shiver: 1, arms: 'cross', lookAt: 'you', headDown: 0.15 } } },
@@ -112,7 +112,7 @@ export default {
         openings: { back: [{ x: -2.0, y: 0, w: 1.2, h: 3.0 }, { x: 1.8, y: 1.0, w: 2.0, h: 1.6 }] } }));
       const win = kit.windowIn({ w: 2.0, h: 1.6 }); win.position.set(1.8, 1.0, -4.52); scene.add(win);
       const door = kit.doorLeaf({ w: 1.2, h: 3.0, color: 0x2f5d8a, window: true }); door.position.set(-2.0, 0, -4.46); scene.add(door);
-      const doorOpen = args.v === 'flashMia' || args.open ? -1.45 : 0; door.userData.pivot.rotation.y = doorOpen;
+      const doorOpen = args.v === 'flashMia' || args.open ? -1.6 : 0; door.userData.pivot.rotation.y = doorOpen;
       const stairs = kit.stairs({ steps: 13, color: 0x8a5a3a, rail: false }); stairs.position.set(-3.75, 0, 3.7); scene.add(stairs);
       const couch = kit.couch(0x8a4b3a); couch.position.set(3.4, 0, 1.0); couch.rotation.y = -Math.PI / 2; scene.add(couch);
       const rug = kit.box(2.6, 0.02, 3.2, kit.texMat('carpet', 0x7a5a8a)); rug.position.set(2.0, 0.01, 1.0); scene.add(rug);
@@ -160,7 +160,7 @@ export default {
         if (v === 'talk') { const you = add('you', YOU, 0.6, -0.8, 0); kit.face(you, son); kit.face(son, you); }
         if (v === 'return') {
           son.root.rotation.y = 0;
-          update = (t, local) => { door.userData.pivot.rotation.y = -1.45 * Math.min(1, Math.max(0, (local - 0.1) / 0.6)) ** 0.7; };
+          update = (t, local) => { door.userData.pivot.rotation.y = -1.6 * Math.min(1, Math.max(0, (local - 0.1) / 0.6)) ** 0.7; };
           cams.hallDoor = { pos: [-0.4, 1.6, 1.4], look: [-2.0, 1.5, -4.5], fov: 46, push: 0.12 };
         } else {
           Object.assign(cams, {
@@ -217,11 +217,26 @@ export default {
         const st = stairs.userData.stepTop(3); son.root.position.set(-3.75 + st[0], st[1], 3.7 + st[2]);
         chars.cop = null; delete chars.cop;
         const cop = add('cop', COP, -2.0, -5.6, 0);
-        const clip = kit.box(0.32, 0.42, 0.03, 0x7a5a3a, { outline: 0.05 }); clip.position.set(0, 0.25, 0.5); clip.rotation.x = -0.6; cop.upper.add(clip);
+        const clip = kit.box(0.32, 0.42, 0.03, 0x7a5a3a, { outline: 0.05 });
+        const paper = kit.box(0.27, 0.34, 0.01, 0xf4f1ea); paper.position.set(0, -0.02, 0.018); clip.add(paper);
+        // 'clipboard' arms: board rests on both hands (hand centres ≈ (±0.18, 0.46, 0.47) in upper space);
+        // any other arm pose: he holds it in his right hand, hanging at his side.
+        const placeClip = () => {
+          if (cop.state?.arms === 'clipboard') {
+            if (clip.parent !== cop.upper) cop.upper.add(clip);
+            clip.position.set(0, 0.53, 0.5); clip.rotation.set(-1.15, 0, 0);
+          } else {
+            if (clip.parent !== cop.hands[1]) cop.hands[1].add(clip);
+            clip.position.set(0.02, -0.2, 0.1); clip.rotation.set(0, Math.PI / 2, 0);
+          }
+        };
+        placeClip();
+        const prevUpdate = update;
+        update = (t, local) => { prevUpdate?.(t, local); placeClip(); };
         Object.assign(cams, {
           hallDoor: { pos: [-0.5, 1.9, 0.6], look: [-2.0, 1.5, -4.5], fov: 46, push: 0.1 },
           otsCop: kit.overShoulder(you, cop, { back: 1.0, side: -0.95, up: 0.35, fov: 46 }),
-          copClose: { pos: [-2.45, 2.2, -3.0], look: [-2.0, 1.95, -5.6], fov: 46, push: 0.12 },
+          copClose: { pos: [-2.2, 2.2, -3.0], look: [-2.0, 1.95, -5.6], fov: 46, push: 0.12 },
           reveal: { pos: [-0.85, 2.6, -3.9], look: [-3.75, 3.0, 2.74], fov: 38, push: 0.1, focus: [-3.75, 3.0, 2.74], aperture: 0.006 },
           sonStairs: { pos: [-3.35, 3.25, 0.4], look: [-3.75, 3.0, 2.74], fov: 46, push: 0.12 },
           youECU: { pos: [-1.6, 2.1, -4.15], look: [-1.9, 1.95, -2.3], fov: 46, push: 0.12 },

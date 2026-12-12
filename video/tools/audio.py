@@ -54,6 +54,32 @@ def midi(m):
     return 440 * 2 ** ((m - 69) / 12)
 
 
+
+# ---------- realistic SFX helpers ----------
+def spec(x, gain_fn):
+    """Filter by multiplying the spectrum with gain_fn(freqs)."""
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR)
+    return np.fft.irfft(X * gain_fn(f), len(x))
+
+
+def band(x, lo, hi, slope=0.0):
+    """Smooth band-pass (+ optional pink-ish tilt: slope=0.5 -> 1/sqrt(f))."""
+    def g(f):
+        f = np.maximum(f, 1.0)
+        hp = 1 / np.sqrt(1 + (lo / f) ** 4); lp = 1 / np.sqrt(1 + (f / hi) ** 4)
+        return hp * lp * (1000 / f) ** slope
+    return spec(x, g)
+
+
+def norm(x, peak):
+    m = np.abs(x).max()
+    return x / m * peak if m > 0 else x
+
+
+def room(x, secs=0.9, mix=0.22):
+    return reverb(x, secs, mix)
+
+
 def add(out, x, st):
     if st >= len(out): return
     e = min(len(out), st + len(x)); out[st:e] += x[:e - st]
@@ -102,30 +128,42 @@ def sfx(kind):
             b = np.sign(np.sin(2 * np.pi * 150 * t)) * (0.5 + 0.5 * np.sin(2 * np.pi * 23 * t)) * env(n, 0.02, 0.05) * 0.12
             s = int(k * 0.8 * SR); out[s:s + n] += b
         return out
-    if kind == 'boom':  # low cinematic hit
-        n = int(2.5 * SR); t = np.arange(n) / SR
-        f = 55 * np.exp(-t * 1.5) + 32
-        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 1.6) * 0.55 + rng.standard_normal(n) * np.exp(-t * 18) * 0.08
+    if kind == 'boom':  # deep cinematic hit, clean (no noise burst)
+        n = int(2.8 * SR); t = np.arange(n) / SR
+        f = 48 * np.exp(-t * 2.2) + 30
+        x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 1.5)
+        x += 0.35 * np.sin(2 * np.pi * np.cumsum(f * 2) / SR) * np.exp(-t * 4)
+        x *= env(n, 0.004, 0.3)
+        return norm(room(x, 1.8, 0.25), 0.6)
     if kind == 'whoosh':
         n = int(0.9 * SR); t = np.arange(n) / SR
         nz = rng.standard_normal(n)
         sm = np.convolve(nz, np.ones(30) / 30, 'same')
         return sm * np.sin(np.pi * t / t[-1]) ** 2 * 0.5
-    if kind == 'door':
-        n = int(0.6 * SR); t = np.arange(n) / SR
-        return (np.sin(2 * np.pi * 90 * t) * 0.4 + rng.standard_normal(n) * 0.15) * np.exp(-t * 12)
-    if kind == 'rain':
-        n = int(4.5 * SR); nz = rng.standard_normal(n)
-        sm = nz - np.convolve(nz, np.ones(8) / 8, 'same')
-        t = np.arange(n) / SR
-        return sm * 0.05 * np.minimum(1, np.minimum(t / 0.6, (t[-1] - t) / 0.8))
-    if kind == 'doorbell':  # ding-dong
-        out = np.zeros(int(2.2 * SR))
+    if kind == 'door':  # door latch + short swing
+        return sfx('creak')
+    if kind == 'rain':  # steady rain outside: soft pink wash + individual droplets, no hiss
+        n = int(5.0 * SR); t = np.arange(n) / SR
+        wash = band(rng.standard_normal(n), 250, 3500, 0.5)
+        wash *= 1 + 0.15 * np.sin(2 * np.pi * 0.23 * t + 1) + 0.1 * np.sin(2 * np.pi * 0.61 * t)
+        drops = np.zeros(n)
+        for at in rng.uniform(0, 5.0, 900):
+            k = int(at * SR); m = int(0.012 * SR)
+            if k + m >= n: continue
+            tt = np.arange(m) / SR
+            drops[k:k + m] += np.sin(2 * np.pi * rng.uniform(1800, 4200) * tt) * np.exp(-tt * rng.uniform(300, 700)) * rng.uniform(0.2, 1)
+        drops = band(drops, 700, 6000)
+        x = norm(wash, 1) * 0.7 + norm(drops, 1) * 0.45
+        x *= np.minimum(1, np.minimum(t / 0.8, (t[-1] - t) / 1.0))
+        return norm(x, 0.09)
+    if kind == 'doorbell':  # two-tone house chime with room
+        out = np.zeros(int(2.6 * SR))
         for k, f in enumerate([659.3, 523.3]):
-            n = int(1.4 * SR); t = np.arange(n) / SR
-            b = (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * f * 2.76 * t)) * np.exp(-t * 2.5) * 0.22
-            s = int(k * 0.55 * SR); out[s:s + n] += b
-        return out
+            n = int(1.6 * SR); t = np.arange(n) / SR
+            b = (np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * f * 2.0 * t) * np.exp(-t * 4) + 0.12 * np.sin(2 * np.pi * f * 3.01 * t) * np.exp(-t * 7))
+            b *= np.exp(-t * 2.2) * env(n, 0.002)
+            s0 = int(k * 0.6 * SR); out[s0:s0 + n] += b
+        return norm(room(out, 1.0, 0.25), 0.22)
     if kind == 'heartbeat':
         out = np.zeros(int(3.6 * SR))
         for k in range(4):
@@ -134,24 +172,45 @@ def sfx(kind):
                 b = np.sin(2 * np.pi * 52 * t) * np.exp(-t * 22) * 0.6 * g
                 s = int((k * 0.9 + j * 0.22) * SR); out[s:s + n] += b
         return out
-    if kind == 'car':  # engine passing by
-        n = int(2.8 * SR); t = np.arange(n) / SR
-        f = 70 + 25 * np.sin(np.pi * t / t[-1])
-        eng = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.08 + rng.standard_normal(n) * 0.03
-        eng = np.convolve(eng, np.ones(40) / 40, 'same')
-        return eng * np.sin(np.pi * t / t[-1]) ** 2 * 3.0
-    if kind == 'thud':
-        n = int(0.8 * SR); t = np.arange(n) / SR
-        return (np.sin(2 * np.pi * (60 * np.exp(-t * 3) + 35) * t) * 0.7 + rng.standard_normal(n) * 0.2 * np.exp(-t * 30)) * np.exp(-t * 6)
-    if kind == 'siren':  # distant police siren (German two-tone)
-        n = int(4.0 * SR); t = np.arange(n) / SR
-        f = np.where((t % 1.2) < 0.6, 466, 622)
-        x = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.06
-        return np.convolve(x, np.ones(6) / 6, 'same') * np.minimum(1, np.minimum(t / 0.8, (t[-1] - t) / 0.8))
-    if kind == 'creak':
+    if kind == 'car':  # car passing at night: engine harmonics + tyre roll, pitch drops as it passes
+        n = int(3.0 * SR); t = np.arange(n) / SR
+        u = t / t[-1]
+        dop = 1.06 - 0.12 / (1 + np.exp(-(u - 0.5) * 12))
+        f0 = 34 * (1 + 0.15 * u) * dop
+        ph = 2 * np.pi * np.cumsum(f0) / SR
+        eng = sum(np.sin(h * ph + rng.random() * 6) / h ** 0.9 * (1 + 0.2 * np.sin(h * 0.7 * t)) for h in range(1, 14))
+        eng = band(eng, 30, 900)
+        tyre = band(rng.standard_normal(n), 60, 1400, 0.6)
+        x = norm(eng, 1) * 0.6 + norm(tyre, 1) * 0.5
+        x *= (1 / (1 + ((u - 0.5) * 3.5) ** 2))
+        return norm(x, 0.35)
+    if kind == 'thud':  # dull body impact
         n = int(1.0 * SR); t = np.arange(n) / SR
-        f = 300 + 180 * np.sin(t * 7)
-        return np.sin(2 * np.pi * np.cumsum(f) / SR) * (np.sin(t * 90) > 0.3) * np.exp(-t * 2.5) * 0.06
+        x = np.sin(2 * np.pi * np.cumsum(70 * np.exp(-t * 6) + 42) / SR) * np.exp(-t * 7)
+        x += band(rng.standard_normal(n), 80, 700) * np.exp(-t * 25) * 0.25
+        return norm(room(x, 0.8, 0.2), 0.55)
+    if kind == 'siren':  # distant German police two-tone horn ("Martinshorn"), with street echo
+        n = int(4.5 * SR); t = np.arange(n) / SR
+        f = np.where((t % 1.3) < 0.65, 440.0, 587.3)
+        f = np.convolve(f, np.ones(400) / 400, 'same') * (1 + 0.004 * np.sin(2 * np.pi * 0.4 * t))
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        x = sum(np.sin(h * ph) / h for h in range(1, 9))
+        x = band(x, 300, 2200)
+        x *= np.minimum(1, np.minimum(t / 1.2, (t[-1] - t) / 1.2))
+        return norm(room(x, 2.2, 0.45), 0.07)
+    if kind == 'creak':  # front door: latch click, then a soft wooden creak as it swings open
+        n = int(1.4 * SR); t = np.arange(n) / SR
+        out = np.zeros(n)
+        m = int(0.03 * SR); tt = np.arange(m) / SR
+        out[:m] += band(rng.standard_normal(m), 1500, 6000) * np.exp(-tt * 260) * 0.8
+        out[:m] += np.sin(2 * np.pi * 180 * tt) * np.exp(-tt * 120) * 0.6
+        # stick-slip pulses through a wooden resonance
+        rate = 55 + 25 * np.sin(np.pi * np.clip((t - 0.15) / 0.9, 0, 1))
+        pulses = (np.diff(np.floor(np.cumsum(rate) / SR), prepend=0) > 0).astype(float)
+        cr = band(pulses * (0.6 + 0.4 * rng.random(n)), 400, 1400)
+        cr *= np.clip((t - 0.15) / 0.1, 0, 1) * np.clip((1.1 - t) / 0.3, 0, 1)
+        out += norm(cr, 1) * 0.25
+        return norm(room(out, 0.7, 0.2), 0.3)
     return np.zeros(1)
 
 
