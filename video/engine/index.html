@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>player</title>
+<style>
+  @font-face { font-family: 'Nunito'; font-weight: 800; src: url('../node_modules/@fontsource/nunito/files/nunito-latin-800-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Nunito'; font-weight: 900; src: url('../node_modules/@fontsource/nunito/files/nunito-latin-900-normal.woff2') format('woff2'); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: var(--W); height: var(--H); overflow: hidden; font-family: 'Nunito', sans-serif; }
+  canvas { position: absolute; left: 0; display: block; }
+  #c0 { top: 0; }
+  #c1 { top: 0; }
+  #c2 { top: calc(var(--H) / 2); }
+  #grade { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 75% 60% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,.28) 100%); }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  #cap { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center;
+    color: #fff; font-weight: 900; font-size: calc(var(--W) * 0.072); letter-spacing: .01em;
+    -webkit-text-stroke: calc(var(--W) * 0.009) #111; paint-order: stroke fill;
+    text-shadow: 0 calc(var(--W)*0.006) 0 rgba(0,0,0,.55); padding: 0 8%; line-height: 1.1; }
+  #cap span { display: inline-block; }
+  .stamp { position: absolute; left: 50%; top: 23%; transform: translate(-50%,-50%) rotate(-8deg); padding: .1em .45em;
+    font-weight: 900; font-size: calc(var(--W) * 0.085); color: #e03131; border: calc(var(--W)*0.012) solid #e03131; border-radius: .18em;
+    background: rgba(255,255,255,.92); letter-spacing: .03em; box-shadow: 0 .08em .25em rgba(0,0,0,.35); white-space: nowrap; }
+  .stamp.blue { color: #2a5bd7; border-color: #2a5bd7; }
+  .card { position: absolute; left: 50%; top: 14%; transform: translateX(-50%); width: 64%; background: #f4f6f9; border-radius: calc(var(--W)*0.035);
+    border: calc(var(--W)*0.008) solid #1b1b1f; padding: 3.2% 3.5%; box-shadow: 0 .6em 1.6em rgba(0,0,0,.45); font-size: calc(var(--W) * 0.036); color: #111; }
+  .card .hd { display: flex; align-items: center; gap: .5em; font-weight: 900; font-size: 1.15em; padding-bottom: .45em; border-bottom: 2px solid #dfe3ea; margin-bottom: .55em; }
+  .card .av { width: 1.6em; height: 1.6em; border-radius: 50%; background: #6b4a33; }
+  .card .msg { background: #fff; border: 2px solid #1b1b1f; border-radius: .5em; padding: .45em .6em; margin: .4em 0; font-weight: 800; width: fit-content; max-width: 92%; }
+  .card .sub { color: #5b6270; font-weight: 800; font-size: .85em; }
+  .call { position: absolute; left: 50%; top: 12%; transform: translateX(-50%); width: 70%; background: rgba(28,30,36,.94); color: #fff; border-radius: calc(var(--W)*0.05);
+    padding: 4% 4%; text-align: center; font-size: calc(var(--W)*0.04); box-shadow: 0 .6em 1.6em rgba(0,0,0,.5); }
+  .call .nm { font-weight: 900; font-size: 1.35em; } .call .sb { opacity: .7; font-weight: 800; margin-top: .2em; }
+  .call .bt { display: flex; justify-content: space-around; margin-top: .8em; }
+  .call .bt i { width: 2.6em; height: 2.6em; border-radius: 50%; display: block; }
+  .label { position: absolute; left: 50%; transform: translateX(-50%); min-width: 46%; text-align: center; border-radius: calc(var(--W)*0.018);
+    overflow: hidden; box-shadow: 0 .3em .9em rgba(0,0,0,.45); border: calc(var(--W)*0.006) solid #fff; }
+  .label .t { white-space: nowrap; color: #fff; font-weight: 900; font-size: calc(var(--W)*0.058); padding: .12em .6em; letter-spacing: .03em; }
+  .label .s { background: #fff; color: #222; font-weight: 900; font-size: calc(var(--W)*0.03); padding: .3em .6em; }
+  #divider { position: absolute; left: 0; right: 0; top: calc(var(--H)/2 - 3px); height: 6px; background: #fff; display: none; }
+  .pill { position: absolute; left: 50%; top: 51.6%; transform: translate(-50%,-50%); background: #e03131; color: #fff; font-weight: 900; font-size: calc(var(--W)*0.03);
+    padding: .25em .9em; border-radius: 1em; border: 2px solid #fff; white-space: nowrap; }
+  .wm { position: absolute; left: 0; right: 0; top: 1.4%; text-align: center; color: rgba(255,255,255,.55); font-weight: 800; font-size: calc(var(--W)*0.024); }
+</style>
+<script type="importmap">{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c0"></canvas><canvas id="c1"></canvas><canvas id="c2"></canvas>
+  <div id="grade"></div>
+  <div id="divider"></div>
+  <div id="ov"></div>
+  <div id="cap"></div>
+  <div id="flash"></div>
+</div>
+<script type="module" src="player.js"></script>
+</body>
+</html>
