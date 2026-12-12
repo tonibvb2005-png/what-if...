@@ -1,0 +1,149 @@
+{
+  "title": "Why it sucks being a Wolves fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "wol",
+  "clubAt": 2.63,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#fdb913",
+    "stripes": null,
+    "trim": "#231f20",
+    "pants": "#231f20"
+  },
+  "flatCrowd": [
+    "#fdb913",
+    "#231f20",
+    "#fdb913",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#fdb913",
+    "#231f20"
+  ],
+  "tagLine": "AWOOO 🐺💛🖤",
+  "titleBg": "#231f20",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Wolves fan!",
+      "club": "WOLVES",
+      "seed": 68
+    },
+    {
+      "shot": "wv5",
+      "text": "It starts when you're five. Your grandpa says: \"In the fifties, we were champions of the world!\" You check. A newspaper said that. After a friendly.",
+      "club": "WOLVES",
+      "seed": 68,
+      "cueWords": {
+        "check": "You",
+        "paper": "A",
+        "friendly": "After"
+      }
+    },
+    {
+      "shot": "wv7",
+      "text": "Age seven. You learn that in the eighties, your club fell three divisions. In three years. Your dad was there. He still doesn't talk about it.",
+      "club": "WOLVES",
+      "seed": 68,
+      "cueWords": {
+        "fell": "fell",
+        "dad": [
+          "Your",
+          2
+        ],
+        "talk": "He"
+      }
+    },
+    {
+      "shot": "wv9",
+      "text": "Age nine. Your shirt is gold. Everyone else calls it orange. You stop arguing. It's orange.",
+      "club": "WOLVES",
+      "seed": 68,
+      "cueWords": {
+        "else": "Everyone",
+        "argue": "You",
+        "orange": [
+          "It's",
+          1
+        ]
+      }
+    },
+    {
+      "shot": "wv11",
+      "text": "Age eleven. Promotion! A Portuguese manager. Portuguese players. A Portuguese agent. Your whole town learns to say \"obrigado\".",
+      "club": "WOLVES",
+      "seed": 68,
+      "cueWords": {
+        "mgr": "A",
+        "agent": "agent",
+        "obri": "Your"
+      }
+    },
+    {
+      "shot": "wv13",
+      "text": "Age thirteen. Europa League quarter-final! Against Sevilla! In an empty stadium. You lose to a late goal. Nobody even heard you cry.",
+      "club": "WOLVES",
+      "seed": 68,
+      "cueWords": {
+        "empty": "In",
+        "late": "You",
+        "cry": "Nobody"
+      }
+    },
+    {
+      "shot": "wv15",
+      "text": "Age fifteen. Your biggest rival is West Brom. They're ten miles away. You've never been there. On purpose.",
+      "club": "WOLVES",
+      "seed": 68,
+      "cueWords": {
+        "miles": "They're",
+        "never": "You've"
+      }
+    },
+    {
+      "shot": "wv16",
+      "text": "Age sixteen. Your best player leaves. Then the next one. Then the manager. The club calls it \"a project\".",
+      "club": "WOLVES",
+      "seed": 68,
+      "cueWords": {
+        "leave": "leaves",
+        "next": "next",
+        "mgr": "manager",
+        "proj": [
+          "The",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "wvthing",
+      "text": "That's the thing about being a Wolves fan. You were once champions of the world... now you're happy to beat West Brom.",
+      "club": "WOLVES",
+      "seed": 68,
+      "cueWords": {
+        "champ": "You",
+        "now": "now"
+      }
+    },
+    {
+      "shot": "wvhowl",
+      "text": "But at Molineux, under the lights, when the whole stadium howls... nothing else matters. And nobody calls it orange.",
+      "club": "WOLVES",
+      "seed": 68,
+      "cueWords": {
+        "howl": "howls",
+        "orange": "nobody"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Wolves fan. Out of darkness cometh light! And which club is next? Drop it in the comments!",
+      "club": "WOLVES",
+      "seed": 68,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

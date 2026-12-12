@@ -1,0 +1,150 @@
+{
+  "title": "Why it sucks being a Roda JC fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "roda",
+  "clubAt": 2.68,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffd400",
+    "stripes": null,
+    "trim": "#111111",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#ffd400",
+    "#111111",
+    "#ffd400",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#ffd400",
+    "#111111"
+  ],
+  "tagLine": "GLÜCK AUF 💛🖤",
+  "titleBg": "#111111",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Roda fan!",
+      "club": "RODA JC",
+      "seed": 67
+    },
+    {
+      "shot": "rd4",
+      "text": "It starts when you're four. Your dad takes you to the stadium. It's so close to Germany... half the crowd walked over the border.",
+      "club": "RODA JC",
+      "seed": 67,
+      "cueWords": {
+        "close": "so",
+        "half": "half"
+      }
+    },
+    {
+      "shot": "rd6",
+      "text": "Age six. Your dad shows you the trophy cabinet. Two Dutch Cups. Both from the last millennium.",
+      "club": "RODA JC",
+      "seed": 67,
+      "cueWords": {
+        "cups": "Two",
+        "mil": "Both"
+      }
+    },
+    {
+      "shot": "rd8",
+      "text": "Age eight. Your grandpa tells you about the mines. Tough men. Hard work. Then the mines closed. The club kept digging. Deeper into debt.",
+      "club": "RODA JC",
+      "seed": 67,
+      "cueWords": {
+        "closed": "Then",
+        "dig": [
+          "The",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "rd10",
+      "text": "Age ten. The club almost goes bankrupt. Again. You learn the word \"licence\" before the word \"Champions League\".",
+      "club": "RODA JC",
+      "seed": 67,
+      "cueWords": {
+        "lic": "You",
+        "cl": [
+          "Champions",
+          1
+        ]
+      }
+    },
+    {
+      "shot": "rd12",
+      "text": "Age twelve. Relegation play-off. Against Emmen. Emmen! You lose. Goodbye, Eredivisie.",
+      "club": "RODA JC",
+      "seed": 67,
+      "cueWords": {
+        "emmen": [
+          "Emmen",
+          2
+        ],
+        "lose": "You",
+        "bye": "Goodbye"
+      }
+    },
+    {
+      "shot": "rd14",
+      "text": "Age fourteen. A new owner arrives. He promises the Eredivisie in two years! Two years later... you can't find him.",
+      "club": "RODA JC",
+      "seed": 67,
+      "cueWords": {
+        "prom": "He",
+        "later": [
+          "Two",
+          1
+        ],
+        "find": "you"
+      }
+    },
+    {
+      "shot": "rd16",
+      "text": "Age sixteen. Second division. Again. Your friends support Ajax. They've never been to Amsterdam.",
+      "club": "RODA JC",
+      "seed": 67,
+      "cueWords": {
+        "ajax": "Your",
+        "never": "They've"
+      }
+    },
+    {
+      "shot": "rdthing",
+      "text": "That's the thing about being a Roda fan. Your club comes from a mining town... and it's still digging.",
+      "club": "RODA JC",
+      "seed": 67,
+      "cueWords": {
+        "mine": "Your",
+        "dig": "and"
+      }
+    },
+    {
+      "shot": "rdsing",
+      "text": "But on matchday, the whole region sings in yellow and black. Tough. Loud. Loyal. And still waiting.",
+      "club": "RODA JC",
+      "seed": 67,
+      "cueWords": {
+        "tough": "Tough",
+        "wait": [
+          "And",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Roda fan. Glück auf! And which club is next? Drop it in the comments!",
+      "club": "RODA JC",
+      "seed": 67,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
