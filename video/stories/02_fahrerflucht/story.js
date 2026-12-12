@@ -203,7 +203,8 @@ export default {
         const plate = new THREE.Group();
         plate.add(kit.cyl(0.28, 0.28, 0.03, 0xffffff, { outline: 0.05 }));
         for (let i = 0; i < 6; i++) { const ck = kit.cyl(0.08, 0.08, 0.035, 0xc98b4a, { outline: 0.06 }); ck.position.set(Math.cos(i) * 0.14, 0.03 + (i % 2) * 0.03, Math.sin(i) * 0.14); plate.add(ck); }
-        plate.position.set(0, 0.2, 0.62); mia.upper.add(plate);
+        // rests on both hands of the 'tray' arm pose (hand centres ≈ (±0.2, 0.61, 0.53) in upper space)
+        plate.position.set(0, 0.7, 0.56); mia.upper.add(plate);
         Object.assign(cams, {
           miaClose: kit.camOn(mia, { dist: 2.0, side: 0.8, dy: 0.35, lookDy: 0, fov: 46 }),
           otsMia: kit.overShoulder(you, mia, { back: 1.0, side: -1.05, up: 0.55, fov: 46, lookDy: -0.2 }),
@@ -240,18 +241,23 @@ export default {
         openings: { back: [{ x: 1.8, y: 1.0, w: 1.6, h: 1.3 }] } }));
       const win = kit.windowIn({ w: 1.6, h: 1.3, blinds: true }); win.position.set(1.8, 1.0, -3.52); scene.add(win);
       kit.sky(scene, { top: 0x7f9fc0, bottom: 0xd0d8e0 });
-      const bed = kit.bed({ raised: 0.15, blanket: 0xf2c6d8 }); scene.add(bed);
-      const mia = kit.character(MIA); mia.root.rotation.x = -Math.PI / 2; mia.root.position.set(0, 0.98, 0.45); scene.add(mia.root);
+      const bed = kit.bed({ back: false, pillow: false, blanket: null }); scene.add(bed);
+      // Mia lies ON the mattress, head end slightly raised like a hospital bed. lie = pivot at her feet; its -z points to her head.
+      const lie = new THREE.Group(); lie.position.set(0, 0.86, 0.42); lie.rotation.x = 0.3; scene.add(lie);
+      const mia = kit.character(MIA); mia.root.rotation.x = -Math.PI / 2; lie.add(mia.root);
+      const pillow = kit.rbox(0.95, 0.2, 0.5, 0.08, 0xffffff, { outline: 0.02 }); pillow.position.set(0, -0.36, -1.08); lie.add(pillow);
+      const duvet = kit.rbox(1.2, 0.48, 0.9, 0.16, 0xf2c6d8, { outline: 0.01 }); duvet.position.set(0, -0.07, -0.33); lie.add(duvet);
+      const fold = kit.rbox(1.18, 0.1, 0.16, 0.045, 0xffffff, { outline: 0.02 }); fold.position.set(0, 0.15, -0.7); lie.add(fold);
       const mon = kit.monitor(); mon.position.set(0.95, 0, -0.9); mon.rotation.y = -0.6; scene.add(mon);
       const iv = kit.ivPole(); iv.position.set(-0.9, 0, -0.6); scene.add(iv);
-      const bunny = kit.sph(0.16, 0xf7e6ee, { outline: 0.06 }); bunny.position.set(-0.35, 0.92, -0.2); scene.add(bunny);
-      for (const s of [-1, 1]) { const ear = kit.cap(0.05, 0.16, 0xf7e6ee, { outline: 0.08 }); ear.position.set(-0.35 + s * 0.07, 1.12, -0.2); scene.add(ear); }
+      const bunny = kit.sph(0.16, 0xf7e6ee, { outline: 0.06 }); bunny.position.set(-0.4, 1.12, -0.5); scene.add(bunny);
+      for (const s of [-1, 1]) { const ear = kit.cap(0.05, 0.16, 0xf7e6ee, { outline: 0.08 }); ear.position.set(-0.4 + s * 0.07, 1.32, -0.5); scene.add(ear); }
       const tube = kit.tube(1.4); tube.position.set(0, 3.33, 0); scene.add(tube);
       return {
         chars: { mia }, faces: { mia: { preset: 'sleep', bandage: true } }, anim: { mia: { pose: 'lie', arms: 'lie' } }, bloom: 0.5, fill: 0.7,
         cams: {
           wide: { pos: [2.4, 2.7, 2.6], look: [0, 1.0, -0.3], fov: 46, push: 0.12 },
-          face: { pos: [0.45, 2.4, 0.85], look: [0, 1.0, -0.62], fov: 40, push: 0.15, aperture: 0.005 },
+          face: { pos: [0.6, 2.45, 0.85], look: [0, 1.12, -0.66], fov: 40, push: 0.15, aperture: 0.005 },
         },
         update: (t) => mon.userData.update(t),
       };

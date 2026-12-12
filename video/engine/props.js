@@ -14,13 +14,13 @@ export function lights(scene, { day = true, warm = 0xffe2b8, key = [3, 6, 4], in
   return { hemi, d };
 }
 
-export function bed({ sheet = 0xf4f4f2, frame = 0xbfc7cc, blanket = 0x8fb3d9, raised = 0.5 } = {}) {
+export function bed({ sheet = 0xf4f4f2, frame = 0xbfc7cc, blanket = 0x8fb3d9, raised = 0.5, back = true, pillow: withPillow = true } = {}) {
   const g = new THREE.Group();
   const base = box(1.2, 0.5, 2.2, frame, { outline: 0.01 }); base.position.y = 0.35; g.add(base);
   const mat_ = box(1.1, 0.18, 2.1, sheet); mat_.position.y = 0.68; g.add(mat_);
-  const back = box(1.1, 0.15, 0.9, sheet); back.position.set(0, 0.95, -0.75); back.rotation.x = raised; g.add(back);
-  const pillow = box(0.8, 0.18, 0.4, 0xffffff, { outline: 0.02 }); pillow.position.set(0, 1.25, -1.0); pillow.rotation.x = raised; g.add(pillow);
-  const bl = box(1.15, 0.22, 1.3, blanket, { outline: 0.01 }); bl.position.set(0, 0.84, 0.35); g.add(bl);
+  if (back) { const bk = box(1.1, 0.15, 0.9, sheet); bk.position.set(0, 0.95, -0.75); bk.rotation.x = raised; g.add(bk); }
+  if (withPillow) { const pillow = box(0.8, 0.18, 0.4, 0xffffff, { outline: 0.02 }); pillow.position.set(0, 1.25, -1.0); pillow.rotation.x = raised; g.add(pillow); }
+  if (blanket != null) { const bl = box(1.15, 0.22, 1.3, blanket, { outline: 0.01 }); bl.position.set(0, 0.84, 0.35); g.add(bl); }
   for (const z of [-1.05, 1.05]) { const r = box(1.25, 0.5, 0.06, frame); r.position.set(0, 0.85, z); g.add(r); }
   return g;
 }

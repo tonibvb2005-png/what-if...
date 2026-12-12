@@ -12,6 +12,26 @@
 
 **Wichtig:** Den Text unten **unverändert** einfügen (die Tags in eckigen Klammern werden nicht gesprochen). Wenn du Wörter änderst, sag mir Bescheid, damit Untertitel und Schnitt passen. Alle Rollen (Sohn, Mutter, Polizist) spricht **derselbe Erzähler**, nur leiser bzw. anders betont, genau wie in den Referenzvideos.
 
+## Welche Stimme? → Eigene Kanalstimme mit „Voice Design“ erstellen (empfohlen)
+
+Eine eigene Stimme ist besser als eine Stimme aus der Bibliothek: Sie gehört nur deinem Kanal, sie klingt in jeder Folge gleich, und kein anderer TikTok-Kanal nutzt sie. Du erstellst sie **einmal** und nimmst sie danach für alle Folgen.
+
+1. ElevenLabs → **Voices** → **Create a Voice** → **Voice Design**.
+2. Diese Beschreibung einfügen (Englisch versteht Voice Design am zuverlässigsten):
+
+```
+A deep, calm German male narrator in his late 40s. Native German speaker with standard High German pronunciation, no accent. Warm, slightly husky, low-pitched voice with a serious, intimate tone, like an audiobook narrator telling a dark true-crime story late at night. Speaks slowly and deliberately, with quiet emotional weight and natural pauses. Close-mic, dry studio recording, no reverb, no background noise.
+```
+
+3. Als Vorschautext diesen Satz aus der Folge nehmen: „Dein Sohn hat letzte Nacht ein Kind angefahren. Und ist einfach weitergefahren. Um drei Uhr hörst du die Haustür.“
+4. Wenn die Option angeboten wird: **Loudness** mittel, **Guidance** eher hoch (ca. 40–50 %).
+5. **Generate** → aus den drei Vorschlägen den **tiefsten und ruhigsten** wählen. Er soll nicht nach Werbung oder Radio klingen. Gefällt dir keiner, einfach nochmal generieren.
+6. Speichern, z. B. unter dem Namen **„Dilemma Erzähler“**. Ab jetzt immer diese Stimme mit Modell **Eleven v3**.
+
+Daran erkennst du die richtige Stimme: tiefe Tonlage (etwa wie ein Hörbuch-Thriller), ruhig, eher gesprochen als „vorgelesen“, und bei `[whispers]` wird sie leise und brüchig, ohne komisch zu klingen.
+
+**Alternative: Voice Library.** Unter **Voices → Explore** filtern: Language **German**, Gender **Male**, Age **Middle-aged**, Use case **Narrative & Story** bzw. **Audiobook**. Dann nach „deep“ oder „calm“ suchen und die Stimme mit `[whispers]` testen. Nachteil: Andere Kanäle können dieselbe Stimme benutzen.
+
 ## Zum Einkopieren
 
 ```

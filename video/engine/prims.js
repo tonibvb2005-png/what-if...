@@ -1,5 +1,6 @@
 // Primitive helpers: cached materials, outlined meshes.
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 
 // ---------- materials ----------
@@ -25,6 +26,7 @@ export function mesh(geo, color, { outline = 0, shadow = true, opts } = {}) {
   return m;
 }
 export const box = (w, h, d, c, o) => mesh(new THREE.BoxGeometry(w, h, d), c, o);
+export const rbox = (w, h, d, r, c, o) => mesh(new RoundedBoxGeometry(w, h, d, 4, r), c, o);
 export const cyl = (rt, rb, h, c, o, seg = 24) => mesh(new THREE.CylinderGeometry(rt, rb, h, seg), c, o);
 export const sph = (r, c, o) => mesh(new THREE.SphereGeometry(r, 32, 24), c, o);
 export const cap = (r, l, c, o) => mesh(new THREE.CapsuleGeometry(r, l, 8, 16), c, o);

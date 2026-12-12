@@ -75,7 +75,7 @@ export function character(o = {}) {
 
   let lastKey = '';
   const ch = {
-    root, body, upper, head, neck, arms, legs, cfg, skinHex,
+    root, body, upper, head, neck, arms, legs, cfg, skinHex, hands: arms.map(a => a.children[1]),
     // state set by the player before update
     state: {},
     update(t) {
@@ -119,8 +119,10 @@ export function character(o = {}) {
       }
       // shiver
       if (st.shiver) {
-        body.position.x = Math.sin(t * 47) * 0.012 * st.shiver;
-        upper.rotation.z += Math.sin(t * 61) * 0.02 * st.shiver;
+        // subtle tremble: small amplitude, two detuned frequencies so it never looks mechanical
+        const tr = Math.sin(t * 23) * 0.6 + Math.sin(t * 31 + 1.3) * 0.4;
+        body.position.x = tr * 0.0035 * st.shiver;
+        upper.rotation.z += tr * 0.006 * st.shiver;
       }
       // ---- arms ----
       const A = ARMS[st.arms || (pose === 'walk' || pose === 'run' ? 'walk' : pose === 'lie' ? 'lie' : 'idle')] || ARMS.idle;
@@ -131,7 +133,7 @@ export function character(o = {}) {
         } else {
           a.rotation.set(A[i][0] + Math.sin(t * 1.1 + i + seed) * 0.03, 0, A[i][1] + (i ? 1 : -1) * breath * 0.01);
         }
-        if (st.shiver) a.rotation.x += Math.sin(t * 53 + i) * 0.03 * st.shiver;
+        if (st.shiver) a.rotation.x += (Math.sin(t * 27 + i * 2.1) * 0.6 + Math.sin(t * 37 + i) * 0.4) * 0.01 * st.shiver;
         if ((st.arms === 'plead') && st.talk) a.rotation.x += Math.sin(t * 5) * 0.08;
       });
       // ---- head ----
