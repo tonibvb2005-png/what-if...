@@ -42,13 +42,22 @@
   #divider { position: absolute; left: 0; right: 0; top: calc(var(--H)/2 - 3px); height: 6px; background: #fff; display: none; }
   .pill { position: absolute; left: 50%; top: 51.6%; transform: translate(-50%,-50%); background: #e03131; color: #fff; font-weight: 900; font-size: calc(var(--W)*0.03);
     padding: .25em .9em; border-radius: 1em; border: 2px solid #fff; white-space: nowrap; }
+  .news { position: absolute; left: 0; bottom: 21%; width: 92%; display: flex; align-items: stretch; box-shadow: 0 .3em 1em rgba(0,0,0,.4); }
+  .news .live { background: #d62828; color: #fff; font-weight: 900; font-size: calc(var(--W)*0.035); padding: .5em .6em; display: flex; align-items: center; gap: .3em; }
+  .news .live b { animation: none; }
+  .news .nb { background: #fff; flex: 1; padding: .35em .7em; }
+  .news .nt { font-weight: 900; font-size: calc(var(--W)*0.04); color: #101828; text-transform: uppercase; }
+  .news .ns { font-weight: 800; font-size: calc(var(--W)*0.028); color: #475467; }
+  .scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.06) 0 2px, rgba(0,0,0,0) 2px 4px); pointer-events: none; }
+  .clock { position: absolute; left: 50%; top: 16%; transform: translateX(-50%); background: rgba(10,14,28,.82); color: #fff; font-weight: 900; font-size: calc(var(--W)*0.075);
+    padding: .1em .5em; border-radius: .25em; letter-spacing: .06em; border: calc(var(--W)*0.006) solid rgba(255,255,255,.85); }
   .wm { position: absolute; left: 0; right: 0; top: 1.4%; text-align: center; color: rgba(255,255,255,.55); font-weight: 800; font-size: calc(var(--W)*0.024); }
 </style>
 <script type="importmap">{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/" } }</script>
 </head>
 <body>
 <div id="stage">
-  <canvas id="c0"></canvas><canvas id="c1"></canvas><canvas id="c2"></canvas>
+  <canvas id="c0"></canvas><canvas id="c1"></canvas><canvas id="c2"></canvas><canvas id="mb" style="position:absolute;left:0;top:0;display:none"></canvas>
   <div id="grade"></div>
   <div id="divider"></div>
   <div id="ov"></div>

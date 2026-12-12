@@ -1,13 +1,15 @@
 // Deterministic player: window.setup(timeline) then window.renderAt(t) per frame.
 import * as kit from './kit.js';
+import { resolve, mix } from './face.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 const { THREE } = kit;
 
 const q = new URLSearchParams(location.search);
-const W = +(q.get('w') || 720), H = +(q.get('h') || 1280);
+const W = +(q.get('w') || 720), H = +(q.get('h') || 1280), FPS = +(q.get('fps') || 30);
 document.documentElement.style.setProperty('--W', W + 'px');
 document.documentElement.style.setProperty('--H', H + 'px');
 
@@ -18,14 +20,16 @@ function makeView(id, w, h) {
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
   r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.15;
   r.outputColorSpace = THREE.SRGBColorSpace;
-  const cam = new THREE.PerspectiveCamera(40, w / h, 0.05, 200);
+  const cam = new THREE.PerspectiveCamera(40, w / h, 0.05, 300);
   const comp = new EffectComposer(r);
   const rp = new RenderPass(new THREE.Scene(), cam); comp.addPass(rp);
+  const bokeh = new BokehPass(rp.scene, cam, { focus: 3, aperture: 0.004, maxblur: 0.01 }); comp.addPass(bokeh);
   const bloom = new UnrealBloomPass(new THREE.Vector2(w / 2, h / 2), 0.35, 0.6, 0.82); comp.addPass(bloom);
   comp.addPass(new OutputPass());
-  return { canvas, r, cam, comp, rp, w, h };
+  return { canvas, r, cam, comp, rp, bokeh, bloom, w, h };
 }
 const views = [makeView('c0', W, H), makeView('c1', W, H / 2), makeView('c2', W, H / 2)];
+const mb = document.getElementById('mb'); mb.width = W; mb.height = H; const mbg = mb.getContext('2d');
 
 let TL, story;
 const built = new Map();
@@ -33,53 +37,106 @@ function getSet(name, args = {}) {
   const key = name + JSON.stringify(args);
   if (!built.has(key)) {
     const scene = new THREE.Scene();
-    const env = story.setups[name](kit, scene, args);
-    built.set(key, { scene, ...env });
+    const env = story.setups[name](kit, scene, args) || {};
+    const ups = [];
+    scene.traverse(o => { if (o.userData.update) ups.push(o.userData.update); });
+    built.set(key, { scene, chars: {}, cams: {}, ...env, _updaters: ups });
   }
   return built.get(key);
 }
 
-const ease = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const easeIO = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
 const lerp3 = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
 function noise(t, s) { return Math.sin(t * 1.7 + s) * 0.6 + Math.sin(t * 3.1 + s * 2.3) * 0.3 + Math.sin(t * 5.3 + s * 0.7) * 0.1; }
+
+// face keyframes: 'sad' | {preset,...} | [{at, ...}, ...] blended over `blend` seconds
+function faceAt(v, local) {
+  if (!Array.isArray(v)) return resolve(v);
+  let cur = resolve(v[0]);
+  for (let i = 1; i < v.length; i++) {
+    const k = clamp01((local - v[i].at) / (v[i].blend ?? 0.3));
+    if (k <= 0) break;
+    cur = mix(cur, resolve(v[i]), easeIO(k));
+  }
+  return cur;
+}
+function animAt(v, local) {
+  if (!Array.isArray(v)) return v || {};
+  let cur = { ...v[0] };
+  for (let i = 1; i < v.length; i++) if (local >= v[i].at) cur = { ...cur, ...v[i], _since: v[i].at };
+  return cur;
+}
+function resolveCam(set, cam) {
+  if (typeof cam === 'string') return { ...set.cams[cam] };
+  const base = cam?.base ? set.cams[cam.base] : {};
+  return { ...base, ...cam };
+}
 
 function drawShot(view, shot, t, local, dur) {
   const set = getSet(shot.setup, shot.args);
-  const camDef = typeof shot.cam === 'string' ? set.cams[shot.cam] : { ...(set.cams[shot.cam?.base] || {}), ...shot.cam };
-  const k = ease(Math.min(1, local / Math.max(dur, 0.01)));
-  let pos = camDef.pos, look = camDef.look;
-  if (camDef.toPos || camDef.toLook) { pos = lerp3(pos, camDef.toPos || pos, k); look = lerp3(look, camDef.toLook || look, k); }
-  else {
-    const push = camDef.push ?? 0.1; // default slow push-in toward the subject
-    pos = lerp3(pos, look, push * (local / Math.max(dur, 0.01)));
+  const C = resolveCam(set, shot.cam);
+  const k = (C.ease === 'io' ? easeIO : easeOut)(clamp01(local / Math.max(dur, 0.01)));
+  let pos = C.pos, look = C.look;
+  if (C.toPos || C.toLook) { pos = lerp3(pos, C.toPos || pos, k); look = lerp3(look, C.toLook || look, k); }
+  else pos = lerp3(pos, look, (C.push ?? 0.1) * k);
+  if (C.orbit) {
+    const a = C.orbit * (k - 0.5), dx = pos[0] - look[0], dz = pos[2] - look[2];
+    pos = [look[0] + dx * Math.cos(a) - dz * Math.sin(a), pos[1], look[2] + dx * Math.sin(a) + dz * Math.cos(a)];
   }
-  const sh = camDef.shake ?? 0.012;
+  const wh = shot.whip, WD = 0.3;
+  const whipK = wh && local < WD ? 1 - easeOut(local / WD) : 0;
   const c = view.cam;
-  c.fov = camDef.fov || 40; c.aspect = view.w / view.h; c.updateProjectionMatrix();
+  c.fov = C.fov || 40; c.aspect = view.w / view.h; c.updateProjectionMatrix();
+  const sh = C.shake ?? 0.014;
   c.position.set(pos[0] + noise(t, 1) * sh, pos[1] + noise(t, 2) * sh, pos[2] + noise(t, 3) * sh * 0.5);
-  c.lookAt(look[0] + noise(t, 4) * sh * 0.6, look[1] + noise(t, 5) * sh * 0.6, look[2]);
-  if (camDef.roll) c.rotation.z += camDef.roll;
-  // characters: faces, talking, poses from shot
-  for (const [n, ch] of Object.entries(set.chars || {})) {
-    ch.talk = shot.talk === n;
-    if (shot.faces?.[n]) ch.setFace(shot.faces[n]);
-    else if (set.faces?.[n]) ch.setFace(set.faces[n]);
+  const L = new THREE.Vector3(look[0] + noise(t, 4) * sh * 0.6, look[1] + noise(t, 5) * sh * 0.6, look[2]);
+  if (whipK) {
+    const dir = L.clone().sub(c.position);
+    if (wh === 'left' || wh === 'right') dir.applyAxisAngle(new THREE.Vector3(0, 1, 0), (wh === 'left' ? 1 : -1) * whipK * 0.9);
+    else if (wh === 'up' || wh === 'down') { const ax = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0, 1, 0)).normalize(); dir.applyAxisAngle(ax, (wh === 'up' ? -1 : 1) * whipK * 0.6); }
+    else if (wh === 'in') c.position.addScaledVector(dir.clone().normalize(), -whipK * 2.5);
+    L.copy(c.position).add(dir);
+  }
+  c.lookAt(L);
+  if (C.roll) c.rotation.z += C.roll;
+  const env = TL.env ? TL.env[Math.max(0, Math.min(TL.env.length - 1, Math.round(t * FPS)))] || 0 : 0;
+  for (const [n, ch] of Object.entries(set.chars)) {
+    const a = animAt(shot.anim?.[n] ?? set.anim?.[n], local);
+    const st = { ...a };
+    if (typeof st.lookAt === 'string') st.lookAt = st.lookAt === 'cam' ? c.position.toArray() : set.chars[st.lookAt] ? kit.headPos(set.chars[st.lookAt]) : null;
+    if (st.shake) st.shakeT = local - (a._since || 0);
+    st.face = faceAt(shot.faces?.[n] ?? set.faces?.[n] ?? 'neutral', local);
+    st.talk = shot.talk === n ? clamp01(env * 1.8) : 0;
+    if (a.path) {
+      const pk = (a.pathEase === 'linear' ? (x) => x : easeIO)(clamp01((local - (a.pathStart || 0)) / (a.pathDur || dur)));
+      ch.root.position.set(...lerp3(a.path.from, a.path.to, pk));
+    }
+    if (a.ry !== undefined) ch.root.rotation.y = a.ry;
+    ch.state = st;
+    ch.root.updateMatrixWorld(true);
     ch.update(t);
   }
-  // soft key/fill light from the camera so faces read clearly (like the references)
-  if (!set.fillLight) {
-    set.fillLight = new THREE.DirectionalLight(0xfff4ea, set.fill ?? 0.9);
-    set.scene.add(set.fillLight, set.fillLight.target);
-  }
+  if (!set.fillLight) { set.fillLight = new THREE.DirectionalLight(0xfff4ea, set.fill ?? 0.9); set.scene.add(set.fillLight, set.fillLight.target); }
   set.fillLight.position.set(pos[0] + 0.6, pos[1] + 1.2, pos[2]);
   set.fillLight.target.position.set(look[0], look[1], look[2]);
+  set._updaters.forEach(u => u(t, local));
   set.update?.(t, local, shot, dur);
-  view.rp.scene = set.scene;
-  view.comp.passes[1].strength = shot.bloom ?? set.bloom ?? 0.35;
+  view.rp.scene = set.scene; view.bokeh.scene = set.scene;
+  view.bloom.strength = shot.bloom ?? set.bloom ?? 0.35;
+  const dofOn = C.dof ?? set.dof ?? true;
+  view.bokeh.enabled = dofOn;
+  if (dofOn) {
+    view.bokeh.uniforms.focus.value = c.position.distanceTo(new THREE.Vector3(...(C.focus || look)));
+    view.bokeh.uniforms.aperture.value = C.aperture ?? set.aperture ?? 0.003;
+    view.bokeh.uniforms.maxblur.value = 0.012;
+  }
   view.comp.render();
 }
 
 function el(html) { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+const pop = (local, delay = 0, d = 0.16) => clamp01((local - delay) / d);
 
 function overlays(shot, local, ov) {
   ov.innerHTML = '';
@@ -96,7 +153,7 @@ function overlays(shot, local, ov) {
   if (o.card) {
     const msgs = o.card.msgs.filter(m => local >= (m.at || 0)).map(m => `<div class="msg">${m.text}</div>`).join('');
     const c = el(`<div class="card"><div class="hd"><div class="av" style="background:${o.card.color || '#6b4a33'}"></div>${o.card.title}</div>${msgs}</div>`);
-    const pop = Math.min(1, local / 0.15); c.style.transform = `translateX(-50%) scale(${0.85 + 0.15 * pop})`; c.style.opacity = pop;
+    const p = pop(local, o.card.delay || 0); c.style.transform = `translateX(-50%) scale(${0.85 + 0.15 * p})`; c.style.opacity = p;
     ov.appendChild(c);
   }
   if (o.call) {
@@ -105,12 +162,23 @@ function overlays(shot, local, ov) {
     c.style.transform = `translateX(-50%) rotate(${wob}deg)`;
     ov.appendChild(c);
   }
+  if (o.news) {
+    const p = pop(local, o.news.delay || 0, 0.25);
+    const n = el(`<div class="news"><div class="live"><b>●</b> LIVE</div><div class="nb"><div class="nt">${o.news.title}</div><div class="ns">${o.news.sub}</div></div></div>`);
+    n.style.transform = `translateX(${(1 - p) * -110}%)`;
+    ov.appendChild(n);
+    ov.appendChild(el('<div class="scan"></div>'));
+  }
+  if (o.clock) {
+    const p = pop(local, o.clock.delay || 0);
+    const c = el(`<div class="clock">${o.clock.text}</div>`); c.style.opacity = p; c.style.transform = `translateX(-50%) scale(${0.8 + 0.2 * p})`;
+    ov.appendChild(c);
+  }
   if (o.labels) {
-    const appear = (d) => Math.max(0, Math.min(1, (local - d) / 0.18));
     for (const [pos, L] of Object.entries(o.labels)) {
-      const a = appear(L.delay || 0); if (!a) continue;
+      const a = pop(local, L.delay || 0, 0.18); if (!a) continue;
       const lab = el(`<div class="label"><div class="t" style="background:${L.color}">${L.title}</div><div class="s">${L.sub}</div></div>`);
-      lab.style[pos === 'top' ? 'top' : 'bottom'] = pos === 'top' ? '1.2%' : '1.2%';
+      lab.style[pos === 'top' ? 'top' : 'bottom'] = '1.2%';
       lab.style.transform = `translateX(-50%) scale(${0.6 + 0.4 * a})`; lab.style.opacity = a;
       ov.appendChild(lab);
     }
@@ -122,31 +190,40 @@ window.setup = async (timeline) => {
   TL = timeline;
   story = (await import(`../stories/${TL.story}/story.js?v=${Date.now()}`)).default;
   await document.fonts.load('900 40px Nunito'); await document.fonts.load('800 40px Nunito');
-  // pre-build all sets so the first frames do not stall
   for (const s of TL.shots) { if (s.setup) getSet(s.setup, s.args); if (s.split) { getSet(s.split.top.setup, s.split.top.args); getSet(s.split.bottom.setup, s.split.bottom.args); } }
   return true;
 };
 
-window.renderAt = (t) => {
+function renderFrame(t) {
   const shot = TL.shots.find(s => t >= s.start && t < s.end) || TL.shots[TL.shots.length - 1];
   const local = t - shot.start, dur = shot.end - shot.start;
   const [v0, v1, v2] = views;
-  const split = !!shot.split;
-  v0.canvas.style.display = split ? 'none' : 'block';
-  v1.canvas.style.display = v2.canvas.style.display = split ? 'block' : 'none';
-  document.getElementById('divider').style.display = split ? 'block' : 'none';
-  if (split) {
+  if (shot.split) {
     drawShot(v1, { ...shot.split.top, start: shot.start }, t, local, dur);
     drawShot(v2, { ...shot.split.bottom, start: shot.start }, t, local, dur);
   } else drawShot(v0, shot, t, local, dur);
-  // grade
-  const stage = document.getElementById('stage');
-  const g = shot.grade || 'none';
-  const filt = { none: '', flashback: 'sepia(.55) saturate(.85) contrast(1.05) brightness(1.03)', cold: 'saturate(.8) hue-rotate(-8deg) brightness(.95)', dark: 'brightness(.85) saturate(.9)' }[g] || '';
-  for (const v of views) v.canvas.style.filter = filt;
-  // punch-in on cut
+  return { shot, local };
+}
+
+window.renderAt = (t) => {
+  const { shot, local } = renderFrame(t);
+  const split = !!shot.split;
+  const [v0, v1, v2] = views;
+  // motion blur during whip transitions: running average of sub-frames
+  const blurOn = !split && !!shot.whip && local < 0.3;
+  if (blurOn) {
+    const N = 7, span = 1.5 / FPS;
+    mbg.globalAlpha = 1; mbg.drawImage(v0.canvas, 0, 0);
+    for (let i = 1; i < N; i++) { const tt = t - span * i / N; if (tt < shot.start) break; renderFrame(tt); mbg.globalAlpha = 1 / (i + 1); mbg.drawImage(v0.canvas, 0, 0); }
+    mbg.globalAlpha = 1;
+  }
+  mb.style.display = blurOn ? 'block' : 'none';
+  v0.canvas.style.display = split || blurOn ? 'none' : 'block';
+  v1.canvas.style.display = v2.canvas.style.display = split ? 'block' : 'none';
+  document.getElementById('divider').style.display = split ? 'block' : 'none';
+  const filt = { none: '', flashback: 'sepia(.5) saturate(.85) contrast(1.05) brightness(1.04)', cold: 'saturate(.75) hue-rotate(-10deg) brightness(.97)', dark: 'brightness(.85) saturate(.9)', bw: 'grayscale(1) contrast(1.1)' }[shot.grade || 'none'] || '';
   const punch = shot.punch ? Math.max(0, 1 - local / 0.22) * 0.09 : 0;
-  for (const v of views) v.canvas.style.transform = `scale(${1 + punch})`;
+  for (const c of [v0.canvas, v1.canvas, v2.canvas, mb]) { c.style.filter = filt; c.style.transform = `scale(${1 + punch})`; }
   document.getElementById('flash').style.opacity = shot.flash ? Math.max(0, 0.8 - local * 5) : 0;
   overlays(shot, local, document.getElementById('ov'));
   const cap = TL.captions.find(c => t >= c.start && t < c.end);

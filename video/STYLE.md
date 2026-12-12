@@ -29,7 +29,9 @@ Sprachregeln: Präsens. Sätze mit 2–9 Wörtern. Viele Fragmente („Deine.“
 
 ## 3. Schnitt & Kamera
 
-- **Schnitt alle 1,5–3 s**, jeder Satz = mindestens ein neues Bild; harte Schnitte, gelegentlich kurzer Zoom-„Punch“ oder Whip.
+- **Schnitt alle 1,5–3 s**, jeder Satz = mindestens ein neues Bild.
+- **Übergänge = Whip-Pans mit starker Bewegungsunschärfe**: Die Kamera reißt in die neue Einstellung hinein und kommt dann zur Ruhe (Ease-out). Dazwischen harte Schnitte mit kurzem Zoom-„Punch“ auf Schockmomente.
+- **Tiefenunschärfe** in Nah- und Großaufnahmen: Hintergrund weich, Gesicht scharf. Schärfeverlagerung für Enthüllungen (Vordergrund-Kopf unscharf, Figur dahinter scharf).
 - Jede Einstellung hat eine **langsame Kamerafahrt** (Push-in) plus leichtes Handkamera-Wackeln.
 - Einstellungsgrößen: überwiegend Nah/Groß aufs Gesicht (Kopf füllt 60–90 % der Bildbreite), dazwischen Über-die-Schulter, Detail-Inserts (Koffer, Pistole, Kuchen, Karten) und 1–2 Totalen pro Video.
 - Gesicht der Hauptperson am Ende mit Träne – emotionaler Höhepunkt kurz vor der Frage.
@@ -37,9 +39,13 @@ Sprachregeln: Präsens. Sätze mit 2–9 Wörtern. Viele Fragmente („Deine.“
 ## 4. 3D-Look
 
 - Figuren: **riesiger Kugelkopf**, einfacher Kapsel-Körper, Fäustlings-Hände, klobige Schuhe, flache Kleidungsfarben. Dunkle Outline um Kopf und Körper.
-- Gesichter sind **flach gezeichnete 2D-Elemente** auf dem Kopf: große weiße Augen mit schwarzer Kontur, Lidstellung zeigt Emotion (halb geschlossen = müde/traurig, weit = Schock), rosa Wangen, kleiner Haken als Nase, einfacher Strich-Mund. Extras: Tränen (hellblau), Veilchen (lila), Schweiß.
+- Gesichter sind **flach gezeichnete 2D-Elemente** auf dem Kopf, die vom Szenenlicht mitschattiert werden: große weiße Augen mit schwarzer Kontur, Lidstellung zeigt Emotion (halb geschlossen = müde/traurig, weit = Schock), rosa Wangen, kleiner Haken als Nase, einfacher Strich-Mund. Extras: Tränen (hellblau), Veilchen (lila), Schweiß.
 - Licht: weiches Hauptlicht von oben (Neonröhre/Lampe mit Bloom), warmes Fensterlicht, sanfte Schatten, leichte Vignette. Pastellige, leicht entsättigte Farben.
 - Welten: einfache Box-Räume mit **zweifarbiger Wand + Zierstreifen** (z. B. mint/petrol mit gelbem Streifen), Fliesen- oder Holzboden, wenige klare Requisiten. Nachts: Dunkelblau/Lila, warmes Fenster- und Laternenlicht, Regen.
+
+- Mimik entsteht vor allem über **Oberlid-Stellung + Augenbrauen** (traurig: äußere Lidkante hängt, innere Braue hoch; böse/selbstgefällig: innere Lidkante tief, breites Grinsen mit Zähnen). Ausdrücke gehen weich ineinander über, Figuren blinzeln, Augen zucken, Lippen bewegen sich mit der Stimme.
+- Bewegung: Atmen, Gewichtsverlagerung, Kopf folgt dem Gesprächspartner, Nicken/Kopfschütteln, Zittern, Gehen mit Wippen und Armschwung.
+- Welten haben **Struktur**: Ziegel, Holzdielen, Putz, Asphalt, Rasen; Fenster und Türen sind echte Öffnungen mit Blick nach draußen (Straße, Häuser, Laternen, Bäume, Regen, Blaulicht).
 
 ## 5. Grafik-Overlays
 
