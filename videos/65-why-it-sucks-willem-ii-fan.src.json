@@ -1,0 +1,157 @@
+{
+  "title": "Why it sucks being a Willem II fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "wil",
+  "clubAt": 3.17,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#d0021b",
+    "stripes": "#1a3fa0",
+    "trim": "#ffffff",
+    "pants": "#1a3fa0"
+  },
+  "flatCrowd": [
+    "#d0021b",
+    "#ffffff",
+    "#1a3fa0",
+    "#d0021b"
+  ],
+  "scarf": [
+    "#d0021b",
+    "#1a3fa0"
+  ],
+  "tagLine": "TRICOLORES ❤️🤍💙",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Willem Two fan!",
+      "club": "WILLEM II",
+      "seed": 65
+    },
+    {
+      "shot": "w23",
+      "text": "It starts when you're three. Relegated. Age four. Promoted! Age five. Relegated. Age six. Promoted! You learn to count with your club's divisions.",
+      "club": "WILLEM II",
+      "seed": 65,
+      "cueWords": {
+        "r1": [
+          "Relegated",
+          1
+        ],
+        "p1": [
+          "Promoted",
+          1
+        ],
+        "r2": [
+          "Relegated",
+          2
+        ],
+        "p2": [
+          "Promoted",
+          2
+        ],
+        "count": "You"
+      }
+    },
+    {
+      "shot": "w27",
+      "text": "Age seven. Your club is named after a king. From two hundred years ago. Some of your defenders move like him.",
+      "club": "WILLEM II",
+      "seed": 65,
+      "cueWords": {
+        "king": "Your",
+        "old": "From",
+        "some": "Some"
+      }
+    },
+    {
+      "shot": "w28",
+      "text": "Age eight. Your dad says: \"We played in the Champions League!\" You check. It was before you were born. It didn't go well.",
+      "club": "WILLEM II",
+      "seed": 65,
+      "cueWords": {
+        "check": "You",
+        "born": [
+          "It",
+          1
+        ],
+        "bad": [
+          "It",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "w210",
+      "text": "Age ten. Your city has the biggest funfair in the country. Your club is still the biggest rollercoaster.",
+      "club": "WILLEM II",
+      "seed": 65,
+      "cueWords": {
+        "club": [
+          "Your",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "w214",
+      "text": "Age fourteen. Relegated. Again. Your dad says: \"We'll be back.\" He has said that... a lot.",
+      "club": "WILLEM II",
+      "seed": 65,
+      "cueWords": {
+        "dad": "Your",
+        "lot": "He"
+      }
+    },
+    {
+      "shot": "w216",
+      "text": "Age sixteen. Champions of the second division! Promoted! The whole city parties! Age seventeen. Relegated. The ride continues.",
+      "club": "WILLEM II",
+      "seed": 65,
+      "cueWords": {
+        "a17": [
+          "Age",
+          2
+        ],
+        "ride": [
+          "The",
+          3
+        ]
+      }
+    },
+    {
+      "shot": "w2thing",
+      "text": "That's the thing about being a Willem Two fan. Your club is named after a king... but lives like a rollercoaster.",
+      "club": "WILLEM II",
+      "seed": 65,
+      "cueWords": {
+        "king": "Your",
+        "ride": "but"
+      }
+    },
+    {
+      "shot": "w2flag",
+      "text": "But your shirt is red, white and blue. Just like the flag. And the flag never gets relegated.",
+      "club": "WILLEM II",
+      "seed": 65,
+      "cueWords": {
+        "flag": "Just",
+        "never": [
+          "And",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Willem Two fan. Tricolores! And which club is next? Drop it in the comments!",
+      "club": "WILLEM II",
+      "seed": 65,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ],
+  "titleBg": "#1a3fa0"
+}

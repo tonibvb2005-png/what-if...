@@ -1,0 +1,145 @@
+{
+  "title": "Why it sucks being a Crystal Palace fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "crys",
+  "clubAt": 3.0,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#1b458f",
+    "stripes": "#c4122e",
+    "trim": "#ffffff",
+    "pants": "#1b458f"
+  },
+  "flatCrowd": [
+    "#1b458f",
+    "#c4122e",
+    "#1b458f",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#1b458f",
+    "#c4122e"
+  ],
+  "tagLine": "GLAD ALL OVER ❤️💙",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Crystal Palace fan!",
+      "club": "CRYSTAL PALACE",
+      "seed": 66
+    },
+    {
+      "shot": "cp5",
+      "text": "It starts when you're five. Your best young winger joins Manchester United. Two years later... he comes back. Nobody at United noticed he was gone.",
+      "club": "CRYSTAL PALACE",
+      "seed": 66,
+      "cueWords": {
+        "go": "joins",
+        "two": "Two",
+        "nobody": "Nobody"
+      }
+    },
+    {
+      "shot": "cp8",
+      "text": "Age eight. FA Cup final! You score! Your manager dances on the touchline! You lose in extra time. The dance is still on the internet.",
+      "club": "CRYSTAL PALACE",
+      "seed": 66,
+      "cueWords": {
+        "dance": "Your",
+        "lose": [
+          "You",
+          2
+        ],
+        "net": [
+          "The",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "cp10",
+      "text": "Age ten. Your biggest rival is Brighton. Your London friends don't get it. Brighton is fifty miles away. You don't get it either. You just hate them.",
+      "club": "CRYSTAL PALACE",
+      "seed": 66,
+      "cueWords": {
+        "friends": [
+          "Your",
+          2
+        ],
+        "miles": [
+          "Brighton",
+          2
+        ],
+        "hate": [
+          "You",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "cp16",
+      "text": "Age sixteen. Your best player leaves for Bayern Munich. Your dad buys his Bayern shirt. Then burns it in the garden.",
+      "club": "CRYSTAL PALACE",
+      "seed": 66,
+      "cueWords": {
+        "go": "leaves",
+        "buy": [
+          "Your",
+          2
+        ],
+        "burn": "Then"
+      }
+    },
+    {
+      "shot": "cp17",
+      "text": "Age seventeen. FA Cup final. Against Man City! You win! The first major trophy in your history! Then you beat Liverpool too! Then a letter arrives. Because of paperwork, you're moved down a European competition.",
+      "club": "CRYSTAL PALACE",
+      "seed": 66,
+      "cueWords": {
+        "win": "You",
+        "lfc": [
+          "Then",
+          1
+        ],
+        "letter": [
+          "Then",
+          2
+        ],
+        "down": "Because"
+      }
+    },
+    {
+      "shot": "cpthing",
+      "text": "That's the thing about being a Palace fan. You finally win something... and the paperwork wins too.",
+      "club": "CRYSTAL PALACE",
+      "seed": 66,
+      "cueWords": {
+        "won": "You",
+        "paper": "and"
+      }
+    },
+    {
+      "shot": "cpeagle",
+      "text": "But on matchday, a real eagle flies around the stadium. South London is red and blue. And slightly confused about Europe.",
+      "club": "CRYSTAL PALACE",
+      "seed": 66,
+      "cueWords": {
+        "south": "South",
+        "conf": "And"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Palace fan. Glad all over! And which club is next? Drop it in the comments!",
+      "club": "CRYSTAL PALACE",
+      "seed": 66,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ],
+  "titleBg": "#1b458f",
+  "aEnd": 1.98,
+  "bStart": 2.96
+}

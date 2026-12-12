@@ -15,6 +15,7 @@ def transcribe(path):
 w0 = transcribe(src)
 ci = next(i for i, w in enumerate(w0) if (w['s'] >= spec['clubAt'] - .3 if 'clubAt' in spec else norm(w['w']).startswith(club)))
 a_end = w0[ci - 1]['e'] + .05; b_start = w0[ci]['s'] - .06
+if 'aEnd' in spec: a_end, b_start = spec['aEnd'], spec['bStart']  # manual override when whisper skips audio
 A = f'audio/{name}/a.wav'; B = f'audio/{name}/b.wav'
 subprocess.run(['ffmpeg','-y','-loglevel','error','-i',src,'-af',f'atrim=0:{a_end}','-ar','44100','-ac','1',A],check=True)
 subprocess.run(['ffmpeg','-y','-loglevel','error','-i',src,'-af',f'atrim={b_start},asetpts=PTS-STARTPTS,silenceremove=stop_periods=-1:stop_duration=0.2:stop_threshold=-38dB:stop_silence=0.1,atempo={tempo}','-ar','44100','-ac','1',B],check=True)
