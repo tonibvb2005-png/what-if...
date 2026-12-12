@@ -79,7 +79,7 @@ export default {
       { setup: 'world', args: { v: 'door', open: true }, cam: 'copClose', move: 'slowPush', talk: 'cop', faces: { cop: 'stern' }, anim: { cop: { lookAt: 'you', arms: 'clipboard' } } },
     ] },
     { text: 'Hinter dir auf der Treppe steht dein Sohn.', shots: [
-      { setup: 'world', args: { v: 'door', open: true }, cam: 'reveal', move: 'slowPush', rack: { from: 'you', at: 0.5, dur: 0.8 }, whip: 'right', faces: { son: 'scared', you: 'numb' }, anim: { son: { lookAt: 'you', shiver: 0.5 }, you: { lookAt: 'cop' } } },
+      { setup: 'world', args: { v: 'door', open: true }, cam: 'reveal', move: 'slowPush', rack: { from: 'you', at: 0.9, dur: 0.7 }, whip: 'right', faces: { son: 'scared', you: 'numb' }, anim: { son: { lookAt: 'you', shiver: 0.5 }, you: { lookAt: 'cop' } } },
     ] },
     { text: 'Er schüttelt langsam den Kopf.', shots: [
       { setup: 'world', args: { v: 'door', open: true }, cam: 'sonStairs', move: 'pushIn', faces: { son: { preset: 'plead', tearBoth: true } }, anim: { son: [{ lookAt: 'you' }, { at: 0.35, shake: 0.7, lookAt: 'you' }] } },
@@ -115,7 +115,8 @@ export default {
       const win = kit.windowIn({ w: 2.0, h: 1.6 }); win.position.set(1.8, 1.0, -4.52); scene.add(win);
       const door = kit.doorLeaf({ w: 1.2, h: 3.0, color: 0x2f5d8a, window: true }); door.position.set(-2.0, 0, -4.46); scene.add(door);
       const doorOpen = args.v === 'flashMia' || args.open ? -1.6 : 0; door.userData.pivot.rotation.y = doorOpen;
-      const stairs = kit.stairs({ steps: 13, color: 0x8a5a3a, rail: false }); stairs.position.set(-3.75, 0, 3.7); scene.add(stairs);
+      // stairs climb away from the front door (toward the back wall), so a figure standing on them is seen whole from the hall
+      const stairs = kit.stairs({ steps: 13, color: 0x8a5a3a, rail: false }); stairs.position.set(-3.75, 0, -0.14); stairs.rotation.y = Math.PI; scene.add(stairs);
       const couch = kit.couch(0x8a4b3a); couch.position.set(3.4, 0, 1.0); couch.rotation.y = -Math.PI / 2; scene.add(couch);
       const rug = kit.box(2.6, 0.02, 3.2, kit.texMat('carpet', 0x7a5a8a)); rug.position.set(2.0, 0.01, 1.0); scene.add(rug);
       const lampOn = night || v === 'door';
@@ -191,8 +192,8 @@ export default {
           void you;
         } else {
           const mom = add('mom', MOM, 2.4, -16.9, 0);
-          for (const [x, y, z, c, ry] of [[-0.45, 1.75, 0.6, 0xd62828, 0.5], [0.5, 1.8, 0.62, 0x2a5bd7, -0.5], [0.05, 1.55, 0.7, 0xf2c94c, 0]]) {
-            const m = micro(kit, c); m.position.set(2.4 + x, y, -16.9 + z); m.rotation.y = ry; scene.add(m);
+          for (const [x, y, z, c, ry, sl, sk] of [[-0.45, 1.75, 0.6, 0xd62828, 0.5, 0x2b2f3a, 0xe8b48f], [0.5, 1.8, 0.62, 0x2a5bd7, -0.5, 0x6b4a33, 0xc98e66], [0.05, 1.55, 0.7, 0xf2c94c, 0, 0x4a5a3a, 0xf1c8a6]]) {
+            const m = micro(kit, c, sl, sk, x < 0 ? -1 : 1); m.position.set(2.4 + x, y, -16.9 + z); m.rotation.y = ry; scene.add(m);
           }
           Object.assign(cams, {
             momClose: kit.camOn(mom, { dist: 3.0, side: 0.5, fov: 44 }),
@@ -226,7 +227,7 @@ export default {
       if (v === 'door') {
         const you = add('you', YOU, -1.9, -2.3, Math.PI);
         const son = add('son', SON, -3.75, -0.0, Math.PI, 0);
-        const st = stairs.userData.stepTop(3); son.root.position.set(-3.75 + st[0], st[1], 3.7 + st[2]);
+        stairs.updateMatrixWorld(true); const st = stairs.localToWorld(new THREE.Vector3(...stairs.userData.stepTop(3))); son.root.position.copy(st);
         chars.cop = null; delete chars.cop;
         const cop = add('cop', COP, -2.0, -5.6, 0);
         const clip = kit.box(0.32, 0.42, 0.03, 0x7a5a3a, { outline: 0.05 });
@@ -252,8 +253,9 @@ export default {
           hallDoor: { pos: [-0.5, 1.9, 0.6], look: [-2.0, 1.5, -4.5], fov: 46, push: 0.1 },
           otsCop: kit.overShoulder(you, cop, { back: 1.0, side: -0.95, up: 0.35, fov: 46 }),
           copClose: { pos: [-2.2, 2.2, -3.0], look: [-2.0, 1.95, -5.6], fov: 46, push: 0.12 },
-          reveal: { pos: [-0.85, 2.6, -3.9], look: [-3.75, 3.0, 2.74], fov: 38, push: 0.1, focus: [-3.75, 3.0, 2.74], aperture: 0.006 },
-          sonStairs: { pos: [-3.35, 3.25, 0.4], look: [-3.75, 3.0, 2.74], fov: 46, push: 0.12 },
+          // your face sharp in the foreground, your son on the stairs behind you; focus pulls from you to him
+          reveal: { pos: [1.6, 2.2, -3.95], look: [-1.75, 2.45, -1.7], fov: 60, push: 0.1, focus: [-3.75, 3.05, 0.82], aperture: 0.004 },
+          sonStairs: { pos: [-3.25, 2.85, -1.35], look: [-3.75, 2.95, 0.82], fov: 46, push: 0.12 },
           youECU: { pos: [-1.6, 2.1, -4.15], look: [-1.9, 1.95, -2.3], fov: 46, push: 0.12 },
           splitCop: { pos: [-0.7, 2.3, -0.8], look: [-2.1, 1.8, -5.4], fov: 50, push: 0.06 },
         });
@@ -314,11 +316,16 @@ function tapeMat(kit) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   return new THREE.MeshStandardMaterial({ map: t, side: THREE.DoubleSide });
 }
-function micro(kit, color) {
+function micro(kit, color, sleeve = 0x3a3f4a, skin = 0xe8b48f, side = 1) {
   const { THREE } = kit;
   const g = new THREE.Group();
   const handle = kit.cyl(0.035, 0.03, 0.5, 0x1a1a1a, { outline: 0.06 }); handle.rotation.x = Math.PI / 2 - 0.3; g.add(handle);
   const foam = kit.sph(0.09, 0x2a2a2a, { outline: 0.06 }); foam.position.set(0, 0.07, -0.25); g.add(foam);
   const flag = kit.box(0.14, 0.12, 0.14, color, { outline: 0.05 }); flag.position.set(0, 0.05, -0.12); g.add(flag);
+  // a reporter's hand grips the end of the handle; the arm reaches in from outside the frame
+  const hand = kit.sph(0.085, skin, { outline: 0.06 }); hand.scale.set(1, 0.85, 1.25); hand.position.set(0, -0.06, 0.17); g.add(hand);
+  const thumb = kit.cap(0.03, 0.05, skin, { outline: 0.1 }); thumb.position.set(-0.06 * side, -0.01, 0.13); thumb.rotation.set(0.9, 0, 0); g.add(thumb);
+  const cuff = kit.cyl(0.075, 0.075, 0.05, 0xf2f0ea); cuff.position.set(0, -0.12, 0.29); cuff.rotation.x = Math.PI / 2 - 0.55; g.add(cuff);
+  const arm = kit.cap(0.075, 0.9, sleeve, { outline: 0.05 }); arm.position.set(0.12 * side, -0.38, 0.72); arm.rotation.set(Math.PI / 2 - 0.55, 0, -0.25 * side); g.add(arm);
   return g;
 }
