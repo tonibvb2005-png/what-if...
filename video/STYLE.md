@@ -23,24 +23,25 @@ Sprachregeln: Präsens. Sätze mit 2–9 Wörtern. Viele Fragmente („Deine.“
 
 - Männlicher Erzähler, tief (~110 Hz), ruhig-ernst, **schnell**: ≈ 3,2 Wörter/s, Pausen nur 0,1–0,4 s. Kein Atemholen zwischen den Sätzen.
 - Zitate spricht derselbe Erzähler (keine Figurenstimmen).
-- Durchgehende, leise emotionale Klavier-/Streicherfläche (≈ −25 dB unter der Stimme), endet nicht vor dem Schluss.
+- **Keine Musik im Video**: Die traurige Musik legt der Kanal in TikTok selbst darunter (story `music: { off: true }`).
 - Lautheit: −14 LUFS integriert.
-- Wenige SFX: Herzmonitor, Handyvibration, dumpfer Schlag am Anfang und bei der Frage.
+- Wenige, **realistische** SFX, die zu dem passen, was man sieht (Tür: Schnappschloss + Knarren; Regen nur, wenn er im Bild ist). Kein unerklärliches Rauschen. Dumpfer Schlag am Anfang und bei der Frage.
 
 ## 3. Schnitt & Kamera
 
 - **Schnitt alle 1,5–3 s**, jeder Satz = mindestens ein neues Bild.
 - **Übergänge = Whip-Pans mit starker Bewegungsunschärfe**: Die Kamera reißt in die neue Einstellung hinein und kommt dann zur Ruhe (Ease-out). Dazwischen harte Schnitte mit kurzem Zoom-„Punch“ auf Schockmomente.
 - **Tiefenunschärfe** in Nah- und Großaufnahmen: Hintergrund weich, Gesicht scharf. Schärfeverlagerung für Enthüllungen (Vordergrund-Kopf unscharf, Figur dahinter scharf).
-- Jede Einstellung hat eine **langsame Kamerafahrt** (Push-in) plus leichtes Handkamera-Wackeln.
+- Jede Einstellung hat eine **erzählende Kamerabewegung** (`move` im Shot): `pushIn`/`slowPush` (Druck, Nähe), `tiltUp` (von den nassen Schuhen hoch zum Gesicht), `truckL/R` (seitlich am Beweisstück entlang), `craneDown` (von oben auf das Bett), `orbitL/R` (Erinnerung, Unruhe), `pullOut` (Einsamkeit), `snap` (Schock-Zoom), `handheld` (Nachrichten, Panik). Schärfeverlagerung mit `rack: { from: 'figur' }` für Enthüllungen.
+- Lange Sätze bekommen **Inserts** (Hände, Beweisstück), damit kein Bild länger als ≈ 2,5 s steht.
 - Einstellungsgrößen: überwiegend Nah/Groß aufs Gesicht (Kopf füllt 60–90 % der Bildbreite), dazwischen Über-die-Schulter, Detail-Inserts (Koffer, Pistole, Kuchen, Karten) und 1–2 Totalen pro Video.
 - Gesicht der Hauptperson am Ende mit Träne – emotionaler Höhepunkt kurz vor der Frage.
 
 ## 4. 3D-Look
 
-- Figuren: **riesiger Kugelkopf**, einfacher Kapsel-Körper, Fäustlings-Hände, klobige Schuhe, flache Kleidungsfarben. Dunkle Outline um Kopf und Körper.
+- Figuren: **riesiger Kugelkopf**, Kapsel-Körper mit **Ellbogen und Knien**, Fäustlings-Hände mit Daumen, Schuhe mit Sohle. Kleidung mit Stoffstruktur und Details (Kapuze + Bändel + Bauchtasche, Hemdkragen + Knopfleiste, Rundhals, Gürtel, Jeans, Weste mit Abzeichen). Einfache glatte Frisuren. Dunkle Outline.
 - Gesichter sind **flach gezeichnete 2D-Elemente** auf dem Kopf, die vom Szenenlicht mitschattiert werden: große weiße Augen mit schwarzer Kontur, Lidstellung zeigt Emotion (halb geschlossen = müde/traurig, weit = Schock), rosa Wangen, kleiner Haken als Nase, einfacher Strich-Mund. Extras: Tränen (hellblau), Veilchen (lila), Schweiß.
-- Licht: weiches Hauptlicht von oben (Neonröhre/Lampe mit Bloom), warmes Fensterlicht, sanfte Schatten, leichte Vignette. Pastellige, leicht entsättigte Farben.
+- Licht: **sichtbare Schattierung** – das Engine-Licht-Rig setzt pro Einstellung ein weiches Führungslicht seitlich-oben (Licht- und Schattenseite an jedem Kopf), schwaches Fülllicht und Kantenlicht; dazu Ambient Occlusion (Kontaktschatten unter Kinn, an Armen, auf dem Boden). Lampen mit Bloom, warmes Fensterlicht, leichte Vignette. Pastellige, leicht entsättigte Farben.
 - Welten: einfache Box-Räume mit **zweifarbiger Wand + Zierstreifen** (z. B. mint/petrol mit gelbem Streifen), Fliesen- oder Holzboden, wenige klare Requisiten. Nachts: Dunkelblau/Lila, warmes Fenster- und Laternenlicht, Regen.
 
 - Mimik entsteht vor allem über **Oberlid-Stellung + Augenbrauen** (traurig: äußere Lidkante hängt, innere Braue hoch; böse/selbstgefällig: innere Lidkante tief, breites Grinsen mit Zähnen). Ausdrücke gehen weich ineinander über, Figuren blinzeln, Augen zucken, Lippen bewegen sich mit der Stimme.
