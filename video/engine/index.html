@@ -51,6 +51,20 @@
   .scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.06) 0 2px, rgba(0,0,0,0) 2px 4px); pointer-events: none; }
   .clock { position: absolute; left: 50%; top: 16%; transform: translateX(-50%); background: rgba(10,14,28,.82); color: #fff; font-weight: 900; font-size: calc(var(--W)*0.075);
     padding: .1em .5em; border-radius: .25em; letter-spacing: .06em; border: calc(var(--W)*0.006) solid rgba(255,255,255,.85); }
+  .hud { position: absolute; left: 50%; top: 9%; transform: translateX(-50%); width: 84%; background: rgba(8,12,22,.86); border: 2px solid rgba(120,160,220,.35);
+    border-radius: calc(var(--W)*0.03); padding: 2.2% 3%; color: #fff; font-size: calc(var(--W)*0.032); box-shadow: 0 .5em 1.5em rgba(0,0,0,.5); }
+  .hud .hh { font-weight: 900; letter-spacing: .12em; font-size: .72em; opacity: .65; margin-bottom: .35em; }
+  .hud .row { display: flex; align-items: center; gap: .55em; padding: .35em 0; border-top: 1px solid rgba(255,255,255,.12); }
+  .hud .row > b { width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--c); display: flex; align-items: center; justify-content: center; font-weight: 900; flex: none; }
+  .hud .row.alert { background: rgba(229,72,77,.18); border-radius: .4em; padding-left: .3em; }
+  .hud .lt { flex: 1; min-width: 0; } .hud .ln { font-weight: 900; white-space: nowrap; } .hud .ls { font-weight: 800; font-size: .78em; opacity: .7; white-space: nowrap; }
+  .hud .wv { display: flex; align-items: center; gap: 2px; height: 1.6em; width: 5.2em; }
+  .hud .wv i { flex: 1; background: var(--c); border-radius: 2px; display: block; }
+  .hud .tm { font-weight: 900; font-variant-numeric: tabular-nums; }
+  .eta { position: absolute; left: 0; right: 0; top: 64%; display: flex; justify-content: center; gap: 4%; }
+  .eta .et { background: rgba(8,12,22,.88); border: calc(var(--W)*0.007) solid var(--c); border-radius: calc(var(--W)*0.025); padding: .3em .8em; text-align: center; color: #fff; }
+  .eta .en { font-weight: 900; font-size: calc(var(--W)*0.032); color: var(--c); letter-spacing: .08em; }
+  .eta .ev { font-weight: 900; font-size: calc(var(--W)*0.07); font-variant-numeric: tabular-nums; }
   .wm { position: absolute; left: 0; right: 0; top: 1.4%; text-align: center; color: rgba(255,255,255,.55); font-weight: 800; font-size: calc(var(--W)*0.024); }
 </style>
 <script type="importmap">{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/" } }</script>

@@ -79,7 +79,7 @@ captions[captions.length - 1].end = duration;
 const wordTime = (ln, w) => ln.start + ln.words[Math.min(w, ln.words.length - 1)][0];
 const shots = [];
 for (const ln of lines) for (const s of ln.shots) {
-  const st = s.at ? wordTime(ln, s.at) - 0.06 : (ln.i === 0 ? 0 : ln.start - 0.1);
+  const st = (s.at ? wordTime(ln, s.at) - 0.06 : (ln.i === 0 ? 0 : ln.start - 0.1)) + (s.off || 0);
   shots.push({ ...s, _ln: ln.i, start: +st.toFixed(3) });
 }
 shots.forEach((s, k) => { s.end = k + 1 < shots.length ? shots[k + 1].start : duration; });

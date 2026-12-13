@@ -234,6 +234,33 @@ function overlays(shot, local, ov) {
     const c = el(`<div class="clock">${o.clock.text}</div>`); c.style.opacity = p; c.style.transform = `translateX(-50%) scale(${0.8 + 0.2 * p})`;
     ov.appendChild(c);
   }
+  if (o.hud) {
+    // control-room call panel: one row per phone line, call timer, live waveform from the voice envelope
+    const tg = shot.start + local;
+    const rows = o.hud.lines.filter(L => local >= (L.delay || 0)).map(L => {
+      const secs = Math.max(0, (L.t0 || 0) + local - (L.delay || 0));
+      const tm = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(Math.floor(secs % 60)).padStart(2, '0')}`;
+      const on = !L.blink || Math.floor((local - (L.delay || 0)) * 3) % 2 === 0;
+      let bars = '';
+      if (L.wave) for (let i = 0; i < 18; i++) {
+        const e = TL.env ? TL.env[Math.max(0, Math.min(TL.env.length - 1, Math.round((tg - i * 0.03) * FPS)))] || 0 : 0;
+        const h = 8 + 92 * Math.min(1, e * (0.6 + 0.4 * Math.abs(Math.sin(i * 1.7 + tg * 9))));
+        bars += `<i style="height:${h.toFixed(0)}%"></i>`;
+      }
+      return `<div class="row${L.blink ? ' alert' : ''}" style="--c:${L.color};opacity:${on ? 1 : 0.35}"><b>${L.n}</b><div class="lt"><div class="ln">${L.label}</div><div class="ls">${L.sub || ''}</div></div>${L.wave ? `<div class="wv">${bars}</div>` : ''}<div class="tm">${tm}</div></div>`;
+    }).join('');
+    const p = pop(local, o.hud.delay || 0, 0.2);
+    const h = el(`<div class="hud"><div class="hh">LEITSTELLE · NOTRUF 112</div>${rows}</div>`);
+    h.style.opacity = p; h.style.transform = `translateX(-50%) translateY(${(1 - p) * -30}%)`;
+    ov.appendChild(h);
+  }
+  if (o.eta) {
+    const items = o.eta.items.filter(L => local >= (L.delay || 0)).map(L => {
+      const a = pop(local, L.delay || 0, 0.15);
+      return `<div class="et" style="--c:${L.color};transform:scale(${0.7 + 0.3 * a});opacity:${a}"><div class="en">${L.label}</div><div class="ev">${L.val}</div></div>`;
+    }).join('');
+    ov.appendChild(el(`<div class="eta">${items}</div>`));
+  }
   if (o.labels) {
     for (const [pos, L] of Object.entries(o.labels)) {
       const a = pop(local, L.delay || 0, 0.18); if (!a) continue;

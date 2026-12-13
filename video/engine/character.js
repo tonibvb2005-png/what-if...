@@ -28,6 +28,10 @@ const ARMS = {
   back: [[0.3, -0.15, -0.5, -0.6], [0.3, 0.15, -0.5, 0.6]],
   lie: [[-0.05, -0.22, -0.2, 0.2], [-0.05, 0.22, -0.2, -0.2]],
   tray: [[-0.42, 0.22, -1.3, 0.55], [-0.42, -0.22, -1.3, -0.55]],
+  desk: [[-0.9, 0.25, -0.6, 0.5], [-0.9, -0.25, -0.6, -0.5]],
+  headset: [[-0.9, 0.25, -0.6, 0.5], [-0.45, 0.5, -2.45, -0.5]],
+  reach: [[-1.3, 0.15, -0.3, 0.3], [-1.3, -0.15, -0.3, -0.3]],
+  glass: [[-2.0, 0.3, -0.7, 0.4], [-2.0, -0.3, -0.7, -0.4]],
 };
 
 // fabric materials: woven canvas texture + soft sheen so clothes read as cloth, not plastic
@@ -213,7 +217,7 @@ export function character(o = {}) {
       }
       // ---- arms ----
       const walking = (pose === 'walk' || pose === 'run') && (!st.arms || st.arms === 'walk');
-      const A = ARMS[st.arms || (pose === 'lie' ? 'lie' : 'idle')] || ARMS.idle;
+      const A = Array.isArray(st.arms) ? st.arms : ARMS[st.arms || (pose === 'lie' ? 'lie' : 'idle')] || ARMS.idle;
       arms.forEach((a, i) => {
         const sgn = i ? -1 : 1, e = elbows[i];
         if (walking) {

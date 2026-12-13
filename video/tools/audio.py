@@ -211,6 +211,53 @@ def sfx(kind):
         cr *= np.clip((t - 0.15) / 0.1, 0, 1) * np.clip((1.1 - t) / 0.3, 0, 1)
         out += norm(cr, 1) * 0.25
         return norm(room(out, 0.7, 0.2), 0.3)
+    if kind == 'dispatch':  # incoming emergency call in a control room: two soft alert tones, twice
+        out = np.zeros(int(2.0 * SR))
+        for k, f in enumerate([880.0, 660.0, 880.0, 660.0]):
+            n = int(0.16 * SR); t = np.arange(n) / SR
+            b = (np.sin(2 * np.pi * f * t) + 0.2 * np.sin(2 * np.pi * f * 2 * t)) * env(n, 0.004, 0.03)
+            s0 = int((k * 0.2 + (k // 2) * 0.45) * SR); out[s0:s0 + n] += b
+        return norm(room(out, 0.6, 0.15), 0.16)
+    if kind == 'alarm':  # second line lights up: urgent fast triple beep, twice
+        out = np.zeros(int(1.8 * SR))
+        for k in range(6):
+            n = int(0.07 * SR); t = np.arange(n) / SR
+            b = np.sign(np.sin(2 * np.pi * 1320 * t)) * 0.5 + np.sin(2 * np.pi * 1320 * t) * 0.5
+            b = band(b * env(n, 0.002, 0.01), 400, 5000)
+            s0 = int((k * 0.11 + (k // 3) * 0.45) * SR); out[s0:s0 + n] += b
+        return norm(room(out, 0.5, 0.15), 0.14)
+    if kind == 'radio':  # push-to-talk: mechanical click + short burst of radio static
+        n = int(0.7 * SR); t = np.arange(n) / SR
+        out = np.zeros(n)
+        m = int(0.02 * SR); tt = np.arange(m) / SR
+        out[:m] += band(rng.standard_normal(m), 1200, 7000) * np.exp(-tt * 300)
+        st = band(rng.standard_normal(n), 900, 3800) * np.clip((t - 0.03) / 0.02, 0, 1) * np.exp(-np.clip(t - 0.25, 0, None) * 14) * 0.25
+        return norm(out + st, 0.22)
+    if kind == 'underwater':  # muffled low rumble with rising bubbles
+        n = int(4.0 * SR); t = np.arange(n) / SR
+        rum = band(rng.standard_normal(n), 20, 220, 0.5)
+        x = norm(rum, 1) * 0.5
+        for at in rng.uniform(0.1, 3.7, 45):
+            k = int(at * SR); m = int(0.05 * SR)
+            if k + m >= n: continue
+            tt = np.arange(m) / SR
+            f = rng.uniform(300, 900) * (1 + tt * 18)
+            x[k:k + m] += np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 70) * rng.uniform(0.2, 0.6)
+        x = band(x, 20, 1600)
+        x *= np.minimum(1, np.minimum(t / 0.4, (t[-1] - t) / 0.6))
+        return norm(x, 0.22)
+    if kind == 'fire':  # big vehicle fire: low roar + wood/metal crackles
+        n = int(4.0 * SR); t = np.arange(n) / SR
+        roar = band(rng.standard_normal(n), 40, 500, 0.6) * (1 + 0.3 * np.sin(2 * np.pi * 0.7 * t) + 0.2 * np.sin(2 * np.pi * 1.9 * t))
+        cr = np.zeros(n)
+        for at in rng.uniform(0, 3.9, 260):
+            k = int(at * SR); m = int(0.006 * SR)
+            if k + m >= n: continue
+            cr[k:k + m] += rng.standard_normal(m) * rng.uniform(0.2, 1)
+        cr = band(cr, 800, 7000)
+        x = norm(roar, 1) * 0.6 + norm(cr, 1) * 0.5
+        x *= np.minimum(1, np.minimum(t / 0.5, (t[-1] - t) / 0.8))
+        return norm(room(x, 1.2, 0.2), 0.3)
     return np.zeros(1)
 
 
