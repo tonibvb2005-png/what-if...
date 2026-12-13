@@ -1,0 +1,161 @@
+{
+  "title": "Why it sucks being a Brighton fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "brig",
+  "clubAt": 3.23,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#0057b8",
+    "stripes": "#ffffff",
+    "trim": "#ffffff",
+    "pants": "#0057b8"
+  },
+  "flatCrowd": [
+    "#0057b8",
+    "#ffffff",
+    "#0057b8",
+    "#ffd400"
+  ],
+  "scarf": [
+    "#0057b8",
+    "#ffffff"
+  ],
+  "tagLine": "UP THE ALBION 💙🤍",
+  "titleBg": "#0057b8",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Brighton fan!",
+      "club": "BRIGHTON",
+      "seed": 70
+    },
+    {
+      "shot": "bh5",
+      "text": "It starts when you're five. Your dad tells you about the cup final. Last minute. \"And Smith must score!\" He didn't. Same season... relegated.",
+      "club": "BRIGHTON",
+      "seed": 70,
+      "cueWords": {
+        "smith": "And",
+        "didnt": "He",
+        "rel": "Same"
+      }
+    },
+    {
+      "shot": "bh7",
+      "text": "Age seven. Your grandpa tells you about the nineties. The club sold its own stadium. Home games were in Gillingham. Seventy miles away.",
+      "club": "BRIGHTON",
+      "seed": 70,
+      "cueWords": {
+        "sold": [
+          "The",
+          2
+        ],
+        "gill": "Home",
+        "miles": "Seventy"
+      }
+    },
+    {
+      "shot": "bh9",
+      "text": "Age nine. You go to the beach. A seagull steals your chips. It's the club mascot. You're not allowed to be angry.",
+      "club": "BRIGHTON",
+      "seed": 70,
+      "cueWords": {
+        "steal": "A",
+        "mascot": "It's",
+        "angry": "You're"
+      }
+    },
+    {
+      "shot": "bh11",
+      "text": "Age eleven. Your club finds a brilliant young player. You buy his shirt. He's sold to Chelsea for a hundred million.",
+      "club": "BRIGHTON",
+      "seed": 70,
+      "cueWords": {
+        "buy": [
+          "You",
+          1
+        ],
+        "sold": "He's"
+      }
+    },
+    {
+      "shot": "bh13",
+      "text": "Age thirteen. You buy the next shirt. Sold. The next one. Sold. You start buying shirts without names.",
+      "club": "BRIGHTON",
+      "seed": 70,
+      "cueWords": {
+        "sold1": [
+          "Sold",
+          1
+        ],
+        "next": [
+          "The",
+          2
+        ],
+        "sold2": [
+          "Sold",
+          2
+        ],
+        "blank": [
+          "You",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "bh15",
+      "text": "Age fifteen. Europe! Your club plays in the Europa League! Your friends from London still think Brighton is just a beach.",
+      "club": "BRIGHTON",
+      "seed": 70,
+      "cueWords": {
+        "friends": [
+          "Your",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "bh16",
+      "text": "Age sixteen. Your biggest rival is Crystal Palace. Fifty miles away. Palace fans don't get it either.",
+      "club": "BRIGHTON",
+      "seed": 70,
+      "cueWords": {
+        "miles": "Fifty",
+        "palace": [
+          "Palace",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "bhthing",
+      "text": "That's the thing about being a Brighton fan. Your club sells every star... and somehow gets better.",
+      "club": "BRIGHTON",
+      "seed": 70,
+      "cueWords": {
+        "sell": "Your",
+        "better": "and"
+      }
+    },
+    {
+      "shot": "bhamex",
+      "text": "But on a sunny day at the Amex, with the sea in the air... it's the best place in the world. Until a seagull takes your pie.",
+      "club": "BRIGHTON",
+      "seed": 70,
+      "cueWords": {
+        "best": "it's",
+        "pie": "Until"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Brighton fan. Up the Albion! And which club is next? Drop it in the comments!",
+      "club": "BRIGHTON",
+      "seed": 70,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

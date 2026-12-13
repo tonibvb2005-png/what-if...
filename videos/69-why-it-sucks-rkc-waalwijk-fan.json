@@ -1,0 +1,429 @@
+{
+  "title": "Why it sucks being a RKC Waalwijk fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "waal",
+  "clubAt": 2.58,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffe600",
+    "stripes": null,
+    "trim": "#1a3fa0",
+    "pants": "#1a3fa0"
+  },
+  "flatCrowd": [
+    "#ffe600",
+    "#1a3fa0",
+    "#ffe600",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#ffe600",
+    "#1a3fa0"
+  ],
+  "tagLine": "HUP RKC 💛💙",
+  "titleBg": "#1a3fa0",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Waalwijk fan!",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "audio": "../audio/69-why-it-sucks-rkc-waalwijk-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.26,
+        0.38,
+        0.82,
+        1.28,
+        2.58,
+        3.24
+      ],
+      "cues": {
+        "land": 2.58
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "rk4",
+      "text": "It starts when you're four. Your friends ask where Waalwijk is. Your dad says: \"Near Tilburg.\" That doesn't help either.",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "dad": [
+          "Your",
+          2
+        ],
+        "help": "That"
+      },
+      "audio": "../audio/69-why-it-sucks-rkc-waalwijk-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.2,
+        0.48,
+        0.84,
+        1.06,
+        1.72,
+        1.76,
+        1.96,
+        2.28,
+        2.66,
+        3.14,
+        3.82,
+        3.92,
+        4.16,
+        4.54,
+        5.02,
+        5.84,
+        5.9,
+        6.12,
+        6.3
+      ],
+      "cues": {
+        "dad": 3.82,
+        "help": 5.84
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "rk6",
+      "text": "Age six. You learn what R K C stands for. Roman Catholic Combination. You still don't know what it means.",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "roman": "Roman",
+        "still": [
+          "You",
+          2
+        ]
+      },
+      "audio": "../audio/69-why-it-sucks-rkc-waalwijk-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.92,
+        0.94,
+        1.12,
+        1.38,
+        1.76,
+        1.96,
+        2.5,
+        2.64,
+        3.64,
+        3.64,
+        4.26,
+        5.38,
+        5.42,
+        5.66,
+        5.86,
+        6.02,
+        6.12,
+        6.24
+      ],
+      "cues": {
+        "roman": 3.64,
+        "still": 5.38
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "rk8",
+      "text": "Age eight. Your town is famous for making shoes. Your defenders are famous for losing them.",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "lose": [
+          "Your",
+          2
+        ]
+      },
+      "audio": "../audio/69-why-it-sucks-rkc-waalwijk-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.96,
+        0.96,
+        1.24,
+        1.5,
+        1.82,
+        2.24,
+        2.48,
+        3.42,
+        3.52,
+        3.9,
+        4.34,
+        4.56,
+        4.84,
+        5.1
+      ],
+      "cues": {
+        "lose": 3.42
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "rk10",
+      "text": "Age ten. Your stadium holds seven thousand people. On a good day... the away end is louder.",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "away": "away"
+      },
+      "audio": "../audio/69-why-it-sucks-rkc-waalwijk-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.52,
+        0.94,
+        1.0,
+        1.34,
+        1.74,
+        2.14,
+        2.54,
+        3.3,
+        3.42,
+        3.56,
+        3.74,
+        4.36,
+        4.42,
+        4.68,
+        4.88,
+        5.04
+      ],
+      "cues": {
+        "away": 4.42
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "rk12",
+      "text": "Age twelve. Derby against Willem Two. You win! Next week, you're bottom of the league again.",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "win": "You",
+        "next": "Next"
+      },
+      "audio": "../audio/69-why-it-sucks-rkc-waalwijk-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.74,
+        1.38,
+        1.38,
+        1.76,
+        2.1,
+        2.38,
+        2.78,
+        3.68,
+        3.68,
+        4.2,
+        4.34,
+        4.52,
+        4.68,
+        4.8,
+        4.94
+      ],
+      "cues": {
+        "win": 2.38,
+        "next": 3.68
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "rk14",
+      "text": "Age fourteen. You survive on the last day! The whole town celebrates! Next season... same story.",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "celeb": [
+          "The",
+          2
+        ],
+        "same": "same"
+      },
+      "audio": "../audio/69-why-it-sucks-rkc-waalwijk-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.55,
+        1.0,
+        1.02,
+        1.46,
+        1.72,
+        1.84,
+        2.08,
+        2.76,
+        2.88,
+        3.16,
+        3.44,
+        4.56,
+        4.74,
+        5.52,
+        5.66
+      ],
+      "cues": {
+        "celeb": 2.76,
+        "same": 5.52
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "rk16",
+      "text": "Age sixteen. Relegated. Your dad says: \"Small club, big heart.\" The heart is fine. The table isn't.",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "dad": "Your",
+        "heart": [
+          "The",
+          1
+        ],
+        "table": [
+          "The",
+          2
+        ]
+      },
+      "audio": "../audio/69-why-it-sucks-rkc-waalwijk-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.66,
+        1.22,
+        1.88,
+        1.94,
+        2.14,
+        3.06,
+        3.1,
+        3.72,
+        3.82,
+        4.38,
+        4.48,
+        4.68,
+        4.84,
+        5.32,
+        5.44,
+        5.76
+      ],
+      "cues": {
+        "dad": 1.88,
+        "heart": 4.38,
+        "table": 5.32
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "rkthing",
+      "text": "That's the thing about being a Waalwijk fan. Your town makes shoes... and your club keeps walking on thin ice.",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "shoes": "Your",
+        "ice": "and"
+      },
+      "audio": "../audio/69-why-it-sucks-rkc-waalwijk-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.32,
+        0.42,
+        0.6,
+        0.84,
+        1.04,
+        1.34,
+        1.58,
+        2.02,
+        2.1,
+        2.42,
+        2.66,
+        3.58,
+        3.72,
+        3.88,
+        4.24,
+        4.58,
+        4.98,
+        5.2,
+        5.4
+      ],
+      "cues": {
+        "shoes": 2.02,
+        "ice": 3.58
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "rksing",
+      "text": "But on matchday, in yellow and blue, seven thousand people sing like seventy thousand. Loud. Proud. Brabant. And nobody asks where Waalwijk is.",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "loud": "Loud",
+        "nobody": [
+          "And",
+          2
+        ]
+      },
+      "audio": "../audio/69-why-it-sucks-rkc-waalwijk-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.2,
+        0.34,
+        1.22,
+        1.34,
+        1.58,
+        1.82,
+        2.33,
+        2.83,
+        3.34,
+        3.7,
+        4.18,
+        4.74,
+        5.3,
+        5.86,
+        6.56,
+        7.18,
+        8.1,
+        8.1,
+        8.32,
+        8.7,
+        8.96,
+        9.32
+      ],
+      "cues": {
+        "loud": 5.86,
+        "nobody": 8.1
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Waalwijk fan. Hup R K C! And which club is next? Drop it in the comments!",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/69-why-it-sucks-rkc-waalwijk-fan/11.wav",
+      "wordTimes": [
+        0.1,
+        0.18,
+        0.3,
+        0.74,
+        1.2,
+        1.32,
+        1.32,
+        1.32,
+        2.38,
+        2.46,
+        2.62,
+        2.8,
+        2.94,
+        3.6,
+        3.7,
+        3.82,
+        3.9,
+        4.02
+      ],
+      "cues": {
+        "next": 2.38
+      },
+      "pad": 0.9
+    }
+  ],
+  "punch": true
+}

@@ -1,0 +1,153 @@
+{
+  "title": "Why it sucks being a RKC Waalwijk fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "waal",
+  "clubAt": 2.58,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffe600",
+    "stripes": null,
+    "trim": "#1a3fa0",
+    "pants": "#1a3fa0"
+  },
+  "flatCrowd": [
+    "#ffe600",
+    "#1a3fa0",
+    "#ffe600",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#ffe600",
+    "#1a3fa0"
+  ],
+  "tagLine": "HUP RKC 💛💙",
+  "titleBg": "#1a3fa0",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Waalwijk fan!",
+      "club": "RKC WAALWIJK",
+      "seed": 69
+    },
+    {
+      "shot": "rk4",
+      "text": "It starts when you're four. Your friends ask where Waalwijk is. Your dad says: \"Near Tilburg.\" That doesn't help either.",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "dad": [
+          "Your",
+          2
+        ],
+        "help": "That"
+      }
+    },
+    {
+      "shot": "rk6",
+      "text": "Age six. You learn what R K C stands for. Roman Catholic Combination. You still don't know what it means.",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "roman": "Roman",
+        "still": [
+          "You",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "rk8",
+      "text": "Age eight. Your town is famous for making shoes. Your defenders are famous for losing them.",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "lose": [
+          "Your",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "rk10",
+      "text": "Age ten. Your stadium holds seven thousand people. On a good day... the away end is louder.",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "away": "away"
+      }
+    },
+    {
+      "shot": "rk12",
+      "text": "Age twelve. Derby against Willem Two. You win! Next week, you're bottom of the league again.",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "win": "You",
+        "next": "Next"
+      }
+    },
+    {
+      "shot": "rk14",
+      "text": "Age fourteen. You survive on the last day! The whole town celebrates! Next season... same story.",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "celeb": [
+          "The",
+          2
+        ],
+        "same": "same"
+      }
+    },
+    {
+      "shot": "rk16",
+      "text": "Age sixteen. Relegated. Your dad says: \"Small club, big heart.\" The heart is fine. The table isn't.",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "dad": "Your",
+        "heart": [
+          "The",
+          1
+        ],
+        "table": [
+          "The",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "rkthing",
+      "text": "That's the thing about being a Waalwijk fan. Your town makes shoes... and your club keeps walking on thin ice.",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "shoes": "Your",
+        "ice": "and"
+      }
+    },
+    {
+      "shot": "rksing",
+      "text": "But on matchday, in yellow and blue, seven thousand people sing like seventy thousand. Loud. Proud. Brabant. And nobody asks where Waalwijk is.",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "loud": "Loud",
+        "nobody": [
+          "And",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Waalwijk fan. Hup R K C! And which club is next? Drop it in the comments!",
+      "club": "RKC WAALWIJK",
+      "seed": 69,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
