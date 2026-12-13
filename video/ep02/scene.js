@@ -748,7 +748,7 @@ function updateArms(t, wade, phase, interior) {
   // valve work: both hands on the rim
   let chest = 0;
   const v1 = sstep(30.4, 31.2, t) * (1 - sstep(39.2, 39.7, t));
-  const v2 = sstep(40.3, 40.9, t) * (1 - sstep(42.4, 42.9, t));
+  const v2 = sstep(40.6, 41.0, t) * (1 - sstep(42.4, 42.9, t));
   if (v1 > 0 || v2 > 0) {
     const v = v1 > 0 ? VALVES[0] : VALVES[1], k = Math.max(v1, v2);
     const rot = v.wheel.rotation.z;
