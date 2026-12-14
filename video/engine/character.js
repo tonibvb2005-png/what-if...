@@ -32,6 +32,7 @@ const ARMS = {
   headset: [[-0.9, 0.25, -0.6, 0.5], [-0.45, 0.5, -2.45, -0.5]],
   reach: [[-1.3, 0.15, -0.3, 0.3], [-1.3, -0.15, -0.3, -0.3]],
   glass: [[-2.0, 0.3, -0.7, 0.4], [-2.0, -0.3, -0.7, -0.4]],
+  cash: [[0.02, -0.1, -0.18, 0.2], [-1.0, 0.1, -0.7, 0]],
 };
 
 // fabric materials: woven canvas texture + soft sheen so clothes read as cloth, not plastic

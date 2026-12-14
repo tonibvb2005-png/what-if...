@@ -261,6 +261,16 @@ function overlays(shot, local, ov) {
     }).join('');
     ov.appendChild(el(`<div class="eta">${items}</div>`));
   }
+  if (o.poll) {
+    // TikTok-style poll result card; bars fill up after the card pops in
+    const P = o.poll, p0 = pop(local, P.delay || 0, 0.2);
+    const k = Math.min(1, Math.max(0, (local - (P.delay || 0) - 0.2) / 0.7));
+    const ease = 1 - Math.pow(1 - k, 3);
+    const rows = P.a.map(a => `<div class="pr${a.win ? ' win' : ''}"><i style="width:${(a.p * ease).toFixed(1)}%"></i><span>${a.t}</span><b>${Math.round(a.p * ease)}%</b></div>`).join('');
+    const c = el(`<div class="poll"><div class="pq">${P.q}</div>${rows}</div>`);
+    c.style.opacity = p0; c.style.transform = `translateX(-50%) scale(${0.85 + 0.15 * p0})`;
+    ov.appendChild(c);
+  }
   if (o.labels) {
     for (const [pos, L] of Object.entries(o.labels)) {
       const a = pop(local, L.delay || 0, 0.18); if (!a) continue;

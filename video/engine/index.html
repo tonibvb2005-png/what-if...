@@ -65,6 +65,14 @@
   .eta .et { background: rgba(8,12,22,.88); border: calc(var(--W)*0.007) solid var(--c); border-radius: calc(var(--W)*0.025); padding: .3em .8em; text-align: center; color: #fff; }
   .eta .en { font-weight: 900; font-size: calc(var(--W)*0.032); color: var(--c); letter-spacing: .08em; }
   .eta .ev { font-weight: 900; font-size: calc(var(--W)*0.07); font-variant-numeric: tabular-nums; }
+  .poll { position: absolute; left: 50%; top: 9%; transform: translateX(-50%); width: 82%; background: #fff; border-radius: calc(var(--W)*0.035); padding: 3.2% 4%;
+    box-shadow: 0 .6em 1.6em rgba(0,0,0,.45); font-size: calc(var(--W)*0.04); color: #111; }
+  .poll .pq { font-weight: 900; font-size: 1.1em; margin-bottom: .45em; }
+  .poll .pr { position: relative; height: 2.1em; border-radius: .6em; border: 2px solid #e3e5ea; margin: .35em 0; overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 0 .7em; font-weight: 900; }
+  .poll .pr i { position: absolute; left: 0; top: 0; bottom: 0; background: #eceef2; z-index: 0; }
+  .poll .pr.win i { background: #111; }
+  .poll .pr span, .poll .pr b { position: relative; z-index: 1; }
+  .poll .pr.win span { color: #fff; mix-blend-mode: difference; }
   .wm { position: absolute; left: 0; right: 0; top: 1.4%; text-align: center; color: rgba(255,255,255,.55); font-weight: 800; font-size: calc(var(--W)*0.024); }
 </style>
 <script type="importmap">{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/" } }</script>

@@ -258,6 +258,14 @@ def sfx(kind):
         x = norm(roar, 1) * 0.6 + norm(cr, 1) * 0.5
         x *= np.minimum(1, np.minimum(t / 0.5, (t[-1] - t) / 0.8))
         return norm(room(x, 1.2, 0.2), 0.3)
+    if kind == 'wrench':  # workshop: two bursts of an air impact wrench
+        out = np.zeros(int(1.6 * SR))
+        for k, d in enumerate([0.45, 0.35]):
+            n = int(d * SR); t = np.arange(n) / SR
+            b = np.sign(np.sin(2 * np.pi * 28 * t)) * 0.5 + band(rng.standard_normal(n), 900, 5000) * 0.5
+            b = band(b, 120, 6000) * env(n, 0.01, 0.04)
+            s0 = int((k * 0.7) * SR); out[s0:s0 + n] += b
+        return norm(room(out, 0.9, 0.25), 0.22)
     return np.zeros(1)
 
 
