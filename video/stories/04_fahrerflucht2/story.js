@@ -1,6 +1,6 @@
 // Folge 04 – "Fahrerflucht – Teil 2"
-// 73 % der Zuschauer haben gelogen. Du lügst. Drei Wochen später wird dein Nachbar für die Tat deines Sohnes verhaftet.
-// Aufbau: Umfrage-Ergebnis als Einstieg, Tages-Montage (Tag 9, Tag 21), Wendung, Schweigen oder Gestehen.
+// Die Zuschauer haben entschieden: Du lügst. Drei Wochen später wird dein Nachbar für die Tat deines Sohnes verhaftet.
+// Aufbau: Rückblick aus Teil 1 als Einstieg, Tages-Montage (Tag 9, Tag 21), Wendung, Schweigen oder Gestehen.
 import EP2 from '../02_fahrerflucht/story.js';
 
 const YOU = { skin: 'mid', hair: 'short', hairColor: 0x3b2619, shirt: 0x5b6f8f, pants: 0x3a4257, seed: 1.3 };
@@ -30,12 +30,23 @@ export default {
   rate: '+16%',
   music: { off: true },
   lines: [
-    { text: 'Teil zwei. Dreiundsiebzig Prozent von euch haben gelogen.', shots: [
-      { setup: 'world', args: DOOR, cam: 'otsCop', move: 'slowPush', grade: 'cold', sfx: 'boom', overlay: { stamp: { text: 'TEIL 2', delay: 0.1, color: 'blue' } }, faces: { cop: 'stern', you: 'worried' }, anim: { cop: { lookAt: 'you', arms: 'clipboard' }, you: { lookAt: 'cop' } } },
-      { at: 2, setup: 'world', args: DOOR, cam: 'youECU', move: 'pushIn', overlay: { poll: POLL }, faces: { you: 'numb' }, anim: { you: { lookAt: 'cop', headDown: 0.05 } } },
+    // Rückblick: Ton und Bilder aus Teil 1
+    { text: 'Dein Sohn hat letzte Nacht ein Kind angefahren.', shots: [
+      { setup: 'world', args: { v: 'car' }, cam: 'carFront', move: ['pushIn', 'handheld'], punch: true, grade: 'cold', sfx: 'boom', overlay: { stamp: { text: 'TEIL 1', delay: 0.1, color: 'blue' } } },
+      { at: 5, setup: 'world', args: { v: 'talk' }, cam: 'sonECU', move: 'snap', grade: 'cold', faces: { son: { preset: 'plead', tearBoth: true } }, anim: { son: { shiver: 1, arms: 'cross', lookAt: 'you' } } },
     ] },
-    { text: 'Also lügst du.', shots: [
-      { setup: 'world', args: DOOR, cam: 'copClose', move: ['snap', 'slowPush'], faces: { cop: 'stern' }, anim: { cop: { lookAt: 'you', arms: 'clipboard' } } },
+    { text: 'Es ist Mia. Sechs Jahre alt.', shots: [
+      { setup: 'world', args: { v: 'flashMia' }, cam: 'miaClose', move: 'pushIn', grade: 'flashback', flash: true, faces: { mia: 'happy' }, anim: { mia: { arms: 'tray', lookAt: 'you' } } },
+    ] },
+    { text: 'Jetzt liegt sie im Koma.', shots: [
+      { setup: 'icu', cam: 'face', move: 'slowPush', sfx: 'beep', grade: 'cold', overlay: { stamp: { text: 'KOMA', delay: 0.4 } } },
+    ] },
+    { text: 'Dann klingelt es. Die Polizei.', shots: [
+      { setup: 'world', args: DOOR, cam: 'otsCop', move: 'pushIn', sfx: 'doorbell', punch: true, grade: 'cold', faces: { cop: 'stern', you: 'worried' }, anim: { cop: { lookAt: 'you', arms: 'clipboard' }, you: { lookAt: 'cop' } } },
+    ] },
+    { text: 'Ihr habt entschieden: Du lügst.', shots: [
+      { setup: 'world', args: DOOR, cam: 'copClose', move: ['snap', 'slowPush'], grade: 'cold', sfx: 'boom', flash: true, overlay: { stamp: { text: 'TEIL 2', delay: 0.1, color: 'blue' } }, faces: { cop: 'stern' }, anim: { cop: { lookAt: 'you', arms: 'clipboard' } } },
+      { at: 3, setup: 'world', args: DOOR, cam: 'youECU', move: 'pushIn', faces: { you: 'numb' }, anim: { you: { lookAt: 'cop', headDown: 0.05 } } },
     ] },
     { text: 'Nein. Ich habe nichts gehört.', shots: [
       { setup: 'world', args: DOOR, cam: 'youECU', move: 'slowPush', talk: 'you', faces: { you: { preset: 'worried', blend: 0.7 } }, anim: { you: { lookAt: 'cop' } } },
@@ -63,9 +74,10 @@ export default {
       { setup: 'icu', cam: 'wide', move: 'slowPush', sfx: 'beep', overlay: { clock: { text: 'TAG 21', delay: 0.05 } } },
       { at: 2, setup: 'icu', cam: 'face', move: 'slowPush', faces: { mia: [{ preset: 'sleep', bandage: true }, { at: 0.5, preset: 'numb', bandage: true }, { at: 1.0, preset: 'calm', bandage: true }] }, overlay: { clock: { text: 'TAG 21' } } },
     ] },
-    { text: 'Sie erinnert sich an nichts.', shots: [
-      { setup: 'icu', cam: 'face', move: 'pushIn', faces: { mia: { preset: 'sad', bandage: true, look: [-0.4, 0.1] } } },
-      { at: 3, setup: 'world', args: { v: 'talk' }, cam: 'youClose', move: 'slowPush', faces: { you: [{ preset: 'numb' }, { at: 0.5, preset: 'calm', blend: 0.5 }] }, anim: { you: { lookAt: 'son', headDown: 0.1 } } },
+    { text: 'Ihr erstes Wort: Blau. Das Auto war blau.', shots: [
+      { setup: 'icu', cam: 'face', move: 'pushIn', talk: 'mia', faces: { mia: { preset: 'scared', bandage: true, look: [-0.4, 0.1] } } },
+      { at: 3, setup: 'world', args: { v: 'car' }, cam: 'carFront', move: ['snap', 'pushIn'], punch: true, sfx: 'thud', grade: 'flashback' },
+      { at: 5, setup: 'world', args: { v: 'talk' }, cam: 'youClose', move: 'slowPush', faces: { you: { preset: 'shock', blend: 0.7 } }, anim: { you: { lookAt: 'son', headDown: 0.1 } } },
     ] },
     { text: 'Dann, am Morgen: Blaulicht. Schon wieder.', shots: [
       { setup: 'street', cam: 'police', move: 'pushIn', whip: 'right', sfx: 'siren', anim: { becker: { path: { from: [12.6, 0, -18.4], to: [12.6, 0, -18.4] } }, cop: { path: { from: [12.1, 0, -16.9], to: [12.1, 0, -16.9] }, ry: Math.PI }, cop2: { path: { from: [13.1, 0, -16.9], to: [13.1, 0, -16.9] }, ry: Math.PI } } },
@@ -86,6 +98,9 @@ export default {
       { at: 3, setup: 'street', cam: 'beckerCarClose', move: ['snap', 'pushIn'] },
       { at: 5, setup: 'street', cam: 'beckerClose', move: 'slowPush', talk: 'becker', faces: { becker: { preset: 'plead', tearBoth: true } }, anim: { becker: { arms: 'back', ry: -0.86, lookAt: 'cop' }, cop: { arms: 'hold', ry: -0.86, lookAt: 'becker' }, cop2: { ry: -0.86 } } },
     ] },
+    { text: 'Er schreit: Ich war das nicht!', shots: [
+      { setup: 'street', cam: 'beckerClose', move: ['snap', 'handheld'], punch: true, talk: 'becker', faces: { becker: { preset: 'angry', tearBoth: true } }, anim: { becker: { arms: 'back', ry: -0.86, lookAt: [-2, 1.8, -6], shake: 0.6 }, cop: { arms: 'hold', ry: -0.86, lookAt: 'becker' }, cop2: { ry: -0.86 } } },
+    ] },
     { text: 'Seine Tochter rennt barfuß hinter dem Polizeiauto her.', shots: [
       { setup: 'chase', cam: 'wide', move: 'truckL', sfx: { type: 'car', gain: 0.6 }, faces: { lina: { preset: 'cry', tearBoth: true } }, anim: { lina: { pose: 'run', arms: 'reach', path: { from: [12.6, 0, -15.6], to: [6.0, 0, -14.2] }, pathDur: 3.2, pathEase: 'linear', ry: -1.36 } } },
       { at: 3, setup: 'chase', cam: 'feet', move: 'handheld', faces: { lina: { preset: 'cry', tearBoth: true } }, anim: { lina: { pose: 'run', arms: 'reach', path: { from: [9.6, 0, -15.0], to: [6.4, 0, -14.3] }, pathDur: 1.8, pathEase: 'linear', ry: -1.36 } } },
@@ -98,11 +113,17 @@ export default {
     { text: 'Ihm drohen zehn Jahre.', shots: [
       { setup: 'chase', cam: 'lina', move: 'slowPush', sfx: 'thud', overlay: { stamp: { text: '10 JAHRE', delay: 0.35 } }, faces: { lina: { preset: 'cry', tearBoth: true } }, anim: { lina: { arms: 'cover', ry: -1.36, shiver: 0.8 } } },
     ] },
-    { text: 'Dein Sohn legt die Hand auf deine Schulter: Papa. Bitte. Es ist vorbei.', shots: [
+    { text: 'Die zehn Jahre deines Sohnes.', shots: [
+      { setup: 'street', cam: 'sonClose', move: 'slowPush', faces: { son: { preset: 'cry', tearBoth: true } }, anim: { son: { lookAt: [9.5, 1.4, -14], shiver: 0.6 }, you: { lookAt: [9.5, 1.4, -14] } } },
+    ] },
+    { text: 'Dein Sohn legt die Hand auf deine Schulter: Papa. Bitte.', shots: [
       { setup: 'street', cam: 'twoShot', move: 'slowPush', faces: { you: 'numb', son: 'plead' }, anim: { you: { lookAt: [9.5, 1.4, -14] }, son: [{ lookAt: 'you' }, { at: 0.5, arms: SHOULDER, lookAt: 'you' }] } },
       { at: 4, setup: 'street', cam: 'hand', move: 'pushIn', anim: { you: { lookAt: [9.5, 1.4, -14] }, son: { arms: SHOULDER, lookAt: 'you' } } },
-      { at: 8, setup: 'street', cam: 'sonClose', move: 'slowPush', talk: 'son', faces: { son: { preset: 'plead', tearBoth: true } }, anim: { son: { arms: SHOULDER, lookAt: 'you' }, you: { lookAt: [9.5, 1.4, -14] } } },
-      { at: 10, setup: 'street', cam: 'youECU', move: 'pushIn', talk: 'son', faces: { you: { preset: 'cry', blend: 0.7 } }, anim: { son: { arms: SHOULDER, lookAt: 'you' }, you: { lookAt: 'son', headDown: 0.12 } } },
+      { at: 8, setup: 'street', cam: { base: 'twoShot', pos: [-1.3, 2.2, -9.6], look: [-1.5, 1.95, -5.9], fov: 30 }, move: 'slowPush', talk: 'son', faces: { son: { preset: 'plead', tearBoth: true } }, anim: { son: { arms: SHOULDER, lookAt: 'you' }, you: { lookAt: [9.5, 1.4, -14] } } },
+    ] },
+    { text: 'Lass ihn nicht für mich ins Gefängnis gehen.', shots: [
+      { setup: 'street', cam: { base: 'twoShot', pos: [-1.3, 2.2, -9.6], look: [-1.5, 1.95, -5.9], fov: 30 }, move: 'slowPush', talk: 'son', faces: { son: { preset: 'cry', tearBoth: true } }, anim: { son: { arms: SHOULDER, lookAt: 'you', shiver: 0.4 }, you: { lookAt: [9.5, 1.4, -14] } } },
+      { at: 5, setup: 'street', cam: 'youECU', move: 'pushIn', faces: { you: { preset: 'cry', blend: 0.7 } }, anim: { son: { arms: SHOULDER, lookAt: 'you' }, you: { lookAt: 'son', headDown: 0.12 } } },
     ] },
     { text: 'Schweigst du weiter… oder rettest du einen Unschuldigen?', hold: 3.6, shots: [
       { setup: 'street', cam: 'youECU', move: ['slowPush', 'handheld'], faces: { you: { preset: 'cry', tearBoth: true } }, anim: { son: { arms: SHOULDER, lookAt: 'you' }, you: { lookAt: 'cam' } } },
@@ -146,7 +167,7 @@ export default {
         beckerCarClose: { pos: [14.6, 0.95, -13.9], look: [15.6, 0.6, -15.9], fov: 40, aperture: 0.004 },
         twoShot: { pos: [-1.2, 2.2, -10.2], look: [-1.5, 1.85, -5.9], fov: 44, aperture: 0.003 },
         hand: { pos: [-0.3, 2.2, -8.0], look: [-1.65, 1.65, -6.05], fov: 36, aperture: 0.005 },
-        sonClose: { pos: [-2.3, 2.1, -8.7], look: [-1.0, 1.95, -5.75], fov: 40, aperture: 0.004 },
+        sonClose: { pos: [-2.6, 2.05, -8.9], look: [-1.0, 1.95, -5.75], fov: 34, aperture: 0.004 },
       });
       return { ...base, chars, cams, faces: { n0: 'worried', n1: 'shock' }, anim: { becker: { arms: 'back' }, n0: { arms: 'cover' }, n1: { arms: 'cross' } },
         update: (t, local) => { base.update?.(t, local); pc.userData.update(t); pc2.userData.update(t); } };
