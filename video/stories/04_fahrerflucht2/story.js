@@ -33,16 +33,15 @@ export default {
     // Rückblick: Ton und Bilder aus Teil 1
     { text: 'Dein Sohn hat letzte Nacht ein Kind angefahren.', shots: [
       { setup: 'world', args: { v: 'car' }, cam: 'carFront', move: ['pushIn', 'handheld'], punch: true, grade: 'cold', sfx: 'boom', overlay: { stamp: { text: 'TEIL 1', delay: 0.1, color: 'blue' } } },
+      { at: 3, setup: 'world', args: { v: 'car' }, cam: 'carSide', move: 'truckL', grade: 'cold' },
       { at: 5, setup: 'world', args: { v: 'talk' }, cam: 'sonECU', move: 'snap', grade: 'cold', faces: { son: { preset: 'plead', tearBoth: true } }, anim: { son: { shiver: 1, arms: 'cross', lookAt: 'you' } } },
     ] },
-    { text: 'Es ist Mia. Sechs Jahre alt.', shots: [
-      { setup: 'world', args: { v: 'flashMia' }, cam: 'miaClose', move: 'pushIn', grade: 'flashback', flash: true, faces: { mia: 'happy' }, anim: { mia: { arms: 'tray', lookAt: 'you' } } },
-    ] },
     { text: 'Jetzt liegt sie im Koma.', shots: [
-      { setup: 'icu', cam: 'face', move: 'slowPush', sfx: 'beep', grade: 'cold', overlay: { stamp: { text: 'KOMA', delay: 0.4 } } },
+      { setup: 'icu', cam: 'face', move: 'slowPush', sfx: 'beep', grade: 'cold', overlay: { stamp: { text: 'MIA · KOMA', delay: 0.2 } } },
     ] },
     { text: 'Dann klingelt es. Die Polizei.', shots: [
       { setup: 'world', args: DOOR, cam: 'otsCop', move: 'pushIn', sfx: 'doorbell', punch: true, grade: 'cold', faces: { cop: 'stern', you: 'worried' }, anim: { cop: { lookAt: 'you', arms: 'clipboard' }, you: { lookAt: 'cop' } } },
+      { at: 3, setup: 'world', args: DOOR, cam: 'youECU', move: 'snap', grade: 'cold', faces: { you: 'scared' }, anim: { you: { lookAt: 'cop' } } },
     ] },
     { text: 'Ihr habt entschieden: Du lügst.', shots: [
       { setup: 'world', args: DOOR, cam: 'copClose', move: ['snap', 'slowPush'], grade: 'cold', sfx: 'boom', flash: true, overlay: { stamp: { text: 'TEIL 2', delay: 0.1, color: 'blue' } }, faces: { cop: 'stern' }, anim: { cop: { lookAt: 'you', arms: 'clipboard' } } },
@@ -68,7 +67,7 @@ export default {
     { text: 'Tag neun: Die Stoßstange ist neu. Das Blut ist weg.', shots: [
       { setup: 'garage', cam: 'wide', move: 'craneDown', sfx: 'wrench', overlay: { clock: { text: 'TAG 9', delay: 0.05 } }, faces: { mech: 'calm' }, anim: { mech: { arms: 'hold', lookAt: [0, 0.8, 1.9] } } },
       { at: 3, setup: 'garage', cam: 'bumper', move: 'truckL', overlay: { clock: { text: 'TAG 9' } } },
-      { at: 6, setup: 'garage', cam: 'light', move: ['snap', 'pushIn'], overlay: { clock: { text: 'TAG 9' } } },
+      { at: 6, setup: 'garage', cam: 'light', move: 'pushIn', overlay: { clock: { text: 'TAG 9' } } },
     ] },
     { text: 'Tag einundzwanzig: Mia wacht auf.', shots: [
       { setup: 'icu', cam: 'wide', move: 'slowPush', sfx: 'beep', overlay: { clock: { text: 'TAG 21', delay: 0.05 } } },
@@ -85,6 +84,7 @@ export default {
     ] },
     { text: 'Aber sie klingeln nicht bei dir.', shots: [
       { setup: 'street', cam: 'acrossWide', move: 'truckR', faces: { cop: 'stern', cop2: 'stern' }, anim: { cop: { pose: 'walk', path: { from: [9.4, 0, -12.2], to: [11.6, 0, -16.2] }, pathDur: 2.0, ry: Math.PI * 0.85 }, cop2: { pose: 'walk', path: { from: [10.6, 0, -12.2], to: [13.2, 0, -16.2] }, pathDur: 2.0, ry: Math.PI * 0.85 }, becker: { path: { from: [12.6, 0, -18.4], to: [12.6, 0, -18.4] } } } },
+      { at: 4, setup: 'street', cam: 'youECU', move: 'snap', faces: { you: { preset: 'worried', blend: 0.8 } }, anim: { you: { lookAt: [11, 1.4, -16] }, becker: { path: { from: [12.6, 0, -18.4], to: [12.6, 0, -18.4] } }, cop: { path: { from: [11.6, 0, -16.2], to: [11.6, 0, -16.2] } }, cop2: { path: { from: [13.2, 0, -16.2], to: [13.2, 0, -16.2] } } } },
     ] },
     { text: 'Sie führen Herrn Becker ab. Deinen Nachbarn.', shots: [
       { setup: 'street', cam: 'arrest', move: 'slowPush', faces: { becker: 'scared', cop: 'stern', cop2: 'stern' }, anim: {
@@ -97,13 +97,14 @@ export default {
       { setup: 'street', cam: 'beckerCar', move: 'truckL' },
       { at: 3, setup: 'street', cam: 'beckerCarClose', move: ['snap', 'pushIn'] },
       { at: 5, setup: 'street', cam: 'beckerClose', move: 'slowPush', talk: 'becker', faces: { becker: { preset: 'plead', tearBoth: true } }, anim: { becker: { arms: 'back', ry: -0.86, lookAt: 'cop' }, cop: { arms: 'hold', ry: -0.86, lookAt: 'becker' }, cop2: { ry: -0.86 } } },
+      { at: 9, setup: 'street', cam: 'youECU', move: ['snap', 'slowPush'], faces: { you: { preset: 'worried', blend: 0.9 } }, anim: { you: { lookAt: [10.4, 1.6, -14.9], headDown: 0.05 } } },
     ] },
     { text: 'Er schreit: Ich war das nicht!', shots: [
       { setup: 'street', cam: 'beckerClose', move: ['snap', 'handheld'], punch: true, talk: 'becker', faces: { becker: { preset: 'angry', tearBoth: true } }, anim: { becker: { arms: 'back', ry: -0.86, lookAt: [-2, 1.8, -6], shake: 0.6 }, cop: { arms: 'hold', ry: -0.86, lookAt: 'becker' }, cop2: { ry: -0.86 } } },
     ] },
     { text: 'Seine Tochter rennt barfuß hinter dem Polizeiauto her.', shots: [
       { setup: 'chase', cam: 'wide', move: 'truckL', sfx: { type: 'car', gain: 0.6 }, faces: { lina: { preset: 'cry', tearBoth: true } }, anim: { lina: { pose: 'run', arms: 'reach', path: { from: [12.6, 0, -15.6], to: [6.0, 0, -14.2] }, pathDur: 3.2, pathEase: 'linear', ry: -1.36 } } },
-      { at: 3, setup: 'chase', cam: 'feet', move: 'handheld', faces: { lina: { preset: 'cry', tearBoth: true } }, anim: { lina: { pose: 'run', arms: 'reach', path: { from: [9.6, 0, -15.0], to: [6.4, 0, -14.3] }, pathDur: 1.8, pathEase: 'linear', ry: -1.36 } } },
+      { at: 3, setup: 'chase', cam: 'feet', move: 'handheld', faces: { lina: { preset: 'cry', tearBoth: true } }, anim: { lina: { pose: 'run', arms: 'reach', path: { from: [9.2, 0, -14.9], to: [7.4, 0, -14.5] }, pathDur: 2.0, pathEase: 'linear', ry: -1.36 } } },
     ] },
     { text: 'Er dreht sich um. Und sieht direkt zu dir.', shots: [
       { setup: 'window', cam: 'side', move: 'slowPush', faces: { becker: { preset: 'cry', tearBoth: true } }, anim: { becker: [{ pose: 'sit', arms: 'back', lookAt: [-3, 1.7, 0] }, { at: 0.6, lookAt: 'cam' }] } },
@@ -270,7 +271,7 @@ export default {
         cams: {
           wide: { pos: [4.8, 3.3, 4.3], look: [0, 1.0, -0.4], fov: 52, aperture: 0.002 },
           bumper: { pos: [1.6, 0.9, 3.2], look: [0, 0.5, 2.2], fov: 42, aperture: 0.004 },
-          light: { pos: [3.5, 1.6, 5.2], look: [0.3, 0.8, 2.0], fov: 44, focus: [0.3, 0.8, 2.0], aperture: 0.003 },
+          light: { pos: [2.6, 1.4, 4.3], look: [0.3, 0.8, 2.0], fov: 44, focus: [0.3, 0.8, 2.0], aperture: 0.003 },
           cash: { pos: [-2.7, 2.1, 4.9], look: [-2.7, 1.5, 3.0], fov: 46, aperture: 0.004 },
         },
       };
