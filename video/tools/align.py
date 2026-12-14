@@ -6,6 +6,10 @@ import json, re, subprocess, sys, difflib
 import numpy as np
 
 
+NUM = {'1': 'eins', '2': 'zwei', '3': 'drei', '4': 'vier', '5': 'fünf', '6': 'sechs', '7': 'sieben', '8': 'acht', '9': 'neun', '10': 'zehn',
+       '11': 'elf', '12': 'zwölf', '14': 'vierzehn', '20': 'zwanzig', '21': 'einundzwanzig', '73': 'dreiundsiebzig', '100': 'hundert', '200': 'zweihundert', '112': 'eins-eins-zwei'}
+
+
 def norm(w):
     w = w.lower().replace('ß', 'ss')
     return re.sub(r'[^a-z0-9äöü]', '', w)
@@ -19,10 +23,30 @@ def main():
     from faster_whisper import WhisperModel
     model = WhisperModel('medium', device='cpu', compute_type='int8')
     prompt = ' '.join(lines)
-    segs, _ = model.transcribe(audio, language='de', word_timestamps=True, initial_prompt=prompt[:800])
-    rec = [(w.start, w.end, w.word.strip()) for s in segs for w in s.words]
     tokens = [(li, tok) for li, l in enumerate(lines) for tok in l.split()]
     a = [norm(t) for _, t in tokens]
+
+    def run(**kw):
+        segs, _ = model.transcribe(audio, language='de', word_timestamps=True, **kw)
+        r = []
+        for s in segs:
+            for w in s.words:
+                # whisper writes numbers as digits ("73%"): spell them out so they match the script
+                parts = [NUM.get(p, p) for p in re.split(r'(\d+)', w.word.strip().replace('%', ' Prozent')) if p.strip()]
+                words = ' '.join(parts).split()
+                for k, x in enumerate(words):
+                    d = (w.end - w.start) / len(words)
+                    r.append((w.start + k * d, w.start + (k + 1) * d, x))
+        return r
+    # the script as initial prompt helps on most takes, but on some it makes whisper skip most of the audio:
+    # use whichever transcription matches more of the script
+    best = None
+    for kw in ({'initial_prompt': prompt[:800]}, {}):
+        r = run(**kw)
+        hit = sum(blk.size for blk in difflib.SequenceMatcher(a=a, b=[norm(w) for _, _, w in r], autojunk=False).get_matching_blocks())
+        if not best or hit > best[0]: best = (hit, r)
+        if hit >= 0.85 * len(a): break
+    rec = best[1]
     b = [norm(w) for _, _, w in rec]
     times = [None] * len(tokens)
     sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
