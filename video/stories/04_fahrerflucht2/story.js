@@ -43,10 +43,10 @@ export default {
     ] },
     { text: 'Der Polizist nickt. Und geht.', shots: [
       { setup: 'world', args: DOOR, cam: 'copClose', move: 'slowPush', faces: { cop: 'stern' }, anim: { cop: [{ lookAt: 'you', arms: 'clipboard' }, { at: 0.35, lookAt: 'you', arms: 'clipboard', headDown: 0.3 }, { at: 0.7, lookAt: 'you', arms: 'clipboard', headDown: 0 }] } },
-      { at: 3, setup: 'world', args: DOOR, cam: 'hallDoor', move: 'slowPush', faces: { you: 'numb' }, anim: { you: { lookAt: [-2, 1.6, -8] }, cop: { pose: 'walk', ry: Math.PI, path: { from: [-2.0, 0, -5.6], to: [-2.0, 0, -9.4] }, pathStart: 0.15, pathDur: 1.9 } } },
+      { at: 3, setup: 'world', args: DOOR, cam: { pos: [-0.6, 2.0, -11.2], look: [-2.0, 1.7, -5.0], fov: 46, aperture: 0.003 }, move: 'slowPush', faces: { you: 'numb', cop: 'stern' }, anim: { you: { lookAt: [-2, 1.6, -8] }, cop: { pose: 'walk', ry: Math.PI, path: { from: [-2.0, 0, -5.6], to: [-2.0, 0, -9.4] }, pathStart: 0.15, pathDur: 1.9 } } },
     ] },
     { text: 'Dein Sohn bricht weinend auf der Treppe zusammen.', shots: [
-      { setup: 'world', args: { v: 'door', open: false }, cam: 'sonStairs', move: ['craneDown', 'handheld'], faces: { son: { preset: 'cry', tearBoth: true } }, anim: { son: [{ shiver: 0.8, lookAt: 'you' }, { at: 0.5, pose: 'sit', arms: 'cover', shiver: 1, headDown: 0.3 }] } },
+      { setup: 'world', args: { v: 'door', open: false }, cam: 'sonStairs', move: ['pushIn', 'handheld'], faces: { son: { preset: 'cry', tearBoth: true } }, anim: { son: [{ shiver: 0.8, lookAt: 'you' }, { at: 0.5, pose: 'sit', arms: 'cover', shiver: 1, headDown: 0.3 }] } },
       { at: 3, setup: 'world', args: { v: 'door', open: false }, cam: 'reveal', move: 'slowPush', rack: { from: 'you', at: 0.2, dur: 0.5 }, faces: { son: { preset: 'cry', tearBoth: true }, you: 'numb' }, anim: { son: { pose: 'sit', arms: 'cover', shiver: 1, headDown: 0.3 }, you: { lookAt: 'son' } } },
     ] },
     { text: 'In derselben Nacht bringt ihr das Auto weg. Zweihundert Kilometer. Bar bezahlt.', shots: [
@@ -68,11 +68,11 @@ export default {
       { at: 3, setup: 'world', args: { v: 'talk' }, cam: 'youClose', move: 'slowPush', faces: { you: [{ preset: 'numb' }, { at: 0.5, preset: 'calm', blend: 0.5 }] }, anim: { you: { lookAt: 'son', headDown: 0.1 } } },
     ] },
     { text: 'Dann, am Morgen: Blaulicht. Schon wieder.', shots: [
-      { setup: 'street', cam: 'police', move: 'pushIn', whip: 'right', sfx: 'siren' },
-      { at: 4, setup: 'street', cam: 'youDoor', move: ['snap', 'slowPush'], faces: { you: 'scared' }, anim: { you: { lookAt: [9.5, 1.4, -14] } } },
+      { setup: 'street', cam: 'police', move: 'pushIn', whip: 'right', sfx: 'siren', anim: { becker: { path: { from: [12.6, 0, -18.4], to: [12.6, 0, -18.4] } }, cop: { path: { from: [12.1, 0, -16.9], to: [12.1, 0, -16.9] }, ry: Math.PI }, cop2: { path: { from: [13.1, 0, -16.9], to: [13.1, 0, -16.9] }, ry: Math.PI } } },
+      { at: 4, setup: 'street', cam: 'youDoor', move: ['snap', 'slowPush'], faces: { you: 'scared' }, anim: { you: { lookAt: [9.5, 1.4, -14] }, becker: { path: { from: [12.6, 0, -18.4], to: [12.6, 0, -18.4] } }, cop: { path: { from: [12.1, 0, -16.9], to: [12.1, 0, -16.9] }, ry: Math.PI }, cop2: { path: { from: [13.1, 0, -16.9], to: [13.1, 0, -16.9] }, ry: Math.PI } } },
     ] },
     { text: 'Aber sie klingeln nicht bei dir.', shots: [
-      { setup: 'street', cam: 'acrossWide', move: 'truckR', faces: { cop: 'stern', cop2: 'stern' }, anim: { cop: { pose: 'walk', path: { from: [9.4, 0, -12.2], to: [11.6, 0, -16.2] }, pathDur: 2.0, ry: Math.PI * 0.85 }, cop2: { pose: 'walk', path: { from: [10.6, 0, -12.2], to: [13.2, 0, -16.2] }, pathDur: 2.0, ry: Math.PI * 0.85 }, becker: { arms: 'back' } } },
+      { setup: 'street', cam: 'acrossWide', move: 'truckR', faces: { cop: 'stern', cop2: 'stern' }, anim: { cop: { pose: 'walk', path: { from: [9.4, 0, -12.2], to: [11.6, 0, -16.2] }, pathDur: 2.0, ry: Math.PI * 0.85 }, cop2: { pose: 'walk', path: { from: [10.6, 0, -12.2], to: [13.2, 0, -16.2] }, pathDur: 2.0, ry: Math.PI * 0.85 }, becker: { path: { from: [12.6, 0, -18.4], to: [12.6, 0, -18.4] } } } },
     ] },
     { text: 'Sie führen Herrn Becker ab. Deinen Nachbarn.', shots: [
       { setup: 'street', cam: 'arrest', move: 'slowPush', faces: { becker: 'scared', cop: 'stern', cop2: 'stern' }, anim: {
@@ -124,7 +124,7 @@ export default {
       const base = EP2.setups.world(kit, scene, { v: 'street' });
       const chars = base.chars, cams = base.cams;
       const add = (name, cfg, x, z, ry) => { const c = kit.character(cfg); c.root.position.set(x, 0, z); c.root.rotation.y = ry; scene.add(c.root); chars[name] = c; return c; };
-      const pc = kit.car({ police: true }); pc.position.set(9.6, 0, -13.6); pc.rotation.y = -Math.PI / 2; scene.add(pc);
+      const pc = kit.car({ police: true }); pc.position.set(8.0, 0, -12.3); pc.rotation.y = -Math.PI / 2; scene.add(pc);
       const pc2 = kit.car({ police: true }); pc2.position.set(16.5, 0, -11.2); pc2.rotation.y = -Math.PI / 2; scene.add(pc2);
       const blue = kit.car({ color: 0x2f4f7a }); blue.position.set(15.9, 0, -17.9); scene.add(blue);
       const drive = kit.box(3.2, 0.04, 4.4, kit.texMat('asphalt', 0x5a5c62)); drive.position.set(15.9, 0.01, -17.9); scene.add(drive);
@@ -136,17 +136,17 @@ export default {
       const neighbours = [[3.4, -9.0, 0.3, { skin: 'light', hair: 'bun', hairColor: 0x8a8a8a, sweater: true, shirt: 0x8f6f5a, pants: 0x3c4a63, seed: 9.9 }], [5.6, -9.2, -0.2, { skin: 'mid', hair: 'short', hairColor: 0x222222, shirt: 0x4a6a8a, pants: 0x2a2f38, seed: 2.9 }]];
       neighbours.forEach(([x, z, r, cfg], i) => { const c = add('n' + i, cfg, x, z, Math.PI + r); kit.face(c, chars.becker); });
       Object.assign(cams, {
-        police: { pos: [6.2, 1.4, -10.2], look: [10.0, 1.2, -14.2], fov: 48, aperture: 0.003 },
+        police: { pos: [4.2, 1.4, -9.4], look: [8.4, 1.1, -12.6], fov: 48, aperture: 0.003 },
         youDoor: kit.camOn(you, { dist: 3.0, side: -0.6, fov: 46, aperture: 0.004 }),
         youECU: kit.camOn(you, { dist: 2.2, side: -0.35, fov: 44, aperture: 0.005 }),
         acrossWide: { pos: [-1.0, 2.6, -8.2], look: [11.5, 1.6, -15.5], fov: 50, focus: [11, 1.6, -15], aperture: 0.002 },
-        arrest: { pos: [6.6, 1.9, -11.0], look: [11.0, 1.7, -15.6], fov: 48, aperture: 0.003 },
-        beckerClose: { pos: [8.6, 2.0, -12.9], look: [10.4, 1.85, -14.9], fov: 44, aperture: 0.005 },
+        arrest: { pos: [5.6, 2.6, -10.0], look: [11.0, 1.7, -15.6], fov: 48, aperture: 0.003 },
+        beckerClose: { pos: [8.5, 2.05, -13.7], look: [10.4, 1.85, -14.9], fov: 46, aperture: 0.005 },
         beckerCar: { pos: [13.2, 1.5, -12.2], look: [15.9, 0.8, -16.4], fov: 46, aperture: 0.003 },
         beckerCarClose: { pos: [14.6, 0.95, -13.9], look: [15.6, 0.6, -15.9], fov: 40, aperture: 0.004 },
-        twoShot: { pos: [-4.4, 2.3, -9.6], look: [-1.8, 1.9, -5.7], fov: 46, aperture: 0.003 },
-        hand: { pos: [-3.2, 2.35, -7.2], look: [-1.95, 2.0, -5.9], fov: 40, aperture: 0.005 },
-        sonClose: kit.camOn(son, { dist: 2.9, side: 1.4, fov: 46, aperture: 0.004 }),
+        twoShot: { pos: [1.4, 2.2, -8.4], look: [-1.75, 1.9, -5.7], fov: 46, aperture: 0.003 },
+        hand: { pos: [0.2, 2.3, -7.8], look: [-1.8, 1.65, -5.9], fov: 36, aperture: 0.005 },
+        sonClose: kit.camOn(son, { dist: 2.8, side: -1.7, fov: 46, aperture: 0.004 }),
       });
       return { ...base, chars, cams, faces: { n0: 'worried', n1: 'shock' }, anim: { becker: { arms: 'back' }, n0: { arms: 'cover' }, n1: { arms: 'cross' } },
         update: (t, local) => { base.update?.(t, local); pc.userData.update(t); pc2.userData.update(t); } };
@@ -162,8 +162,8 @@ export default {
       return { ...base, chars, faces: { cop: 'stern' }, anim: { cop: { lookAt: 'lina' } },
         cams: {
           wide: { pos: [3.0, 1.6, -9.4], look: [8.5, 1.0, -14.2], fov: 50, aperture: 0.003 },
-          feet: { pos: [5.0, 0.55, -12.6], look: [7.6, 0.35, -14.6], fov: 46, aperture: 0.005 },
-          lina: { pos: [4.8, 1.25, -12.4], look: [6.0, 1.05, -14.2], fov: 44, aperture: 0.005 },
+          feet: { pos: [8.4, 0.6, -11.6], look: [8.0, 0.3, -14.6], fov: 46, aperture: 0.005 },
+          lina: { pos: [6.6, 1.3, -12.1], look: [8.0, 1.0, -14.6], fov: 44, aperture: 0.005 },
         },
         update(t, local, shot) {
           pc.userData.update(t);
@@ -190,10 +190,10 @@ export default {
       const glass = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.15), new THREE.MeshPhysicalMaterial({ color: 0x9fb4c8, transparent: true, opacity: 0.16, roughness: 0.05, metalness: 0.1, depthWrite: false }));
       glass.position.set(0, 2.15, 0.42); scene.add(glass);
       const back = kit.box(3.4, 2.8, 0.1, 0x22252b); back.position.set(0, 1.4, -1.6); scene.add(back);
-      const seat = kit.rbox(2.6, 0.25, 0.9, 0.08, 0x2a2c31, { outline: 0.02 }); seat.position.set(0, 0.2, -0.75); scene.add(seat);
-      const seatB = kit.rbox(2.6, 1.3, 0.2, 0.08, 0x2a2c31); seatB.position.set(0, 0.95, -1.25); scene.add(seatB);
-      const becker = kit.character(BECKER); becker.root.position.set(0.2, 0.08, -0.7); scene.add(becker.root);
-      const inL = new THREE.PointLight(0xdfe8ff, 1.2, 3.5, 1.5); inL.position.set(0.2, 2.2, 0.0); scene.add(inL);
+      const seat = kit.rbox(2.6, 0.25, 0.9, 0.08, 0x2a2c31, { outline: 0.02 }); seat.position.set(0, 0.55, -0.75); scene.add(seat);
+      const seatB = kit.rbox(2.6, 1.3, 0.2, 0.08, 0x2a2c31); seatB.position.set(0, 1.3, -1.25); scene.add(seatB);
+      const becker = kit.character(BECKER); becker.root.position.set(0.2, 0.43, -0.7); scene.add(becker.root);
+      const inL = new THREE.PointLight(0xdfe8ff, 0.6, 3.5, 1.5); inL.position.set(0.2, 2.2, 0.0); scene.add(inL);
       const bl = new THREE.PointLight(0x3a6bff, 0, 6, 1.2); bl.position.set(-1.5, 3.2, 1.2); scene.add(bl);
       return {
         chars: { becker }, bloom: 0.45, fill: 0.7,
@@ -247,9 +247,9 @@ export default {
       return {
         chars, bloom: 0.35, fill: 0.85,
         cams: {
-          wide: { pos: [6.5, 3.4, 5.8], look: [0, 1.0, -0.4], fov: 50, aperture: 0.002 },
+          wide: { pos: [4.8, 3.3, 4.3], look: [0, 1.0, -0.4], fov: 52, aperture: 0.002 },
           bumper: { pos: [1.6, 0.9, 3.2], look: [0, 0.5, 2.2], fov: 42, aperture: 0.004 },
-          light: { pos: [1.3, 1.05, 2.9], look: [0.82, 0.95, 2.15], fov: 38, focus: [0.82, 0.95, 2.15], aperture: 0.006 },
+          light: { pos: [2.2, 1.3, 4.0], look: [0.6, 0.85, 2.1], fov: 40, focus: [0.82, 0.95, 2.15], aperture: 0.005 },
           cash: { pos: [3.4, 2.1, 4.9], look: [3.4, 1.5, 3.0], fov: 46, aperture: 0.004 },
         },
       };

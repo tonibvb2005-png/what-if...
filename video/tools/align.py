@@ -39,13 +39,12 @@ def main():
                     r.append((w.start + k * d, w.start + (k + 1) * d, x))
         return r
     # the script as initial prompt helps on most takes, but on some it makes whisper skip most of the audio:
-    # use whichever transcription matches more of the script
+    # run both and use whichever transcription matches more of the script
     best = None
     for kw in ({'initial_prompt': prompt[:800]}, {}):
         r = run(**kw)
         hit = sum(blk.size for blk in difflib.SequenceMatcher(a=a, b=[norm(w) for _, _, w in r], autojunk=False).get_matching_blocks())
         if not best or hit > best[0]: best = (hit, r)
-        if hit >= 0.85 * len(a): break
     rec = best[1]
     b = [norm(w) for _, _, w in rec]
     times = [None] * len(tokens)
