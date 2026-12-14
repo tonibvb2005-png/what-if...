@@ -77,8 +77,8 @@ export default {
     { text: 'Sie führen Herrn Becker ab. Deinen Nachbarn.', shots: [
       { setup: 'street', cam: 'arrest', move: 'slowPush', faces: { becker: 'scared', cop: 'stern', cop2: 'stern' }, anim: {
         becker: { pose: 'walk', arms: 'back', path: { from: [12.4, 0, -16.6], to: [10.4, 0, -14.9] }, pathDur: 2.4, ry: -0.86, lookAt: [-2, 1.8, -6] },
-        cop: { pose: 'walk', arms: 'hold', path: { from: [11.8, 0, -17.2], to: [9.8, 0, -15.5] }, pathDur: 2.4, ry: -0.86 },
-        cop2: { pose: 'walk', path: { from: [13.2, 0, -16.2], to: [11.2, 0, -14.5] }, pathDur: 2.4, ry: -0.86 } } },
+        cop: { pose: 'walk', arms: 'hold', path: { from: [11.45, 0, -17.7], to: [9.45, 0, -16.0] }, pathDur: 2.4, ry: -0.86 },
+        cop2: { pose: 'walk', path: { from: [13.35, 0, -15.5], to: [11.35, 0, -13.8] }, pathDur: 2.4, ry: -0.86 } } },
       { at: 5, setup: 'street', cam: 'beckerClose', move: 'pushIn', faces: { becker: { preset: 'plead', tearBoth: true } }, anim: { becker: { arms: 'back', ry: -0.86, lookAt: 'cop' }, cop: { arms: 'hold', ry: -0.86 }, cop2: { ry: -0.86 } } },
     ] },
     { text: 'Er fährt denselben blauen Wagen. Und er war in der Nacht allein zu Hause.', shots: [
