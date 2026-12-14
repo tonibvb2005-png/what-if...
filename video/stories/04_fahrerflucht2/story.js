@@ -46,8 +46,8 @@ export default {
       { at: 3, setup: 'world', args: DOOR, cam: { pos: [-0.6, 2.0, -11.2], look: [-2.0, 1.7, -5.0], fov: 46, aperture: 0.003 }, move: 'slowPush', faces: { you: 'numb', cop: 'stern' }, anim: { you: { lookAt: [-2, 1.6, -8] }, cop: { pose: 'walk', ry: Math.PI, path: { from: [-2.0, 0, -5.6], to: [-2.0, 0, -9.4] }, pathStart: 0.15, pathDur: 1.9 } } },
     ] },
     { text: 'Dein Sohn bricht weinend auf der Treppe zusammen.', shots: [
-      { setup: 'world', args: { v: 'door', open: false }, cam: 'sonStairs', move: ['pushIn', 'handheld'], faces: { son: { preset: 'cry', tearBoth: true } }, anim: { son: [{ shiver: 0.8, lookAt: 'you' }, { at: 0.5, pose: 'sit', arms: 'cover', shiver: 1, headDown: 0.3 }] } },
-      { at: 3, setup: 'world', args: { v: 'door', open: false }, cam: 'reveal', move: 'slowPush', rack: { from: 'you', at: 0.2, dur: 0.5 }, faces: { son: { preset: 'cry', tearBoth: true }, you: 'numb' }, anim: { son: { pose: 'sit', arms: 'cover', shiver: 1, headDown: 0.3 }, you: { lookAt: 'son' } } },
+      { setup: 'world', args: { v: 'door', open: false }, cam: 'reveal', move: ['slowPush', 'handheld'], faces: { son: { preset: 'cry', tearBoth: true } }, anim: { son: [{ shiver: 0.8, lookAt: 'you' }, { at: 0.5, pose: 'sit', arms: 'cover', shiver: 1, headDown: 0.3 }] } },
+      { at: 4, setup: 'world', args: { v: 'door', open: false }, cam: { base: 'sonStairs', pos: [-3.0, 2.7, -2.1], look: [-3.75, 2.35, 0.82] }, move: 'slowPush', faces: { son: { preset: 'cry', tearBoth: true } }, anim: { son: { pose: 'sit', arms: 'cover', shiver: 1, headDown: 0.3 } } },
     ] },
     { text: 'In derselben Nacht bringt ihr das Auto weg. Zweihundert Kilometer. Bar bezahlt.', shots: [
       { setup: 'world', args: { v: 'drive' }, cam: 'drive', grade: 'cold', whip: 'left', sfx: 'car' },
@@ -60,7 +60,7 @@ export default {
       { at: 6, setup: 'garage', cam: 'light', move: ['snap', 'pushIn'], overlay: { clock: { text: 'TAG 9' } } },
     ] },
     { text: 'Tag einundzwanzig: Mia wacht auf.', shots: [
-      { setup: 'icu', cam: 'wide', move: 'craneDown', sfx: 'beep', whip: 'in', overlay: { clock: { text: 'TAG 21', delay: 0.05 } } },
+      { setup: 'icu', cam: 'wide', move: 'slowPush', sfx: 'beep', overlay: { clock: { text: 'TAG 21', delay: 0.05 } } },
       { at: 2, setup: 'icu', cam: 'face', move: 'slowPush', faces: { mia: [{ preset: 'sleep', bandage: true }, { at: 0.5, preset: 'numb', bandage: true }, { at: 1.0, preset: 'calm', bandage: true }] }, overlay: { clock: { text: 'TAG 21' } } },
     ] },
     { text: 'Sie erinnert sich an nichts.', shots: [
@@ -102,7 +102,7 @@ export default {
       { setup: 'street', cam: 'twoShot', move: 'slowPush', faces: { you: 'numb', son: 'plead' }, anim: { you: { lookAt: [9.5, 1.4, -14] }, son: [{ lookAt: 'you' }, { at: 0.5, arms: SHOULDER, lookAt: 'you' }] } },
       { at: 4, setup: 'street', cam: 'hand', move: 'pushIn', anim: { you: { lookAt: [9.5, 1.4, -14] }, son: { arms: SHOULDER, lookAt: 'you' } } },
       { at: 8, setup: 'street', cam: 'sonClose', move: 'slowPush', talk: 'son', faces: { son: { preset: 'plead', tearBoth: true } }, anim: { son: { arms: SHOULDER, lookAt: 'you' }, you: { lookAt: [9.5, 1.4, -14] } } },
-      { at: 10, setup: 'street', cam: 'youECU', move: 'pushIn', talk: 'son', faces: { you: { preset: 'cry', blend: 0.7 } }, anim: { son: { arms: SHOULDER, lookAt: 'you' }, you: { lookAt: [9.5, 1.4, -14], headDown: 0.1 } } },
+      { at: 10, setup: 'street', cam: 'youECU', move: 'pushIn', talk: 'son', faces: { you: { preset: 'cry', blend: 0.7 } }, anim: { son: { arms: SHOULDER, lookAt: 'you' }, you: { lookAt: 'son', headDown: 0.12 } } },
     ] },
     { text: 'Schweigst du weiter… oder rettest du einen Unschuldigen?', hold: 3.6, shots: [
       { setup: 'street', cam: 'youECU', move: ['slowPush', 'handheld'], faces: { you: { preset: 'cry', tearBoth: true } }, anim: { son: { arms: SHOULDER, lookAt: 'you' }, you: { lookAt: 'cam' } } },
@@ -129,7 +129,7 @@ export default {
       const blue = kit.car({ color: 0x2f4f7a }); blue.position.set(15.9, 0, -17.9); scene.add(blue);
       const drive = kit.box(3.2, 0.04, 4.4, kit.texMat('asphalt', 0x5a5c62)); drive.position.set(15.9, 0.01, -17.9); scene.add(drive);
       const you = add('you', YOU, -2.0, -6.0, Math.PI);
-      const son = add('son', SON, -1.5, -5.4, Math.PI);
+      const son = add('son', SON, -1.0, -5.75, -2.62);
       add('becker', BECKER, 10.4, -14.9, -0.86);
       add('cop', COP, 9.8, -15.5, -0.86);
       add('cop2', COP2, 11.2, -14.5, -0.86);
@@ -140,13 +140,13 @@ export default {
         youDoor: kit.camOn(you, { dist: 3.0, side: -0.6, fov: 46, aperture: 0.004 }),
         youECU: kit.camOn(you, { dist: 2.2, side: -0.35, fov: 44, aperture: 0.005 }),
         acrossWide: { pos: [-1.0, 2.6, -8.2], look: [11.5, 1.6, -15.5], fov: 50, focus: [11, 1.6, -15], aperture: 0.002 },
-        arrest: { pos: [5.6, 2.6, -10.0], look: [11.0, 1.7, -15.6], fov: 48, aperture: 0.003 },
+        arrest: { pos: [6.0, 3.6, -9.4], look: [11.0, 1.6, -15.6], fov: 48, aperture: 0.003 },
         beckerClose: { pos: [8.5, 2.05, -13.7], look: [10.4, 1.85, -14.9], fov: 46, aperture: 0.005 },
         beckerCar: { pos: [13.2, 1.5, -12.2], look: [15.9, 0.8, -16.4], fov: 46, aperture: 0.003 },
         beckerCarClose: { pos: [14.6, 0.95, -13.9], look: [15.6, 0.6, -15.9], fov: 40, aperture: 0.004 },
-        twoShot: { pos: [1.4, 2.2, -8.4], look: [-1.75, 1.9, -5.7], fov: 46, aperture: 0.003 },
-        hand: { pos: [0.2, 2.3, -7.8], look: [-1.8, 1.65, -5.9], fov: 36, aperture: 0.005 },
-        sonClose: kit.camOn(son, { dist: 2.8, side: -1.7, fov: 46, aperture: 0.004 }),
+        twoShot: { pos: [-1.2, 2.2, -10.2], look: [-1.5, 1.85, -5.9], fov: 44, aperture: 0.003 },
+        hand: { pos: [-0.3, 2.2, -8.0], look: [-1.65, 1.65, -6.05], fov: 36, aperture: 0.005 },
+        sonClose: { pos: [-2.3, 2.1, -8.7], look: [-1.0, 1.95, -5.75], fov: 40, aperture: 0.004 },
       });
       return { ...base, chars, cams, faces: { n0: 'worried', n1: 'shock' }, anim: { becker: { arms: 'back' }, n0: { arms: 'cover' }, n1: { arms: 'cross' } },
         update: (t, local) => { base.update?.(t, local); pc.userData.update(t); pc2.userData.update(t); } };
@@ -162,7 +162,7 @@ export default {
       return { ...base, chars, faces: { cop: 'stern' }, anim: { cop: { lookAt: 'lina' } },
         cams: {
           wide: { pos: [3.0, 1.6, -9.4], look: [8.5, 1.0, -14.2], fov: 50, aperture: 0.003 },
-          feet: { pos: [8.4, 0.6, -11.6], look: [8.0, 0.3, -14.6], fov: 46, aperture: 0.005 },
+          feet: { pos: [5.6, 0.6, -16.0], look: [8.0, 0.35, -14.6], fov: 46, aperture: 0.005 },
           lina: { pos: [6.6, 1.3, -12.1], look: [8.0, 1.0, -14.6], fov: 44, aperture: 0.005 },
         },
         update(t, local, shot) {
@@ -193,10 +193,10 @@ export default {
       const seat = kit.rbox(2.6, 0.25, 0.9, 0.08, 0x2a2c31, { outline: 0.02 }); seat.position.set(0, 0.55, -0.75); scene.add(seat);
       const seatB = kit.rbox(2.6, 1.3, 0.2, 0.08, 0x2a2c31); seatB.position.set(0, 1.3, -1.25); scene.add(seatB);
       const becker = kit.character(BECKER); becker.root.position.set(0.2, 0.43, -0.7); scene.add(becker.root);
-      const inL = new THREE.PointLight(0xdfe8ff, 0.6, 3.5, 1.5); inL.position.set(0.2, 2.2, 0.0); scene.add(inL);
+      const inL = new THREE.PointLight(0xdfe8ff, 0.3, 3.5, 1.5); inL.position.set(0.8, 2.6, -0.2); scene.add(inL);
       const bl = new THREE.PointLight(0x3a6bff, 0, 6, 1.2); bl.position.set(-1.5, 3.2, 1.2); scene.add(bl);
       return {
-        chars: { becker }, bloom: 0.45, fill: 0.7,
+        chars: { becker }, bloom: 0.45, fill: 0.5,
         cams: {
           side: { pos: [-1.6, 2.05, 3.2], look: [0.15, 1.85, -0.6], fov: 44, focus: [0.2, 1.85, -0.6], aperture: 0.004 },
           ecu: { pos: [0.05, 1.95, 2.1], look: [0.2, 1.85, -0.6], fov: 42, focus: [0.2, 1.85, -0.6], aperture: 0.005 },
@@ -237,8 +237,8 @@ export default {
       const tyres = kit.cyl(0.5, 0.5, 0.3, 0x151515, { outline: 0.03 }); tyres.position.set(4.6, 0.15, -3.6); scene.add(tyres);
       const t2 = tyres.clone(); t2.position.y = 0.45; scene.add(t2);
       const chars = {};
-      const you = kit.character(YOU); you.root.position.set(2.7, 0, 3.0); scene.add(you.root); chars.you = you;
-      const mech = kit.character(MECH); mech.root.position.set(4.1, 0, 3.0); scene.add(mech.root); chars.mech = mech;
+      const you = kit.character(YOU); you.root.position.set(-3.4, 0, 3.0); scene.add(you.root); chars.you = you;
+      const mech = kit.character(MECH); mech.root.position.set(-2.0, 0, 3.0); scene.add(mech.root); chars.mech = mech;
       kit.face(you, mech); kit.face(mech, you);
       const cash = new THREE.Group();
       for (let i = 0; i < 5; i++) { const b = kit.box(0.3, 0.012, 0.15, 0x7fae86, { outline: 0.08 }); b.position.y = i * 0.014; b.rotation.y = i * 0.05; cash.add(b); }
@@ -249,8 +249,8 @@ export default {
         cams: {
           wide: { pos: [4.8, 3.3, 4.3], look: [0, 1.0, -0.4], fov: 52, aperture: 0.002 },
           bumper: { pos: [1.6, 0.9, 3.2], look: [0, 0.5, 2.2], fov: 42, aperture: 0.004 },
-          light: { pos: [2.2, 1.3, 4.0], look: [0.6, 0.85, 2.1], fov: 40, focus: [0.82, 0.95, 2.15], aperture: 0.005 },
-          cash: { pos: [3.4, 2.1, 4.9], look: [3.4, 1.5, 3.0], fov: 46, aperture: 0.004 },
+          light: { pos: [3.5, 1.6, 5.2], look: [0.3, 0.8, 2.0], fov: 44, focus: [0.3, 0.8, 2.0], aperture: 0.003 },
+          cash: { pos: [-2.7, 2.1, 4.9], look: [-2.7, 1.5, 3.0], fov: 46, aperture: 0.004 },
         },
       };
     },
