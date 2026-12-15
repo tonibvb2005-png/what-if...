@@ -1,0 +1,158 @@
+{
+  "title": "Why it sucks being a Leicester City fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "lei",
+  "clubAt": 2.78,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#003090",
+    "stripes": null,
+    "trim": "#fdbe11",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#003090",
+    "#ffffff",
+    "#003090",
+    "#fdbe11"
+  ],
+  "scarf": [
+    "#003090",
+    "#ffffff"
+  ],
+  "tagLine": "UP THE FOXES 🦊💙",
+  "titleBg": "#003090",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Leicester fan!",
+      "club": "LEICESTER CITY",
+      "seed": 72
+    },
+    {
+      "shot": "lei3",
+      "text": "It starts when you're three. Your club wins the Premier League. Five thousand to one. You think this happens every year.",
+      "club": "LEICESTER CITY",
+      "seed": 72,
+      "cueWords": {
+        "odds": "Five",
+        "every": "You"
+      }
+    },
+    {
+      "shot": "lei4",
+      "text": "Age four. It doesn't. Age five. It still doesn't.",
+      "club": "LEICESTER CITY",
+      "seed": 72,
+      "cueWords": {
+        "a5": [
+          "Age",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "lei6",
+      "text": "Age six. You learn a king was found under a car park in your city. It's only the second most unlikely thing that happened here.",
+      "club": "LEICESTER CITY",
+      "seed": 72,
+      "cueWords": {
+        "unl": "It's"
+      }
+    },
+    {
+      "shot": "lei8",
+      "text": "Age eight. FA Cup final! Wembley! You win! Your dad cries! Age ten. Relegated. Your dad cries again.",
+      "club": "LEICESTER CITY",
+      "seed": 72,
+      "cueWords": {
+        "win": "You",
+        "cry": [
+          "Your",
+          1
+        ],
+        "a10": [
+          "Age",
+          2
+        ],
+        "cry2": [
+          "Your",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "lei11",
+      "text": "Age eleven. Promoted! You're back! Age twelve. Relegated. Again.",
+      "club": "LEICESTER CITY",
+      "seed": 72,
+      "cueWords": {
+        "a12": [
+          "Age",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "lei12",
+      "text": "Same year. Your hero leaves after thirteen years. You check the squad. You don't know anyone.",
+      "club": "LEICESTER CITY",
+      "seed": 72,
+      "cueWords": {
+        "check": [
+          "You",
+          1
+        ],
+        "nobody": [
+          "You",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "lei15",
+      "text": "Age fifteen. Your city makes the most famous crisps in England. Your defence crumbles just as fast.",
+      "club": "LEICESTER CITY",
+      "seed": 72,
+      "cueWords": {
+        "crumb": [
+          "Your",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "leithing",
+      "text": "That's the thing about being a Leicester fan. You did the impossible... and now the possible feels impossible.",
+      "club": "LEICESTER CITY",
+      "seed": 72,
+      "cueWords": {
+        "imp": "You",
+        "poss": "and"
+      }
+    },
+    {
+      "shot": "leipub",
+      "text": "But somewhere, in a pub in Leicester, someone is still singing about twenty sixteen. And they're right to. It's all we've got.",
+      "club": "LEICESTER CITY",
+      "seed": 72,
+      "cueWords": {
+        "right": [
+          "And",
+          1
+        ],
+        "got": "It's"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Leicester fan. Up the Foxes! And which club is next? Drop it in the comments!",
+      "club": "LEICESTER CITY",
+      "seed": 72,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "title": "Why it sucks being a Mamelodi Sundowns fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "mam",
+  "clubAt": 2.93,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffd400",
+    "stripes": null,
+    "trim": "#00843d",
+    "pants": "#1e40a0"
+  },
+  "flatCrowd": [
+    "#ffd400",
+    "#00843d",
+    "#1e40a0",
+    "#ffd400"
+  ],
+  "scarf": [
+    "#ffd400",
+    "#00843d"
+  ],
+  "tagLine": "MASANDAWANA 💛💚💙",
+  "titleBg": "#00843d",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Mamelodi Sundowns fan!",
+      "club": "MAMELODI SUNDOWNS",
+      "seed": 71
+    },
+    {
+      "shot": "ms4",
+      "text": "It starts when you're four. Your dad says: \"We are the Brazilians!\" You look outside. It's Pretoria.",
+      "club": "MAMELODI SUNDOWNS",
+      "seed": 71,
+      "cueWords": {
+        "look": [
+          "You",
+          1
+        ],
+        "pta": "It's"
+      }
+    },
+    {
+      "shot": "ms6",
+      "text": "Age six. Your club wins the league. Age seven. Again. Age eight. Again. You think trophies just arrive in the post.",
+      "club": "MAMELODI SUNDOWNS",
+      "seed": 71,
+      "cueWords": {
+        "a7": [
+          "Age",
+          2
+        ],
+        "a8": [
+          "Age",
+          3
+        ],
+        "post": "You"
+      }
+    },
+    {
+      "shot": "ms9",
+      "text": "Age nine. Your friends support Kaizer Chiefs and Orlando Pirates. They have millions of fans. They call you \"plastic\".",
+      "club": "MAMELODI SUNDOWNS",
+      "seed": 71,
+      "cueWords": {
+        "mil": [
+          "They",
+          1
+        ],
+        "plastic": [
+          "They",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "ms11",
+      "text": "Age eleven. African Champions League. So close! Age twelve. So close! Age thirteen. So close! You learn the word \"almost\" in five languages.",
+      "club": "MAMELODI SUNDOWNS",
+      "seed": 71,
+      "cueWords": {
+        "c1": [
+          "close",
+          1
+        ],
+        "c2": [
+          "close",
+          2
+        ],
+        "c3": [
+          "close",
+          3
+        ],
+        "almost": "You"
+      }
+    },
+    {
+      "shot": "ms14",
+      "text": "Age fourteen. Club World Cup in America! Against Borussia Dortmund! You score three goals! They score four.",
+      "club": "MAMELODI SUNDOWNS",
+      "seed": 71,
+      "cueWords": {
+        "three": "three",
+        "four": [
+          "They",
+          1
+        ]
+      }
+    },
+    {
+      "shot": "ms15",
+      "text": "Age fifteen. Your home stadium belongs to a rugby team. Even your home games feel like away games.",
+      "club": "MAMELODI SUNDOWNS",
+      "seed": 71,
+      "cueWords": {
+        "rugby": "rugby",
+        "away": "Even"
+      }
+    },
+    {
+      "shot": "ms16",
+      "text": "Age sixteen. Your club wins the league. Again. Nobody claps anymore. Not even you.",
+      "club": "MAMELODI SUNDOWNS",
+      "seed": 71,
+      "cueWords": {
+        "nobody": "Nobody",
+        "noteven": "Not"
+      }
+    },
+    {
+      "shot": "msthing",
+      "text": "That's the thing about being a Sundowns fan. You win everything at home... and still nobody gives you credit.",
+      "club": "MAMELODI SUNDOWNS",
+      "seed": 71,
+      "cueWords": {
+        "win": "You",
+        "credit": "and"
+      }
+    },
+    {
+      "shot": "msdance",
+      "text": "But when the yellow stands start dancing, and the vuvuzelas start blowing... Pretoria feels like Rio. For ninety minutes.",
+      "club": "MAMELODI SUNDOWNS",
+      "seed": 71,
+      "cueWords": {
+        "vuv": [
+          "and",
+          1
+        ],
+        "rio": "Pretoria",
+        "ninety": "For"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Sundowns fan. Masandawana! And which club is next? Drop it in the comments!",
+      "club": "MAMELODI SUNDOWNS",
+      "seed": 71,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
