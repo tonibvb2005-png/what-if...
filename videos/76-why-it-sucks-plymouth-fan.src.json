@@ -1,0 +1,156 @@
+{
+  "title": "Why it sucks being a Plymouth Argyle fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "ply",
+  "clubAt": 2.7,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#00553e",
+    "stripes": null,
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#00553e",
+    "#ffffff",
+    "#00553e",
+    "#111111"
+  ],
+  "scarf": [
+    "#00553e",
+    "#ffffff"
+  ],
+  "tagLine": "GREEN ARMY 💚🤍",
+  "titleBg": "#00553e",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Plymouth Argyle fan!",
+      "club": "PLYMOUTH ARGYLE",
+      "seed": 76
+    },
+    {
+      "shot": "pym2",
+      "text": "It starts when you're two. Your club goes into administration. You don't understand it. Neither does your dad.",
+      "club": "PLYMOUTH ARGYLE",
+      "seed": 76,
+      "cueWords": {
+        "adm": "administration",
+        "you": [
+          "You",
+          1
+        ],
+        "dad": "Neither"
+      }
+    },
+    {
+      "shot": "pym5",
+      "text": "Age five. You learn that Plymouth is the biggest city in England... that never had a top-flight club. Your teacher says it like it's a fun fact.",
+      "club": "PLYMOUTH ARGYLE",
+      "seed": 76,
+      "cueWords": {
+        "never": [
+          "that",
+          2
+        ],
+        "fun": "Your"
+      }
+    },
+    {
+      "shot": "pym7",
+      "text": "Age seven. First away trip. To Carlisle. Eight hours on a bus. You lose. Eight hours back.",
+      "club": "PLYMOUTH ARGYLE",
+      "seed": 76,
+      "cueWords": {
+        "carl": "To",
+        "hrs": [
+          "Eight",
+          1
+        ],
+        "lose": "You",
+        "back": [
+          "Eight",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "pym9",
+      "text": "Age nine. You learn the Mayflower sailed from Plymouth to America. You understand why. It was probably an away game.",
+      "club": "PLYMOUTH ARGYLE",
+      "seed": 76,
+      "cueWords": {
+        "why": [
+          "You",
+          2
+        ],
+        "away": "It"
+      }
+    },
+    {
+      "shot": "pym11",
+      "text": "Age eleven. Promoted! Age fourteen. League One champions! The Championship! Finally! Your dad buys a season ticket for life.",
+      "club": "PLYMOUTH ARGYLE",
+      "seed": 76,
+      "cueWords": {
+        "a14": [
+          "Age",
+          2
+        ],
+        "champ": "The",
+        "ticket": "Your"
+      }
+    },
+    {
+      "shot": "pym15",
+      "text": "Age fifteen. Wayne Rooney becomes your manager. A legend! Six months later... he's gone.",
+      "club": "PLYMOUTH ARGYLE",
+      "seed": 76,
+      "cueWords": {
+        "legend": "A",
+        "gone": "Six"
+      }
+    },
+    {
+      "shot": "pym16",
+      "text": "Age sixteen. You beat Liverpool in the FA Cup! The whole city goes crazy! Three months later... relegated.",
+      "club": "PLYMOUTH ARGYLE",
+      "seed": 76,
+      "cueWords": {
+        "beat": "You",
+        "city": "The",
+        "rel": "Three"
+      }
+    },
+    {
+      "shot": "pymthing",
+      "text": "That's the thing about being a Plymouth fan. Your club is the furthest from everyone... including success.",
+      "club": "PLYMOUTH ARGYLE",
+      "seed": 76,
+      "cueWords": {
+        "far": "Your",
+        "succ": "including"
+      }
+    },
+    {
+      "shot": "pympark",
+      "text": "But when Home Park turns green, and the whole city sings... there's no better place in the country. It's just really, really far away.",
+      "club": "PLYMOUTH ARGYLE",
+      "seed": 76,
+      "cueWords": {
+        "best": "there's",
+        "far": "It's"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Plymouth fan. Green Army! And which club is next? Drop it in the comments!",
+      "club": "PLYMOUTH ARGYLE",
+      "seed": 76,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

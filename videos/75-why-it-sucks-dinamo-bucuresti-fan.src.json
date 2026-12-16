@@ -1,0 +1,156 @@
+{
+  "title": "Why it sucks being a Dinamo Bucuresti fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "din",
+  "clubAt": 2.45,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#d1121b",
+    "stripes": null,
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#d1121b",
+    "#ffffff",
+    "#d1121b",
+    "#d1121b"
+  ],
+  "scarf": [
+    "#d1121b",
+    "#ffffff"
+  ],
+  "tagLine": "HAI DINAMO ❤️🤍",
+  "titleBg": "#d1121b",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Dinamo Bucharest fan!",
+      "club": "DINAMO BUCURESTI",
+      "seed": 75
+    },
+    {
+      "shot": "dbc4",
+      "text": "It starts when you're four. Your dad shows you the trophy cabinet. Eighteen titles! You ask about the last one. Two thousand seven. Before you were born.",
+      "club": "DINAMO BUCURESTI",
+      "seed": 75,
+      "cueWords": {
+        "eighteen": "Eighteen",
+        "ask": [
+          "You",
+          2
+        ],
+        "yr": "Two",
+        "born": "Before"
+      }
+    },
+    {
+      "shot": "dbc6",
+      "text": "Age six. Your grandpa tells you about the European Cup semi-final. Against Liverpool. Nineteen eighty-four. He tells you every Sunday.",
+      "club": "DINAMO BUCURESTI",
+      "seed": 75,
+      "cueWords": {
+        "lfc": "Against",
+        "yr": "Nineteen",
+        "sunday": "He"
+      }
+    },
+    {
+      "shot": "dbc7",
+      "text": "Age seven. Derby against Steaua. Your dad hasn't slept for three days. Neither has the police.",
+      "club": "DINAMO BUCURESTI",
+      "seed": 75,
+      "cueWords": {
+        "sleep": "Your",
+        "police": "Neither"
+      }
+    },
+    {
+      "shot": "dbc8",
+      "text": "Age eight. Your club announces a brand new stadium! Age ten. Still announcing. Age twelve. Still announcing. You start calling it \"the invisible stadium\".",
+      "club": "DINAMO BUCURESTI",
+      "seed": 75,
+      "cueWords": {
+        "a10": [
+          "Age",
+          2
+        ],
+        "a12": [
+          "Age",
+          3
+        ],
+        "inv": "You"
+      }
+    },
+    {
+      "shot": "dbc13",
+      "text": "Age thirteen. Relegated. For the first time in history. Your dad says it's a joke. Nobody laughs.",
+      "club": "DINAMO BUCURESTI",
+      "seed": 75,
+      "cueWords": {
+        "first": "For",
+        "joke": "Your",
+        "nobody": "Nobody"
+      }
+    },
+    {
+      "shot": "dbc14",
+      "text": "Age fourteen. Promoted! The whole city goes crazy! Age fifteen. Relegation play-off. Your heart can't take this.",
+      "club": "DINAMO BUCURESTI",
+      "seed": 75,
+      "cueWords": {
+        "city": "The",
+        "a15": [
+          "Age",
+          2
+        ],
+        "heart": "Your"
+      }
+    },
+    {
+      "shot": "dbc16",
+      "text": "Age sixteen. Your club finally finishes near the top again. Your dad says: \"The good old days are back!\" They're not. But you let him enjoy it.",
+      "club": "DINAMO BUCURESTI",
+      "seed": 75,
+      "cueWords": {
+        "top": "finishes",
+        "dad": [
+          "Your",
+          2
+        ],
+        "not": "They're",
+        "enjoy": "But"
+      }
+    },
+    {
+      "shot": "dbcthing",
+      "text": "That's the thing about being a Dinamo fan. Your club has a huge history... and a stadium that only exists on paper.",
+      "club": "DINAMO BUCURESTI",
+      "seed": 75,
+      "cueWords": {
+        "hist": "Your",
+        "paper": "and"
+      }
+    },
+    {
+      "shot": "dbcsing",
+      "text": "But when the Peluza Cătălin Hîldan sings, and the whole stand turns red... there's no louder place in Romania. Steaua fans will disagree. They always do.",
+      "club": "DINAMO BUCURESTI",
+      "seed": 75,
+      "cueWords": {
+        "loud": "there's",
+        "steaua": "Steaua"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Dinamo fan. Hai Dinamo! And which club is next? Drop it in the comments!",
+      "club": "DINAMO BUCURESTI",
+      "seed": 75,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
