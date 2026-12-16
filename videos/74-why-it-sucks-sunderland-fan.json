@@ -1,0 +1,447 @@
+{
+  "title": "Why it sucks being a Sunderland fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "sun",
+  "clubAt": 2.44,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#eb172b",
+    "stripes": "#ffffff",
+    "trim": "#ffffff",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#eb172b",
+    "#ffffff",
+    "#eb172b",
+    "#111111"
+  ],
+  "scarf": [
+    "#eb172b",
+    "#ffffff"
+  ],
+  "tagLine": "HA'WAY THE LADS ❤️🤍",
+  "titleBg": "#111111",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Sunderland fan!",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "audio": "../audio/74-why-it-sucks-sunderland-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.32,
+        0.52,
+        0.94,
+        1.4,
+        2.79,
+        3.62
+      ],
+      "cues": {
+        "land": 2.79
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "snd4",
+      "text": "It starts when you're four. You beat Newcastle. Age five. You beat Newcastle. Age six. Again! You think football is easy.",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "w2": [
+          "You",
+          2
+        ],
+        "w3": "Again",
+        "easy": [
+          "You",
+          3
+        ]
+      },
+      "audio": "../audio/74-why-it-sucks-sunderland-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.12,
+        0.42,
+        0.64,
+        0.9,
+        1.64,
+        1.64,
+        1.98,
+        3.08,
+        3.12,
+        3.94,
+        4.04,
+        4.36,
+        5.52,
+        5.58,
+        6.88,
+        7.42,
+        7.48,
+        7.68,
+        7.98,
+        8.32
+      ],
+      "cues": {
+        "w2": 3.94,
+        "w3": 6.88,
+        "easy": 7.42
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "snd8",
+      "text": "Age eight. Relegated. Age nine. Relegated. Again. Two divisions down in two years.",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "r1": [
+          "Relegated",
+          1
+        ],
+        "r2": [
+          "Relegated",
+          2
+        ],
+        "two": "Two"
+      },
+      "audio": "../audio/74-why-it-sucks-sunderland-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.12,
+        1.02,
+        1.78,
+        1.94,
+        2.76,
+        3.58,
+        4.34,
+        4.5,
+        4.82,
+        5.26,
+        5.58,
+        5.9
+      ],
+      "cues": {
+        "r1": 1.02,
+        "r2": 2.76,
+        "two": 4.34
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "snd9",
+      "text": "Same year. A camera crew follows your club for a documentary. The whole world watches you suffer. On Netflix.",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "world": "The",
+        "net": "On"
+      },
+      "audio": "../audio/74-why-it-sucks-sunderland-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.26,
+        0.94,
+        1.04,
+        1.38,
+        1.64,
+        1.98,
+        2.18,
+        2.44,
+        2.64,
+        2.78,
+        3.58,
+        3.66,
+        4.02,
+        4.52,
+        4.86,
+        5.06,
+        5.82,
+        5.96
+      ],
+      "cues": {
+        "world": 3.58,
+        "net": 5.82
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "snd10",
+      "text": "Age ten. League One. Away at places your dad can't find on a map. Your grandpa still talks about winning the FA Cup. In nineteen seventy-three.",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "map": "Away",
+        "gp": [
+          "Your",
+          2
+        ],
+        "yr": "In"
+      },
+      "audio": "../audio/74-why-it-sucks-sunderland-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.16,
+        0.9,
+        1.02,
+        1.46,
+        2.0,
+        2.22,
+        2.5,
+        2.74,
+        3.02,
+        3.36,
+        3.54,
+        3.68,
+        3.8,
+        4.48,
+        4.48,
+        4.98,
+        5.26,
+        5.6,
+        5.86,
+        6.06,
+        6.28,
+        6.64,
+        6.92,
+        7.63,
+        8.35
+      ],
+      "cues": {
+        "map": 1.46,
+        "gp": 4.48,
+        "yr": 6.92
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "snd10b",
+      "text": "Same year. Play-off final. Lost. Age eleven. Still League One. The documentary gets a second season.",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "lost": "Lost",
+        "a11": "Age",
+        "s2": "The"
+      },
+      "audio": "../audio/74-why-it-sucks-sunderland-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.16,
+        1.02,
+        1.24,
+        2.04,
+        2.82,
+        2.88,
+        3.62,
+        3.86,
+        4.14,
+        4.72,
+        4.8,
+        5.2,
+        5.52,
+        5.7,
+        5.9
+      ],
+      "cues": {
+        "lost": 2.04,
+        "a11": 2.82,
+        "s2": 4.72
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "snd13",
+      "text": "Age thirteen. Promoted! Finally! Back to the Championship. The division you were relegated from... to get here.",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "back": "Back",
+        "div": [
+          "The",
+          2
+        ]
+      },
+      "audio": "../audio/74-why-it-sucks-sunderland-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.22,
+        1.2,
+        2.12,
+        2.98,
+        3.12,
+        3.24,
+        3.42,
+        4.28,
+        4.36,
+        4.64,
+        4.9,
+        5.04,
+        5.44,
+        5.82,
+        6.18,
+        6.42
+      ],
+      "cues": {
+        "back": 2.98,
+        "div": 4.28
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "snd16",
+      "text": "Age sixteen. Play-off final at Wembley! Last minute winner! Premier League! Your dad needs a week to stop crying.",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "last": "Last",
+        "dad": "Your"
+      },
+      "audio": "../audio/74-why-it-sucks-sunderland-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.24,
+        1.2,
+        1.52,
+        1.9,
+        2.1,
+        3.1,
+        3.28,
+        3.52,
+        3.92,
+        4.46,
+        5.3,
+        5.42,
+        5.7,
+        5.9,
+        6.06,
+        6.3,
+        6.48,
+        6.74
+      ],
+      "cues": {
+        "last": 3.1,
+        "dad": 5.3
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "sndthing",
+      "text": "That's the thing about being a Sunderland fan. Your club fell further than anyone... and the whole world filmed it.",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "fell": "Your",
+        "film": "and"
+      },
+      "audio": "../audio/74-why-it-sucks-sunderland-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.26,
+        0.38,
+        0.56,
+        0.8,
+        1.0,
+        1.18,
+        1.42,
+        2.06,
+        2.18,
+        2.48,
+        2.78,
+        3.12,
+        3.4,
+        3.88,
+        4.3,
+        4.44,
+        4.76,
+        5.12,
+        5.52
+      ],
+      "cues": {
+        "fell": 2.06,
+        "film": 3.88
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "sndlight",
+      "text": "But when the Stadium of Light is full and forty thousand sing... it's the loudest place in England. Newcastle fans just don't want to admit it.",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "loud": "it's",
+        "nufc": "Newcastle"
+      },
+      "audio": "../audio/74-why-it-sucks-sunderland-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.2,
+        0.3,
+        0.46,
+        0.76,
+        0.98,
+        1.2,
+        1.36,
+        1.7,
+        2.16,
+        2.62,
+        3.08,
+        3.78,
+        4.02,
+        4.16,
+        4.72,
+        4.94,
+        5.14,
+        5.84,
+        6.1,
+        6.52,
+        6.78,
+        6.98,
+        7.12,
+        7.2,
+        7.44
+      ],
+      "cues": {
+        "loud": 3.78,
+        "nufc": 5.84
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Sunderland fan. Ha'way the lads! And which club is next? Drop it in the comments!",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/74-why-it-sucks-sunderland-fan/11.wav",
+      "wordTimes": [
+        0.1,
+        0.2,
+        0.34,
+        0.64,
+        1.02,
+        1.58,
+        1.72,
+        2.44,
+        2.54,
+        2.72,
+        2.92,
+        3.08,
+        3.8,
+        3.9,
+        4.02,
+        4.1,
+        4.22
+      ],
+      "cues": {
+        "next": 2.44
+      },
+      "pad": 0.9
+    }
+  ],
+  "punch": true
+}

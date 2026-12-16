@@ -1,0 +1,151 @@
+{
+  "title": "Why it sucks being a Genoa fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "gen",
+  "clubAt": 2.93,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#a2182b",
+    "stripes": null,
+    "trim": "#0d1e4c",
+    "pants": "#0d1e4c"
+  },
+  "flatCrowd": [
+    "#a2182b",
+    "#0d1e4c",
+    "#a2182b",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#a2182b",
+    "#0d1e4c"
+  ],
+  "tagLine": "FORZA GRIFONE ❤️💙",
+  "titleBg": "#0d1e4c",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Genoa fan!",
+      "club": "GENOA",
+      "seed": 73
+    },
+    {
+      "shot": "gn4",
+      "text": "It starts when you're four. Your dad says: \"We are the oldest club in Italy!\" You ask about the last title. He says: \"Nineteen twenty-four.\" Your grandpa wasn't even born.",
+      "club": "GENOA",
+      "seed": 73,
+      "cueWords": {
+        "ask": [
+          "You",
+          1
+        ],
+        "yr": "He",
+        "gp": [
+          "Your",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "gn6",
+      "text": "Age six. You learn that ten titles give you a star on the shirt. Your club has nine. For one hundred years.",
+      "club": "GENOA",
+      "seed": 73,
+      "cueWords": {
+        "nine": [
+          "Your",
+          1
+        ],
+        "hund": "For"
+      }
+    },
+    {
+      "shot": "gn8",
+      "text": "Age eight. Your club was founded by Englishmen. For cricket. You're not sure the football part ever fully worked out.",
+      "club": "GENOA",
+      "seed": 73,
+      "cueWords": {
+        "cricket": "For",
+        "sure": "You're"
+      }
+    },
+    {
+      "shot": "gn10",
+      "text": "Age ten. Derby day! You share the stadium with Sampdoria. Same pitch. Same seats. Different end. Pure hate.",
+      "club": "GENOA",
+      "seed": 73,
+      "cueWords": {
+        "share": "You",
+        "seats": [
+          "Same",
+          2
+        ],
+        "hate": "Different"
+      }
+    },
+    {
+      "shot": "gn12",
+      "text": "Age twelve. Relegated. Your city gave the world pesto and Christopher Columbus. Your club gives you... anxiety.",
+      "club": "GENOA",
+      "seed": 73,
+      "cueWords": {
+        "pesto": "pesto",
+        "col": "Christopher",
+        "anx": [
+          "Your",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "gn13",
+      "text": "Age thirteen. Promoted! The whole north stand is singing! You start worrying about next year immediately.",
+      "club": "GENOA",
+      "seed": 73,
+      "cueWords": {
+        "north": "The",
+        "worry": "You"
+      }
+    },
+    {
+      "shot": "gn15",
+      "text": "Age fifteen. Sampdoria almost drops to the third division. You don't celebrate. Out loud.",
+      "club": "GENOA",
+      "seed": 73,
+      "cueWords": {
+        "dont": "You",
+        "loud": "Out"
+      }
+    },
+    {
+      "shot": "gnthing",
+      "text": "That's the thing about being a Genoa fan. Your club was the first... and it's still waiting for the tenth.",
+      "club": "GENOA",
+      "seed": 73,
+      "cueWords": {
+        "first": "Your",
+        "tenth": "and"
+      }
+    },
+    {
+      "shot": "gnsing",
+      "text": "But when the north stand turns red and blue, and the whole city sings... there's no older love in Italy. Or more patient.",
+      "club": "GENOA",
+      "seed": 73,
+      "cueWords": {
+        "older": "there's",
+        "patient": "Or"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Genoa fan. Forza Grifone! And which club is next? Drop it in the comments!",
+      "club": "GENOA",
+      "seed": 73,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

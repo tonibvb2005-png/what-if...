@@ -1,0 +1,155 @@
+{
+  "title": "Why it sucks being a Sunderland fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "sun",
+  "clubAt": 2.44,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#eb172b",
+    "stripes": "#ffffff",
+    "trim": "#ffffff",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#eb172b",
+    "#ffffff",
+    "#eb172b",
+    "#111111"
+  ],
+  "scarf": [
+    "#eb172b",
+    "#ffffff"
+  ],
+  "tagLine": "HA'WAY THE LADS ❤️🤍",
+  "titleBg": "#111111",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Sunderland fan!",
+      "club": "SUNDERLAND",
+      "seed": 74
+    },
+    {
+      "shot": "snd4",
+      "text": "It starts when you're four. You beat Newcastle. Age five. You beat Newcastle. Age six. Again! You think football is easy.",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "w2": [
+          "You",
+          2
+        ],
+        "w3": "Again",
+        "easy": [
+          "You",
+          3
+        ]
+      }
+    },
+    {
+      "shot": "snd8",
+      "text": "Age eight. Relegated. Age nine. Relegated. Again. Two divisions down in two years.",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "r1": [
+          "Relegated",
+          1
+        ],
+        "r2": [
+          "Relegated",
+          2
+        ],
+        "two": "Two"
+      }
+    },
+    {
+      "shot": "snd9",
+      "text": "Same year. A camera crew follows your club for a documentary. The whole world watches you suffer. On Netflix.",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "world": "The",
+        "net": "On"
+      }
+    },
+    {
+      "shot": "snd10",
+      "text": "Age ten. League One. Away at places your dad can't find on a map. Your grandpa still talks about winning the FA Cup. In nineteen seventy-three.",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "map": "Away",
+        "gp": [
+          "Your",
+          2
+        ],
+        "yr": "In"
+      }
+    },
+    {
+      "shot": "snd10b",
+      "text": "Same year. Play-off final. Lost. Age eleven. Still League One. The documentary gets a second season.",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "lost": "Lost",
+        "a11": "Age",
+        "s2": "The"
+      }
+    },
+    {
+      "shot": "snd13",
+      "text": "Age thirteen. Promoted! Finally! Back to the Championship. The division you were relegated from... to get here.",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "back": "Back",
+        "div": [
+          "The",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "snd16",
+      "text": "Age sixteen. Play-off final at Wembley! Last minute winner! Premier League! Your dad needs a week to stop crying.",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "last": "Last",
+        "dad": "Your"
+      }
+    },
+    {
+      "shot": "sndthing",
+      "text": "That's the thing about being a Sunderland fan. Your club fell further than anyone... and the whole world filmed it.",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "fell": "Your",
+        "film": "and"
+      }
+    },
+    {
+      "shot": "sndlight",
+      "text": "But when the Stadium of Light is full and forty thousand sing... it's the loudest place in England. Newcastle fans just don't want to admit it.",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "loud": "it's",
+        "nufc": "Newcastle"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Sunderland fan. Ha'way the lads! And which club is next? Drop it in the comments!",
+      "club": "SUNDERLAND",
+      "seed": 74,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
