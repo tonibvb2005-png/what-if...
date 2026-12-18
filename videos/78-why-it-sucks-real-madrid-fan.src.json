@@ -1,0 +1,167 @@
+{
+  "title": "Why it sucks being a Real Madrid fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "real",
+  "clubAt": 2.65,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffffff",
+    "stripes": null,
+    "trim": "#febe10",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#ffffff",
+    "#febe10",
+    "#ffffff",
+    "#00529f"
+  ],
+  "scarf": [
+    "#ffffff",
+    "#febe10"
+  ],
+  "tagLine": "HALA MADRID 🤍",
+  "titleBg": "#00529f",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Real Madrid fan!",
+      "club": "REAL MADRID",
+      "seed": 78
+    },
+    {
+      "shot": "rmd5",
+      "text": "It starts when you're five. Your club wins the Champions League. La Décima! Your dad cries. You think it's normal.",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "dec": "La",
+        "cry": [
+          "Your",
+          2
+        ],
+        "normal": "You"
+      }
+    },
+    {
+      "shot": "rmd7",
+      "text": "Age seven. Champions League. Age eight. Champions League. Age nine. Champions League. You start getting bored at finals.",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "a8": [
+          "Age",
+          2
+        ],
+        "a9": [
+          "Age",
+          3
+        ],
+        "bored": "You"
+      }
+    },
+    {
+      "shot": "rmd10",
+      "text": "Age ten. You finish second in the league. Your dad calls it \"a crisis\". The newspapers call it \"a disaster\". The manager gets sacked.",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "crisis": "Your",
+        "dis": [
+          "The",
+          1
+        ],
+        "sack": [
+          "The",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "rmd13",
+      "text": "Age thirteen. You're losing against Paris. Losing against Chelsea. Losing against Manchester City. You win all three! Your heart doesn't recover until Christmas.",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "chel": [
+          "Losing",
+          2
+        ],
+        "city": [
+          "Losing",
+          3
+        ],
+        "win": "You",
+        "heart": "Your"
+      }
+    },
+    {
+      "shot": "rmd15",
+      "text": "Age fifteen. Your club signs the player everyone has been waiting for. For seven years. Your dad says: \"Finally!\" He said that every summer.",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "seven": "For",
+        "fin": [
+          "Your",
+          2
+        ],
+        "every": "He"
+      }
+    },
+    {
+      "shot": "rmd15b",
+      "text": "Same year. Ballon d'Or night. Your player doesn't win. Your whole club doesn't show up. You're not sure if that's pride or a tantrum.",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "nowin": "Your",
+        "noshow": [
+          "Your",
+          2
+        ],
+        "pride": "You're"
+      }
+    },
+    {
+      "shot": "rmd16",
+      "text": "Age sixteen. You only win two trophies. Your city calls it the worst season in history. Other clubs would build a statue for that.",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "worst": "Your",
+        "statue": "Other"
+      }
+    },
+    {
+      "shot": "rmdthing",
+      "text": "That's the thing about being a Madrid fan. You win everything... and still nobody is ever happy.",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "win": "You",
+        "nobody": "and"
+      }
+    },
+    {
+      "shot": "rmdbern",
+      "text": "But when the Bernabéu is full, and the lights go white, and the comeback starts... there's no feeling like it in the world. The neighbours just wish it was quieter.",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "come": "comeback",
+        "neigh": "neighbours"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Madrid fan. Hala Madrid! And which club is next? Drop it in the comments!",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

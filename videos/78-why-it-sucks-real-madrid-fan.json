@@ -1,0 +1,489 @@
+{
+  "title": "Why it sucks being a Real Madrid fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "real",
+  "clubAt": 2.65,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffffff",
+    "stripes": null,
+    "trim": "#febe10",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#ffffff",
+    "#febe10",
+    "#ffffff",
+    "#00529f"
+  ],
+  "scarf": [
+    "#ffffff",
+    "#febe10"
+  ],
+  "tagLine": "HALA MADRID 🤍",
+  "titleBg": "#00529f",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Real Madrid fan!",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "audio": "../audio/78-why-it-sucks-real-madrid-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.28,
+        0.44,
+        0.9,
+        1.4,
+        2.65,
+        3.05,
+        3.9
+      ],
+      "cues": {
+        "land": 2.65
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "rmd5",
+      "text": "It starts when you're five. Your club wins the Champions League. La Décima! Your dad cries. You think it's normal.",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "dec": "La",
+        "cry": [
+          "Your",
+          2
+        ],
+        "normal": "You"
+      },
+      "audio": "../audio/78-why-it-sucks-real-madrid-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.6,
+        1.92,
+        2.12,
+        2.42,
+        3.26,
+        3.3,
+        3.58,
+        3.9,
+        4.12,
+        4.56,
+        5.5,
+        5.54,
+        6.6,
+        6.66,
+        7.0,
+        8.06,
+        8.12,
+        8.26,
+        8.48
+      ],
+      "cues": {
+        "dec": 5.5,
+        "cry": 6.6,
+        "normal": 8.06
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "rmd7",
+      "text": "Age seven. Champions League. Age eight. Champions League. Age nine. Champions League. You start getting bored at finals.",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "a8": [
+          "Age",
+          2
+        ],
+        "a9": [
+          "Age",
+          3
+        ],
+        "bored": "You"
+      },
+      "audio": "../audio/78-why-it-sucks-real-madrid-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.14,
+        1.02,
+        1.28,
+        2.2,
+        2.34,
+        3.22,
+        3.54,
+        4.46,
+        4.6,
+        5.52,
+        6.04,
+        6.78,
+        6.84,
+        7.06,
+        7.28,
+        7.68,
+        7.9
+      ],
+      "cues": {
+        "a8": 2.2,
+        "a9": 4.46,
+        "bored": 6.78
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "rmd10",
+      "text": "Age ten. You finish second in the league. Your dad calls it \"a crisis\". The newspapers call it \"a disaster\". The manager gets sacked.",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "crisis": "Your",
+        "dis": [
+          "The",
+          1
+        ],
+        "sack": [
+          "The",
+          2
+        ]
+      },
+      "audio": "../audio/78-why-it-sucks-real-madrid-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.32,
+        1.18,
+        1.28,
+        1.56,
+        1.96,
+        2.22,
+        2.32,
+        3.02,
+        3.16,
+        3.48,
+        3.7,
+        3.94,
+        4.1,
+        5.14,
+        5.26,
+        5.64,
+        6.02,
+        6.28,
+        6.36,
+        7.42,
+        7.52,
+        7.92,
+        8.24
+      ],
+      "cues": {
+        "crisis": 3.02,
+        "dis": 5.14,
+        "sack": 7.42
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "rmd13",
+      "text": "Age thirteen. You're losing against Paris. Losing against Chelsea. Losing against Manchester City. You win all three! Your heart doesn't recover until Christmas.",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "chel": [
+          "Losing",
+          2
+        ],
+        "city": [
+          "Losing",
+          3
+        ],
+        "win": "You",
+        "heart": "Your"
+      },
+      "audio": "../audio/78-why-it-sucks-real-madrid-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.94,
+        2.1,
+        2.2,
+        2.6,
+        2.92,
+        4.06,
+        4.16,
+        4.46,
+        5.58,
+        5.78,
+        6.12,
+        6.64,
+        7.68,
+        7.72,
+        8.08,
+        8.5,
+        9.4,
+        9.54,
+        9.84,
+        10.18,
+        10.52,
+        10.84
+      ],
+      "cues": {
+        "chel": 4.06,
+        "city": 5.58,
+        "win": 7.68,
+        "heart": 9.4
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "rmd15",
+      "text": "Age fifteen. Your club signs the player everyone has been waiting for. For seven years. Your dad says: \"Finally!\" He said that every summer.",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "seven": "For",
+        "fin": [
+          "Your",
+          2
+        ],
+        "every": "He"
+      },
+      "audio": "../audio/78-why-it-sucks-real-madrid-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.32,
+        1.4,
+        1.56,
+        1.84,
+        2.18,
+        2.38,
+        2.7,
+        3.24,
+        3.52,
+        3.68,
+        3.9,
+        4.58,
+        4.7,
+        5.16,
+        6.16,
+        6.34,
+        6.58,
+        7.4,
+        8.1,
+        8.2,
+        8.38,
+        8.54,
+        8.96
+      ],
+      "cues": {
+        "seven": 3.9,
+        "fin": 6.16,
+        "every": 8.1
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "rmd15b",
+      "text": "Same year. Ballon d'Or night. Your player doesn't win. Your whole club doesn't show up. You're not sure if that's pride or a tantrum.",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "nowin": "Your",
+        "noshow": [
+          "Your",
+          2
+        ],
+        "pride": "You're"
+      },
+      "audio": "../audio/78-why-it-sucks-real-madrid-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.3,
+        1.22,
+        1.38,
+        1.66,
+        2.32,
+        2.44,
+        2.78,
+        3.36,
+        3.9,
+        4.08,
+        4.42,
+        4.82,
+        5.24,
+        5.4,
+        5.66,
+        5.94,
+        6.08,
+        6.32,
+        6.48,
+        6.76,
+        7.14,
+        7.58,
+        7.74
+      ],
+      "cues": {
+        "nowin": 2.32,
+        "noshow": 3.9,
+        "pride": 5.66
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "rmd16",
+      "text": "Age sixteen. You only win two trophies. Your city calls it the worst season in history. Other clubs would build a statue for that.",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "worst": "Your",
+        "statue": "Other"
+      },
+      "audio": "../audio/78-why-it-sucks-real-madrid-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.14,
+        1.22,
+        1.38,
+        1.62,
+        1.92,
+        2.3,
+        3.3,
+        3.44,
+        3.68,
+        3.98,
+        4.22,
+        4.34,
+        4.72,
+        5.2,
+        5.5,
+        6.34,
+        6.52,
+        6.76,
+        6.96,
+        7.1,
+        7.24,
+        7.62,
+        7.86
+      ],
+      "cues": {
+        "worst": 3.3,
+        "statue": 6.34
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "rmdthing",
+      "text": "That's the thing about being a Madrid fan. You win everything... and still nobody is ever happy.",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "win": "You",
+        "nobody": "and"
+      },
+      "audio": "../audio/78-why-it-sucks-real-madrid-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.3,
+        0.44,
+        0.64,
+        0.84,
+        1.12,
+        1.32,
+        1.5,
+        2.14,
+        2.34,
+        2.62,
+        3.6,
+        3.78,
+        4.66,
+        4.86,
+        5.26,
+        5.62
+      ],
+      "cues": {
+        "win": 2.14,
+        "nobody": 3.6
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "rmdbern",
+      "text": "But when the Bernabéu is full, and the lights go white, and the comeback starts... there's no feeling like it in the world. The neighbours just wish it was quieter.",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "come": "comeback",
+        "neigh": "neighbours"
+      },
+      "audio": "../audio/78-why-it-sucks-real-madrid-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.16,
+        0.3,
+        0.46,
+        0.98,
+        1.12,
+        1.82,
+        1.96,
+        2.08,
+        2.32,
+        2.58,
+        3.2,
+        3.38,
+        3.54,
+        3.92,
+        4.96,
+        5.22,
+        5.6,
+        5.94,
+        6.28,
+        6.46,
+        6.62,
+        6.74,
+        7.58,
+        7.7,
+        7.9,
+        8.24,
+        8.44,
+        8.54,
+        8.68
+      ],
+      "cues": {
+        "come": 3.54,
+        "neigh": 7.7
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Madrid fan. Hala Madrid! And which club is next? Drop it in the comments!",
+      "club": "REAL MADRID",
+      "seed": 78,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/78-why-it-sucks-real-madrid-fan/11.wav",
+      "wordTimes": [
+        0.1,
+        0.92,
+        1.08,
+        1.32,
+        2.06,
+        2.18,
+        2.9,
+        2.94,
+        3.12,
+        3.32,
+        3.44,
+        4.24,
+        4.34,
+        4.46,
+        4.56,
+        4.66
+      ],
+      "cues": {
+        "next": 2.9
+      },
+      "pad": 0.9
+    }
+  ],
+  "punch": true
+}

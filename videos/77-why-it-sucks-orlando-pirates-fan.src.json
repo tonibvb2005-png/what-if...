@@ -1,0 +1,173 @@
+{
+  "title": "Why it sucks being an Orlando Pirates fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "orl",
+  "clubAt": 2.73,
+  "article": "AN",
+  "fanKit": {
+    "shirt": "#111111",
+    "stripes": null,
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#111111",
+    "#ffffff",
+    "#111111",
+    "#cccccc"
+  ],
+  "scarf": [
+    "#111111",
+    "#ffffff"
+  ],
+  "tagLine": "UP THE BUCS 🏴‍☠️",
+  "titleBg": "#111111",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being an... Orlando Pirates fan!",
+      "club": "ORLANDO PIRATES",
+      "seed": 77
+    },
+    {
+      "shot": "orp2",
+      "text": "It starts when you're two. Your club wins the treble. Age three. Again! Back-to-back trebles! You don't remember either of them.",
+      "club": "ORLANDO PIRATES",
+      "seed": 77,
+      "cueWords": {
+        "a3": "Age",
+        "b2b": "Back",
+        "rem": "You"
+      }
+    },
+    {
+      "shot": "orp5",
+      "text": "Age five. Your dad explains the Soweto derby. Kaizer Chiefs was founded by a former Pirates player. So technically... they're your little brother. Your dad still won't let you say that out loud at their stadium.",
+      "club": "ORLANDO PIRATES",
+      "seed": 77,
+      "cueWords": {
+        "founded": "Kaizer",
+        "bro": "So",
+        "dad2": [
+          "Your",
+          3
+        ]
+      }
+    },
+    {
+      "shot": "orp7",
+      "text": "Age seven. Your grandpa tells you about nineteen ninety-five. African champions! The first club in South Africa! He tells you this every week. With the same tears.",
+      "club": "ORLANDO PIRATES",
+      "seed": 77,
+      "cueWords": {
+        "first": [
+          "The",
+          1
+        ],
+        "week": "He",
+        "tears": "With"
+      }
+    },
+    {
+      "shot": "orp9",
+      "text": "Age nine. Sundowns win the league. Age ten. Sundowns. Age eleven. Sundowns. You start wondering if the league is just their birthday party.",
+      "club": "ORLANDO PIRATES",
+      "seed": 77,
+      "cueWords": {
+        "a10": [
+          "Age",
+          2
+        ],
+        "a11": [
+          "Age",
+          3
+        ],
+        "party": "You"
+      }
+    },
+    {
+      "shot": "orp13",
+      "text": "Age thirteen. Cup final! You win! Age fourteen. Cup final! You win again! The league? Sundowns.",
+      "club": "ORLANDO PIRATES",
+      "seed": 77,
+      "cueWords": {
+        "win1": [
+          "You",
+          1
+        ],
+        "a14": [
+          "Age",
+          2
+        ],
+        "win2": [
+          "You",
+          2
+        ],
+        "league": [
+          "The",
+          1
+        ]
+      }
+    },
+    {
+      "shot": "orp15",
+      "text": "Age fifteen. Your friends ask when you last won the league. You say: \"Twenty twelve.\" They ask: \"Were you even alive?\" Barely.",
+      "club": "ORLANDO PIRATES",
+      "seed": 77,
+      "cueWords": {
+        "you": [
+          "You",
+          2
+        ],
+        "alive": [
+          "They",
+          1
+        ],
+        "barely": "Barely"
+      }
+    },
+    {
+      "shot": "orp16",
+      "text": "Age sixteen. You beat Sundowns! The whole of Soweto celebrates! They still win the league.",
+      "club": "ORLANDO PIRATES",
+      "seed": 77,
+      "cueWords": {
+        "city": "The",
+        "still": "They"
+      }
+    },
+    {
+      "shot": "orpthing",
+      "text": "That's the thing about being a Pirates fan. You win every cup in the cupboard... except the one that matters most.",
+      "club": "ORLANDO PIRATES",
+      "seed": 77,
+      "cueWords": {
+        "cups": "You",
+        "exc": "except"
+      }
+    },
+    {
+      "shot": "orpsing",
+      "text": "But when Orlando Stadium turns black and white, and the skull and crossbones fly... once a Pirate, always a Pirate. Even when it hurts.",
+      "club": "ORLANDO PIRATES",
+      "seed": 77,
+      "cueWords": {
+        "once": [
+          "once",
+          1
+        ],
+        "hurts": "Even"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Pirates fan. Up the Bucs! And which club is next? Drop it in the comments!",
+      "club": "ORLANDO PIRATES",
+      "seed": 77,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

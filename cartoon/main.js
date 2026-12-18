@@ -2042,7 +2042,8 @@
     { n: 'RKC WAALWIJK', t: 'RKC', c1: '#ffe600', c2: '#1a3fa0', p: 'half' }, { n: 'BRIGHTON', t: 'BHA', c1: '#0057b8', c2: '#ffffff', p: 'stripes' },
     { n: 'MAMELODI SUNDOWNS', t: 'MSFC', c1: '#ffd400', c2: '#00843d', p: 'sash' }, { n: 'LEICESTER CITY', t: 'LCFC', c1: '#003090', c2: '#fdbe11', p: 'chief' },
     { n: 'GENOA', t: 'GFC', c1: '#a2182b', c2: '#0d1e4c', p: 'half' }, { n: 'SUNDERLAND', t: 'SAFC', c1: '#eb172b', c2: '#ffffff', p: 'stripes' },
-    { n: 'DINAMO BUCURESTI', t: 'DIN', c1: '#d1121b', c2: '#ffffff', p: 'band' }, { n: 'PLYMOUTH ARGYLE', t: 'PAFC', c1: '#00553e', c2: '#ffffff', p: 'chief' }
+    { n: 'DINAMO BUCURESTI', t: 'DIN', c1: '#d1121b', c2: '#ffffff', p: 'band' }, { n: 'PLYMOUTH ARGYLE', t: 'PAFC', c1: '#00553e', c2: '#ffffff', p: 'chief' },
+    { n: 'ORLANDO PIRATES', t: 'OPFC', c1: '#111111', c2: '#ffffff', p: 'chief' }, { n: 'REAL MADRID', t: 'RMA', c1: '#ffffff', c2: '#febe10', p: 'sash' }
   ];
   function rouletteOrder(seed) { const r = R7(seed || 7), a = CLUBS.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   // float position (index under the pointer) at local time lt
@@ -3926,6 +3927,75 @@
       extra: (lt) => { pill(0, 380, '💚 HOME PARK', eb(P(lt, .2, .5)), '#00553e', '#fff', 36); pill(0, 470, '🎶 BEST PLACE IN THE COUNTRY', eb(P(lt, cue('best', .5), cue('best', .5) + .3)), '#fff', OUT, 30); pill(0, 560, '📍 (REALLY, REALLY FAR AWAY)', eb(P(lt, cue('far', .85), cue('far', .85) + .3)), '#ffd400', OUT, 28); } }
   });
 
+  // ---------- Orlando Pirates ----------
+  function skullFlag(x, y, t, sc) { ctx.save(); ctx.translate(x, y); ctx.scale(sc || 1, sc || 1); ctx.strokeStyle = OUT; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-90, -60); ctx.lineTo(-90, 240); ctx.stroke(); ctx.fillStyle = '#111'; ctx.beginPath(); for (let k = 0; k <= 16; k++) { const xx = -90 + k * 12, yy = -60 + Math.sin(t * 4 + k * .5) * 7; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } for (let k = 16; k >= 0; k--) { const xx = -90 + k * 12, yy = 60 + Math.sin(t * 4 + k * .5) * 7; ctx.lineTo(xx, yy); } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(6, -8, 22, 0, 7); ctx.fill(); ctx.fillRect(-6, 8, 24, 14); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(-2, -10, 6, 0, 7); ctx.arc(14, -10, 6, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-26, 26); ctx.lineTo(38, 46); ctx.moveTo(38, 26); ctx.lineTo(-26, 46); ctx.stroke(); ctx.restore(); }
+  const CHIEFS2 = { shirt: '#ffc20e', stripes: null, trim: '#111111', pants: '#111111' }, SUNDOWNS = { shirt: '#ffd400', stripes: null, trim: '#00843d', pants: '#1e40a0' };
+  Object.assign(SHOTS, {
+    orp2: { set: 'flat', flat: (t) => bgStadium(t, false), clubCrowd: true, age: 'AGE 2–3', captionTop: 1235, cam: [[0, FC], [1, FC]], cast: { dad: { x: -230, scale: 1 }, finn: { x: 230, scale: .42 } },
+      acts: { dad: [[0, { e: 'ecstatic', p: 'cheer', m: { jump: .5 } }]], finn: [[0, { e: 'happy' }], ['rem', .85, { e: 'surprised', p: 'shrug' }]] },
+      extra: (lt, t) => { confetti2d(t, 1, ['#111111', '#ffffff', '#111111']); scoreboard(lt < cue('a3', .3) ? 'TREBLE 🏆🏆🏆' : 'TREBLE AGAIN!', ''); pill(0, 470, '🔁 BACK-TO-BACK TREBLES', eb(P(lt, cue('b2b', .55), cue('b2b', .55) + .3)), '#111', '#fff', 32); pill(230, 860, '👶 REMEMBERS: 0', eb(P(lt, cue('rem', .85), cue('rem', .85) + .3)), '#fff', OUT, 26); } },
+    orp5: { set: 'flat', flat: (t, lt) => bgClass(t, (x, y) => { txt('SOWETO DERBY', x, y - 100, 40, '#fff', 900); if (lt > cue('founded', .3)) { txt('1970: CHIEFS FOUNDED', x, y - 30, 36, '#ffc20e', 900); txt('BY AN EX-PIRATE 🏴‍☠️', x, y + 20, 36, '#ffc20e', 900); } if (lt > cue('bro', .55)) txt('= LITTLE BROTHER 👶', x, y + 80, 38, '#7dff9a', 900); }), age: 'AGE 5', captionTop: 1600, cam: [[0, FC], [1, FC]], cast: { dad: { x: -260, scale: 1 }, finn: { x: 230, scale: .58 } },
+      acts: { dad: [[0, { e: 'confident', p: 'pointR' }], ['dad2', .8, { e: 'angry', p: 'crossed' }]], finn: [[0, { e: 'focused' }], ['bro', .55, { e: 'smirk', p: 'hips' }], ['dad2', .8, { e: 'surprised', p: 'shrug' }]] },
+      extra: (lt) => pill(0, 760, '🤫 NOT AT THEIR STADIUM', eb(P(lt, cue('dad2', .8), cue('dad2', .8) + .3)), '#111', '#fff', 30) },
+    orp7: { set: 'flat', flat: (t) => bgLiving(t, tvLines([['1995', 40, '#ffd400'], ['AFRICAN CHAMPIONS', 22, '#fff']])), age: 'AGE 7', captionTop: 1600, cam: [[0, FC], [1, FC]], cast: { grandpa: { x: -250, scale: .95 }, finn: { x: 230, scale: .64 } },
+      acts: { grandpa: [[0, { e: 'ecstatic', p: 'cheer' }], ['tears', .85, { e: 'despair', p: 'idle' }]], finn: [[0, { e: 'happy', m: { lookX: -1 } }], ['week', .7, { e: 'neutral', ex: { eyeOpen: .55 } }]] },
+      extra: (lt, t) => { if (lt > cue('tears', .85)) tears(-250, 810, t); pill(0, 660, '🥇 FIRST IN SOUTH AFRICA', eb(P(lt, cue('first', .45), cue('first', .45) + .3)), '#111', '#fff', 30); pill(0, 750, '📅 EVERY. WEEK.', eb(P(lt, cue('week', .7), cue('week', .7) + .3)), '#fff', OUT, 32); } },
+    orp9: { set: 'flat', flat: (t, lt) => bgClass(t, (x, y) => { txt('LEAGUE CHAMPIONS', x, y - 110, 36, '#fff', 800); [['a9', '9'], ['a10', '10'], ['a11', '11']].forEach(([c, a], i) => { if (c === 'a9' ? lt > .4 : lt > cue(c, .1)) txt('AGE ' + a + ': SUNDOWNS ☀️', x, y - 45 + i * 55, 40, '#ffd400', 900); }); }), age: 'AGE 9–11', captionTop: 1600, cam: [[0, FC], [1, FC]], cast: { finn: { x: 0, scale: .7 } },
+      acts: { finn: [[0, { e: 'despair' }], ['a10', .1, { e: 'despair', p: 'handsOnHead' }], ['party', .8, { e: 'smirk', p: 'crossed' }]] },
+      extra: (lt) => pill(0, 770, '🎂 THEIR BIRTHDAY PARTY?', eb(P(lt, cue('party', .8), cue('party', .8) + .3)), '#ffd400', OUT, 30) },
+    orp13: { set: 'flat', flat: (t) => bgStadium(t, true), clubCrowd: true, age: 'AGE 13–14', captionTop: 1235, cam: [[0, FC], [1, FC]], cast: { dad: { x: -230, scale: 1 }, finn: { x: 230, scale: .78 } },
+      acts: { dad: [[0, { e: 'ecstatic', p: 'cheer', m: { jump: .5 } }], ['league', .8, { e: 'despair', p: 'shrug', m: { jump: 0 } }]], finn: [[0, { e: 'ecstatic', p: 'cheer', propR: 'scarf', m: { jump: .6 } }], ['league', .8, { e: 'despair', p: 'idle', m: { jump: 0 } }]] },
+      extra: (lt, t) => { confetti2d(t, 1 - P(lt, cue('league', .8), cue('league', .8) + .3), ['#111111', '#ffffff', '#ffd400']); scoreboard(lt < cue('win2', .55) ? 'CUP WON 🏆' : 'CUP WON 🏆🏆', ''); pill(0, 470, 'THE LEAGUE? → SUNDOWNS ☀️', eb(P(lt, cue('league', .8), cue('league', .8) + .3)), '#ffd400', OUT, 30); } },
+    orp15: { set: 'flat', flat: bgPark, age: 'AGE 15', captionTop: 1600, cam: [[0, FC], [1, FC]], cast: { finn: { x: -230, scale: .8 }, realKid: { x: 250, scale: .8 } },
+      looks: { realKid: [[null, 0, SUNDOWNS]] },
+      acts: { finn: [[0, { e: 'neutral' }], ['you', .45, { e: 'confident', p: 'pointR' }], ['barely', .9, { e: 'despair', p: 'shrug' }]], realKid: [[0, { e: 'smirk', p: 'crossed' }], ['alive', .7, { e: 'smirk', p: 'pointR', m: { lookX: -1 } }]] },
+      extra: (lt) => { pill(-230, 680, '📅 LAST LEAGUE: 2012', eb(P(lt, cue('you', .45), cue('you', .45) + .3)), '#111', '#fff', 28); bubble(250, 760, 'WERE YOU EVEN ALIVE? 🤔', eb(P(lt, cue('alive', .7), cue('alive', .7) + .3)), 0); pill(0, 470, '😅 BARELY', eb(P(lt, cue('barely', .9), cue('barely', .9) + .3)), '#fff', OUT, 36); } },
+    orp16: { set: 'flat', flat: (t) => bgStadium(t, false), clubCrowd: true, age: 'AGE 16', captionTop: 1235, cam: [[0, FC], [1, FC]], cast: { dad: { x: -230, scale: 1 }, finn: { x: 230, scale: .84 } },
+      acts: { dad: [[0, { e: 'ecstatic', p: 'cheer', m: { dance: .6 } }], ['still', .8, { e: 'despair', p: 'shrug', m: { dance: 0 } }]], finn: [[0, { e: 'ecstatic', p: 'cheer', propR: 'scarf', m: { jump: .7 } }], ['still', .8, { e: 'despair', p: 'idle', m: { jump: 0 } }]] },
+      extra: (lt, t) => { confetti2d(t, 1 - P(lt, cue('still', .8), cue('still', .8) + .3), ['#111111', '#ffffff', '#111111']); scoreboard('BEAT THEM ✅', ''); pill(0, 470, '🎉 ALL OF SOWETO', eb(P(lt, cue('city', .45), cue('city', .45) + .3)), '#111', '#fff', 34); pill(0, 380, '🏆 LEAGUE: STILL SUNDOWNS', eb(P(lt, cue('still', .8), cue('still', .8) + .3)), '#ffd400', OUT, 30); } },
+    orpthing: { set: 'flat', flat: (t) => bgStadium(t, false), clubCrowd: true, captionTop: 1235, cam: [[0, FC], [1, FC]], cast: { finn: { x: 0, scale: .96 } },
+      acts: { finn: [[0, { e: 'confident', p: 'hips' }], ['exc', .7, { e: 'despair', p: 'shrug' }]] },
+      extra: (lt, t) => { pill(0, 470, '🏆🏆🏆 EVERY CUP', eb(P(lt, cue('cups', .4), cue('cups', .4) + .3)), '#111', '#fff', 36); pill(0, 560, '❌ …EXCEPT THE LEAGUE', eb(P(lt, cue('exc', .7), cue('exc', .7) + .3)), '#fff', OUT, 34); } },
+    orpsing: { set: 'flat', flat: (t) => bgStadium(t, true), clubCrowd: true, captionTop: 1235, cam: [[0, FC], [1, FC]], cast: { dad: { x: -320, scale: 1 }, finn: { x: 0, scale: .9 }, grandpa: { x: 320, scale: .95 } },
+      acts: { dad: [[0, { e: 'ecstatic', p: 'cheer' }]], grandpa: [[0, { e: 'happy', p: 'cheer' }]], finn: [[0, { e: 'ecstatic', p: 'cheer', propR: 'scarf' }], ['hurts', .85, { e: 'smirk', p: 'shrug' }]] },
+      extra: (lt, t) => { skullFlag(-330, 300, t, .8); skullFlag(380, 300, t, .8); pill(0, 470, '🏴‍☠️ ONCE A PIRATE…', eb(P(lt, cue('once', .5), cue('once', .5) + .3)), '#111', '#fff', 34); pill(0, 560, '…ALWAYS A PIRATE', eb(P(lt, cue('once', .5) + .5, cue('once', .5) + .8)), '#fff', OUT, 34); pill(0, 650, '(EVEN WHEN IT HURTS)', eb(P(lt, cue('hurts', .85), cue('hurts', .85) + .3)), '#e8364f', '#fff', 30); } }
+  });
+
+  // ---------- Real Madrid ----------
+  function goldBall(x, y, k, t) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.fillStyle = '#e9b949'; ctx.strokeStyle = OUT; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 0, 70, 0, 7); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#b8862a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, 70, -.8, .8); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-70, 0); ctx.lineTo(70, 0); ctx.stroke(); ctx.fillStyle = '#7a5236'; ctx.strokeStyle = OUT; ctx.lineWidth = 5; ctx.fillRect(-50, 70, 100, 40); ctx.strokeRect(-50, 70, 100, 40); ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.arc(-25, -28, 14, 0, 7); ctx.fill(); ctx.restore(); }
+  function emptyChairs(x, y) { ctx.save(); ctx.strokeStyle = OUT; ctx.lineWidth = 5; ctx.fillStyle = '#c9a56a'; for (let i = 0; i < 4; i++) { const cx = x + i * 110; ctx.fillRect(cx, y, 80, 16); ctx.strokeRect(cx, y, 80, 16); ctx.fillRect(cx + 4, y - 80, 14, 80); ctx.strokeRect(cx + 4, y - 80, 14, 80); ctx.beginPath(); ctx.moveTo(cx + 10, y + 16); ctx.lineTo(cx + 10, y + 70); ctx.moveTo(cx + 72, y + 16); ctx.lineTo(cx + 72, y + 70); ctx.stroke(); } ctx.restore(); }
+  CH.rmdS = { skin: '#6b4430', shirt: '#ffffff', trim: '#febe10', number: '9', pants: '#ffffff', shoes: '#111', hair: 'buzz', hairColor: '#120a05', bw: 1, blinkPh: .3 };
+  Object.assign(SHOTS, {
+    rmd5: { set: 'flat', flat: (t) => bgStadium(t, true), clubCrowd: true, age: 'AGE 5', captionTop: 1235, cam: [[0, FC], [1, FC]], cast: { dad: { x: -230, scale: 1 }, finn: { x: 230, scale: .56 } },
+      acts: { dad: [[0, { e: 'ecstatic', p: 'cheer', m: { jump: .5 } }], ['cry', .6, { e: 'despair', p: 'cheer', m: { jump: 0 } }]], finn: [[0, { e: 'ecstatic', p: 'cheer', propR: 'scarf' }], ['normal', .85, { e: 'confident', p: 'hips' }]] },
+      extra: (lt, t) => { confetti2d(t, 1, ['#ffffff', '#febe10', '#00529f']); scoreboard('LA DÉCIMA 🏆', ''); if (lt > cue('cry', .6)) tears(-230, 830, t); pill(0, 470, '😭 DAD CRIES', eb(P(lt, cue('cry', .6), cue('cry', .6) + .3)), '#fff', OUT, 34); pill(0, 380, '🤷 NORMAL, RIGHT?', eb(P(lt, cue('normal', .85), cue('normal', .85) + .3)), '#febe10', OUT, 32); } },
+    rmd7: { set: 'flat', flat: (t, lt) => bgClass(t, (x, y) => { txt('CHAMPIONS LEAGUE', x, y - 110, 38, '#fff', 800); [['a7', '7'], ['a8', '8'], ['a9', '9']].forEach(([c, a], i) => { if (c === 'a7' ? lt > .4 : lt > cue(c, .1)) txt('AGE ' + a + ': 🏆 WON', x, y - 45 + i * 55, 42, '#febe10', 900); }); }), age: 'AGE 7–9', captionTop: 1600, cam: [[0, FC], [1, FC]], cast: { finn: { x: 0, scale: .68 } },
+      acts: { finn: [[0, { e: 'ecstatic', p: 'cheer' }], ['a8', .1, { e: 'happy' }], ['a9', .1, { e: 'neutral', p: 'crossed' }], ['bored', .8, { e: 'neutral', p: 'crossed', ex: { eyeOpen: .4 } }]] },
+      extra: (lt) => pill(0, 770, '🥱 BORED AT FINALS', eb(P(lt, cue('bored', .8), cue('bored', .8) + .3)), '#fff', OUT, 32) },
+    rmd10: { set: 'flat', flat: (t) => bgLiving(t, tvLines([['LA LIGA', 28, '#fff'], ['2ND PLACE', 34, '#ff8a8a']])), age: 'AGE 10', captionTop: 1600, cam: [[0, FC], [1, FC]], cast: { dad: { x: -250, scale: 1 }, finn: { x: 230, scale: .66 } },
+      acts: { dad: [[0, { e: 'shock', p: 'handsOnHead' }]], finn: [[0, { e: 'neutral', m: { lookX: -1 } }], ['sack', .85, { e: 'surprised', p: 'shrug' }]] },
+      extra: (lt) => { pill(0, 660, '🚨 "A CRISIS"', eb(P(lt, cue('crisis', .35), cue('crisis', .35) + .3)), '#e8364f', '#fff', 34); pill(0, 750, '📰 "A DISASTER"', eb(P(lt, cue('dis', .6), cue('dis', .6) + .3)), '#fff', OUT, 34); pill(0, 840, '👋 MANAGER: SACKED', eb(P(lt, cue('sack', .85), cue('sack', .85) + .3)), '#111', '#fff', 32); } },
+    rmd13: { set: 'flat', flat: (t) => bgStadium(t, true), clubCrowd: true, age: 'AGE 13', captionTop: 1235, cam: [[0, FC], [1, FC]], cast: { dad: { x: -230, scale: 1 }, finn: { x: 230, scale: .8 } },
+      acts: { dad: [[0, { e: 'tense', p: 'pleading', m: { tremble: .3 } }], ['win', .3, { e: 'ecstatic', p: 'cheer', m: { jump: .6 } }]], finn: [[0, { e: 'tense', p: 'pleading', m: { tremble: .3 } }], ['win', .3, { e: 'ecstatic', p: 'cheer', propR: 'scarf', m: { jump: .7 } }], ['heart', .7, { e: 'despair', p: 'idle', m: { tremble: .5 } }]] },
+      extra: (lt, t) => { confetti2d(t, P(lt, cue('win', .3), cue('win', .3) + .2), ['#ffffff', '#febe10', '#00529f']); scoreboard(lt < cue('chel', .2) ? 'vs PSG: 0–1' : lt < cue('city', .4) ? 'vs CHELSEA: ✗' : lt < cue('win', .3) ? 'vs CITY: ✗' : 'WON ALL 3 ✅', ''); pill(0, 470, '💓 HEART: STILL RECOVERING', eb(P(lt, cue('heart', .7), cue('heart', .7) + .3)), '#e8364f', '#fff', 30); } },
+    rmd15: { set: 'flat', flat: bgAirport, age: 'AGE 15', captionTop: 1600, cam: [[0, FC], [1, FC]], cast: { dad: { x: -320, scale: 1 }, finn: { x: -80, scale: .8 }, rmdS: { x: 900, scale: .95 } },
+      move: { rmdS: [[0, 900], [.05, 900], ['seven', .3, 230]] },
+      acts: { dad: [[0, { e: 'surprised' }], ['fin', .55, { e: 'ecstatic', p: 'cheer' }], ['every', .85, { e: 'happy', p: 'cheer' }]], finn: [[0, { e: 'happy' }], ['every', .85, { e: 'smirk', p: 'shrug' }]], rmdS: [[0, { e: 'happy', p: 'waveR', m: { walk: 1, wave: 1 } }], ['seven', .3, { e: 'confident', p: 'thumbsUpR', handR: 'thumb', m: { walk: 0 } }]] },
+      extra: (lt) => { pill(100, 470, '⭐ FINALLY SIGNED', eb(P(lt, .3, .6)), '#febe10', OUT, 34); pill(100, 560, '⏳ AFTER 7 YEARS', eb(P(lt, cue('seven', .3), cue('seven', .3) + .3)), '#fff', OUT, 32); bubble(-320, 760, 'FINALLY!! 🙌', eb(P(lt, cue('fin', .55), cue('fin', .55) + .3)), 0); pill(100, 650, '(SAID IT EVERY SUMMER)', eb(P(lt, cue('every', .85), cue('every', .85) + .3)), '#00529f', '#fff', 28); } },
+    rmd15b: { set: 'flat', flat: bgCityNight, age: 'AGE 15', captionTop: 1600, cam: [[0, FC], [1, FC]], cast: { finn: { x: -260, scale: .82 } },
+      acts: { finn: [[0, { e: 'happy', p: 'pleading' }], ['nowin', .3, { e: 'shock', p: 'handsOnHead' }], ['pride', .8, { e: 'surprised', p: 'shrug' }]] },
+      extra: (lt, t) => { goldBall(200, 700, eb(P(lt, .1, .4)) * .9, t); if (lt > cue('noshow', .55)) emptyChairs(40, 1180); pill(0, 470, "🏆 BALLON D'OR NIGHT", eb(P(lt, .1, .4)), '#febe10', OUT, 34); pill(0, 380, '🪑 YOUR CLUB: NO-SHOW', eb(P(lt, cue('noshow', .55), cue('noshow', .55) + .3)), '#fff', OUT, 32); pill(0, 290, '😤 PRIDE… OR TANTRUM?', eb(P(lt, cue('pride', .8), cue('pride', .8) + .3)), '#e8364f', '#fff', 30); } },
+    rmd16: { set: 'flat', flat: (t) => bgStadium(t, false), clubCrowd: true, age: 'AGE 16', captionTop: 1235, cam: [[0, FC], [1, FC]], cast: { dad: { x: -230, scale: 1 }, finn: { x: 230, scale: .84 } },
+      acts: { dad: [[0, { e: 'despair', p: 'handsOnHead' }]], finn: [[0, { e: 'despair' }], ['statue', .8, { e: 'smirk', p: 'shrug' }]] },
+      extra: (lt, t) => { scoreboard('TROPHIES: 2 🏆', ''); pill(0, 470, '📰 "WORST SEASON EVER"', eb(P(lt, cue('worst', .45), cue('worst', .45) + .3)), '#e8364f', '#fff', 32); pill(0, 380, '🗿 OTHER CLUBS: STATUE', eb(P(lt, cue('statue', .8), cue('statue', .8) + .3)), '#fff', OUT, 32); } },
+    rmdthing: { set: 'flat', flat: (t) => bgStadium(t, false), clubCrowd: true, captionTop: 1235, cam: [[0, FC], [1, FC]], cast: { finn: { x: 0, scale: .96 } },
+      acts: { finn: [[0, { e: 'confident', p: 'hips' }], ['nobody', .7, { e: 'angry', p: 'crossed' }]] },
+      extra: (lt) => { pill(0, 470, '🏆 WIN EVERYTHING', eb(P(lt, cue('win', .4), cue('win', .4) + .3)), '#febe10', OUT, 36); pill(0, 560, '😤 NOBODY HAPPY', eb(P(lt, cue('nobody', .7), cue('nobody', .7) + .3)), '#fff', OUT, 36); } },
+    rmdbern: { set: 'flat', flat: (t) => bgStadium(t, true), clubCrowd: true, captionTop: 1235, cam: [[0, FC], [1, FC]], cast: { dad: { x: -320, scale: 1 }, finn: { x: 0, scale: .9 }, grandpa: { x: 320, scale: .95 } },
+      acts: { dad: [[0, { e: 'ecstatic', p: 'cheer' }]], grandpa: [[0, { e: 'happy', p: 'cheer' }]], finn: [[0, { e: 'ecstatic', p: 'cheer', propR: 'scarf' }], ['neigh', .85, { e: 'smirk', p: 'shrug' }]] },
+      extra: (lt) => { pill(0, 380, '🤍 THE BERNABÉU', eb(P(lt, .2, .5)), '#fff', OUT, 36); pill(0, 470, '🔥 THE COMEBACK', eb(P(lt, cue('come', .4), cue('come', .4) + .3)), '#febe10', OUT, 34); pill(0, 560, '🏠 NEIGHBOURS: 🤫', eb(P(lt, cue('neigh', .85), cue('neigh', .85) + .3)), '#00529f', '#fff', 32); } }
+  });
+
   // ---------- timeline ----------
   let spec, scenes = [], total = 0;
   function camAt(keys, lt, d) {
@@ -4638,6 +4708,24 @@
         case 'pym16': add(st, 'cheer', -22); add(st + C('rel', .75), 'thump', -12); break;
         case 'pymthing': add(st + C('far', .4), 'whoosh_soft', -15); add(st + C('succ', .7), 'pop', -15); break;
         case 'pympark': add(st, 'cheer', -22); add(st + C('best', .5), 'pop', -15); add(st + C('far', .85), 'pop', -15); break;
+        case 'orp2': add(st, 'cheer', -22); add(st + C('a3', .3), 'sparkle', -15); add(st + C('b2b', .55), 'pop', -15); add(st + C('rem', .85), 'pop', -15); break;
+        case 'orp5': add(st + C('founded', .3), 'ding', -15); add(st + C('bro', .55), 'pop', -15); add(st + C('dad2', .8), 'thump', -15); break;
+        case 'orp7': add(st + .2, 'sparkle', -15); add(st + C('first', .45), 'pop', -15); add(st + C('week', .7), 'pop', -15); break;
+        case 'orp9': add(st + .4, 'thump', -15); add(st + C('a10', .1), 'thump', -15); add(st + C('a11', .1), 'thump', -15); add(st + C('party', .8), 'pop', -15); break;
+        case 'orp13': add(st, 'cheer', -22); add(st + C('win2', .55), 'sparkle', -15); add(st + C('league', .8), 'thump', -13); break;
+        case 'orp15': add(st + C('you', .45), 'pop', -15); add(st + C('alive', .7), 'pop', -15); add(st + C('barely', .9), 'pop', -15); break;
+        case 'orp16': add(st, 'cheer', -22); add(st + C('city', .45), 'pop', -15); add(st + C('still', .8), 'thump', -13); break;
+        case 'orpthing': add(st + C('cups', .4), 'sparkle', -15); add(st + C('exc', .7), 'thump', -15); break;
+        case 'orpsing': add(st, 'cheer', -22); add(st + C('once', .5), 'pop', -15); add(st + C('hurts', .85), 'pop', -15); break;
+        case 'rmd5': add(st, 'cheer', -22); add(st + C('cry', .6), 'pop', -15); add(st + C('normal', .85), 'pop', -15); break;
+        case 'rmd7': add(st + .4, 'sparkle', -16); add(st + C('a8', .1), 'sparkle', -16); add(st + C('a9', .1), 'sparkle', -16); add(st + C('bored', .8), 'pop', -15); break;
+        case 'rmd10': add(st, 'thump', -13); add(st + C('crisis', .35), 'whistle', -18); add(st + C('dis', .6), 'pop', -15); add(st + C('sack', .85), 'whoosh', -15); break;
+        case 'rmd13': add(st + C('chel', .2), 'heartbeat', -15); add(st + C('city', .4), 'heartbeat', -15); add(st + C('win', .3), 'cheer', -21); add(st + C('heart', .7), 'heartbeat', -15); break;
+        case 'rmd15': add(st + .3, 'sparkle', -15); add(st + C('seven', .3), 'pop', -15); add(st + C('fin', .55), 'cheer', -24); add(st + C('every', .85), 'pop', -15); break;
+        case 'rmd15b': add(st + .1, 'sparkle', -15); add(st + C('nowin', .3), 'thump', -14); add(st + C('noshow', .55), 'pop', -15); add(st + C('pride', .8), 'pop', -15); break;
+        case 'rmd16': add(st, 'thump', -13); add(st + C('worst', .45), 'pop', -15); add(st + C('statue', .8), 'pop', -15); break;
+        case 'rmdthing': add(st + C('win', .4), 'sparkle', -15); add(st + C('nobody', .7), 'thump', -15); break;
+        case 'rmdbern': add(st, 'cheer', -22); add(st + C('come', .4), 'whoosh_long', -15); add(st + C('neigh', .85), 'pop', -15); break;
         case 'gebuff': add(st + C('buff', .6), 'sparkle', -14); break;
         case 'imate': add(st + .1, 'whoosh_soft', -20); add(st + C('follow', .75) + .1, 'pop', -14); break;
       }
