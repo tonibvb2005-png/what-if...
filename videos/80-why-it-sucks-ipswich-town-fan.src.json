@@ -1,0 +1,157 @@
+{
+  "title": "Why it sucks being an Ipswich Town fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "ipswich",
+  "clubAt": 2.12,
+  "article": "AN",
+  "fanKit": {
+    "shirt": "#0044a9",
+    "stripes": null,
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#0044a9",
+    "#ffffff",
+    "#0044a9",
+    "#0044a9"
+  ],
+  "scarf": [
+    "#0044a9",
+    "#ffffff"
+  ],
+  "tagLine": "COME ON YOU BLUES 💙",
+  "titleBg": "#0044a9",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being an... Ipswich Town fan!",
+      "club": "IPSWICH TOWN",
+      "seed": 80
+    },
+    {
+      "shot": "ipw5",
+      "text": "It starts when you're five. Your dad tells you about nineteen eighty-one. Ipswich won the UEFA Cup! You look at the table. You're fourteenth in the Championship.",
+      "club": "IPSWICH TOWN",
+      "seed": 80,
+      "cueWords": {
+        "won": "won",
+        "table": "table",
+        "four": "fourteenth"
+      }
+    },
+    {
+      "shot": "ipw6",
+      "text": "Age six. Your grandpa tells you about nineteen sixty-two. Ipswich were champions of England! Your manager won the World Cup after that. You still lose at home to Rotherham.",
+      "club": "IPSWICH TOWN",
+      "seed": 80,
+      "cueWords": {
+        "champ": "champions",
+        "wc": "World",
+        "lose": "lose"
+      }
+    },
+    {
+      "shot": "ipw7",
+      "text": "Age seven. Your club gets relegated. To League One. For the first time since the nineteen fifties. Your cousin supports Norwich. Norwich are in the Premier League.",
+      "club": "IPSWICH TOWN",
+      "seed": 80,
+      "cueWords": {
+        "rel": "relegated",
+        "first": "first",
+        "cousin": "cousin",
+        "prem": "Premier"
+      }
+    },
+    {
+      "shot": "ipw8",
+      "text": "Age eight. Your shirt sponsor is Ed Sheeran. The most famous singer in the world. Your club is playing against Accrington.",
+      "club": "IPSWICH TOWN",
+      "seed": 80,
+      "cueWords": {
+        "famous": "famous",
+        "acc": "Accrington"
+      }
+    },
+    {
+      "shot": "ipw10",
+      "text": "Age ten. Promotion! Age eleven. Promotion again! Back-to-back! Your dad is so happy he forgets about nineteen eighty-one. For about a week.",
+      "club": "IPSWICH TOWN",
+      "seed": 80,
+      "cueWords": {
+        "a11": [
+          "Age",
+          2
+        ],
+        "b2b": "Back-to-back",
+        "forg": "forgets",
+        "week": "week"
+      }
+    },
+    {
+      "shot": "ipw12",
+      "text": "Age twelve. The Premier League! Twenty-two years of waiting. You buy a new shirt, a new scarf and a new flag.",
+      "club": "IPSWICH TOWN",
+      "seed": 80,
+      "cueWords": {
+        "tw": "Twenty-two",
+        "shirt": "shirt",
+        "scarf": "scarf",
+        "flag": "flag"
+      }
+    },
+    {
+      "shot": "ipw12b",
+      "text": "Same season. You go back down. Straight away. The scarf still has the price tag on it.",
+      "club": "IPSWICH TOWN",
+      "seed": 80,
+      "cueWords": {
+        "down": "down",
+        "straight": "Straight",
+        "tag": "price"
+      }
+    },
+    {
+      "shot": "ipw13",
+      "text": "Age thirteen. People call you \"Tractor Boys\". As an insult. You've decided it's a compliment.",
+      "club": "IPSWICH TOWN",
+      "seed": 80,
+      "cueWords": {
+        "tb": "Tractor",
+        "ins": "insult",
+        "comp": "compliment"
+      }
+    },
+    {
+      "shot": "ipwthing",
+      "text": "That's the thing about being an Ipswich fan. You've won Europe, you've won England... and nobody under forty believes you.",
+      "club": "IPSWICH TOWN",
+      "seed": 80,
+      "cueWords": {
+        "eur": "Europe",
+        "eng": "England",
+        "bel": "believes"
+      }
+    },
+    {
+      "shot": "ipwportman",
+      "text": "But when Portman Road is full, and the whole town sings, and the blue shirts run out... there's nowhere else you'd rather be. Especially not Norwich.",
+      "club": "IPSWICH TOWN",
+      "seed": 80,
+      "cueWords": {
+        "sings": "sings",
+        "nor": "Norwich"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag an Ipswich fan. And which club is next? Drop it in the comments!",
+      "club": "IPSWICH TOWN",
+      "seed": 80,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

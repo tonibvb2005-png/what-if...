@@ -1,0 +1,165 @@
+{
+  "title": "Why it sucks being an AEK Athens fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "aek",
+  "clubAt": 2.04,
+  "article": "AN",
+  "fanKit": {
+    "shirt": "#ffd400",
+    "stripes": null,
+    "trim": "#111111",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#ffd400",
+    "#111111",
+    "#ffd400",
+    "#ffd400"
+  ],
+  "scarf": [
+    "#ffd400",
+    "#111111"
+  ],
+  "tagLine": "DIKEFALOS 🦅",
+  "titleBg": "#111111",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being an... AEK Athens fan!",
+      "club": "AEK ATHENS",
+      "seed": 79
+    },
+    {
+      "shot": "aek5",
+      "text": "It starts when you're five. You ask your dad where your stadium is. He goes quiet. \"We used to have one.\"",
+      "club": "AEK ATHENS",
+      "seed": 79,
+      "cueWords": {
+        "ask": "You",
+        "quiet": "He",
+        "used": "We"
+      }
+    },
+    {
+      "shot": "aek7",
+      "text": "Age seven. Your home games are in the Olympic Stadium. Eighty thousand seats. Twelve thousand fans. And a running track between you and the pitch.",
+      "club": "AEK ATHENS",
+      "seed": 79,
+      "cueWords": {
+        "eighty": "Eighty",
+        "twelve": "Twelve",
+        "track": "running"
+      }
+    },
+    {
+      "shot": "aek8",
+      "text": "Age eight. Olympiacos win the league. Again. Your dad says: \"Next year.\" He's been saying that since nineteen ninety-four.",
+      "club": "AEK ATHENS",
+      "seed": 79,
+      "cueWords": {
+        "again": "Again",
+        "next": "Next",
+        "since": "since"
+      }
+    },
+    {
+      "shot": "aek9",
+      "text": "Age nine. Your club gets relegated. For the first time in history. Not to the second division. To the third. Your school trip goes to bigger stadiums.",
+      "club": "AEK ATHENS",
+      "seed": 79,
+      "cueWords": {
+        "first": "For",
+        "not": "Not",
+        "third": "third",
+        "trip": "school"
+      }
+    },
+    {
+      "shot": "aek11",
+      "text": "Age eleven. You're back in the top flight. Olympiacos fans act like you never left. Because to them, you were never there.",
+      "club": "AEK ATHENS",
+      "seed": 79,
+      "cueWords": {
+        "back": "back",
+        "left": "left",
+        "never2": [
+          "never",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "aek14",
+      "text": "Age fourteen. AEK are champions! The first title in twenty-four years! Your dad cries. Your grandpa cries. Your grandpa can't remember the last one either.",
+      "club": "AEK ATHENS",
+      "seed": 79,
+      "cueWords": {
+        "first": "first",
+        "dadc": [
+          "Your",
+          1
+        ],
+        "gpc": [
+          "Your",
+          2
+        ],
+        "rem": "remember"
+      }
+    },
+    {
+      "shot": "aek14b",
+      "text": "Same year. Champions League group stage. Six games. Zero points. Your dad says the experience was \"valuable\".",
+      "club": "AEK ATHENS",
+      "seed": 79,
+      "cueWords": {
+        "six": "Six",
+        "zero": "Zero",
+        "val": "valuable"
+      }
+    },
+    {
+      "shot": "aek18",
+      "text": "Age eighteen. Your club finally opens its new home. Your dad walks in and cries again. Then you win the double. He's run out of tears.",
+      "club": "AEK ATHENS",
+      "seed": 79,
+      "cueWords": {
+        "home": "home",
+        "again": "again",
+        "dbl": "double",
+        "run": "run"
+      }
+    },
+    {
+      "shot": "aekthing",
+      "text": "That's the thing about being an AEK fan. You lose your stadium, you fall to the third division... and you still sing louder than everyone.",
+      "club": "AEK ATHENS",
+      "seed": 79,
+      "cueWords": {
+        "lose": "lose",
+        "fall": "fall",
+        "sing": "sing"
+      }
+    },
+    {
+      "shot": "aekeagle",
+      "text": "But when the double-headed eagle flies, and the whole stadium turns yellow and black... you wouldn't trade it for anything. Not even for an actual running track.",
+      "club": "AEK ATHENS",
+      "seed": 79,
+      "cueWords": {
+        "yellow": "yellow",
+        "trade": "trade",
+        "run": "running"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag an AEK fan. And which club is next? Drop it in the comments!",
+      "club": "AEK ATHENS",
+      "seed": 79,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
