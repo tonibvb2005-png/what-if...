@@ -1,0 +1,153 @@
+{
+  "title": "Why it sucks being an NEC Nijmegen fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "nec",
+  "clubAt": 2.2,
+  "article": "AN",
+  "fanKit": {
+    "shirt": "#d4001a",
+    "stripes": "#008a3e",
+    "trim": "#111111",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#d4001a",
+    "#008a3e",
+    "#111111",
+    "#d4001a"
+  ],
+  "scarf": [
+    "#d4001a",
+    "#008a3e"
+  ],
+  "tagLine": "NEC 🔴🟢⚫",
+  "titleBg": "#d4001a",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being an... NEC Nijmegen fan!",
+      "club": "NEC NIJMEGEN",
+      "seed": 82
+    },
+    {
+      "shot": "nec5",
+      "text": "It starts when you're five. Your dad tells you about two thousand eight. NEC played in Europe! They beat Spartak Moscow! He's told you this story eleven times. Today.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "eu": "Europe",
+        "spa": "Spartak",
+        "ele": "eleven",
+        "today": "Today"
+      }
+    },
+    {
+      "shot": "nec6",
+      "text": "Age six. Your club gets relegated. Your dad says: \"One year, and we're back.\" For once, he's right.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "one": "One",
+        "once": "once"
+      }
+    },
+    {
+      "shot": "nec7",
+      "text": "Age seven. Promotion! You're back in the Eredivisie. Your dad buys a season ticket. And a new scarf. And a new heart.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "tix": "season",
+        "scarf": "scarf",
+        "heart": "heart"
+      }
+    },
+    {
+      "shot": "nec9",
+      "text": "Age nine. Relegated again. Your dad keeps the season ticket. He says it's an investment. Your mum says it's a problem.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "keeps": "keeps",
+        "inv": "investment",
+        "mum": "mum"
+      }
+    },
+    {
+      "shot": "nec13",
+      "text": "Age thirteen. You're promoted through the play-offs. Ninety minutes of stress. Extra time. Your dad hasn't sat down since.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "ninety": "Ninety",
+        "extra": "Extra",
+        "since": "since"
+      }
+    },
+    {
+      "shot": "nec16",
+      "text": "Age sixteen. A cup final! Your first ever trophy is so close. You lose. Your dad says: \"That's five finals now.\" He says it like it's an achievement.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "lose": "lose",
+        "five": "five",
+        "ach": "achievement"
+      }
+    },
+    {
+      "shot": "nec17",
+      "text": "Age seventeen. Your biggest rival, Vitesse, goes bankrupt. No more derby. You can finally never lose to them again. It feels weirdly empty.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "bank": "bankrupt",
+        "derby": "derby",
+        "never": "never",
+        "empty": "empty"
+      }
+    },
+    {
+      "shot": "necfriends",
+      "text": "Your friends support Ajax and PSV. They've won everything. They don't even know where Nijmegen is. It's the oldest city in the Netherlands.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "won": "won",
+        "know": "know",
+        "old": "oldest"
+      }
+    },
+    {
+      "shot": "necthing",
+      "text": "That's the thing about being an NEC fan. You go up, you go down, you lose every final... and you're still proud of every single minute.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "up": "up",
+        "final": "final",
+        "proud": "proud"
+      }
+    },
+    {
+      "shot": "necgoffert",
+      "text": "But when De Goffert is full, and the red, green and black flags go up... there's no club you'd rather love. Even without a trophy to show for it.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "flags": "flags",
+        "trophy": "trophy"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag an NEC fan. And which club is next? Drop it in the comments!",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

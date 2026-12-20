@@ -1,0 +1,518 @@
+{
+  "title": "Why it sucks being an NEC Nijmegen fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "nec",
+  "clubAt": 2.2,
+  "article": "AN",
+  "fanKit": {
+    "shirt": "#d4001a",
+    "stripes": "#008a3e",
+    "trim": "#111111",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#d4001a",
+    "#008a3e",
+    "#111111",
+    "#d4001a"
+  ],
+  "scarf": [
+    "#d4001a",
+    "#008a3e"
+  ],
+  "tagLine": "NEC 🔴🟢⚫",
+  "titleBg": "#d4001a",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being an... NEC Nijmegen fan!",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "audio": "../audio/82-why-it-sucks-nec-nijmegen-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.3,
+        0.46,
+        0.86,
+        1.32,
+        2.93,
+        3.55,
+        4.15
+      ],
+      "cues": {
+        "land": 2.93
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "nec5",
+      "text": "It starts when you're five. Your dad tells you about two thousand eight. NEC played in Europe! They beat Spartak Moscow! He's told you this story eleven times. Today.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "eu": "Europe",
+        "spa": "Spartak",
+        "ele": "eleven",
+        "today": "Today"
+      },
+      "audio": "../audio/82-why-it-sucks-nec-nijmegen-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.14,
+        0.42,
+        0.62,
+        0.84,
+        1.48,
+        1.5,
+        1.72,
+        1.94,
+        2.08,
+        2.4,
+        2.72,
+        3.04,
+        3.36,
+        3.48,
+        3.8,
+        3.98,
+        4.54,
+        4.64,
+        4.92,
+        5.58,
+        6.52,
+        6.66,
+        6.78,
+        6.92,
+        7.06,
+        7.47,
+        7.88,
+        9.1
+      ],
+      "cues": {
+        "eu": 3.98,
+        "spa": 4.92,
+        "ele": 7.47,
+        "today": 9.1
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "nec6",
+      "text": "Age six. Your club gets relegated. Your dad says: \"One year, and we're back.\" For once, he's right.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "one": "One",
+        "once": "once"
+      },
+      "audio": "../audio/82-why-it-sucks-nec-nijmegen-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.5,
+        0.9,
+        0.96,
+        1.18,
+        1.54,
+        2.18,
+        2.26,
+        2.44,
+        2.76,
+        3.28,
+        3.58,
+        3.94,
+        4.16,
+        4.64,
+        4.7,
+        4.98,
+        5.54
+      ],
+      "cues": {
+        "one": 2.76,
+        "once": 4.7
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "nec7",
+      "text": "Age seven. Promotion! You're back in the Eredivisie. Your dad buys a season ticket. And a new scarf. And a new heart.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "tix": "season",
+        "scarf": "scarf",
+        "heart": "heart"
+      },
+      "audio": "../audio/82-why-it-sucks-nec-nijmegen-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.66,
+        1.22,
+        1.68,
+        1.86,
+        2.04,
+        2.18,
+        2.36,
+        3.0,
+        3.1,
+        3.32,
+        3.56,
+        3.74,
+        3.96,
+        4.56,
+        4.7,
+        4.82,
+        4.92,
+        5.46,
+        5.74,
+        6.1,
+        6.28
+      ],
+      "cues": {
+        "tix": 3.74,
+        "scarf": 4.92,
+        "heart": 6.28
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "nec9",
+      "text": "Age nine. Relegated again. Your dad keeps the season ticket. He says it's an investment. Your mum says it's a problem.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "keeps": "keeps",
+        "inv": "investment",
+        "mum": "mum"
+      },
+      "audio": "../audio/82-why-it-sucks-nec-nijmegen-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.54,
+        0.98,
+        1.38,
+        2.22,
+        2.3,
+        2.5,
+        2.8,
+        3.02,
+        3.26,
+        3.8,
+        3.9,
+        4.08,
+        4.36,
+        4.44,
+        4.88,
+        5.26,
+        5.48,
+        5.86,
+        6.36,
+        6.42
+      ],
+      "cues": {
+        "keeps": 2.5,
+        "inv": 4.44,
+        "mum": 5.26
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "nec13",
+      "text": "Age thirteen. You're promoted through the play-offs. Ninety minutes of stress. Extra time. Your dad hasn't sat down since.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "ninety": "Ninety",
+        "extra": "Extra",
+        "since": "since"
+      },
+      "audio": "../audio/82-why-it-sucks-nec-nijmegen-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.56,
+        1.02,
+        1.04,
+        1.3,
+        1.56,
+        1.68,
+        2.26,
+        2.84,
+        3.16,
+        3.44,
+        4.6,
+        4.6,
+        5.2,
+        5.2,
+        5.44,
+        5.78,
+        5.96,
+        6.18
+      ],
+      "cues": {
+        "ninety": 2.26,
+        "extra": 4.6,
+        "since": 6.18
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "nec16",
+      "text": "Age sixteen. A cup final! Your first ever trophy is so close. You lose. Your dad says: \"That's five finals now.\" He says it like it's an achievement.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "lose": "lose",
+        "five": "five",
+        "ach": "achievement"
+      },
+      "audio": "../audio/82-why-it-sucks-nec-nijmegen-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.62,
+        1.14,
+        1.22,
+        1.42,
+        2.16,
+        2.32,
+        2.66,
+        2.94,
+        3.38,
+        3.6,
+        3.98,
+        4.9,
+        5.0,
+        5.7,
+        5.82,
+        6.02,
+        6.34,
+        6.86,
+        7.12,
+        7.44,
+        7.94,
+        8.02,
+        8.24,
+        8.42,
+        8.64,
+        8.78,
+        8.86
+      ],
+      "cues": {
+        "lose": 5.0,
+        "five": 6.86,
+        "ach": 8.86
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "nec17",
+      "text": "Age seventeen. Your biggest rival, Vitesse, goes bankrupt. No more derby. You can finally never lose to them again. It feels weirdly empty.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "bank": "bankrupt",
+        "derby": "derby",
+        "never": "never",
+        "empty": "empty"
+      },
+      "audio": "../audio/82-why-it-sucks-nec-nijmegen-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.6,
+        1.1,
+        1.1,
+        1.38,
+        1.96,
+        2.42,
+        2.62,
+        3.58,
+        3.74,
+        3.96,
+        4.52,
+        4.58,
+        4.72,
+        5.22,
+        5.7,
+        5.96,
+        6.12,
+        6.26,
+        6.76,
+        6.84,
+        7.12,
+        7.9
+      ],
+      "cues": {
+        "bank": 2.62,
+        "derby": 3.96,
+        "never": 5.22,
+        "empty": 7.9
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "necfriends",
+      "text": "Your friends support Ajax and PSV. They've won everything. They don't even know where Nijmegen is. It's the oldest city in the Netherlands.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "won": "won",
+        "know": "know",
+        "old": "oldest"
+      },
+      "audio": "../audio/82-why-it-sucks-nec-nijmegen-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.46,
+        0.72,
+        1.02,
+        1.5,
+        1.62,
+        2.42,
+        2.6,
+        2.76,
+        3.62,
+        3.68,
+        3.76,
+        3.94,
+        4.12,
+        4.26,
+        4.68,
+        5.42,
+        5.62,
+        5.76,
+        6.04,
+        6.36,
+        6.6,
+        6.68
+      ],
+      "cues": {
+        "won": 2.6,
+        "know": 3.94,
+        "old": 5.76
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "necthing",
+      "text": "That's the thing about being an NEC fan. You go up, you go down, you lose every final... and you're still proud of every single minute.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "up": "up",
+        "final": "final",
+        "proud": "proud"
+      },
+      "audio": "../audio/82-why-it-sucks-nec-nijmegen-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.3,
+        0.4,
+        0.54,
+        0.74,
+        0.92,
+        1.1,
+        1.34,
+        1.94,
+        2.04,
+        2.16,
+        2.6,
+        2.68,
+        2.82,
+        3.48,
+        3.58,
+        3.82,
+        4.18,
+        4.94,
+        5.04,
+        5.2,
+        5.4,
+        5.68,
+        5.98,
+        6.36,
+        6.78
+      ],
+      "cues": {
+        "up": 2.16,
+        "final": 4.18,
+        "proud": 5.4
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "necgoffert",
+      "text": "But when De Goffert is full, and the red, green and black flags go up... there's no club you'd rather love. Even without a trophy to show for it.",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "flags": "flags",
+        "trophy": "trophy"
+      },
+      "audio": "../audio/82-why-it-sucks-nec-nijmegen-fan/11.wav",
+      "wordTimes": [
+        0.1,
+        0.37,
+        0.47,
+        0.47,
+        0.87,
+        1.01,
+        1.23,
+        1.45,
+        1.67,
+        1.99,
+        2.31,
+        2.41,
+        2.59,
+        2.95,
+        3.15,
+        3.53,
+        3.71,
+        3.95,
+        4.23,
+        4.53,
+        4.69,
+        5.23,
+        5.39,
+        5.67,
+        5.91,
+        6.03,
+        6.21,
+        6.39,
+        6.59
+      ],
+      "cues": {
+        "flags": 2.59,
+        "trophy": 5.91
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag an NEC fan. And which club is next? Drop it in the comments!",
+      "club": "NEC NIJMEGEN",
+      "seed": 82,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/82-why-it-sucks-nec-nijmegen-fan/12.wav",
+      "wordTimes": [
+        0.1,
+        0.24,
+        0.38,
+        0.64,
+        1.2,
+        1.28,
+        1.44,
+        1.6,
+        1.7,
+        2.34,
+        2.46,
+        2.58,
+        2.64,
+        2.76
+      ],
+      "cues": {
+        "next": 1.2
+      },
+      "pad": 0.9
+    }
+  ],
+  "punch": true
+}

@@ -1,0 +1,164 @@
+{
+  "title": "Why it sucks being a Juventus fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "juv",
+  "clubAt": 3.54,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffffff",
+    "stripes": "#111111",
+    "trim": "#111111",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#ffffff",
+    "#111111",
+    "#ffffff",
+    "#111111"
+  ],
+  "scarf": [
+    "#111111",
+    "#ffffff"
+  ],
+  "tagLine": "FINO ALLA FINE 🦓",
+  "titleBg": "#111111",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Juventus fan!",
+      "club": "JUVENTUS",
+      "seed": 81
+    },
+    {
+      "shot": "juv2",
+      "text": "It starts when you're two. Your club wins the league. Then again. And again. Nine times in a row. By ten, you think second place is a rumour.",
+      "club": "JUVENTUS",
+      "seed": 81,
+      "cueWords": {
+        "ag1": "Then",
+        "ag2": [
+          "And",
+          1
+        ],
+        "nine": "Nine",
+        "rum": "rumour"
+      }
+    },
+    {
+      "shot": "juv5",
+      "text": "Age five. Your dad tells you about two thousand six. The club got sent to Serie B. Buffon stayed. Your dad says that's loyalty. Everyone else says that's a scandal.",
+      "club": "JUVENTUS",
+      "seed": 81,
+      "cueWords": {
+        "serie": "Serie",
+        "buf": "Buffon",
+        "loy": "loyalty",
+        "scan": "scandal"
+      }
+    },
+    {
+      "shot": "juv5b",
+      "text": "Same year. Champions League final. You lose. Age seven. Champions League final. You lose again. Your grandpa says: \"Seven finals lost.\" He says it like a family recipe.",
+      "club": "JUVENTUS",
+      "seed": 81,
+      "cueWords": {
+        "l1": "lose",
+        "l2": [
+          "lose",
+          2
+        ],
+        "seven": "Seven",
+        "rec": "recipe"
+      }
+    },
+    {
+      "shot": "juv8",
+      "text": "Age eight. Your club signs Cristiano Ronaldo. To finally win the Champions League. Age eleven. He leaves. The Champions League stays exactly where it was.",
+      "club": "JUVENTUS",
+      "seed": 81,
+      "cueWords": {
+        "fin": "finally",
+        "leaves": "leaves",
+        "stays": "stays"
+      }
+    },
+    {
+      "shot": "juv12",
+      "text": "Age twelve. Your club finishes fourth. Your dad calls it a gap year. Then another one. And another one.",
+      "club": "JUVENTUS",
+      "seed": 81,
+      "cueWords": {
+        "gap": "gap",
+        "an1": "another",
+        "an2": [
+          "another",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "juv13",
+      "text": "Age thirteen. Your club gets ten points taken away. Your dad reads the reason. Twice. He still doesn't understand it.",
+      "club": "JUVENTUS",
+      "seed": 81,
+      "cueWords": {
+        "ten": "ten",
+        "reads": "reads",
+        "twice": "Twice",
+        "und": "understand"
+      }
+    },
+    {
+      "shot": "juv15",
+      "text": "Age fifteen. Three managers in one year. Your dad stops learning their names. He just calls them \"the new guy\".",
+      "club": "JUVENTUS",
+      "seed": 81,
+      "cueWords": {
+        "three": "Three",
+        "stops": "stops",
+        "guy": "guy"
+      }
+    },
+    {
+      "shot": "juv16",
+      "text": "Age sixteen. Your little cousin supports Napoli. He's never seen you win the league. He thinks you're a normal club.",
+      "club": "JUVENTUS",
+      "seed": 81,
+      "cueWords": {
+        "nap": "Napoli",
+        "never": "never",
+        "normal": "normal"
+      }
+    },
+    {
+      "shot": "juvthing",
+      "text": "That's the thing about being a Juventus fan. Everyone hates you when you win... and everyone laughs at you when you don't.",
+      "club": "JUVENTUS",
+      "seed": 81,
+      "cueWords": {
+        "hates": "hates",
+        "laughs": "laughs"
+      }
+    },
+    {
+      "shot": "juvfino",
+      "text": "But when the black and white stripes walk out in Turin, and the whole stadium sings \"fino alla fine\"... you know you'll be back. Even if \"the end\" now means fourth place.",
+      "club": "JUVENTUS",
+      "seed": 81,
+      "cueWords": {
+        "fino": "fino",
+        "fourth": "fourth"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Juventus fan. And which club is next? Drop it in the comments!",
+      "club": "JUVENTUS",
+      "seed": 81,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
