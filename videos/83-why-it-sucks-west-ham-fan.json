@@ -1,0 +1,513 @@
+{
+  "title": "Why it sucks being a West Ham fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "west",
+  "clubAt": 2.44,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#7a263a",
+    "stripes": null,
+    "trim": "#1bb1e7",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#7a263a",
+    "#1bb1e7",
+    "#7a263a",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#7a263a",
+    "#1bb1e7"
+  ],
+  "tagLine": "COYI ⚒️",
+  "titleBg": "#7a263a",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... West Ham fan!",
+      "club": "WEST HAM",
+      "seed": 83,
+      "audio": "../audio/83-why-it-sucks-west-ham-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.3,
+        0.42,
+        0.86,
+        1.45,
+        3.0,
+        3.35,
+        3.75
+      ],
+      "cues": {
+        "land": 3.0
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "whu5",
+      "text": "It starts when you're five. Your dad tells you West Ham won the World Cup. You say: \"England won the World Cup.\" He says: \"Same thing.\"",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "wc": "World",
+        "eng": "England",
+        "same": "Same"
+      },
+      "audio": "../audio/83-why-it-sucks-west-ham-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.34,
+        0.54,
+        0.72,
+        1.46,
+        1.46,
+        1.66,
+        1.86,
+        2.06,
+        2.28,
+        2.56,
+        2.76,
+        2.9,
+        3.12,
+        3.68,
+        3.78,
+        4.08,
+        4.56,
+        4.9,
+        5.02,
+        5.22,
+        5.8,
+        5.8,
+        6.08,
+        6.66
+      ],
+      "cues": {
+        "wc": 2.9,
+        "eng": 4.08,
+        "same": 6.08
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "whu6",
+      "text": "Age six. Your club leaves Upton Park. The new stadium is bigger. And further away from the pitch. Your dad brings binoculars.",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "big": "bigger",
+        "fur": "further",
+        "bino": "binoculars"
+      },
+      "audio": "../audio/83-why-it-sucks-west-ham-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        1.08,
+        1.08,
+        1.36,
+        1.84,
+        2.16,
+        2.76,
+        2.84,
+        3.0,
+        3.26,
+        3.5,
+        3.78,
+        4.32,
+        4.62,
+        4.92,
+        5.08,
+        5.2,
+        5.84,
+        5.92,
+        6.24,
+        6.58
+      ],
+      "cues": {
+        "big": 3.5,
+        "fur": 4.32,
+        "bino": 6.58
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "whu8",
+      "text": "Age eight. You learn the club song. It's about bubbles. They fly so high... and then they fade and die. Nobody thinks that's a warning.",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "song": "song",
+        "bub": "bubbles",
+        "fade": "fade",
+        "warn": "warning"
+      },
+      "audio": "../audio/83-why-it-sucks-west-ham-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.2,
+        1.0,
+        1.04,
+        1.3,
+        1.56,
+        1.78,
+        2.46,
+        2.52,
+        2.7,
+        3.52,
+        3.6,
+        3.88,
+        4.22,
+        4.64,
+        5.04,
+        5.16,
+        5.32,
+        5.62,
+        5.98,
+        6.52,
+        6.68,
+        6.98,
+        7.28,
+        7.38
+      ],
+      "cues": {
+        "song": 1.78,
+        "bub": 2.7,
+        "fade": 5.32,
+        "warn": 7.38
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "whu12",
+      "text": "Age twelve. A European semi-final! Your dad books the flight to the final. You lose. He still has the booking confirmation.",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "books": "books",
+        "lose": "lose",
+        "conf": "confirmation"
+      },
+      "audio": "../audio/83-why-it-sucks-west-ham-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.5,
+        0.9,
+        1.0,
+        1.46,
+        2.48,
+        2.56,
+        2.84,
+        3.06,
+        3.26,
+        3.42,
+        3.7,
+        3.8,
+        4.46,
+        4.52,
+        5.26,
+        5.28,
+        5.46,
+        5.64,
+        5.78,
+        5.96
+      ],
+      "cues": {
+        "books": 2.84,
+        "lose": 4.52,
+        "conf": 5.96
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "whu13",
+      "text": "Age thirteen. You win a European trophy! The first one in forty-three years! Your dad cries in Prague. Your grandpa cries at home. He watched it on the wrong channel.",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "first": "first",
+        "prague": "Prague",
+        "home": "home",
+        "wrong": "wrong"
+      },
+      "audio": "../audio/83-why-it-sucks-west-ham-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.57,
+        1.04,
+        1.04,
+        1.32,
+        1.54,
+        2.0,
+        2.88,
+        3.02,
+        3.3,
+        3.54,
+        3.9,
+        4.26,
+        5.38,
+        5.4,
+        5.74,
+        6.18,
+        6.44,
+        7.0,
+        7.14,
+        7.56,
+        7.82,
+        8.0,
+        8.5,
+        8.58,
+        8.82,
+        8.96,
+        9.06,
+        9.18,
+        9.3
+      ],
+      "cues": {
+        "first": 3.02,
+        "prague": 6.44,
+        "home": 8.0,
+        "wrong": 9.18
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "whu13b",
+      "text": "Same summer. Your best player gets sold. To Arsenal. For over one hundred million. Your dad buys a new shirt. Without a name on the back.",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "ars": "Arsenal",
+        "mil": "million",
+        "shirt": "shirt",
+        "name": "name"
+      },
+      "audio": "../audio/83-why-it-sucks-west-ham-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.2,
+        0.94,
+        0.94,
+        1.22,
+        1.6,
+        1.82,
+        2.24,
+        2.64,
+        3.06,
+        3.48,
+        3.82,
+        4.16,
+        4.5,
+        5.3,
+        5.42,
+        5.7,
+        5.94,
+        6.08,
+        6.26,
+        6.54,
+        6.96,
+        7.14,
+        7.28,
+        7.46,
+        7.56
+      ],
+      "cues": {
+        "ars": 2.64,
+        "mil": 4.5,
+        "shirt": 6.26,
+        "name": 7.14
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "whu15",
+      "text": "Age fifteen. Your manager gets sacked in January. The next one gets sacked in September. Your dad doesn't learn names anymore.",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "jan": "January",
+        "next": "next",
+        "sep": "September",
+        "names": "names"
+      },
+      "audio": "../audio/83-why-it-sucks-west-ham-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.63,
+        1.16,
+        1.24,
+        1.58,
+        1.86,
+        2.24,
+        2.46,
+        3.16,
+        3.26,
+        3.42,
+        3.62,
+        3.78,
+        4.08,
+        4.26,
+        4.98,
+        5.1,
+        5.4,
+        5.74,
+        5.92,
+        6.26
+      ],
+      "cues": {
+        "jan": 2.46,
+        "next": 3.26,
+        "sep": 4.26,
+        "names": 5.92
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "whu16",
+      "text": "Age sixteen. Relegation battle. You read the table from the bottom. It's faster.",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "bottom": "bottom",
+        "fast": "faster"
+      },
+      "audio": "../audio/83-why-it-sucks-west-ham-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.86,
+        1.62,
+        2.08,
+        2.64,
+        2.66,
+        2.84,
+        3.0,
+        3.26,
+        3.52,
+        3.68,
+        4.2,
+        4.36
+      ],
+      "cues": {
+        "bottom": 3.68,
+        "fast": 4.36
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "whuthing",
+      "text": "That's the thing about being a West Ham fan. You win in Europe one year... and fight relegation two years later.",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "eur": "Europe",
+        "fight": "fight"
+      },
+      "audio": "../audio/83-why-it-sucks-west-ham-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.28,
+        0.36,
+        0.5,
+        0.68,
+        0.88,
+        1.06,
+        1.24,
+        1.44,
+        1.96,
+        2.04,
+        2.2,
+        2.34,
+        2.52,
+        2.8,
+        3.1,
+        3.56,
+        3.76,
+        4.26,
+        4.62,
+        4.84
+      ],
+      "cues": {
+        "eur": 2.34,
+        "fight": 3.56
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "whububbles",
+      "text": "But when the bubbles fly, and the whole East End sings... there's no club like it in the world. Right before they fade and die.",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "sings": "sings",
+        "fade": "fade"
+      },
+      "audio": "../audio/83-why-it-sucks-west-ham-fan/11.wav",
+      "wordTimes": [
+        0.1,
+        0.18,
+        0.32,
+        0.46,
+        0.72,
+        1.14,
+        1.46,
+        1.58,
+        1.94,
+        2.24,
+        2.54,
+        3.22,
+        3.54,
+        3.82,
+        4.08,
+        4.36,
+        4.5,
+        4.6,
+        4.7,
+        5.02,
+        5.32,
+        5.64,
+        5.82,
+        6.14,
+        6.4
+      ],
+      "cues": {
+        "sings": 2.54,
+        "fade": 5.82
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a West Ham fan. And which club is next? Drop it in the comments!",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/83-why-it-sucks-west-ham-fan/12.wav",
+      "wordTimes": [
+        0.1,
+        0.12,
+        0.28,
+        0.46,
+        0.68,
+        1.16,
+        1.28,
+        1.48,
+        1.68,
+        1.8,
+        2.48,
+        2.6,
+        2.72,
+        2.8,
+        2.92
+      ],
+      "cues": {
+        "next": 1.16
+      },
+      "pad": 0.9
+    }
+  ],
+  "punch": true
+}

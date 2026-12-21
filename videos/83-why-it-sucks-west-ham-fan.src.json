@@ -1,0 +1,154 @@
+{
+  "title": "Why it sucks being a West Ham fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "west",
+  "clubAt": 2.44,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#7a263a",
+    "stripes": null,
+    "trim": "#1bb1e7",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#7a263a",
+    "#1bb1e7",
+    "#7a263a",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#7a263a",
+    "#1bb1e7"
+  ],
+  "tagLine": "COYI ⚒️",
+  "titleBg": "#7a263a",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... West Ham fan!",
+      "club": "WEST HAM",
+      "seed": 83
+    },
+    {
+      "shot": "whu5",
+      "text": "It starts when you're five. Your dad tells you West Ham won the World Cup. You say: \"England won the World Cup.\" He says: \"Same thing.\"",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "wc": "World",
+        "eng": "England",
+        "same": "Same"
+      }
+    },
+    {
+      "shot": "whu6",
+      "text": "Age six. Your club leaves Upton Park. The new stadium is bigger. And further away from the pitch. Your dad brings binoculars.",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "big": "bigger",
+        "fur": "further",
+        "bino": "binoculars"
+      }
+    },
+    {
+      "shot": "whu8",
+      "text": "Age eight. You learn the club song. It's about bubbles. They fly so high... and then they fade and die. Nobody thinks that's a warning.",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "song": "song",
+        "bub": "bubbles",
+        "fade": "fade",
+        "warn": "warning"
+      }
+    },
+    {
+      "shot": "whu12",
+      "text": "Age twelve. A European semi-final! Your dad books the flight to the final. You lose. He still has the booking confirmation.",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "books": "books",
+        "lose": "lose",
+        "conf": "confirmation"
+      }
+    },
+    {
+      "shot": "whu13",
+      "text": "Age thirteen. You win a European trophy! The first one in forty-three years! Your dad cries in Prague. Your grandpa cries at home. He watched it on the wrong channel.",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "first": "first",
+        "prague": "Prague",
+        "home": "home",
+        "wrong": "wrong"
+      }
+    },
+    {
+      "shot": "whu13b",
+      "text": "Same summer. Your best player gets sold. To Arsenal. For over one hundred million. Your dad buys a new shirt. Without a name on the back.",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "ars": "Arsenal",
+        "mil": "million",
+        "shirt": "shirt",
+        "name": "name"
+      }
+    },
+    {
+      "shot": "whu15",
+      "text": "Age fifteen. Your manager gets sacked in January. The next one gets sacked in September. Your dad doesn't learn names anymore.",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "jan": "January",
+        "next": "next",
+        "sep": "September",
+        "names": "names"
+      }
+    },
+    {
+      "shot": "whu16",
+      "text": "Age sixteen. Relegation battle. You read the table from the bottom. It's faster.",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "bottom": "bottom",
+        "fast": "faster"
+      }
+    },
+    {
+      "shot": "whuthing",
+      "text": "That's the thing about being a West Ham fan. You win in Europe one year... and fight relegation two years later.",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "eur": "Europe",
+        "fight": "fight"
+      }
+    },
+    {
+      "shot": "whububbles",
+      "text": "But when the bubbles fly, and the whole East End sings... there's no club like it in the world. Right before they fade and die.",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "sings": "sings",
+        "fade": "fade"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a West Ham fan. And which club is next? Drop it in the comments!",
+      "club": "WEST HAM",
+      "seed": 83,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

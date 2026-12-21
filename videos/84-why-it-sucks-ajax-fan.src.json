@@ -1,0 +1,146 @@
+{
+  "title": "Why it sucks being an Ajax fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "ajax",
+  "clubAt": 2.36,
+  "article": "AN",
+  "fanKit": {
+    "shirt": "#ffffff",
+    "stripes": null,
+    "trim": "#d2122e",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#ffffff",
+    "#d2122e",
+    "#ffffff",
+    "#d2122e"
+  ],
+  "scarf": [
+    "#d2122e",
+    "#ffffff"
+  ],
+  "tagLine": "AJAX ❤️🤍",
+  "titleBg": "#d2122e",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being an... Ajax fan!",
+      "club": "AJAX",
+      "seed": 84
+    },
+    {
+      "shot": "ajx5",
+      "text": "It starts when you're five. Your grandpa tells you Ajax won three European Cups in a row. Your dad tells you about nineteen ninety-five. You look at the table. Ajax are third. In the Netherlands.",
+      "club": "AJAX",
+      "seed": 84,
+      "cueWords": {
+        "three": "three",
+        "dad": "dad",
+        "table": "table",
+        "third": "third",
+        "nl": "Netherlands"
+      }
+    },
+    {
+      "shot": "ajx7",
+      "text": "Age seven. A European final! The youngest team ever in a final. You lose against Manchester United. Your dad says: \"They're so young. They'll stay together.\" They don't.",
+      "club": "AJAX",
+      "seed": 84,
+      "cueWords": {
+        "young": "youngest",
+        "lose": "lose",
+        "tog": "together",
+        "dont": "don't"
+      }
+    },
+    {
+      "shot": "ajx9",
+      "text": "Age nine. Champions League semi-final. Three-nil up against Tottenham. Your dad books the flight to Madrid. Ninety-fifth minute. He's still trying to get a refund.",
+      "club": "AJAX",
+      "seed": 84,
+      "cueWords": {
+        "books": "books",
+        "min": "Ninety-fifth",
+        "refund": "refund"
+      }
+    },
+    {
+      "shot": "ajx9b",
+      "text": "Same summer. Your captain leaves. Your best midfielder leaves. Your whole team leaves. You buy a new shirt every season. With no names on it.",
+      "club": "AJAX",
+      "seed": 84,
+      "cueWords": {
+        "cap": "captain",
+        "mid": "midfielder",
+        "whole": "whole",
+        "names": "names"
+      }
+    },
+    {
+      "shot": "ajx12",
+      "text": "Age twelve. Your manager leaves for Manchester United. He takes your best winger. For ninety-five million. Your dad laughs for weeks.",
+      "club": "AJAX",
+      "seed": 84,
+      "cueWords": {
+        "leaves": "leaves",
+        "wing": "winger",
+        "ninety": "ninety-five",
+        "laughs": "laughs"
+      }
+    },
+    {
+      "shot": "ajx13",
+      "text": "Age thirteen. Ajax are bottom of the league. For the first time in history. Your dad stops checking the table. Your grandpa thinks it's a mistake.",
+      "club": "AJAX",
+      "seed": 84,
+      "cueWords": {
+        "first": "first",
+        "stops": "stops",
+        "mis": "mistake"
+      }
+    },
+    {
+      "shot": "ajx15",
+      "text": "Age fifteen. Nine points ahead with five games left. Your dad starts planning the party. PSV win the league. He cancels the party. Again.",
+      "club": "AJAX",
+      "seed": 84,
+      "cueWords": {
+        "nine": "Nine",
+        "party": "party",
+        "psv": "PSV",
+        "canc": "cancels"
+      }
+    },
+    {
+      "shot": "ajxthing",
+      "text": "That's the thing about being an Ajax fan. You make the best players in the world... and watch them win everything somewhere else.",
+      "club": "AJAX",
+      "seed": 84,
+      "cueWords": {
+        "make": "make",
+        "else": "else"
+      }
+    },
+    {
+      "shot": "ajxarena",
+      "text": "But when the Arena is full, and the youngsters run out in red and white... you know the next legend is already on the pitch. And already packing.",
+      "club": "AJAX",
+      "seed": 84,
+      "cueWords": {
+        "young": "youngsters",
+        "pack": "packing"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag an Ajax fan. And which club is next? Drop it in the comments!",
+      "club": "AJAX",
+      "seed": 84,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
