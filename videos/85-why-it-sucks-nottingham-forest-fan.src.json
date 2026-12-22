@@ -1,0 +1,159 @@
+{
+  "title": "Why it sucks being a Nottingham Forest fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "nott",
+  "clubAt": 2.2,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#dd0000",
+    "stripes": null,
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#dd0000",
+    "#ffffff",
+    "#dd0000",
+    "#dd0000"
+  ],
+  "scarf": [
+    "#dd0000",
+    "#ffffff"
+  ],
+  "tagLine": "YOU REDS 🌳",
+  "titleBg": "#dd0000",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Nottingham Forest fan!",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85
+    },
+    {
+      "shot": "nfo5",
+      "text": "It starts when you're five. Your grandpa tells you Forest won the European Cup. Twice. In a row. You look at the table. You're fifteenth in the Championship.",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "twice": "Twice",
+        "table": "table",
+        "fif": "fifteenth"
+      }
+    },
+    {
+      "shot": "nfo6",
+      "text": "Age six. You find out your club has more European Cups than league titles. Your grandpa thinks that's normal. Your teacher thinks he's lying.",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "more": "more",
+        "normal": "normal",
+        "lying": "lying"
+      }
+    },
+    {
+      "shot": "nfo9",
+      "text": "Age nine. Your club has its fourth manager in two years. Your dad has stopped buying the programme. It's out of date before kick-off.",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "m2": "club",
+        "m3": "has",
+        "m4": "fourth",
+        "out": "out"
+      }
+    },
+    {
+      "shot": "nfo13",
+      "text": "Age thirteen. The play-off final at Wembley. You win! Back in the Premier League. After twenty-three years. Your grandpa cries. Your dad cries. You cry because they're crying.",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "win": "win",
+        "tw": "twenty-three",
+        "gp": "grandpa",
+        "dadc": "dad",
+        "you": "because"
+      }
+    },
+    {
+      "shot": "nfo13b",
+      "text": "Same summer. Your club signs thirty new players. Thirty. You need a list to know your own team. So does the manager.",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "signs": "signs",
+        "thirty2": [
+          "thirty",
+          2
+        ],
+        "list": "list",
+        "mgr": "manager"
+      }
+    },
+    {
+      "shot": "nfo15",
+      "text": "Age fifteen. Your club gets four points taken away. Then your club tweets at the referee. Your dad reads it out loud. He says: \"Finally, someone said it.\"",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "four": "four",
+        "tweets": "tweets",
+        "reads": "reads",
+        "fin": "Finally"
+      }
+    },
+    {
+      "shot": "nfo16",
+      "text": "Age sixteen. You finish seventh. Europe! For the first time in thirty years! Your grandpa gets his old scarf out of the attic.",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "eu": "Europe",
+        "thirty": "thirty",
+        "attic": "attic"
+      }
+    },
+    {
+      "shot": "nfo16b",
+      "text": "Same autumn. Three managers in two months. One of them lasts thirty-nine days. Your milk lasts longer.",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "three": "Three",
+        "days": "thirty-nine",
+        "milk": "milk"
+      }
+    },
+    {
+      "shot": "nfothing",
+      "text": "That's the thing about being a Forest fan. You've conquered Europe twice... and you still check if you're staying up.",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "twice": "twice",
+        "staying": "staying"
+      }
+    },
+    {
+      "shot": "nforiver",
+      "text": "But when the City Ground is full, and the whole crowd sings \"Mull of Kintyre\" by the river... it feels like nineteen seventy-nine again. Your grandpa says Clough would've sorted it in a week.",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "mull": "Mull",
+        "clough": "Clough"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Forest fan. And which club is next? Drop it in the comments!",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

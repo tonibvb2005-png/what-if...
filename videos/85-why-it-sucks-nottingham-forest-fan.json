@@ -1,0 +1,537 @@
+{
+  "title": "Why it sucks being a Nottingham Forest fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "nott",
+  "clubAt": 2.2,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#dd0000",
+    "stripes": null,
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#dd0000",
+    "#ffffff",
+    "#dd0000",
+    "#dd0000"
+  ],
+  "scarf": [
+    "#dd0000",
+    "#ffffff"
+  ],
+  "tagLine": "YOU REDS 🌳",
+  "titleBg": "#dd0000",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Nottingham Forest fan!",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "audio": "../audio/85-why-it-sucks-nottingham-forest-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.34,
+        0.5,
+        0.88,
+        1.34,
+        2.8,
+        3.45,
+        3.9
+      ],
+      "cues": {
+        "land": 2.8
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "nfo5",
+      "text": "It starts when you're five. Your grandpa tells you Forest won the European Cup. Twice. In a row. You look at the table. You're fifteenth in the Championship.",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "twice": "Twice",
+        "table": "table",
+        "fif": "fifteenth"
+      },
+      "audio": "../audio/85-why-it-sucks-nottingham-forest-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.34,
+        0.58,
+        0.78,
+        1.36,
+        1.36,
+        1.72,
+        1.9,
+        2.18,
+        2.48,
+        2.8,
+        2.96,
+        3.34,
+        4.18,
+        4.78,
+        4.88,
+        5.04,
+        5.68,
+        5.74,
+        5.88,
+        5.98,
+        6.1,
+        6.84,
+        7.02,
+        7.7,
+        7.82,
+        7.98
+      ],
+      "cues": {
+        "twice": 4.18,
+        "table": 6.1,
+        "fif": 7.02
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "nfo6",
+      "text": "Age six. You find out your club has more European Cups than league titles. Your grandpa thinks that's normal. Your teacher thinks he's lying.",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "more": "more",
+        "normal": "normal",
+        "lying": "lying"
+      },
+      "audio": "../audio/85-why-it-sucks-nottingham-forest-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.6,
+        1.1,
+        1.22,
+        1.42,
+        1.6,
+        1.78,
+        1.96,
+        2.16,
+        2.42,
+        2.9,
+        3.22,
+        3.64,
+        3.88,
+        4.74,
+        4.84,
+        5.3,
+        5.52,
+        5.84,
+        6.4,
+        6.5,
+        6.86,
+        7.12,
+        7.38
+      ],
+      "cues": {
+        "more": 2.16,
+        "normal": 5.84,
+        "lying": 7.38
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "nfo9",
+      "text": "Age nine. Your club has its fourth manager in two years. Your dad has stopped buying the programme. It's out of date before kick-off.",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "m2": "club",
+        "m3": "has",
+        "m4": "fourth",
+        "out": "out"
+      },
+      "audio": "../audio/85-why-it-sucks-nottingham-forest-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.57,
+        1.04,
+        1.1,
+        1.36,
+        1.6,
+        1.78,
+        2.06,
+        2.5,
+        2.82,
+        3.14,
+        4.08,
+        4.2,
+        4.52,
+        4.74,
+        5.0,
+        5.28,
+        5.48,
+        6.14,
+        6.26,
+        6.36,
+        6.5,
+        6.72,
+        7.04
+      ],
+      "cues": {
+        "m2": 1.1,
+        "m3": 1.36,
+        "m4": 1.78,
+        "out": 6.26
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "nfo13",
+      "text": "Age thirteen. The play-off final at Wembley. You win! Back in the Premier League. After twenty-three years. Your grandpa cries. Your dad cries. You cry because they're crying.",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "win": "win",
+        "tw": "twenty-three",
+        "gp": "grandpa",
+        "dadc": "dad",
+        "you": "because"
+      },
+      "audio": "../audio/85-why-it-sucks-nottingham-forest-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        1.45,
+        2.8,
+        2.89,
+        2.99,
+        3.08,
+        3.17,
+        3.27,
+        3.36,
+        4.04,
+        4.04,
+        4.18,
+        4.28,
+        4.5,
+        5.2,
+        5.6,
+        6.0,
+        7.1,
+        7.1,
+        7.58,
+        8.46,
+        8.58,
+        8.8,
+        9.76,
+        9.86,
+        10.16,
+        10.48,
+        10.78
+      ],
+      "cues": {
+        "win": 3.36,
+        "tw": 5.6,
+        "gp": 7.1,
+        "dadc": 8.58,
+        "you": 10.16
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "nfo13b",
+      "text": "Same summer. Your club signs thirty new players. Thirty. You need a list to know your own team. So does the manager.",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "signs": "signs",
+        "thirty2": [
+          "thirty",
+          2
+        ],
+        "list": "list",
+        "mgr": "manager"
+      },
+      "audio": "../audio/85-why-it-sucks-nottingham-forest-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.18,
+        0.98,
+        1.02,
+        1.26,
+        1.66,
+        2.06,
+        2.36,
+        3.1,
+        3.84,
+        3.86,
+        4.0,
+        4.16,
+        4.36,
+        4.6,
+        4.7,
+        4.84,
+        5.04,
+        5.7,
+        5.76,
+        5.9,
+        6.02
+      ],
+      "cues": {
+        "signs": 1.26,
+        "thirty2": 3.1,
+        "list": 4.16,
+        "mgr": 6.02
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "nfo15",
+      "text": "Age fifteen. Your club gets four points taken away. Then your club tweets at the referee. Your dad reads it out loud. He says: \"Finally, someone said it.\"",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "four": "four",
+        "tweets": "tweets",
+        "reads": "reads",
+        "fin": "Finally"
+      },
+      "audio": "../audio/85-why-it-sucks-nottingham-forest-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.59,
+        1.08,
+        1.08,
+        1.36,
+        1.58,
+        1.94,
+        2.34,
+        2.58,
+        3.26,
+        3.4,
+        3.58,
+        3.82,
+        4.16,
+        4.38,
+        4.46,
+        5.16,
+        5.28,
+        5.64,
+        5.9,
+        6.02,
+        6.18,
+        6.76,
+        6.86,
+        7.14,
+        7.94,
+        8.56,
+        8.94
+      ],
+      "cues": {
+        "four": 1.58,
+        "tweets": 3.82,
+        "reads": 5.64,
+        "fin": 7.14
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "nfo16",
+      "text": "Age sixteen. You finish seventh. Europe! For the first time in thirty years! Your grandpa gets his old scarf out of the attic.",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "eu": "Europe",
+        "thirty": "thirty",
+        "attic": "attic"
+      },
+      "audio": "../audio/85-why-it-sucks-nottingham-forest-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.62,
+        1.14,
+        1.18,
+        1.5,
+        2.0,
+        2.88,
+        2.98,
+        3.14,
+        3.36,
+        3.72,
+        3.98,
+        4.24,
+        5.32,
+        5.38,
+        5.82,
+        6.04,
+        6.2,
+        6.5,
+        6.86,
+        7.14,
+        7.24,
+        7.36
+      ],
+      "cues": {
+        "eu": 2.0,
+        "thirty": 3.98,
+        "attic": 7.36
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "nfo16b",
+      "text": "Same autumn. Three managers in two months. One of them lasts thirty-nine days. Your milk lasts longer.",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "three": "Three",
+        "days": "thirty-nine",
+        "milk": "milk"
+      },
+      "audio": "../audio/85-why-it-sucks-nottingham-forest-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.26,
+        1.18,
+        1.18,
+        1.64,
+        1.98,
+        2.3,
+        3.08,
+        3.22,
+        3.34,
+        3.48,
+        3.92,
+        4.36,
+        5.3,
+        5.4,
+        5.7,
+        6.0
+      ],
+      "cues": {
+        "three": 1.18,
+        "days": 3.92,
+        "milk": 5.4
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "nfothing",
+      "text": "That's the thing about being a Forest fan. You've conquered Europe twice... and you still check if you're staying up.",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "twice": "twice",
+        "staying": "staying"
+      },
+      "audio": "../audio/85-why-it-sucks-nottingham-forest-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.28,
+        0.4,
+        0.58,
+        0.82,
+        1.0,
+        1.34,
+        1.42,
+        2.0,
+        2.18,
+        2.46,
+        2.84,
+        3.22,
+        3.84,
+        3.96,
+        4.34,
+        4.7,
+        4.9,
+        5.04,
+        5.3
+      ],
+      "cues": {
+        "twice": 2.84,
+        "staying": 5.04
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "nforiver",
+      "text": "But when the City Ground is full, and the whole crowd sings \"Mull of Kintyre\" by the river... it feels like nineteen seventy-nine again. Your grandpa says Clough would've sorted it in a week.",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "mull": "Mull",
+        "clough": "Clough"
+      },
+      "audio": "../audio/85-why-it-sucks-nottingham-forest-fan/11.wav",
+      "wordTimes": [
+        0.1,
+        0.35,
+        0.47,
+        0.61,
+        0.85,
+        1.11,
+        1.29,
+        1.61,
+        2.01,
+        2.13,
+        2.45,
+        2.85,
+        3.29,
+        3.29,
+        3.29,
+        4.19,
+        4.47,
+        4.59,
+        5.09,
+        5.15,
+        5.43,
+        5.79,
+        6.15,
+        6.51,
+        7.43,
+        7.47,
+        7.89,
+        8.19,
+        8.55,
+        8.91,
+        9.13,
+        9.35,
+        9.49,
+        9.61
+      ],
+      "cues": {
+        "mull": 3.29,
+        "clough": 8.19
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Forest fan. And which club is next? Drop it in the comments!",
+      "club": "NOTTINGHAM FOREST",
+      "seed": 85,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/85-why-it-sucks-nottingham-forest-fan/12.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.28,
+        0.52,
+        1.16,
+        1.16,
+        1.34,
+        1.52,
+        1.66,
+        2.44,
+        2.5,
+        2.6,
+        2.68,
+        2.78
+      ],
+      "cues": {
+        "next": 1.16
+      },
+      "pad": 0.9
+    }
+  ],
+  "punch": true
+}
