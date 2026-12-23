@@ -1,0 +1,147 @@
+{
+  "title": "Why it sucks being an Aston Villa fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "aston",
+  "clubAt": 2.2,
+  "article": "AN",
+  "fanKit": {
+    "shirt": "#670e36",
+    "stripes": null,
+    "trim": "#95bfe5",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#670e36",
+    "#95bfe5",
+    "#670e36",
+    "#670e36"
+  ],
+  "scarf": [
+    "#670e36",
+    "#95bfe5"
+  ],
+  "tagLine": "UP THE VILLA 🦁",
+  "titleBg": "#670e36",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being an... Aston Villa fan!",
+      "club": "ASTON VILLA",
+      "seed": 88
+    },
+    {
+      "shot": "avl5",
+      "text": "It starts when you're five. Your grandpa tells you Villa won the European Cup. Nineteen eighty-two. One-nil against Bayern Munich. You look at the table. You're fighting relegation.",
+      "club": "ASTON VILLA",
+      "seed": 88,
+      "cueWords": {
+        "one": "One-nil",
+        "table": "table",
+        "rel": "relegation"
+      }
+    },
+    {
+      "shot": "avl7",
+      "text": "Age seven. You get relegated. With seventeen points. The worst season in club history. Your dad calls it \"character building\".",
+      "club": "ASTON VILLA",
+      "seed": 88,
+      "cueWords": {
+        "sev": "seventeen",
+        "worst": "worst",
+        "char": "character"
+      }
+    },
+    {
+      "shot": "avl9",
+      "text": "Age nine. The play-off final at Wembley. You lose. Age ten. Wembley again. You win! Your dad has built a lot of character.",
+      "club": "ASTON VILLA",
+      "seed": 88,
+      "cueWords": {
+        "lose": "lose",
+        "a10": [
+          "Age",
+          2
+        ],
+        "win": "win",
+        "built": "built"
+      }
+    },
+    {
+      "shot": "avl12",
+      "text": "Age twelve. Your captain gets sold. To Manchester City. For one hundred million. Your dad says: \"He'll come back one day.\" He doesn't.",
+      "club": "ASTON VILLA",
+      "seed": 88,
+      "cueWords": {
+        "city": "City",
+        "hund": "hundred",
+        "back": "back",
+        "doesnt": "doesn't"
+      }
+    },
+    {
+      "shot": "avl12b",
+      "text": "Same year. A Liverpool legend becomes your manager. Eleven months later, he's gone. Your dad keeps the scarf. Just in case.",
+      "club": "ASTON VILLA",
+      "seed": 88,
+      "cueWords": {
+        "eleven": "Eleven",
+        "gone": "gone",
+        "scarf": "scarf"
+      }
+    },
+    {
+      "shot": "avl15",
+      "text": "Age fifteen. The Champions League! For the first time in forty-one years! You play Bayern Munich. You win one-nil. Your grandpa says: \"I've seen this before.\"",
+      "club": "ASTON VILLA",
+      "seed": 88,
+      "cueWords": {
+        "forty": "forty-one",
+        "bay": "Bayern",
+        "win": "win",
+        "seen": "seen"
+      }
+    },
+    {
+      "shot": "avl16",
+      "text": "Age sixteen. The quarter-final. So close. You go out. Your grandpa says: \"In my day, we won the whole thing.\" Annoyingly, he's right.",
+      "club": "ASTON VILLA",
+      "seed": 88,
+      "cueWords": {
+        "out": "out",
+        "whole": "whole",
+        "right": "right"
+      }
+    },
+    {
+      "shot": "avlthing",
+      "text": "That's the thing about being a Villa fan. You've been champions of Europe... and you've also spent three years in the Championship.",
+      "club": "ASTON VILLA",
+      "seed": 88,
+      "cueWords": {
+        "champ": "champions",
+        "three": "three"
+      }
+    },
+    {
+      "shot": "avlholte",
+      "text": "But when Villa Park is full, and the Holte End starts to sing... there's no better place on earth. Even the future king agrees. And he can't get a ticket either.",
+      "club": "ASTON VILLA",
+      "seed": 88,
+      "cueWords": {
+        "holte": "Holte",
+        "king": "king",
+        "ticket": "ticket"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Villa fan. And which club is next? Drop it in the comments!",
+      "club": "ASTON VILLA",
+      "seed": 88,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

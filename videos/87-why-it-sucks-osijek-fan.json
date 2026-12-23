@@ -1,0 +1,480 @@
+{
+  "title": "Why it sucks being an Osijek fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "osi",
+  "clubAt": 2.62,
+  "article": "AN",
+  "fanKit": {
+    "shirt": "#ffffff",
+    "stripes": null,
+    "trim": "#1f5fbf",
+    "pants": "#1f5fbf"
+  },
+  "flatCrowd": [
+    "#ffffff",
+    "#1f5fbf",
+    "#ffffff",
+    "#1f5fbf"
+  ],
+  "scarf": [
+    "#1f5fbf",
+    "#ffffff"
+  ],
+  "tagLine": "KOHORTA 🔵⚪",
+  "titleBg": "#1f5fbf",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being an... Osijek fan!",
+      "club": "OSIJEK",
+      "seed": 87,
+      "audio": "../audio/87-why-it-sucks-osijek-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.32,
+        0.46,
+        0.8,
+        1.14,
+        2.62,
+        3.3
+      ],
+      "cues": {
+        "land": 2.62
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "osi5",
+      "text": "It starts when you're five. Your grandpa tells you Davor Šuker started at Osijek. He won the Golden Boot at the World Cup! You look at your striker. He's injured. Again.",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "boot": "Golden",
+        "striker": "striker",
+        "inj": "injured",
+        "again": "Again"
+      },
+      "audio": "../audio/87-why-it-sucks-osijek-fan/02.wav",
+      "wordTimes": [
+        0.1,
+        0.24,
+        0.52,
+        0.74,
+        0.98,
+        1.66,
+        1.7,
+        2.12,
+        2.3,
+        2.52,
+        2.86,
+        3.24,
+        3.54,
+        3.74,
+        4.36,
+        4.48,
+        4.64,
+        4.8,
+        5.02,
+        5.34,
+        5.48,
+        5.6,
+        5.76,
+        6.36,
+        6.44,
+        6.58,
+        6.7,
+        6.82,
+        7.56,
+        7.68,
+        8.52
+      ],
+      "cues": {
+        "boot": 4.8,
+        "striker": 6.82,
+        "inj": 7.68,
+        "again": 8.52
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "osi7",
+      "text": "Age seven. Dinamo Zagreb win the league. Age eight. Dinamo. Age nine. Dinamo. You think \"Dinamo\" is just the Croatian word for \"champion\".",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "a8": [
+          "Age",
+          2
+        ],
+        "a9": [
+          "Age",
+          3
+        ],
+        "word": "word"
+      },
+      "audio": "../audio/87-why-it-sucks-osijek-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.88,
+        1.04,
+        1.46,
+        1.74,
+        1.94,
+        2.48,
+        2.58,
+        3.4,
+        3.96,
+        4.04,
+        4.82,
+        5.32,
+        5.38,
+        5.56,
+        6.08,
+        6.36,
+        6.58,
+        6.76,
+        7.04,
+        7.34,
+        7.56
+      ],
+      "cues": {
+        "a8": 2.48,
+        "a9": 3.96,
+        "word": 7.04
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "osi9",
+      "text": "Same year. You play PSV Eindhoven in Europe. You win! Home and away! Next round, you go out. Your dad says it still counts.",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "win": "win",
+        "away": "away",
+        "next": "Next",
+        "counts": "counts"
+      },
+      "audio": "../audio/87-why-it-sucks-osijek-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.32,
+        0.92,
+        0.98,
+        1.18,
+        1.82,
+        2.42,
+        2.64,
+        3.24,
+        3.36,
+        4.28,
+        4.38,
+        4.82,
+        5.46,
+        5.68,
+        6.26,
+        6.42,
+        6.58,
+        7.02,
+        7.12,
+        7.3,
+        7.56,
+        7.72,
+        7.96
+      ],
+      "cues": {
+        "win": 3.36,
+        "away": 4.82,
+        "next": 5.46,
+        "counts": 7.96
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "osi10",
+      "text": "Age ten. You find out even Rijeka won the league once. You ask your dad why not us. He changes the subject. To the weather.",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "rij": "Rijeka",
+        "why": "why",
+        "weather": "weather"
+      },
+      "audio": "../audio/87-why-it-sucks-osijek-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.2,
+        0.62,
+        1.1,
+        1.36,
+        1.54,
+        1.84,
+        2.26,
+        2.54,
+        2.68,
+        2.84,
+        3.68,
+        3.68,
+        3.86,
+        4.02,
+        4.22,
+        4.52,
+        4.72,
+        5.46,
+        5.54,
+        5.84,
+        6.06,
+        6.68,
+        6.68,
+        6.68
+      ],
+      "cues": {
+        "rij": 1.84,
+        "why": 4.22,
+        "weather": 6.68
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "osi12",
+      "text": "Age twelve. Your trophy cabinet has one cup. From nineteen ninety-nine. Your dad still dusts it every Sunday.",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "one": "one",
+        "nine": "nineteen",
+        "sun": "Sunday"
+      },
+      "audio": "../audio/87-why-it-sucks-osijek-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.94,
+        0.94,
+        1.24,
+        1.64,
+        1.92,
+        2.34,
+        2.68,
+        3.23,
+        3.79,
+        4.34,
+        4.4,
+        4.64,
+        4.9,
+        5.36,
+        5.42,
+        5.58
+      ],
+      "cues": {
+        "one": 1.92,
+        "nine": 3.23,
+        "sun": 5.58
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "osi15",
+      "text": "Age fifteen. Your new stadium finally opens! Modern seats, a roof, everything. Your dad cries. Your grandpa misses the old one. He misses getting rained on.",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "roof": "roof",
+        "cries": "cries",
+        "misses": "misses",
+        "rain": "rained"
+      },
+      "audio": "../audio/87-why-it-sucks-osijek-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.26,
+        1.14,
+        1.24,
+        1.5,
+        1.9,
+        2.4,
+        3.58,
+        3.74,
+        4.4,
+        4.48,
+        5.12,
+        5.84,
+        5.94,
+        6.18,
+        7.1,
+        7.22,
+        7.6,
+        7.84,
+        8.04,
+        8.22,
+        8.68,
+        8.76,
+        8.98,
+        9.26,
+        9.58
+      ],
+      "cues": {
+        "roof": 4.48,
+        "cries": 6.18,
+        "misses": 7.6,
+        "rain": 9.26
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "osi16",
+      "text": "Age sixteen. You finish behind Dinamo. Again. Your dad says: \"Next year.\" Your grandpa says: \"He said that in nineteen ninety-two.\"",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "next": "Next",
+        "gp": "grandpa"
+      },
+      "audio": "../audio/87-why-it-sucks-osijek-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.3,
+        1.12,
+        1.2,
+        1.5,
+        2.0,
+        2.46,
+        3.14,
+        3.22,
+        3.44,
+        3.78,
+        4.28,
+        4.82,
+        4.92,
+        5.3,
+        5.6,
+        6.04,
+        6.24,
+        6.42,
+        6.94,
+        7.46
+      ],
+      "cues": {
+        "next": 3.78,
+        "gp": 4.92
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "osithing",
+      "text": "That's the thing about being an Osijek fan. You finish behind Dinamo every single year... and every summer, you still believe.",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "every": "every",
+        "bel": "believe"
+      },
+      "audio": "../audio/87-why-it-sucks-osijek-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.2,
+        0.32,
+        0.52,
+        0.76,
+        0.98,
+        1.22,
+        1.5,
+        2.04,
+        2.12,
+        2.38,
+        2.76,
+        3.18,
+        3.68,
+        4.1,
+        4.5,
+        4.78,
+        5.04,
+        5.36,
+        5.76,
+        6.1
+      ],
+      "cues": {
+        "every": 3.18,
+        "bel": 6.1
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "osikohorta",
+      "text": "But when the Kohorta sings, and the whole of Slavonia turns blue and white... there's nowhere else you'd rather be. Even if Dinamo wins it anyway.",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "slav": "Slavonia",
+        "any": "anyway"
+      },
+      "audio": "../audio/87-why-it-sucks-osijek-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.43,
+        0.53,
+        0.67,
+        1.13,
+        1.37,
+        1.87,
+        1.99,
+        2.31,
+        2.51,
+        3.01,
+        3.31,
+        3.71,
+        3.99,
+        4.55,
+        4.73,
+        5.05,
+        5.45,
+        5.75,
+        5.95,
+        6.47,
+        6.63,
+        6.79,
+        7.07,
+        7.29,
+        7.47
+      ],
+      "cues": {
+        "slav": 2.51,
+        "any": 7.47
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag an Osijek fan. And which club is next? Drop it in the comments!",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/87-why-it-sucks-osijek-fan/11.wav",
+      "wordTimes": [
+        0.1,
+        0.18,
+        0.36,
+        0.72,
+        1.32,
+        1.4,
+        1.56,
+        1.74,
+        1.88,
+        2.56,
+        2.66,
+        2.76,
+        2.82,
+        2.94
+      ],
+      "cues": {
+        "next": 1.32
+      },
+      "pad": 0.9
+    }
+  ],
+  "punch": true
+}

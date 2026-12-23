@@ -1,0 +1,148 @@
+{
+  "title": "Why it sucks being an Osijek fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "osi",
+  "clubAt": 2.62,
+  "article": "AN",
+  "fanKit": {
+    "shirt": "#ffffff",
+    "stripes": null,
+    "trim": "#1f5fbf",
+    "pants": "#1f5fbf"
+  },
+  "flatCrowd": [
+    "#ffffff",
+    "#1f5fbf",
+    "#ffffff",
+    "#1f5fbf"
+  ],
+  "scarf": [
+    "#1f5fbf",
+    "#ffffff"
+  ],
+  "tagLine": "KOHORTA 🔵⚪",
+  "titleBg": "#1f5fbf",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being an... Osijek fan!",
+      "club": "OSIJEK",
+      "seed": 87
+    },
+    {
+      "shot": "osi5",
+      "text": "It starts when you're five. Your grandpa tells you Davor Šuker started at Osijek. He won the Golden Boot at the World Cup! You look at your striker. He's injured. Again.",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "boot": "Golden",
+        "striker": "striker",
+        "inj": "injured",
+        "again": "Again"
+      }
+    },
+    {
+      "shot": "osi7",
+      "text": "Age seven. Dinamo Zagreb win the league. Age eight. Dinamo. Age nine. Dinamo. You think \"Dinamo\" is just the Croatian word for \"champion\".",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "a8": [
+          "Age",
+          2
+        ],
+        "a9": [
+          "Age",
+          3
+        ],
+        "word": "word"
+      }
+    },
+    {
+      "shot": "osi9",
+      "text": "Same year. You play PSV Eindhoven in Europe. You win! Home and away! Next round, you go out. Your dad says it still counts.",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "win": "win",
+        "away": "away",
+        "next": "Next",
+        "counts": "counts"
+      }
+    },
+    {
+      "shot": "osi10",
+      "text": "Age ten. You find out even Rijeka won the league once. You ask your dad why not us. He changes the subject. To the weather.",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "rij": "Rijeka",
+        "why": "why",
+        "weather": "weather"
+      }
+    },
+    {
+      "shot": "osi12",
+      "text": "Age twelve. Your trophy cabinet has one cup. From nineteen ninety-nine. Your dad still dusts it every Sunday.",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "one": "one",
+        "nine": "nineteen",
+        "sun": "Sunday"
+      }
+    },
+    {
+      "shot": "osi15",
+      "text": "Age fifteen. Your new stadium finally opens! Modern seats, a roof, everything. Your dad cries. Your grandpa misses the old one. He misses getting rained on.",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "roof": "roof",
+        "cries": "cries",
+        "misses": "misses",
+        "rain": "rained"
+      }
+    },
+    {
+      "shot": "osi16",
+      "text": "Age sixteen. You finish behind Dinamo. Again. Your dad says: \"Next year.\" Your grandpa says: \"He said that in nineteen ninety-two.\"",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "next": "Next",
+        "gp": "grandpa"
+      }
+    },
+    {
+      "shot": "osithing",
+      "text": "That's the thing about being an Osijek fan. You finish behind Dinamo every single year... and every summer, you still believe.",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "every": "every",
+        "bel": "believe"
+      }
+    },
+    {
+      "shot": "osikohorta",
+      "text": "But when the Kohorta sings, and the whole of Slavonia turns blue and white... there's nowhere else you'd rather be. Even if Dinamo wins it anyway.",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "slav": "Slavonia",
+        "any": "anyway"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag an Osijek fan. And which club is next? Drop it in the comments!",
+      "club": "OSIJEK",
+      "seed": 87,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
