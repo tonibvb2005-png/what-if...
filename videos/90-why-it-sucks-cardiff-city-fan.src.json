@@ -1,0 +1,148 @@
+{
+  "title": "Why it sucks being a Cardiff City fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "cardiff",
+  "clubAt": 2.86,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#0070b5",
+    "stripes": null,
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#0070b5",
+    "#ffffff",
+    "#0070b5",
+    "#0070b5"
+  ],
+  "scarf": [
+    "#0070b5",
+    "#ffffff"
+  ],
+  "tagLine": "BLUEBIRDS 🔵🐦",
+  "titleBg": "#0070b5",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Cardiff City fan!",
+      "club": "CARDIFF CITY",
+      "seed": 90
+    },
+    {
+      "shot": "cdf5",
+      "text": "It starts when you're five. Your grandpa tells you Cardiff won the FA Cup. The only club outside England ever to do it! You ask him what it was like. Nineteen twenty-seven. He wasn't born either.",
+      "club": "CARDIFF CITY",
+      "seed": 90,
+      "cueWords": {
+        "only": "only",
+        "like": "like",
+        "either": "either"
+      }
+    },
+    {
+      "shot": "cdf7",
+      "text": "Age seven. Your first Wembley final! The League Cup against Liverpool. Penalties. You lose. Your dad calls it a moral victory.",
+      "club": "CARDIFF CITY",
+      "seed": 90,
+      "cueWords": {
+        "pens": "Penalties",
+        "lose": "lose",
+        "moral": "moral"
+      }
+    },
+    {
+      "shot": "cdf7b",
+      "text": "Same summer. The new owner changes your kit. From blue to red. You're the Bluebirds. In red. Your grandpa wears blue anyway. Every single day. For three years.",
+      "club": "CARDIFF CITY",
+      "seed": 90,
+      "cueWords": {
+        "red": "red",
+        "bluebirds": "Bluebirds",
+        "blue2": [
+          "red",
+          2
+        ],
+        "anyway": "anyway",
+        "three": "three"
+      }
+    },
+    {
+      "shot": "cdf8",
+      "text": "Age eight. You win the Championship! The Premier League! Same year, Swansea win a trophy at Wembley. Even promotion feels like losing.",
+      "club": "CARDIFF CITY",
+      "seed": 90,
+      "cueWords": {
+        "premier": "Premier",
+        "swansea": "Swansea",
+        "losing": "losing"
+      }
+    },
+    {
+      "shot": "cdf9",
+      "text": "Age nine. You get relegated. Bottom of the table. Your dad says: \"At least we beat Swansea.\" He says it every day for a year.",
+      "club": "CARDIFF CITY",
+      "seed": 90,
+      "cueWords": {
+        "beat": "beat",
+        "every": "every"
+      }
+    },
+    {
+      "shot": "cdf13",
+      "text": "Age thirteen. Promoted again! Age fourteen. Relegated again. Your dad calls you a yo-yo club. Your mum calls it a waste of a season ticket.",
+      "club": "CARDIFF CITY",
+      "seed": 90,
+      "cueWords": {
+        "a14": [
+          "Age",
+          2
+        ],
+        "yoyo": "yoyo",
+        "waste": "waste"
+      }
+    },
+    {
+      "shot": "cdf19",
+      "text": "Age nineteen. You get relegated. To League One. The capital of Wales... in the third tier. Your dad says: \"At least yo-yos come back up.\"",
+      "club": "CARDIFF CITY",
+      "seed": 90,
+      "cueWords": {
+        "capital": "capital",
+        "third": "third",
+        "yoyos": "yoyos"
+      }
+    },
+    {
+      "shot": "cdfthing",
+      "text": "That's the thing about being a Cardiff fan. You won the FA Cup once, nearly a hundred years ago... and you'll remind everyone for another hundred.",
+      "club": "CARDIFF CITY",
+      "seed": 90,
+      "cueWords": {
+        "cup": "Cup",
+        "hundred": "hundred",
+        "remind": "remind"
+      }
+    },
+    {
+      "shot": "cdfayatollah",
+      "text": "But when the whole stadium does the Ayatollah, and thirty thousand voices sing for Wales... you wouldn't swap it for anything. Not even for Swansea's trophy.",
+      "club": "CARDIFF CITY",
+      "seed": 90,
+      "cueWords": {
+        "wales": "Wales",
+        "swansea": "Swansea"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Cardiff fan. And which club is next? Drop it in the comments!",
+      "club": "CARDIFF CITY",
+      "seed": 90,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

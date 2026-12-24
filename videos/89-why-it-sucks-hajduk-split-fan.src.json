@@ -1,0 +1,166 @@
+{
+  "title": "Why it sucks being a Hajduk Split fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "hajduk",
+  "clubAt": 3.26,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffffff",
+    "stripes": null,
+    "trim": "#d8232a",
+    "pants": "#123a87"
+  },
+  "flatCrowd": [
+    "#ffffff",
+    "#123a87",
+    "#ffffff",
+    "#d8232a"
+  ],
+  "scarf": [
+    "#ffffff",
+    "#123a87"
+  ],
+  "tagLine": "HAJDUK ŽIVI VJEČNO ⚪🔵",
+  "titleBg": "#123a87",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Hajduk Split fan!",
+      "club": "HAJDUK SPLIT",
+      "seed": 89
+    },
+    {
+      "shot": "hjd5",
+      "text": "It starts when you're five. Your grandpa tells you Hajduk was founded by students. In a pub. In Prague. You think that explains a lot.",
+      "club": "HAJDUK SPLIT",
+      "seed": 89,
+      "cueWords": {
+        "students": "students",
+        "pub": "pub",
+        "prague": "Prague",
+        "explains": "explains"
+      }
+    },
+    {
+      "shot": "hjd7",
+      "text": "Age seven. You ask your dad when Hajduk last won the league. He says: \"Two thousand and five.\" You weren't even born. He says: \"Don't worry. Any year now.\"",
+      "club": "HAJDUK SPLIT",
+      "seed": 89,
+      "cueWords": {
+        "two": "Two",
+        "born": "born",
+        "any": "Any"
+      }
+    },
+    {
+      "shot": "hjd8",
+      "text": "Age eight. Dinamo win the league. Again. A kid from Zagreb sends you a photo of their trophy. You send him a photo of the sea.",
+      "club": "HAJDUK SPLIT",
+      "seed": 89,
+      "cueWords": {
+        "photo": "photo",
+        "sea": "sea"
+      }
+    },
+    {
+      "shot": "hjd10",
+      "text": "Age ten. Your grandpa tells you about the European semi-final. Against Tottenham. Lost on away goals. He still hasn't forgiven the away goals rule. Even after they abolished it.",
+      "club": "HAJDUK SPLIT",
+      "seed": 89,
+      "cueWords": {
+        "tott": "Tottenham",
+        "away": "away",
+        "forgiven": "forgiven",
+        "abolished": "abolished"
+      }
+    },
+    {
+      "shot": "hjd12",
+      "text": "Age twelve. You become a club member! Hajduk belongs to the fans! Which means a hundred thousand managers. All in the stands. All shouting different tactics.",
+      "club": "HAJDUK SPLIT",
+      "seed": 89,
+      "cueWords": {
+        "member": "member",
+        "belongs": "belongs",
+        "managers": "managers",
+        "shouting": "shouting"
+      }
+    },
+    {
+      "shot": "hjd14",
+      "text": "Age fourteen. You win the cup! The whole city is on the streets! Flares, fireworks, people jumping into the harbour! For the cup. Imagine if you ever win the league.",
+      "club": "HAJDUK SPLIT",
+      "seed": 89,
+      "cueWords": {
+        "flares": "Flares",
+        "harbour": "harbour",
+        "imagine": "Imagine"
+      }
+    },
+    {
+      "shot": "hjd15",
+      "text": "Age fifteen. Your youth team reaches the European final! The future looks bright! They lose five-nil. The future looks... further away.",
+      "club": "HAJDUK SPLIT",
+      "seed": 89,
+      "cueWords": {
+        "bright": "bright",
+        "lose": "lose",
+        "further": "further"
+      }
+    },
+    {
+      "shot": "hjd16",
+      "text": "Age sixteen. You go out of Europe. At home. To a team from a town of twenty-seven thousand people. Your stadium holds thirty-four thousand.",
+      "club": "HAJDUK SPLIT",
+      "seed": 89,
+      "cueWords": {
+        "home": "home",
+        "town": "town",
+        "stadium": "stadium"
+      }
+    },
+    {
+      "shot": "hjd17",
+      "text": "Age seventeen. You're top of the league at Christmas! Your dad buys a new flag. In May, someone else lifts the trophy. The flag goes back in the box. Next to all the other flags.",
+      "club": "HAJDUK SPLIT",
+      "seed": 89,
+      "cueWords": {
+        "flag": "flag",
+        "may": "May",
+        "box": "box",
+        "other": "other"
+      }
+    },
+    {
+      "shot": "hjdthing",
+      "text": "That's the thing about being a Hajduk fan. You haven't won the league since two thousand and five... and you still sell out the stadium.",
+      "club": "HAJDUK SPLIT",
+      "seed": 89,
+      "cueWords": {
+        "thousand": "thousand",
+        "sell": "sell"
+      }
+    },
+    {
+      "shot": "hjdtorcida",
+      "text": "But when the Torcida lights up Poljud, and the whole of Dalmatia sings as one... you know why they say Hajduk lives forever. It's just the league titles that don't.",
+      "club": "HAJDUK SPLIT",
+      "seed": 89,
+      "cueWords": {
+        "dalmatia": "Dalmatia",
+        "forever": "forever",
+        "titles": "titles"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Hajduk fan. And which club is next? Drop it in the comments!",
+      "club": "HAJDUK SPLIT",
+      "seed": 89,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
