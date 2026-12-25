@@ -14,6 +14,7 @@ Kostenlose katholische Bibel-App auf Deutsch, ohne Werbung und ohne Anmeldung.
 ## Aufbau
 - `app/` ist die ganze App (reines HTML, CSS und JavaScript, kein Build-Schritt). Auf jedem HTTPS-Webspace lauffähig, als Web-App installierbar und offline nutzbar.
 - `widget/` ist das iPhone-Widget für die Claude-App.
+- `tools/sperrbildschirm.txt` sind die Kernsätze für den Sperrbildschirm, nach Nummer in der Versliste. Ändert sich die Liste, `node tools/test_kurz.js` laufen lassen.
 - `tools/build_data.py` erzeugt `app/data/` aus der Zefania-XML, `tools/tagesverse.txt` ist die Versliste.
 - `node tools/test_kalender.js` prüft Kirchenjahr und Verswechsel, `node tools/test_antworten.js` die Suche in der Antwortsammlung, `node tools/test_heilige.js` vergleicht die Heiligen mit dem deutschen Kalender aus romcal (MIT-Lizenz, `tools/heiligenkalender.json`).
 
