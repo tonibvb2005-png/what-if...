@@ -83,3 +83,15 @@ dialog .q{font:400 18px/1.5 var(--serif);margin:8px 0 16px}dialog textarea{width
 .msg{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 18px;font-size:17px;line-height:1.55}.msg.me{background:var(--cobalt);color:#fff;border-radius:20px 20px 6px 20px;padding:12px 16px;width:fit-content;max-width:85%;margin-left:auto}
 .lk{color:var(--link);text-decoration:underline;text-underline-offset:3px;display:inline}#fail{color:var(--link)}#fail:not(:empty){margin:12px 0}
 #tabs button{font-size:12.5px}
+
+[hidden]{display:none!important}
+/* Heilige, Musik, Antworten, Vorlesen */
+.saint{display:flex;gap:16px;width:100%;background:var(--panel);border-radius:18px;padding:18px}.saint .t>*{display:block}.saint b{font:600 21px/1.25 var(--serif)}.saint .txt{margin-top:8px}.saint .soft{font-size:15px}
+.big{padding:28px 0 18px}.big .pane{width:78px;height:99px;margin-bottom:14px}
+.num{width:36px;font:600 20px var(--serif);color:var(--link)}
+.pane.ic{display:grid;place-items:center;background:var(--act);color:#fff;border-radius:26px 26px 4px 4px;height:60px;width:48px}
+details{border-bottom:1px solid var(--line)}summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;font:600 20px var(--serif);cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary .small{font:400 14px Figtree,sans-serif}details[open]{padding-bottom:8px}details .rows>:last-child{border:0}.ask-form+details{margin-top:22px}
+#read{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;background:var(--blue);color:#fff;border-radius:26px;padding:4px;box-shadow:0 6px 24px #0006;width:max-content}
+#read button{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;font-weight:500;white-space:nowrap}#read svg{width:18px;height:18px}
+.text .v.say{background:light-dark(#dfe6ff,#24357e)}
+.nb{white-space:nowrap}

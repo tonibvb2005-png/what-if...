@@ -22,12 +22,12 @@ const chats = (() => {
   };
 })();
 
-// Schickt das Gespräch ab. passage ist der Bibeltext, um den es geht (oder leer).
-async function askClaude(chat, passage, onText, signal) {
+// Schickt das Gespräch ab. passage: gelesener Bibeltext, answer: gelesene Antwort aus der Sammlung (oder leer).
+async function askClaude(chat, passage, answer, onText, signal) {
   const sample = await window.claude?.use?.('sample');
   if (!sample) throw { code: 'missing' };
   let msgs = chat.msgs.slice(-13); if (msgs[0].role !== 'user') msgs = msgs.slice(1);
-  const intro = GUIDE + (passage ? `\n\nDie Person hat gerade diese Stelle gelesen (Allioli-Übersetzung von 1914, Psalmen im Text nach alter Zählung):\n<bibeltext>\n${passage.slice(0, 16000)}\n</bibeltext>` : '');
+  const intro = GUIDE + (passage ? `\n\nDie Person hat gerade diese Stelle gelesen (Allioli-Übersetzung von 1914, Psalmen im Text nach alter Zählung):\n<bibeltext>\n${passage.slice(0, 16000)}\n</bibeltext>` : '') + (answer ? `\n\nDie Person hat gerade diese Frage mit Antwort in der App gelesen und möchte darüber sprechen:\n${answer}` : '');
   const input = msgs.map((m, i) => ({ role: m.role, content: i ? m.content : `${intro}\n\nNachricht der Person:\n${m.content}` }));
   return sample(input, { cache: false, signal, onText: ({ text }) => onText(text) });
 }

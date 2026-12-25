@@ -4,6 +4,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
 const PATHS = { heute: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>', lesen: '<path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14"/>',
   wege: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h8"/>', gebete: '<path d="M12 3v18M6.5 8.5h11"/>', merken: '<path d="M7 4h10v16l-5-4-5 4z"/>',
   fragen: '<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M10 9a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9M12 13.6v.1"/>', send: '<path d="M12 19V5M6 11l6-6 6 6"/>', stop: '<path d="M7 7h10v10H7z"/>',
+  ton: '<path d="M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>', pause: '<path d="M8 5v14M16 5v14"/>', play: '<path d="M8 5v14l11-7z"/>', zu: '<path d="m6 6 12 12M18 6 6 18"/>', noten: '<circle cx="7" cy="18" r="2.6"/><circle cx="17" cy="16" r="2.6"/><path d="M9.6 18V6l10-2v12"/>',
   back: '<path d="m15 5-7 7 7 7"/>', go: '<path d="m9 5 7 7-7 7"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>', dice: '<path d="M4 7h3l10 10h3M4 17h3l3-3M14 10l3-3h3M18 4l3 3-3 3M18 14l3 3-3 3"/>', check: '<path d="m5 13 4 4L19 7"/>', search: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/>', size: '<path d="M3 18 8 6l5 12M5 14h6M15 18l3-7 3 7M16 16h4"/>' };
 const ico = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${PATHS[n]}</svg>`;
 
@@ -49,7 +50,8 @@ function draw() {
   $('#tabs').hidden = view.n === 'rosenkranz'; $('#tabs').style.display = view.n === 'rosenkranz' ? 'none' : '';
   const root = trail[0]?.n || view.n;
   $('#tabs').innerHTML = TABS.map(([k, l]) => `<button data-tab="${k}"${k === root ? ' aria-current="page"' : ''}>${ico(k)}${l}</button>`).join('');
-  VIEWS[view.n](() => me === drawn);
+  if (reader.now && reader.now.view !== view) reader.stop();
+  VIEWS[view.n](() => me === drawn); readUi();
 }
 const head = (title, right = '') => `<header class="head"><div><button class="icon" data-do="back" aria-label="Zurück">${ico('back')}</button><span class="mid">${title}</span>${right || '<span class="icon"></span>'}</div></header>`;
 const verseNow = () => pick || VERSES[verseSlot(new Date()).slot % VERSES.length];
@@ -58,19 +60,21 @@ const key = (b, c, v) => `${b} ${c},${v}`;
 const VIEWS = {
   heute() {
     if (!VERSES) { main.innerHTML = `<div class="hero" style="min-height:70vh"></div>`; versesReady.then(() => view.n === 'heute' && draw(), () => main.innerHTML = '<p class="wrap empty">Der Vers konnte nicht geladen werden. Prüfe deine Verbindung und öffne die App noch einmal.</p>'); return; }
-    const now = new Date(), { evening } = verseSlot(now), cd = churchDay(now), v = verseNow(), [b, c, a, z, t] = v, fav = store.get('f:' + key(b, c, a));
+    const now = new Date(), { evening } = verseSlot(now), cd = churchDay(now), hl = saintOf(now), song = songOf(now), v = verseNow(), [b, c, a, z, t] = v, fav = store.get('f:' + key(b, c, a));
     const cur = PLANS.find(p => p.id === store.get('s:plan')) || PLANS[0], i = nextStep(cur), st = cur.steps[i], done = count(cur), my = MYSTERY_BY_DAY[now.getDay()];
     main.innerHTML = `<div class="hero">${beams(cd.color)}${rose(cd.color, evening)}<div class="wrap">
       <p class="day"><b>${esc(cd.name || cd.season)}</b>${now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
       <blockquote${t.length > 150 ? ' class="long"' : ''}>${esc(t)}</blockquote>
       <button class="ref" data-open="${key(b, c, a)}" data-to="${z}">${refName(b, c, a, z)}</button>
-      <div class="acts"><button data-do="fav" class="${fav ? 'on' : ''}" aria-pressed="${!!fav}">${ico('merken')}${fav ? 'Gemerkt' : 'Merken'}</button><button data-do="copyv">${ico('copy')}Kopieren</button><button data-do="random">${ico('dice')}Zufallsvers</button></div>
+      <div class="acts"><button data-do="fav" class="${fav ? 'on' : ''}" aria-pressed="${!!fav}">${ico('merken')}${fav ? 'Gemerkt' : 'Merken'}</button><button data-do="copyv">${ico('copy')}Kopieren</button><button data-do="random">${ico('dice')}Zufallsvers</button><button data-do="read" class="rd">${ico('ton')}Vorlesen</button></div>
       <p class="next">${pick ? '<button data-do="unpick" style="text-decoration:underline;min-height:32px">Zurück zum Vers des Tages</button>' : evening ? 'Dein Vers für den Abend. Um 6 Uhr kommt der nächste.' : 'Dein Vers für den Tag. Um 18 Uhr kommt der nächste.'}</p></div></div>
     <div class="wrap"><section><h2>${done ? 'Weiterlesen' : 'Mit der Bibel anfangen'}</h2><button class="cont" style="--c:var(--${cur.color})" data-step="${cur.id}:${i}"><span class="small">${cur.title}, ${done} von ${cur.steps.length} gelesen</span><h3>${st[1]}</h3><span>${st[2] || ''}</span><br><span class="btn">Jetzt lesen</span></button></section>
+    <section><h2>${hl.today ? 'Heute im Kalender' : 'Nächster Gedenktag'}</h2><button class="saint" data-saint="${dkey(hl.date)}">${pane(SCOL[hl.date.getDate() % 5])}<span class="t"><b>${hl.s[0]}</b><span class="soft">${hl.today ? '' : dlong(hl.date) + ', '}${hl.s[1]}</span><span class="txt">${esc(hl.s[2])}</span></span></button></section>
     <section><h2>Was beschäftigt dich?</h2><button class="search ask" data-tab="fragen">${ico('fragen')}<span>Stell eine Frage zu Glaube und Bibel</span></button></section>
     <section><h2>Heute beten</h2><div class="rows"><button data-rosary="${my}">${pane('cobalt')}<span class="t"><b>Rosenkranz</b><span>${MYSTERIES[my][0]}</span></span>${ico('go')}</button>
       <button data-prayer="${evening ? 'Am Abend' : 'Am Morgen'}">${pane(evening ? 'violet' : 'gold')}<span class="t"><b>${evening ? 'Abendgebet' : 'Morgengebet'}</b><span>Eine ruhige Minute</span></span>${ico('go')}</button>
-      <a href="https://schott.erzabtei-beuron.de/" target="_blank" rel="noopener">${pane('ruby')}<span class="t"><b>Lesungen der heutigen Messe</b><span>Öffnet das Schott-Messbuch der Erzabtei Beuron</span></span>${ico('go')}</a></div></section></div>`;
+      <a href="https://schott.erzabtei-beuron.de/" target="_blank" rel="noopener">${pane('ruby')}<span class="t"><b>Lesungen der heutigen Messe</b><span>Öffnet das Schott-Messbuch der Erzabtei Beuron</span></span>${ico('go')}</a></div></section>
+    <section><h2>Lied des Tages</h2><div class="rows">${songRow(song)}<button data-go="musik"><span class="pane ic">${ico('noten')}</span><span class="t"><b>Mehr Musik entdecken</b><span>Gospel, Lobpreis, Klassik, auf Deutsch und Englisch</span></span>${ico('go')}</button></div></section></div>`;
   },
   wege() {
     main.innerHTML = `<div class="wrap"><div class="top"><h1>Dein Guide durch die Bibel</h1><p>Wähle einen Weg. Du liest Schritt für Schritt, und die App merkt sich, wo du bist.</p></div><div class="rows">${PLANS.map(p => `<button data-plan="${p.id}" style="--c:var(--${p.color})">${pane(p.color)}<span class="t"><b>${p.title}</b><span>${p.sub}</span><span>${count(p)} von ${p.steps.length} Schritten</span><span class="bar"><i style="width:${count(p) / p.steps.length * 100}%"></i></span></span>${ico('go')}</button>`).join('')}</div></div>`;
@@ -100,26 +104,48 @@ const VIEWS = {
     store.set('s:last', `${b} ${c}`); fill([{ b, c, v: 0 }], live, view.v, view.z);
   },
   fragen() {
-    const old = chats.all().filter(c => c.msgs.length);
-    main.innerHTML = `<div class="wrap"><div class="top"><h1>Frag nach</h1><p>Sprich über eine Geschichte, einen Zweifel oder etwas, das dir heute durch den Kopf geht.</p></div>${composer('Deine Frage')}
-      <h3 class="g">Zum Beispiel</h3><div class="chips">${['Warum lässt Gott Leid zu?', 'Wie fange ich an zu beten?', 'Warum beichten Katholiken bei einem Priester?', 'Was passiert in der heiligen Messe?', 'Wie kann ich jemandem vergeben?'].map(q => `<button data-q="${q}">${q}</button>`).join('')}</div>
-      ${old.length ? `<section><h2>Deine Gespräche</h2><div class="rows">${old.map(c => `<div><button class="t" data-chat="${c.id}"><b>${esc(c.msgs[0].content.slice(0, 90))}</b><span>${esc(c.label || 'Allgemeine Frage')}</span></button><button class="soft small" style="min-height:44px" data-delchat="${c.id}">Löschen</button></div>`).join('')}</div></section>` : ''}
-      <p class="soft small" style="margin-top:28px">Hier antwortet Claude, eine KI. Sie kann sich irren und ersetzt kein Gespräch mit einem Priester. Jede Frage zählt zu deinem Claude-Kontingent. Deine Gespräche bleiben auf diesem Gerät gespeichert.</p></div>`;
+    const old = chats.all().filter(c => c.msgs.length), q = view.q || '', found = q ? findAnswers(q) : [];
+    main.innerHTML = `<div class="wrap"><div class="top"><h1>Frag nach</h1><p>Zu vielen Fragen gibt es hier schon eine Antwort, kostenlos und ohne KI.</p></div>${composer('Deine Frage')}
+      ${q ? `<section><h2>${found.length ? 'Das passt zu deiner Frage' : 'Dazu habe ich noch keine fertige Antwort'}</h2>${found.length ? `<div class="rows">${found.map(ansRow).join('')}</div>` : '<p class="soft">Versuche es mit einem anderen Wort, zum Beispiel „Beichte“ oder „Angst“, oder stöbere in den Themen.</p>'}
+        ${aiOn() ? `<button class="btn wide" style="margin-top:18px" data-do="askai">${ico('fragen')}Claude genau das fragen</button><p class="soft small" style="margin-top:8px">Zählt zu deinem eigenen Claude-Kontingent.</p>` : ''}<button class="btn quiet wide" style="margin-top:12px" data-do="topics">Alle Themen zeigen</button></section>`
+      : `${[...new Set(ANSWERS.map(a => a[0]))].map(g => `<details${view.g === g ? ' open' : ''} data-g="${g}"><summary>${g}<span class="soft small">${ANSWERS.filter(a => a[0] === g).length} Fragen</span></summary><div class="rows">${ANSWERS.map((a, i) => a[0] === g ? ansRow(i) : '').join('')}</div></details>`).join('')}
+      ${old.length ? `<section><h2>Deine Gespräche mit Claude</h2><div class="rows">${old.map(c => `<div><button class="t" data-chat="${c.id}"><b>${esc(c.msgs[0].content.slice(0, 90))}</b><span>${esc(c.label || 'Allgemeine Frage')}</span></button><button class="soft small" style="min-height:44px" data-delchat="${c.id}">Löschen</button></div>`).join('')}</div></section>` : ''}
+      <p class="soft small" style="margin-top:28px">Die Antworten fassen die katholische Lehre in einfachen Worten zusammen. ${aiOn() ? 'Wenn du nachfragen oder diskutieren willst, kannst du mit Claude sprechen, einer KI. Sie kann sich irren. Jeder nutzt dabei sein eigenes Claude-Kontingent, und Gespräche bleiben auf diesem Gerät. ' : ''}Ein Gespräch mit einem Priester ersetzt beides nicht.</p>`}</div>`;
+    if (q) { $('#frage').value = q; grow(); }
+  },
+  antwort() {
+    const [g, q, a] = ANSWERS[view.i], more = ANSWERS.map((x, i) => i).filter(i => i !== view.i && ANSWERS[i][0] === g).slice(0, 4);
+    main.innerHTML = head(g, readBtn()) + `<div class="wrap"><h1 style="margin:26px 0 16px;font-size:30px">${q}</h1><div class="msg ai">${linkRefs(a)}</div>${aiOn() ? `<button class="btn quiet wide" data-do="deeper">${ico('fragen')}Mit Claude darüber sprechen</button>` : ''}<section><h2>Verwandte Fragen</h2><div class="rows">${more.map(ansRow).join('')}</div></section></div>`;
+  },
+  heiliger() {
+    const s = SAINTS[view.k], ks = Object.keys(SAINTS), i = ks.indexOf(view.k), d = kdate(view.k), to = n => ks[(i + n + ks.length) % ks.length];
+    main.innerHTML = head(dlong(d), readBtn()) + `<div class="wrap"><div class="big">${pane(SCOL[d.getDate() % 5])}<h1>${s[0]}</h1><p class="soft">${s[1]}</p></div><p class="prayer" style="white-space:normal">${linkRefs(s[2])}</p>
+      <div class="pn" style="margin-bottom:12px"><button class="btn quiet" data-swap="${to(-1)}">${dlong(kdate(to(-1)))}</button><button class="btn quiet" data-swap="${to(1)}">${dlong(kdate(to(1)))}</button></div><button class="btn wide" data-go="heilige">Namenstag suchen</button></div>`;
+  },
+  heilige() {
+    main.innerHTML = head('Heilige') + `<div class="wrap"><label class="search" style="margin-top:18px">${ico('search')}<input id="name" type="search" autocomplete="off" placeholder="Name, z. B. Anna oder Martin" aria-label="Heilige suchen"></label><div id="names"></div></div>`; names('');
+  },
+  musik() {
+    const f = view.f || '', ok = x => !f || x === f;
+    main.innerHTML = head('Musik') + `<div class="wrap"><div class="top" style="padding-top:20px"><h1>Musik</h1><p>Tippe auf ein Lied, dann sucht Spotify es für dich.</p></div><div class="seg" style="margin:0">${[['', 'Alles'], ['d', 'Deutsch'], ['e', 'Englisch'], ['l', 'Andere']].map(([k, l]) => `<button data-lang="${k || '-'}" aria-pressed="${k === f}">${l}</button>`).join('')}</div>
+      ${MUSIC.map(([g, c, l]) => [g, c, l.filter(x => ok(x[2]))]).filter(x => x[2].length).map(([g, c, l]) => `<section><h2>${g}</h2><div class="rows">${l.map(x => songRow(x, c)).join('')}</div></section>`).join('')}
+      <section><h2>Künstler zum Reinhören</h2><div class="rows">${ARTISTS.filter(a => ok(a[1])).map(a => `<a href="${spotify(a[0])}" target="_blank" rel="noopener"><span class="t"><b>${a[0]}</b><span>${a[2]}</span></span>${ico('go')}</a>`).join('')}</div></section></div>`;
   },
   chat() {
     const c = chats.get(view.id); if (!c) return tab('fragen');
-    main.innerHTML = head(esc(c.label || 'Gespräch')) + `<div class="wrap talk"><div id="msgs">${c.msgs.map(bubble).join('')}</div>${c.msgs.length ? '' : `<h1 style="font-size:28px;margin:24px 0 8px">Was möchtest du wissen?</h1><p class="soft" style="margin-bottom:16px">Claude kennt den Text, den du gerade gelesen hast.</p><div class="chips"><button data-q="Erkläre mir diese Stelle in einfachen Worten.">Erkläre es mir einfach</button><button data-fill="Ich habe es so verstanden: ">Habe ich es richtig verstanden?</button><button data-q="Was kann diese Stelle für mein Leben heute bedeuten?">Was heißt das für mich heute?</button><button data-q="Stell mir nacheinander drei Fragen zu dieser Stelle, immer eine auf einmal, und sag mir nach jeder Antwort, ob ich es richtig verstanden habe.">Stell du mir Fragen dazu</button><button data-q="Was ist der geschichtliche Hintergrund dieser Stelle?">Was ist der Hintergrund?</button></div>`}<p id="fail" role="alert"></p>${composer(c.msgs.length ? 'Antworte oder frag weiter' : 'Deine Frage oder Meinung')}</div>`;
+    main.innerHTML = head(esc(c.label || 'Gespräch')) + `<div class="wrap talk"><div id="msgs">${c.msgs.map(bubble).join('')}</div>${c.msgs.length ? '' : `<h1 style="font-size:28px;margin:24px 0 8px">Was möchtest du wissen?</h1><p class="soft" style="margin-bottom:16px">Claude kennt ${c.ans ? 'die Antwort' : 'den Text'}, ${c.ans ? 'die' : 'den'} du gerade gelesen hast.</p><div class="chips">${c.ans ? `<button data-q="Das überzeugt mich noch nicht ganz. Was spricht dagegen, und wie antwortet die Kirche darauf?">Das überzeugt mich nicht</button><button data-q="Kannst du mir das mit einem Beispiel aus dem Alltag erklären?">Gib mir ein Beispiel</button>` : `<button data-q="Erkläre mir diese Stelle in einfachen Worten.">Erkläre es mir einfach</button><button data-fill="Ich habe es so verstanden: ">Habe ich es richtig verstanden?</button><button data-q="Was kann diese Stelle für mein Leben heute bedeuten?">Was heißt das für mich heute?</button><button data-q="Stell mir nacheinander drei Fragen zu dieser Stelle, immer eine auf einmal, und sag mir nach jeder Antwort, ob ich es richtig verstanden habe.">Stell du mir Fragen dazu</button><button data-q="Was ist der geschichtliche Hintergrund dieser Stelle?">Was ist der Hintergrund?</button>`}</div>`}<p id="fail" role="alert"></p>${composer(c.msgs.length ? 'Antworte oder frag weiter' : 'Deine Frage oder Meinung')}</div>`;
     status();
   },
   gebete() {
     const my = MYSTERY_BY_DAY[new Date().getDay()];
     main.innerHTML = `<div class="wrap"><div class="top"><h1>Gebete</h1><p>Zum Mitbeten, Lernen und Wiederfinden.</p></div><button class="cont" style="--c:var(--cobalt)" data-rosary="${my}"><span class="small">Perle für Perle geführt</span><h3>Rosenkranz beten</h3><span>Heute: ${MYSTERIES[my][0]}</span><br><span class="btn">Beginnen</span></button>
       <h3 class="g">Andere Geheimnisse</h3><div class="books">${Object.entries(MYSTERIES).filter(([k]) => k !== my).map(([k, m]) => `<button data-rosary="${k}">${m[0].split(' ')[0]}</button>`).join('')}</div>
+      <section><h2>Entdecken</h2><div class="rows"><button data-go="heilige">${pane('gold')}<span class="t"><b>Heilige und Namenstage</b><span>Das ganze Jahr zum Nachschlagen</span></span>${ico('go')}</button><button data-go="musik"><span class="pane ic">${ico('noten')}</span><span class="t"><b>Musik</b><span>Lieder und Künstler für Spotify</span></span>${ico('go')}</button></div></section>
       ${PRAYERS.map(([g, l]) => `<section><h2>${g}</h2><div class="rows">${l.map(p => `<button data-prayer="${p[0]}"><span class="t"><b>${p[0]}</b></span>${ico('go')}</button>`).join('')}</div></section>`).join('')}</div>`;
   },
   gebet() {
     const p = PRAYERS.flatMap(g => g[1]).find(p => p[0] === view.p);
-    main.innerHTML = head('Gebet') + `<div class="wrap"><h1 style="margin:26px 0 ${p[2] ? 8 : 20}px">${p[0]}</h1>${p[2] ? `<p class="soft" style="margin-bottom:20px">${p[2]}</p>` : ''}<p class="prayer">${p[1]}</p></div>`;
+    main.innerHTML = head('Gebet', readBtn()) + `<div class="wrap"><h1 style="margin:26px 0 ${p[2] ? 8 : 20}px">${p[0]}</h1>${p[2] ? `<p class="soft" style="margin-bottom:20px">${p[2]}</p>` : ''}<p class="prayer">${p[1]}</p></div>`;
   },
   rosenkranz() {
     const [name, five] = MYSTERIES[view.m], B = beads(five), i = view.i, x = B[i], last = i === B.length - 1;
@@ -133,7 +159,35 @@ const VIEWS = {
       <section><h2>Über den Text</h2><p class="soft">Bibeltext: Allioli-Bibel, bearbeitet von Augustin Arndt SJ, 6. Auflage, Regensburg 1914, gedruckt mit Approbation des Apostolischen Stuhles. Der Text ist über 100 Jahre alt, manche Wörter klingen deshalb ungewohnt. In der Messe hörst du die Einheitsübersetzung. Digitalisierung: Michael Ullinger, vulgata.info.</p></section></div>`;
   },
 };
-const sizeBtn = () => `<button class="icon" data-do="size" aria-label="Schriftgröße ändern">${ico('size')}</button>`;
+const songRow = (x, c = 'cobalt') => `<a href="${spotify(x[0], x[1])}" target="_blank" rel="noopener"><span class="pane ic" style="background:var(--${c})">${ico('play')}</span><span class="t"><b>${x[0]}</b><span>${[esc(x[1]).replace(' Tenebrae', ''), x[3]].filter(Boolean).join('. ')}</span></span></a>`;
+const ansRow = i => `<button data-ans="${i}"><span class="t"><b>${ANSWERS[i][1]}</b></span>${ico('go')}</button>`;
+const aiOn = () => !!window.claude;
+const SCOL = ['ruby', 'cobalt', 'gold', 'violet', 'green'], dkey = d => `${d.getMonth() + 1}-${d.getDate()}`, kdate = k => { const [m, d] = k.split('-'); return new Date(2024, m - 1, d); }, dlong = d => d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
+function names(q) {
+  const w = simple(q.trim()), by = {}; for (const k in SAINTS) if (!w || simple(SAINTS[k][0]).includes(w)) (by[k.split('-')[0]] ||= []).push(k);
+  $('#names').innerHTML = Object.keys(by).length ? Object.entries(by).map(([m, l]) => `<h3 class="g">${new Date(2024, m - 1, 1).toLocaleDateString('de-DE', { month: 'long' })}</h3><div class="rows">${l.map(k => `<button data-saint="${k}"><span class="num">${k.split('-')[1]}.</span><span class="t"><b>${SAINTS[k][0]}</b><span>${SAINTS[k][1]}</span></span></button>`).join('')}</div>`).join('') : '<p class="empty">Diesen Namen habe ich nicht in der Sammlung. Versuche eine andere Schreibweise, zum Beispiel „Johannes“ statt „Hans“.</p>';
+}
+
+// ---------- Vorlesen ----------
+function readLines() {
+  const L = t => t.split(/\n+/).filter(Boolean).map(text => ({ text }));
+  if (view.n === 'heute') { const [b, c, a, z, t] = verseNow(); return [{ text: t }, { text: refName(b, c, a, z).replace(/ \(\d+\)/, '') }]; }
+  if (view.n === 'antwort') return [{ text: ANSWERS[view.i][1] }, ...L(ANSWERS[view.i][2].replace(/ \((?:\d )?[A-Z][a-zäöü]+ \d[^)]*\)/g, ''))];
+  if (view.n === 'heiliger') { const s = SAINTS[view.k]; return [{ text: `${s[0]}. ${s[1]}.` }, { text: s[2] }]; }
+  if (view.n === 'gebet') return $('.prayer').textContent.split(/\n\s*\n/).map(t => ({ text: t.replace(/\n/g, ' ') }));
+  return [...document.querySelectorAll('#text h2, #text .v')].map(e => e.matches('h2') ? { text: e.textContent.replace(/ \(\d+\)/, '') } : { v: e.dataset.v, text: [...e.childNodes].filter(n => n.nodeType === 3 || n.matches('mark')).map(n => n.textContent).join('') });
+}
+function readUi() {
+  const r = reader.now, bar = $('#read'); document.querySelectorAll('.rd').forEach(b => b.hidden = !reader.can());
+  document.querySelectorAll('.v.say').forEach(e => e.classList.remove('say'));
+  if (!r) { bar.hidden = true; return; }
+  if (bar.hidden || bar.dataset.p !== String(r.paused) || bar.dataset.r !== String(reader.rate)) { bar.hidden = false; bar.dataset.p = r.paused; bar.dataset.r = reader.rate; bar.innerHTML = `<button data-do="rtoggle">${ico(r.paused ? 'play' : 'pause')}${r.paused ? 'Weiter' : 'Pause'}</button><button data-do="rspeed" aria-label="Tempo ändern">Tempo ${String(reader.rate).replace('.', ',')}</button><button data-do="rstop">${ico('zu')}Beenden</button>`; }
+  const k = r.lines[r.i]?.v, el = k && [...document.querySelectorAll('.v')].find(e => e.dataset.v === k); if (!el) return; el.classList.add('say');
+  if (r.seen !== k) { r.seen = k; const b = el.getBoundingClientRect(); if (b.top < 70 || b.bottom > innerHeight - 140) el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+}
+reader.on(readUi);
+const readBtn = () => `<button class="icon rd" data-do="read" aria-label="Vorlesen">${ico('ton')}</button>`;
+const sizeBtn = () => readBtn() + `<button class="icon" data-do="size" aria-label="Schriftgröße ändern">${ico('size')}</button>`;
 function shelf() {
   const last = store.get('s:last'), t = BOOK_GROUPS[tst === 'at' ? 0 : 1], r = last && parse(last);
   $('#shelf').innerHTML = `${r ? `<button class="btn quiet wide" style="margin-top:14px" data-open="${last}">Zuletzt gelesen: ${chap(r.b, r.c)}</button>` : ''}<div class="seg"><button data-tst="nt" aria-pressed="${tst === 'nt'}">Neues Testament</button><button data-tst="at" aria-pressed="${tst === 'at'}">Altes Testament</button></div>${t[1].map(([g, l]) => `<h3 class="g">${g}</h3><div class="books">${l.map(b => `<button data-book="${b[0]}">${b[3]}</button>`).join('')}</div>`).join('')}`;
@@ -194,22 +248,24 @@ let busy = null; // { id, ctl } solange eine Antwort läuft
 const composer = ph => `<form class="ask-form" id="ask"><textarea id="frage" rows="1" maxlength="4000" placeholder="${ph}" aria-label="${ph}"></textarea><button class="icon" id="send" aria-label="Senden">${ico('send')}</button></form>`;
 // Bibelstellen in Antworten werden antippbar
 const REF = new RegExp(`(^|[^\\wäöüß])(${[...BOOKS.values()].flatMap(b => [b[0], b[3]]).concat('Psalm').sort((a, b) => b.length - a.length).map(x => x.replace(/\./g, '\\.')).join('|')}) (\\d{1,3})(?:,\\s?(\\d{1,3}))?(?!\\d)`, 'g');
-const linkRefs = t => esc(t.replace(/\*\*/g, '')).replace(REF, (m, p, b, c, v) => { const r = findRef(`${b} ${c}${v ? ',' + v : ''}`); return r && (v || b !== b.toLowerCase()) ? `${p}<button class="lk" data-open="${r.b} ${r.c}${r.v ? ',' + r.v : ''}">${m.slice(p.length)}</button>` : m; });
+const linkRefs = t => esc(t.replace(/\*\*/g, '')).replace(REF, (m, p, b, c, v) => { const r = findRef(`${b} ${c}${v ? ',' + v : ''}`); return r && (v || b !== b.toLowerCase()) ? `${p}<button class="lk" data-open="${r.b} ${r.c}${r.v ? ',' + r.v : ''}">${m.slice(p.length)}</button>` : m; }).replace(/(<button class="lk".*?<\/button>)([).,;:]+)/g, '<span class="nb">$1$2</span>');
 const bubble = m => `<div class="msg ${m.role === 'user' ? 'me' : 'ai'}">${m.role === 'user' ? esc(m.content) : linkRefs(m.content)}</div>`;
 function status() { const on = busy && busy.id === view.id, b = $('#send'); if (!b) return; b.innerHTML = ico(on ? 'stop' : 'send'); b.setAttribute('aria-label', on ? 'Antwort anhalten' : 'Senden'); if (on && !$('#live')) { $('#msgs').insertAdjacentHTML('beforeend', '<div class="msg ai" id="live"></div>'); live(); } }
 function live() { const el = $('#live'); if (el && busy) el.textContent = busy.text || 'Denkt nach …'; }
-function startChat(refs, label) { const c = chats.add(refs, label); show({ n: 'chat', id: c.id }); }
+function startChat(refs, label, ans) { const c = chats.add(refs, label); if (ans != null) c.ans = label; show({ n: 'chat', id: c.id }); }
 async function passageOf(refs) { return (await Promise.all(refs.split(';').map(parse).map(async r => { const vs = (await load(r.b))[r.c - 1], solo = r.v && r.v === r.z && !refs.includes(';') && !refs.includes('-'); return `${chap(r.b, r.c)}${solo ? ` (gefragt ist Vers ${r.v})` : ''}\n` + vs.filter(v => !r.v || solo || v[0] >= r.v && v[0] <= r.z).map(v => v[0] + ' ' + v[1]).join('\n'); }))).join('\n\n'); }
 const FAIL = { missing: 'Fragen funktioniert nur, wenn du die App in Claude öffnest und angemeldet bist.', not_granted: 'Damit Claude antworten kann, musst du es beim Nachfragen erlauben. Sende die Frage noch einmal.', rate_limited: 'Dein Claude-Kontingent ist gerade aufgebraucht. Versuche es später noch einmal.' };
-async function send(text) {
-  text = text.trim(); if (!text || busy) return;
-  if (view.n === 'fragen') { const c = chats.add('', ''); show({ n: 'chat', id: c.id }); }
+async function send(text, toAi) {
+  text = text.trim(); if (!text) return;
+  if (view.n === 'fragen' && !toAi) { view = { n: 'fragen', q: text }; trail = []; draw(); scrollTo(0, 0); return; }
+  if (busy) return toast('Claude antwortet noch im anderen Gespräch');
+  if (view.n !== 'chat') { const c = chats.add('', ''); show({ n: 'chat', id: c.id }); }
   const c = chats.get(view.id), me = busy = { id: c.id, ctl: new AbortController(), text: '' }, here = () => view.n === 'chat' && view.id === c.id;
   c.msgs.push({ role: 'user', content: text }); draw(); $('.msg.me:last-of-type, #live')?.scrollIntoView({ block: 'center' });
   let fail = '';
   try {
-    const passage = c.refs ? await passageOf(c.refs) : '';
-    const out = await askClaude(c, passage, t => { me.text = t; if (here()) live(); }, me.ctl.signal);
+    const passage = c.refs ? await passageOf(c.refs) : '', own = c.ans && ANSWERS.find(a => a[1] === c.ans);
+    const out = await askClaude(c, passage, own ? `${own[1]}\n${own[2]}` : '', t => { me.text = t; if (here()) live(); }, me.ctl.signal);
     me.text = out.text; if (!me.text) throw {};
   } catch (e) { if (!me.ctl.signal.aborted) { fail = FAIL[e?.code] || 'Die Antwort kam nicht an. Prüfe deine Verbindung und sende die Frage noch einmal.'; } if (e?.text) me.text = e.text; }
   if (busy === me) busy = null;
@@ -218,7 +274,7 @@ async function send(text) {
   if (here()) { const y = scrollY; draw(); scrollTo(0, y); if (!me.text) { $('#frage').value = text; grow(); } if (fail) $('#fail').textContent = fail; }
 }
 const grow = () => { const f = $('#frage'); if (f) { f.style.height = 'auto'; f.style.height = Math.min(f.scrollHeight, 180) + 'px'; } };
-document.addEventListener('input', e => e.target.id === 'frage' && grow());
+document.addEventListener('input', e => { if (e.target.id === 'frage') grow(); if (e.target.id === 'name') names(e.target.value); });
 
 // ---------- Vers antippen ----------
 function openVerse(k) {
@@ -237,6 +293,9 @@ let tt; const toast = s => { $('#toast').textContent = s; $('#toast').classList.
 const copy = (t, r) => navigator.clipboard.writeText(`„${t}“\n${r}`).then(() => toast('Vers kopiert'), () => toast('Kopieren ist hier nicht möglich'));
 
 const DO = {
+  read() { if (reader.now) return reader.stop(); const l = readLines(); if (!l.length) return toast('Der Text lädt noch'); reader.start(l, m => m && toast(m)); if (reader.now) { reader.now.view = view; } },
+  rtoggle: () => reader.toggle(), rspeed: () => reader.speed(), rstop: () => reader.stop(),
+  askai() { send(view.q, true); }, topics() { view = { n: 'fragen' }; draw(); scrollTo(0, 0); }, deeper() { startChat('', ANSWERS[view.i][1], view.i); },
   back: goBack, again: draw, unpick() { pick = null; draw(); }, clear() { view.q = ''; run++; draw(); },
   random() { let v; do v = VERSES[Math.floor(Math.random() * VERSES.length)]; while (v === verseNow()); pick = v; draw(); scrollTo(0, 0); },
   fav() { const [b, c, a, , t] = verseNow(), k = 'f:' + key(b, c, a), on = store.get(k); store.set(k, on ? null : t); draw(); toast(on ? 'Nicht mehr gemerkt' : 'Gemerkt'); },
@@ -248,8 +307,9 @@ const DO = {
   beadback() { view.i--; draw(); scrollTo(0, 0); },
 };
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-do],[data-tab],[data-open],[data-turn],[data-plan],[data-step],[data-book],[data-tst],[data-prayer],[data-rosary],[data-v],[data-ask],[data-q],[data-fill],[data-chat],[data-delchat]'); if (!el || sheet.contains(el)) return; const d = el.dataset;
-  if (d.do) DO[d.do](); else if (d.tab) tab(d.tab); else if (d.plan) show({ n: 'plan', id: d.plan }); else if (d.book) show({ n: 'buch', b: d.book });
+  const el = e.target.closest('[data-do],[data-tab],[data-open],[data-turn],[data-plan],[data-step],[data-book],[data-tst],[data-prayer],[data-rosary],[data-v],[data-ask],[data-q],[data-fill],[data-chat],[data-delchat],[data-go],[data-saint],[data-swap],[data-ans],[data-lang]'); if (!el || sheet.contains(el)) return; const d = el.dataset;
+  if (d.do) DO[d.do](); else if (d.go) show({ n: d.go }); else if (d.saint) show({ n: 'heiliger', k: d.saint }); else if (d.swap) { view = { n: 'heiliger', k: d.swap }; draw(); scrollTo(0, 0); } else if (d.ans) { const g = el.closest('details')?.dataset.g; if (g) view.g = g; show({ n: 'antwort', i: +d.ans }); }
+  else if (d.lang) { view.f = d.lang === '-' ? '' : d.lang; draw(); } else if (d.tab) tab(d.tab); else if (d.plan) show({ n: 'plan', id: d.plan }); else if (d.book) show({ n: 'buch', b: d.book });
   else if (d.step) { const [id, i] = d.step.split(':'); show({ n: 'schritt', id, i: +i }); } else if (d.open) { const r = parse(d.open); show({ n: 'kapitel', b: r.b, c: r.c, v: r.v, z: +d.to || r.v }); }
   else if (d.turn) { if (d.read) store.set('c:' + d.read, 1); const r = parse(d.turn); view = { n: 'kapitel', b: r.b, c: r.c }; draw(); scrollTo(0, 0); }
   else if (d.tst) { tst = d.tst; shelf(); } else if (d.prayer) show({ n: 'gebet', p: d.prayer }); else if (d.rosary) show({ n: 'rosenkranz', m: d.rosary, i: 0 }); else if (d.v) openVerse(d.v);
@@ -257,11 +317,11 @@ document.addEventListener('click', e => {
   else if (d.fill) { const f = $('#frage'); f.value = d.fill; f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
 });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.v')) { e.preventDefault(); openVerse(e.target.dataset.v); } });
-document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'ask') { if (busy) { if (busy.id === view.id) busy.ctl.abort(); else toast('Claude antwortet noch im anderen Gespräch'); } else send($('#frage').value); return; } const q = $('#q').value; $('#q').blur(); view.q = q; search(q); });
+document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'ask') { if (busy && view.n === 'chat') { if (busy.id === view.id) busy.ctl.abort(); else toast('Claude antwortet noch im anderen Gespräch'); } else send($('#frage').value); return; } const q = $('#q').value; $('#q').blur(); view.q = q; search(q); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && view.n === 'heute') draw(); });
 setInterval(() => { if (view.n === 'heute' && !pick && VERSES) { const s = verseSlot(new Date()).slot; if (s !== lastSlot) { lastSlot = s; draw(); } } }, 30000); let lastSlot = verseSlot(new Date()).slot;
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TABS.some(t => t[0] === h) && h !== view.n) tab(h); });
-store.onSync(() => { if (!sheet.open && !['schritt', 'kapitel', 'rosenkranz', 'chat', 'fragen'].includes(view.n) && document.activeElement?.id !== 'q') draw(); });
+store.onSync(() => { if (!sheet.open && !['schritt', 'kapitel', 'rosenkranz', 'chat', 'fragen', 'heilige', 'musik', 'antwort'].includes(view.n) && !reader.now && document.activeElement?.id !== 'q') draw(); });
 tab(TABS.some(t => t[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'heute');
 try { if (!window.claude) navigator.serviceWorker?.register('sw.js').catch(() => {}); } catch {}
 }

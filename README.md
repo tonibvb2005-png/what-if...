@@ -5,14 +5,17 @@ Kostenlose katholische Bibel-App auf Deutsch, ohne Werbung und ohne Anmeldung.
 - **Heute:** zwei Verse am Tag (Wechsel um 6 und 18 Uhr), Kirchenjahr, Rosettenfenster in der liturgischen Farbe
 - **Guide:** fünf Lesewege mit Fortschritt (`app/content.js`)
 - **Bibel:** alle 73 Bücher, Suche, Markierungen, Notizen
-- **Fragen:** Gespräche mit Claude über das Gelesene (`app/fragen.js`), nur in Claude geöffnet verfügbar
+- **Fragen:** eigene Sammlung mit Antworten, ohne KI und offline (`app/antworten.js`). Auf Wunsch Gespräche mit Claude (`app/fragen.js`), nur in Claude geöffnet verfügbar und auf Kontingent der Person, die fragt
+- **Heilige:** Gedenktage mit Suche nach Namenstagen (`app/heilige.js`)
+- **Vorlesen:** Bibel, Tagesvers, Gebete, Heilige, Antworten (`app/vorlesen.js`)
+- **Musik:** Lieder und Künstler mit Suche in Spotify (`app/musik.js`)
 - **Gebete:** Grundgebete, Beichthilfe, Kreuzweg, geführter Rosenkranz
 
 ## Aufbau
 - `app/` ist die ganze App (reines HTML, CSS und JavaScript, kein Build-Schritt). Auf jedem HTTPS-Webspace lauffähig, als Web-App installierbar und offline nutzbar.
 - `widget/` ist das iPhone-Widget für die Claude-App.
 - `tools/build_data.py` erzeugt `app/data/` aus der Zefania-XML, `tools/tagesverse.txt` ist die Versliste.
-- `node tools/test_kalender.js` prüft Kirchenjahr und Verswechsel.
+- `node tools/test_kalender.js` prüft Kirchenjahr und Verswechsel, `node tools/test_antworten.js` die Suche in der Antwortsammlung, `node tools/test_heilige.js` vergleicht die Heiligen mit dem deutschen Kalender aus romcal (MIT-Lizenz, `tools/heiligenkalender.json`).
 
 Lokal starten: `python3 -m http.server -d app`
 
