@@ -1,0 +1,2 @@
+{ "name": "Wort und Licht", "short_name": "Wort und Licht", "description": "Katholische Bibel-App: Vers des Tages, Guide, Gebete", "lang": "de", "start_url": "./", "display": "standalone", "background_color": "#0f1b46", "theme_color": "#0f1b46",
+  "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }] }

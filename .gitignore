@@ -1,0 +1,4 @@
+widget/*
+!widget/widget.js
+!widget/widget.json
+!widget/look.json

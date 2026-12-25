@@ -1,1 +1,19 @@
-# what-if...
+# Wort und Licht
+
+Kostenlose katholische Bibel-App auf Deutsch, ohne Werbung und ohne Anmeldung.
+
+- **Heute:** zwei Verse am Tag (Wechsel um 6 und 18 Uhr), Kirchenjahr, Rosettenfenster in der liturgischen Farbe
+- **Guide:** fünf Lesewege mit Fortschritt (`app/content.js`)
+- **Bibel:** alle 73 Bücher, Suche, Markierungen, Notizen
+- **Gebete:** Grundgebete, Beichthilfe, Kreuzweg, geführter Rosenkranz
+
+## Aufbau
+- `app/` ist die ganze App (reines HTML, CSS und JavaScript, kein Build-Schritt). Auf jedem HTTPS-Webspace lauffähig, als Web-App installierbar und offline nutzbar.
+- `widget/` ist das iPhone-Widget für die Claude-App.
+- `tools/build_data.py` erzeugt `app/data/` aus der Zefania-XML, `tools/tagesverse.txt` ist die Versliste.
+- `node tools/test_kalender.js` prüft Kirchenjahr und Verswechsel.
+
+Lokal starten: `python3 -m http.server -d app`
+
+## Bibeltext
+Allioli-Bibel, bearbeitet von Augustin Arndt SJ, 6. Auflage, Regensburg 1914. Digitalisierung: Michael Ullinger, vulgata.info. Psalmen im Text nach Vulgata-Zählung; die App zeigt die heutige Nummer zuerst.
