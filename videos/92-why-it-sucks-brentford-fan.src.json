@@ -1,0 +1,151 @@
+{
+  "title": "Why it sucks being a Brentford fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "bren",
+  "clubAt": 2.92,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#e30613",
+    "stripes": "#ffffff",
+    "trim": "#111111",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#e30613",
+    "#ffffff",
+    "#111111",
+    "#e30613"
+  ],
+  "scarf": [
+    "#e30613",
+    "#ffffff"
+  ],
+  "tagLine": "COME ON YOU BEES 🐝",
+  "titleBg": "#e30613",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Brentford fan!",
+      "club": "BRENTFORD",
+      "seed": 92
+    },
+    {
+      "shot": "bre5",
+      "text": "It starts when you're five. Your grandpa takes you to Griffin Park. There's a pub on every corner of the stadium. You ask why. He says: \"You'll understand after the game.\"",
+      "club": "BRENTFORD",
+      "seed": 92,
+      "cueWords": {
+        "pub": "pub",
+        "why": "why",
+        "after": "after"
+      }
+    },
+    {
+      "shot": "bre6",
+      "text": "Age six. The play-off semi-final. You lose. Your dad says Brentford have never won the play-offs. Nine attempts. He's been to all of them.",
+      "club": "BRENTFORD",
+      "seed": 92,
+      "cueWords": {
+        "lose": "lose",
+        "nine": "Nine",
+        "all": "all"
+      }
+    },
+    {
+      "shot": "bre8",
+      "text": "Age eight. A professional gambler owns your club. He picks players with spreadsheets. Your grandpa calls it witchcraft. Annoyingly, it works.",
+      "club": "BRENTFORD",
+      "seed": 92,
+      "cueWords": {
+        "gambler": "gambler",
+        "spread": "spreadsheets",
+        "witch": "witchcraft",
+        "works": "works"
+      }
+    },
+    {
+      "shot": "bre11",
+      "text": "Age eleven. Your new stadium opens! Nobody's allowed in. The play-off final at Wembley. Empty stadium. You lose to Fulham. At least nobody saw it.",
+      "club": "BRENTFORD",
+      "seed": 92,
+      "cueWords": {
+        "nobody": "Nobody's",
+        "empty": "Empty",
+        "fulham": "Fulham",
+        "saw": "saw"
+      }
+    },
+    {
+      "shot": "bre12",
+      "text": "Age twelve. Wembley again. You win! The Premier League! For the first time in seventy-four years! Your first game: you beat Arsenal two-nil. Your grandpa cries. He's waited his whole life. Literally.",
+      "club": "BRENTFORD",
+      "seed": 92,
+      "cueWords": {
+        "win": "win",
+        "seventy": "seventy-four",
+        "arsenal": "Arsenal",
+        "cries": "cries",
+        "lit": "Literally"
+      }
+    },
+    {
+      "shot": "bre13",
+      "text": "Age thirteen. Everyone predicts you'll go down. You finish ninth. Age fourteen. Everyone predicts you'll go down. You stay up. The experts never learn.",
+      "club": "BRENTFORD",
+      "seed": 92,
+      "cueWords": {
+        "ninth": "ninth",
+        "a14": [
+          "Age",
+          2
+        ],
+        "stay": "stay",
+        "experts": "experts"
+      }
+    },
+    {
+      "shot": "bre16",
+      "text": "Age sixteen. Your manager leaves for Tottenham. Your best striker leaves for Manchester United. Your captain leaves for Arsenal. All in one summer. You're not a football club anymore. You're a shop.",
+      "club": "BRENTFORD",
+      "seed": 92,
+      "cueWords": {
+        "tott": "Tottenham",
+        "mun": "Manchester",
+        "ars": "Arsenal",
+        "summer": "summer",
+        "shop": "shop"
+      }
+    },
+    {
+      "shot": "brething",
+      "text": "That's the thing about being a Brentford fan. You waited seventy-four years for the Premier League... and now every big club does their shopping at your place.",
+      "club": "BRENTFORD",
+      "seed": 92,
+      "cueWords": {
+        "seventy": "seventy-four",
+        "shopping": "shopping"
+      }
+    },
+    {
+      "shot": "brejude",
+      "text": "But when the whole stadium sings Hey Jude, and the Bees beat one of the big boys... it's the best feeling in the world. Next summer, they'll buy him too.",
+      "club": "BRENTFORD",
+      "seed": 92,
+      "cueWords": {
+        "jude": "Jude",
+        "bees": "Bees",
+        "buy": "buy"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Brentford fan. And which club is next? Drop it in the comments!",
+      "club": "BRENTFORD",
+      "seed": 92,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

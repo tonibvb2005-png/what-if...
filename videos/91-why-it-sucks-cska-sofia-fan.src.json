@@ -1,0 +1,157 @@
+{
+  "title": "Why it sucks being a CSKA Sofia fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "cska",
+  "clubAt": 2.62,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#d1121b",
+    "stripes": null,
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#d1121b",
+    "#ffffff",
+    "#d1121b",
+    "#d1121b"
+  ],
+  "scarf": [
+    "#d1121b",
+    "#ffffff"
+  ],
+  "tagLine": "CSKA 🔴⚪",
+  "titleBg": "#d1121b",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... CSKA Sofia fan!",
+      "club": "CSKA SOFIA",
+      "seed": 91
+    },
+    {
+      "shot": "csk5",
+      "text": "It starts when you're five. Your grandpa tells you CSKA knocked Liverpool out of the European Cup. Liverpool were the champions! You ask when. Nineteen eighty-two. He's been telling the story every week since.",
+      "club": "CSKA SOFIA",
+      "seed": 91,
+      "cueWords": {
+        "liverpool": "Liverpool",
+        "champions": "champions",
+        "nineteen": "Nineteen",
+        "week": "week"
+      }
+    },
+    {
+      "shot": "csk6",
+      "text": "Age six. Your club goes bankrupt. You start again in the third division. Your first away trip is to a village. The pitch has a goat on it.",
+      "club": "CSKA SOFIA",
+      "seed": 91,
+      "cueWords": {
+        "bankrupt": "bankrupt",
+        "third": "third",
+        "village": "village",
+        "goat": "goat"
+      }
+    },
+    {
+      "shot": "csk7",
+      "text": "Age seven. You win the Bulgarian Cup! As a third division club! Your dad says: \"We're back!\" You're still in the third division.",
+      "club": "CSKA SOFIA",
+      "seed": 91,
+      "cueWords": {
+        "third": "third",
+        "back": "back",
+        "still": "still"
+      }
+    },
+    {
+      "shot": "csk9",
+      "text": "Age nine. You find out there are two clubs called CSKA. They go to court to decide who's the real one. Levski fans say: \"Neither.\"",
+      "club": "CSKA SOFIA",
+      "seed": 91,
+      "cueWords": {
+        "two": "two",
+        "court": "court",
+        "neither": "Neither"
+      }
+    },
+    {
+      "shot": "csk10",
+      "text": "Age ten. Ludogorets win the league. Again. They've won it every year since you were three. You had to look up their town on a map.",
+      "club": "CSKA SOFIA",
+      "seed": 91,
+      "cueWords": {
+        "again": "Again",
+        "three": "three",
+        "map": "map"
+      }
+    },
+    {
+      "shot": "csk12",
+      "text": "Age twelve. Second place. Age thirteen. Second place. Your dad says second is just the first loser. Then he says: \"It's the best we've got.\"",
+      "club": "CSKA SOFIA",
+      "seed": 91,
+      "cueWords": {
+        "a13": [
+          "Age",
+          2
+        ],
+        "loser": "loser",
+        "best": "best"
+      }
+    },
+    {
+      "shot": "csk14",
+      "text": "Age fourteen. They knock down your stadium to build a new one. The new one is coming soon. So is the next title. Your dad has heard that before.",
+      "club": "CSKA SOFIA",
+      "seed": 91,
+      "cueWords": {
+        "knock": "knock",
+        "soon": "soon",
+        "title": "title",
+        "heard": "heard"
+      }
+    },
+    {
+      "shot": "csk16",
+      "text": "Age sixteen. You beat Levski in the derby! Your dad calls it the best day of the year. It's February.",
+      "club": "CSKA SOFIA",
+      "seed": 91,
+      "cueWords": {
+        "best": "best",
+        "feb": "February"
+      }
+    },
+    {
+      "shot": "cskthing",
+      "text": "That's the thing about being a CSKA fan. You've won more titles than anyone in Bulgaria... and none of them since two thousand and eight.",
+      "club": "CSKA SOFIA",
+      "seed": 91,
+      "cueWords": {
+        "titles": "titles",
+        "none": "none"
+      }
+    },
+    {
+      "shot": "cskarmy",
+      "text": "But when the whole of Sofia turns red, and the army sings as one... there's nowhere else you'd rather be. Even if Ludogorets wins it again.",
+      "club": "CSKA SOFIA",
+      "seed": 91,
+      "cueWords": {
+        "red": "red",
+        "army": "army",
+        "ludo": "Ludogorets"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a CSKA fan. And which club is next? Drop it in the comments!",
+      "club": "CSKA SOFIA",
+      "seed": 91,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
