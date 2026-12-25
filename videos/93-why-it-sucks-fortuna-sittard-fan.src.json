@@ -1,0 +1,163 @@
+{
+  "title": "Why it sucks being a Fortuna Sittard fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "fortuna",
+  "clubAt": 2.6,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffd700",
+    "stripes": null,
+    "trim": "#00843d",
+    "pants": "#00843d"
+  },
+  "flatCrowd": [
+    "#ffd700",
+    "#00843d",
+    "#ffd700",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#ffd700",
+    "#00843d"
+  ],
+  "tagLine": "FORTUNA 💛💚",
+  "titleBg": "#00843d",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Fortuna Sittard fan!",
+      "club": "FORTUNA SITTARD",
+      "seed": 93
+    },
+    {
+      "shot": "for5",
+      "text": "It starts when you're five. Your grandpa tells you Fortuna is named after the goddess of luck. You look at the table. Second division. The goddess has never been to Sittard.",
+      "club": "FORTUNA SITTARD",
+      "seed": 93,
+      "cueWords": {
+        "goddess": "goddess",
+        "table": "table",
+        "second": "Second",
+        "never": "never"
+      }
+    },
+    {
+      "shot": "for7",
+      "text": "Age seven. Your teacher shows you Sittard on the map. The Netherlands is only five kilometres wide here. Germany is closer than the Eredivisie. Your dad goes there for cheap petrol. And first division football.",
+      "club": "FORTUNA SITTARD",
+      "seed": 93,
+      "cueWords": {
+        "five": "five",
+        "germany": "Germany",
+        "petrol": "petrol",
+        "first": "first"
+      }
+    },
+    {
+      "shot": "for8",
+      "text": "Age eight. Your club is still in the second division. For the fourteenth year in a row. Your dad calls it a long-term project.",
+      "club": "FORTUNA SITTARD",
+      "seed": 93,
+      "cueWords": {
+        "fourteenth": "fourteenth",
+        "long": "long-term"
+      }
+    },
+    {
+      "shot": "for9",
+      "text": "Age nine. Promotion! After sixteen years! The whole city celebrates! All thirty-seven thousand of them.",
+      "club": "FORTUNA SITTARD",
+      "seed": 93,
+      "cueWords": {
+        "sixteen": "sixteen",
+        "thirty": "thirty-seven"
+      }
+    },
+    {
+      "shot": "for9b",
+      "text": "Same summer. You're finally back in the Eredivisie. Roda just got relegated. No Limburg derby. Your dad sings the derby songs anyway. Alone. In the kitchen.",
+      "club": "FORTUNA SITTARD",
+      "seed": 93,
+      "cueWords": {
+        "roda": "Roda",
+        "derby": "derby",
+        "anyway": "anyway",
+        "kitchen": "kitchen"
+      }
+    },
+    {
+      "shot": "for10",
+      "text": "Age ten. Your best young player gets sold. Then your second best. Your dad says Fortuna is a stepping stone. You ask: \"For who?\" He says: \"For everyone else.\"",
+      "club": "FORTUNA SITTARD",
+      "seed": 93,
+      "cueWords": {
+        "sold": "sold",
+        "second": "second",
+        "stepping": "stepping",
+        "who": "who",
+        "everyone": "everyone"
+      }
+    },
+    {
+      "shot": "for13",
+      "text": "Age thirteen. You finish fifteenth. Your dad celebrates like you won the league. Age fourteen. Fifteenth again. He celebrates again. In Sittard, staying up is the league.",
+      "club": "FORTUNA SITTARD",
+      "seed": 93,
+      "cueWords": {
+        "cel": "celebrates",
+        "a14": [
+          "Age",
+          2
+        ],
+        "cel2": [
+          "celebrates",
+          2
+        ],
+        "staying": "staying"
+      }
+    },
+    {
+      "shot": "for15",
+      "text": "Age fifteen. Ajax come to Sittard. You take a point! Your dad frames the ticket. It's next to his ticket from the nineteen ninety-nine cup final. Against Ajax. You lost.",
+      "club": "FORTUNA SITTARD",
+      "seed": 93,
+      "cueWords": {
+        "point": "point",
+        "frames": "frames",
+        "cup": "cup",
+        "lost": "lost"
+      }
+    },
+    {
+      "shot": "forthing",
+      "text": "That's the thing about being a Fortuna fan. You're named after the goddess of luck... and you've spent your whole life waiting for some.",
+      "club": "FORTUNA SITTARD",
+      "seed": 93,
+      "cueWords": {
+        "goddess": "goddess",
+        "waiting": "waiting"
+      }
+    },
+    {
+      "shot": "forsing",
+      "text": "But when the green and yellow fill the stadium, and the whole of Sittard sings as one... there's nowhere else you'd rather be. Even if Germany is closer than the top half of the table.",
+      "club": "FORTUNA SITTARD",
+      "seed": 93,
+      "cueWords": {
+        "green": "green",
+        "sings": "sings",
+        "germany": "Germany"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Fortuna fan. And which club is next? Drop it in the comments!",
+      "club": "FORTUNA SITTARD",
+      "seed": 93,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
