@@ -74,3 +74,12 @@ dialog .q{font:400 18px/1.5 var(--serif);margin:8px 0 16px}dialog textarea{width
 .empty{padding:28px 0;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:380px){h1{font-size:30px}}
+
+/* Fragen */
+.ask{width:100%;color:var(--soft)}.chips{display:flex;flex-wrap:wrap;gap:10px}.chips button{min-height:44px;padding:9px 16px;border-radius:22px;background:var(--panel)}
+.ask-form{display:flex;align-items:flex-end;gap:8px;background:var(--panel);border-radius:26px;padding:5px 5px 5px 18px;margin-top:8px}.ask-form:focus-within{outline:3px solid #6f93ff}
+.ask-form textarea{flex:1;border:0;outline:0;background:none;resize:none;padding:10px 0;font-size:16px;line-height:1.5;max-height:180px}.ask-form .icon{background:var(--act);color:#fff}
+.talk{padding-top:16px}.talk .ask-form{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom,0px));margin-top:20px}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 18px;font-size:17px;line-height:1.55}.msg.me{background:var(--cobalt);color:#fff;border-radius:20px 20px 6px 20px;padding:12px 16px;width:fit-content;max-width:85%;margin-left:auto}
+.lk{color:var(--link);text-decoration:underline;text-underline-offset:3px;display:inline}#fail{color:var(--link)}#fail:not(:empty){margin:12px 0}
+#tabs button{font-size:12.5px}

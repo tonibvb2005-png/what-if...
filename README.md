@@ -5,6 +5,7 @@ Kostenlose katholische Bibel-App auf Deutsch, ohne Werbung und ohne Anmeldung.
 - **Heute:** zwei Verse am Tag (Wechsel um 6 und 18 Uhr), Kirchenjahr, Rosettenfenster in der liturgischen Farbe
 - **Guide:** fünf Lesewege mit Fortschritt (`app/content.js`)
 - **Bibel:** alle 73 Bücher, Suche, Markierungen, Notizen
+- **Fragen:** Gespräche mit Claude über das Gelesene (`app/fragen.js`), nur in Claude geöffnet verfügbar
 - **Gebete:** Grundgebete, Beichthilfe, Kreuzweg, geführter Rosenkranz
 
 ## Aufbau
