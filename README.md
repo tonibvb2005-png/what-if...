@@ -5,7 +5,7 @@ Kostenlose katholische Bibel-App auf Deutsch, ohne Werbung und ohne Anmeldung.
 - **Heute:** zwei Verse am Tag (Wechsel um 6 und 18 Uhr), Kirchenjahr, Rosettenfenster in der liturgischen Farbe
 - **Guide:** fünf Lesewege mit Fortschritt (`app/content.js`)
 - **Bibel:** alle 73 Bücher, Suche, Markierungen, Notizen
-- **Von vorne bis hinten:** Lesezeichen, Fortschritt über alle 1334 Kapitel, eigene Nacherzählung zu jedem Kapitel, auf Wunsch von Claude geprüft
+- **Von vorne bis hinten:** Lesezeichen, Fortschritt über alle 1334 Kapitel, eigene Zusammenfassung zu jedem Kapitel, auf Wunsch von Claude geprüft, alle gesammelt in „Mein Bibelheft“
 - **Fragen:** eigene Sammlung mit Antworten, ohne KI und offline (`app/antworten.js`). Auf Wunsch Gespräche mit Claude (`app/fragen.js`), nur in Claude geöffnet verfügbar und auf Kontingent der Person, die fragt
 - **Heilige:** Gedenktage mit Suche nach Namenstagen (`app/heilige.js`)
 - **Vorlesen:** Bibel, Tagesvers, Gebete, Heilige, Antworten (`app/vorlesen.js`)
