@@ -1,0 +1,150 @@
+{
+  "title": "Why it sucks being a Coventry City fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "coventry",
+  "clubAt": 2.22,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#5bb6ea",
+    "stripes": null,
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#5bb6ea",
+    "#ffffff",
+    "#5bb6ea",
+    "#5bb6ea"
+  ],
+  "scarf": [
+    "#5bb6ea",
+    "#ffffff"
+  ],
+  "tagLine": "PLAY UP SKY BLUES 🩵",
+  "titleBg": "#5bb6ea",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Coventry City fan!",
+      "club": "COVENTRY CITY",
+      "seed": 95
+    },
+    {
+      "shot": "cov5",
+      "text": "It starts when you're five. Your grandpa tells you Coventry won the FA Cup. Against Tottenham! At Wembley! You ask what else you've won. He tells you about the FA Cup again.",
+      "club": "COVENTRY CITY",
+      "seed": 95,
+      "cueWords": {
+        "wembley": "Wembley",
+        "else": "else",
+        "again": "again"
+      }
+    },
+    {
+      "shot": "cov8",
+      "text": "Age eight. Your club can't pay the rent on its own stadium. So you play your home games in Northampton. Thirty-five miles away. Your dad calls it an away day. Every single week.",
+      "club": "COVENTRY CITY",
+      "seed": 95,
+      "cueWords": {
+        "rent": "rent",
+        "north": "Northampton",
+        "away": "away",
+        "every": "Every"
+      }
+    },
+    {
+      "shot": "cov12",
+      "text": "Age twelve. You get relegated to the fourth division. Same season, you win at Wembley! A cup nobody has ever heard of. Your dad buys the DVD anyway.",
+      "club": "COVENTRY CITY",
+      "seed": 95,
+      "cueWords": {
+        "wembley": "Wembley",
+        "nobody": "nobody",
+        "dvd": "DVD"
+      }
+    },
+    {
+      "shot": "cov14",
+      "text": "Age fourteen. You move again. Now your home games are in Birmingham. Your grandpa asks if the club is on holiday. For two years.",
+      "club": "COVENTRY CITY",
+      "seed": 95,
+      "cueWords": {
+        "brum": "Birmingham",
+        "holiday": "holiday",
+        "two": "two"
+      }
+    },
+    {
+      "shot": "cov15",
+      "text": "Age fifteen. You become champions! The season gets cancelled, so they decide it on a calculator. No fans. No trophy lift. Your dad celebrates with the calculator.",
+      "club": "COVENTRY CITY",
+      "seed": 95,
+      "cueWords": {
+        "calc": "calculator",
+        "fans": "fans",
+        "calc2": [
+          "calculator",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "cov18",
+      "text": "Age eighteen. The play-off final! One game from the Premier League! Penalties. You lose. To Luton.",
+      "club": "COVENTRY CITY",
+      "seed": 95,
+      "cueWords": {
+        "one": "One",
+        "pens": "Penalties",
+        "lose": "lose",
+        "luton": "Luton"
+      }
+    },
+    {
+      "shot": "cov18b",
+      "text": "Same year. FA Cup semi-final against Manchester United. Three-nil down. Three-three! Last minute, you score the winner! VAR. Offside. By a toenail. You lose on penalties. Again.",
+      "club": "COVENTRY CITY",
+      "seed": 95,
+      "cueWords": {
+        "three": "Three-three",
+        "winner": "winner",
+        "var": "VAR",
+        "offside": "Offside",
+        "toenail": "toenail",
+        "pens": "penalties",
+        "again": "Again"
+      }
+    },
+    {
+      "shot": "covthing",
+      "text": "That's the thing about being a Coventry fan. You've played home games in three different cities... and you still call it home.",
+      "club": "COVENTRY CITY",
+      "seed": 95,
+      "cueWords": {
+        "three": "three",
+        "home": "home"
+      }
+    },
+    {
+      "shot": "covsong",
+      "text": "But when the whole stadium sings the Sky Blue Song, and you're all in it together... there's nothing like it in the world. Lady Godiva rode through Coventry with nothing. Just like our trophy cabinet.",
+      "club": "COVENTRY CITY",
+      "seed": 95,
+      "cueWords": {
+        "sky": "Sky",
+        "godiva": "Godiva",
+        "cabinet": "cabinet"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Coventry fan. And which club is next? Drop it in the comments!",
+      "club": "COVENTRY CITY",
+      "seed": 95,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

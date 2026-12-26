@@ -1,0 +1,170 @@
+{
+  "title": "Why it sucks being a Ludogorets fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "ludo",
+  "clubAt": 3.48,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#00843d",
+    "stripes": null,
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#00843d",
+    "#ffffff",
+    "#00843d",
+    "#00843d"
+  ],
+  "scarf": [
+    "#00843d",
+    "#ffffff"
+  ],
+  "tagLine": "LUDOGORETS 💚🦅",
+  "titleBg": "#00843d",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Ludogorets fan!",
+      "club": "LUDOGORETS",
+      "seed": 96
+    },
+    {
+      "shot": "lud5",
+      "text": "It starts when you're five. Your grandpa tells you the history of Ludogorets. It takes four seconds. In his day, the club was in the third division. Nobody came. Now, nobody believes it.",
+      "club": "LUDOGORETS",
+      "seed": 96,
+      "cueWords": {
+        "four": "four",
+        "nobody": "Nobody",
+        "believes": "believes"
+      }
+    },
+    {
+      "shot": "lud5b",
+      "text": "Same year. The Champions League play-off. Penalty shootout. Your goalkeeper gets sent off. No subs left. Your centre-back puts on the gloves. He saves two penalties! Your dad still tells it like it's the moon landing.",
+      "club": "LUDOGORETS",
+      "seed": 96,
+      "cueWords": {
+        "sent": "sent",
+        "subs": "subs",
+        "gloves": "gloves",
+        "saves": "saves",
+        "moon": "moon"
+      }
+    },
+    {
+      "shot": "lud6",
+      "text": "Age six. Your stadium is too small for the Champions League. So your home games are in Sofia. Four hours away. More people from Sofia watch your home games than people from Razgrad.",
+      "club": "LUDOGORETS",
+      "seed": 96,
+      "cueWords": {
+        "small": "small",
+        "sofia": "Sofia",
+        "four": "Four",
+        "more": "More"
+      }
+    },
+    {
+      "shot": "lud7",
+      "text": "Age seven. Arsenal come to play. You're two-nil up after fifteen minutes! You lose three-two. Your dad says: \"At least we scared them.\"",
+      "club": "LUDOGORETS",
+      "seed": 96,
+      "cueWords": {
+        "two": "two-nil",
+        "lose": "lose",
+        "scared": "scared"
+      }
+    },
+    {
+      "shot": "lud8",
+      "text": "Age eight. You win the league. Again. Your classmates ask if you even celebrate anymore. You do. It's in the calendar.",
+      "club": "LUDOGORETS",
+      "seed": 96,
+      "cueWords": {
+        "again": "Again",
+        "celebrate": "celebrate",
+        "calendar": "calendar"
+      }
+    },
+    {
+      "shot": "lud10",
+      "text": "Age ten. Your manager wins the league. He gets sacked. The new manager wins the league. He also gets sacked. Your dad says winning isn't enough. It has to be beautiful.",
+      "club": "LUDOGORETS",
+      "seed": 96,
+      "cueWords": {
+        "sacked": "sacked",
+        "new": "new",
+        "sacked2": [
+          "sacked",
+          2
+        ],
+        "beautiful": "beautiful"
+      }
+    },
+    {
+      "shot": "lud12",
+      "text": "Age twelve. You go to Sofia in your Ludogorets shirt. CSKA fans call you a village. Levski fans call you a village. Your grandpa says: \"A village that's won every title since they last did.\"",
+      "club": "LUDOGORETS",
+      "seed": 96,
+      "cueWords": {
+        "csk": "CSKA",
+        "lev": "Levski",
+        "gp": "grandpa"
+      }
+    },
+    {
+      "shot": "lud14",
+      "text": "Age fourteen. You win the league in April. For the rest of the season, you just... watch. Your dad brings a puzzle to the stadium.",
+      "club": "LUDOGORETS",
+      "seed": 96,
+      "cueWords": {
+        "watch": "watch",
+        "puzzle": "puzzle"
+      }
+    },
+    {
+      "shot": "lud16",
+      "text": "Age sixteen. The Champions League qualifiers. You go out. Again. Fourteen titles in a row... and Europe still can't find Razgrad on a map.",
+      "club": "LUDOGORETS",
+      "seed": 96,
+      "cueWords": {
+        "out": "out",
+        "fourteen": "Fourteen",
+        "map": "map"
+      }
+    },
+    {
+      "shot": "ludthing",
+      "text": "That's the thing about being a Ludogorets fan. You win the league every single year... and nobody in Bulgaria will ever say you deserved it.",
+      "club": "LUDOGORETS",
+      "seed": 96,
+      "cueWords": {
+        "every": "every",
+        "deserved": "deserved"
+      }
+    },
+    {
+      "shot": "ludeagles",
+      "text": "But when the Eagles fly, and the whole of Razgrad sings in green and white... you know exactly what it feels like to be champions. Every. Single. Year. Honestly, it's a bit boring.",
+      "club": "LUDOGORETS",
+      "seed": 96,
+      "cueWords": {
+        "eagles": "Eagles",
+        "razgrad": "Razgrad",
+        "every": "Every",
+        "boring": "boring"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Ludogorets fan. And which club is next? Drop it in the comments!",
+      "club": "LUDOGORETS",
+      "seed": 96,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
