@@ -5,6 +5,7 @@ Kostenlose katholische Bibel-App auf Deutsch, ohne Werbung und ohne Anmeldung.
 - **Heute:** zwei Verse am Tag (Wechsel um 6 und 18 Uhr), Kirchenjahr, Rosettenfenster in der liturgischen Farbe
 - **Guide:** fünf Lesewege mit Fortschritt (`app/content.js`)
 - **Bibel:** alle 73 Bücher, Suche, Markierungen, Notizen
+- **Von vorne bis hinten:** Lesezeichen, Fortschritt über alle 1334 Kapitel, eigene Nacherzählung zu jedem Kapitel, auf Wunsch von Claude geprüft
 - **Fragen:** eigene Sammlung mit Antworten, ohne KI und offline (`app/antworten.js`). Auf Wunsch Gespräche mit Claude (`app/fragen.js`), nur in Claude geöffnet verfügbar und auf Kontingent der Person, die fragt
 - **Heilige:** Gedenktage mit Suche nach Namenstagen (`app/heilige.js`)
 - **Vorlesen:** Bibel, Tagesvers, Gebete, Heilige, Antworten (`app/vorlesen.js`)
@@ -22,3 +23,7 @@ Lokal starten: `python3 -m http.server -d app`
 
 ## Bibeltext
 Allioli-Bibel, bearbeitet von Augustin Arndt SJ, 6. Auflage, Regensburg 1914. Digitalisierung: Michael Ullinger, vulgata.info. Psalmen im Text nach Vulgata-Zählung; die App zeigt die heutige Nummer zuerst.
+
+
+## Bilder
+Gemeinfreie Gemälde (CC0) aus dem Cleveland Museum of Art und dem Art Institute of Chicago, Nachweise in `app/bilder.js`.

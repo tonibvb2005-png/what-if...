@@ -33,6 +33,25 @@ function rose(color, evening) {
 const beams = color => { const A = GLASS[color]; return `<svg class="beams" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs>${[A[1], '#4f86ee', '#dd4664'].map((c, i) => `<linearGradient id="b${i}" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="${c}" stop-opacity=".3"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>`).join('')}</defs><path d="M30 20 44 20 30 100-4 100z" fill="url(#b1)"/><path d="M44 20h12l10 80H34z" fill="url(#b0)"/><path d="M56 20h14l34 80H70z" fill="url(#b2)"/></svg>`; };
 const pane = c => `<svg class="pane" viewBox="0 0 52 66" aria-hidden="true"><path d="M2 64V26C2 14 14 5 26 2c12 3 24 12 24 24v38z" fill="var(--${c})"/><path d="M26 2v62M2 28h48M2 46h48M2 28 26 8l24 20M2 64l24-18 24 18" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/><circle cx="26" cy="28" r="8" fill="#fff" fill-opacity=".85"/></svg>`;
 
+// ---------- Bilder: Gemälde aus freien Museumssammlungen ----------
+const img = k => `<img src="bilder/${k}.jpg" alt="" loading="lazy" decoding="async">`;
+const tile = (k, title, sub, attr, bar) => `<button class="tile" ${attr}>${img(k)}<span class="cap"><b>${title}</b>${sub ? `<span>${sub}</span>` : ''}${bar == null ? '' : `<span class="bar"><i style="width:${bar}%"></i></span>`}</span></button>`;
+const banner = (k, title, sub = '') => `<div class="banner">${img(k)}<div class="cap"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div></div>`;
+const credit = k => `<p class="soft small credit">Bild: ${PICS[k][0]}, ${PICS[k][1]}</p>`;
+const bigCard = (k, small, title, sub, btn, attr) => `<button class="tile wide" ${attr}>${img(k)}<span class="cap"><span>${small}</span><b>${title}</b>${sub ? `<span>${sub}</span>` : ''}<span class="btn">${btn}</span></span></button>`;
+const GROUP_PICS = ['mose', 'koenige', 'weisheit', 'propheten', 'evangelium', 'paulus', 'offenbarung'], GROUPS = BOOK_GROUPS.flatMap(t => t[1]);
+const groupPic = b => GROUP_PICS[GROUPS.findIndex(g => g[1].some(x => x[0] === b))];
+const PLAN_PICS = { start: 'evangelium', story: 'noah', trost: 'petrus', psalm: 'mond', nt: 'offenbarung' };
+const MUSIC_PICS = ['noah', 'feld', 'mond', 'gebet', 'musik', 'krippe', 'kreuz'], PRAYER_PICS = ['gebet', 'feld', 'verkuendigung', 'taufe', 'petrus', 'kreuz'];
+
+// ---------- Die Bibel von vorne bis hinten ----------
+const CHAPTERS = [...BOOKS.values()].reduce((a, b) => a + b[2], 0), pos = () => store.get('s:pos') || 'Gen 1';
+const readIn = b => Array.from({ length: BOOKS.get(b)[2] }, (_, i) => +!!store.get(`c:${b} ${i + 1}`)).reduce((a, x) => a + x, 0), readAll = () => ORDER.reduce((a, b) => a + readIn(b), 0);
+const nextOf = (b, c) => c < BOOKS.get(b)[2] ? [b, c + 1] : ORDER[ORDER.indexOf(b) + 1] ? [ORDER[ORDER.indexOf(b) + 1], 1] : null;
+const prevOf = (b, c) => c > 1 ? [b, c - 1] : ORDER.indexOf(b) > 0 ? [ORDER[ORDER.indexOf(b) - 1], BOOKS.get(ORDER[ORDER.indexOf(b) - 1])[2]] : null;
+function markRead(ref) { store.set('c:' + ref, 1); if (ref === pos()) { const r = parse(ref), n = nextOf(r.b, r.c); if (n) store.set('s:pos', n.join(' ')); if (store.get('s:pos')) store.set('s:plan', 'bibel'); } }
+const bibleCard = () => { const r = parse(pos()), n = readAll(); return bigCard(groupPic(r.b), `Von vorne bis hinten, ${n} von ${CHAPTERS} Kapiteln`, chap(r.b, r.c), '', n ? 'Weiterlesen' : 'Beginnen', 'data-do="bibel"'); };
+
 // ---------- Fortschritt ----------
 const steps = p => p.steps.map((_, i) => store.get(`d:${p.id}:${i}`) != null);
 const nextStep = p => { const i = steps(p).indexOf(false); return i < 0 ? p.steps.length - 1 : i; };
@@ -61,32 +80,31 @@ const VIEWS = {
   heute() {
     if (!VERSES) { main.innerHTML = `<div class="hero" style="min-height:70vh"></div>`; versesReady.then(() => view.n === 'heute' && draw(), () => main.innerHTML = '<p class="wrap empty">Der Vers konnte nicht geladen werden. Prüfe deine Verbindung und öffne die App noch einmal.</p>'); return; }
     const now = new Date(), { evening } = verseSlot(now), cd = churchDay(now), hl = saintOf(now), song = songOf(now), v = verseNow(), [b, c, a, z, t] = v, fav = store.get('f:' + key(b, c, a));
-    const cur = PLANS.find(p => p.id === store.get('s:plan')) || PLANS[0], i = nextStep(cur), st = cur.steps[i], done = count(cur), my = MYSTERY_BY_DAY[now.getDay()];
+    const free = store.get('s:plan') === 'bibel', cur = PLANS.find(p => p.id === store.get('s:plan')) || PLANS[0], i = nextStep(cur), st = cur.steps[i], done = count(cur), my = MYSTERY_BY_DAY[now.getDay()];
     main.innerHTML = `<div class="hero">${beams(cd.color)}${rose(cd.color, evening)}<div class="wrap">
       <p class="day"><b>${esc(cd.name || cd.season)}</b>${now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
       <blockquote${t.length > 150 ? ' class="long"' : ''}>${esc(t)}</blockquote>
       <button class="ref" data-open="${key(b, c, a)}" data-to="${z}">${refName(b, c, a, z)}</button>
       <div class="acts"><button data-do="fav" class="${fav ? 'on' : ''}" aria-pressed="${!!fav}">${ico('merken')}${fav ? 'Gemerkt' : 'Merken'}</button><button data-do="copyv">${ico('copy')}Kopieren</button><button data-do="random">${ico('dice')}Zufallsvers</button><button data-do="read" class="rd">${ico('ton')}Vorlesen</button></div>
       <p class="next">${pick ? '<button data-do="unpick" style="text-decoration:underline;min-height:32px">Zurück zum Vers des Tages</button>' : evening ? 'Dein Vers für den Abend. Um 6 Uhr kommt der nächste.' : 'Dein Vers für den Tag. Um 18 Uhr kommt der nächste.'}</p></div></div>
-    <div class="wrap"><section><h2>${done ? 'Weiterlesen' : 'Mit der Bibel anfangen'}</h2><button class="cont" style="--c:var(--${cur.color})" data-step="${cur.id}:${i}"><span class="small">${cur.title}, ${done} von ${cur.steps.length} gelesen</span><h3>${st[1]}</h3><span>${st[2] || ''}</span><br><span class="btn">Jetzt lesen</span></button></section>
-    <section><h2>${hl.today ? 'Heute im Kalender' : 'Nächster Gedenktag'}</h2><button class="saint" data-saint="${dkey(hl.date)}">${pane(SCOL[hl.date.getDate() % 5])}<span class="t"><b>${hl.s[0]}</b><span class="soft">${hl.today ? '' : dlong(hl.date) + ', '}${hl.s[1]}</span><span class="txt">${esc(hl.s[2])}</span></span></button></section>
-    <section><h2>Was beschäftigt dich?</h2><button class="search ask" data-tab="fragen">${ico('fragen')}<span>Stell eine Frage zu Glaube und Bibel</span></button></section>
-    <section><h2>Heute beten</h2><div class="rows"><button data-rosary="${my}">${pane('cobalt')}<span class="t"><b>Rosenkranz</b><span>${MYSTERIES[my][0]}</span></span>${ico('go')}</button>
-      <button data-prayer="${evening ? 'Am Abend' : 'Am Morgen'}">${pane(evening ? 'violet' : 'gold')}<span class="t"><b>${evening ? 'Abendgebet' : 'Morgengebet'}</b><span>Eine ruhige Minute</span></span>${ico('go')}</button>
+    <div class="wrap"><section><h2>${free || done ? 'Weiterlesen' : 'Wie möchtest du lesen?'}</h2>${free ? bibleCard() : done ? bigCard(PLAN_PICS[cur.id], `${cur.title}, ${done} von ${cur.steps.length} gelesen`, st[1], st[2] || '', 'Jetzt lesen', `data-step="${cur.id}:${i}"`) : `<div class="tiles">${tile('mose', 'Von vorne bis hinten', 'Beginne bei Genesis 1', 'data-do="bibel"')}${tile('evangelium', 'Mit Guide', 'Schritt für Schritt geführt', 'data-tab="wege"')}</div>`}</section>
+    <section><h2>Entdecken</h2><div class="tiles">${tile('lilien', 'Rosenkranz', 'Heute: ' + MYSTERIES[my][0].split(' ')[0], `data-rosary="${my}"`)}${tile('ambrosius', 'Fragen', 'Zu Glaube und Bibel', 'data-tab="fragen"')}${tile('musik', 'Musik', 'Gospel, Lobpreis, Klassik', 'data-go="musik"')}${tile('hieronymus', 'Heilige', 'Finde deinen Namenstag', 'data-go="heilige"')}</div></section>
+    <section><h2>${hl.today ? 'Heute im Kalender' : 'Nächster Gedenktag'}</h2><button class="saint" data-saint="${dkey(hl.date)}">${DAY_PICS[dkey(hl.date)] ? img(DAY_PICS[dkey(hl.date)]) : pane(SCOL[hl.date.getDate() % 5])}<span class="t"><b>${hl.s[0]}</b><span class="soft">${hl.today ? '' : dlong(hl.date) + ', '}${hl.s[1]}</span><span class="txt">${esc(hl.s[2])}</span></span></button></section>
+    <section><h2>Heute beten</h2><div class="rows"><button data-prayer="${evening ? 'Am Abend' : 'Am Morgen'}">${pane(evening ? 'violet' : 'gold')}<span class="t"><b>${evening ? 'Abendgebet' : 'Morgengebet'}</b><span>Eine ruhige Minute</span></span>${ico('go')}</button>
       <a href="https://schott.erzabtei-beuron.de/" target="_blank" rel="noopener">${pane('ruby')}<span class="t"><b>Lesungen der heutigen Messe</b><span>Öffnet das Schott-Messbuch der Erzabtei Beuron</span></span>${ico('go')}</a></div></section>
-    <section><h2>Lied des Tages</h2><div class="rows">${songRow(song)}<button data-go="musik"><span class="pane ic">${ico('noten')}</span><span class="t"><b>Mehr Musik entdecken</b><span>Gospel, Lobpreis, Klassik, auf Deutsch und Englisch</span></span>${ico('go')}</button></div></section></div>`;
+    <section><h2>Lied des Tages</h2><div class="rows">${songRow(song)}</div></section></div>`;
   },
   wege() {
-    main.innerHTML = `<div class="wrap"><div class="top"><h1>Dein Guide durch die Bibel</h1><p>Wähle einen Weg. Du liest Schritt für Schritt, und die App merkt sich, wo du bist.</p></div><div class="rows">${PLANS.map(p => `<button data-plan="${p.id}" style="--c:var(--${p.color})">${pane(p.color)}<span class="t"><b>${p.title}</b><span>${p.sub}</span><span>${count(p)} von ${p.steps.length} Schritten</span><span class="bar"><i style="width:${count(p) / p.steps.length * 100}%"></i></span></span>${ico('go')}</button>`).join('')}</div></div>`;
+    main.innerHTML = `<div class="wrap"><div class="top"><h1>Dein Guide durch die Bibel</h1><p>Wähle einen Weg. Du liest Schritt für Schritt, und die App merkt sich, wo du bist.</p></div><div class="tiles one">${PLANS.map(p => tile(PLAN_PICS[p.id], p.title, `${p.sub}<br>${count(p)} von ${p.steps.length} Schritten`, `data-plan="${p.id}"`, count(p) / p.steps.length * 100)).join('')}</div><section><h2>Lieber ohne Guide?</h2>${bibleCard()}</section></div></div>`;
   },
   plan() {
     const p = PLANS.find(p => p.id === view.id), d = steps(p), n = nextStep(p);
-    main.innerHTML = head(p.title) + `<div class="wrap" style="--c:var(--${p.color})"><div class="top" style="padding-top:20px"><p>${p.sub}. ${count(p)} von ${p.steps.length} Schritten geschafft.</p><button class="btn wide" style="margin-top:16px;background:var(--c)" data-step="${p.id}:${n}">${count(p) ? 'Weiterlesen' : 'Beginnen'}: ${p.steps[n][1]}</button></div>
+    main.innerHTML = head(p.title) + `${banner(PLAN_PICS[p.id], p.title, p.sub)}<div class="wrap" style="--c:var(--${p.color})"><div class="top" style="padding-top:16px"><p>${count(p)} von ${p.steps.length} Schritten geschafft.</p><button class="btn wide" style="margin-top:16px;background:var(--c)" data-step="${p.id}:${n}">${count(p) ? 'Weiterlesen' : 'Beginnen'}: ${p.steps[n][1]}</button></div>
       <ol class="steps">${p.steps.map((s, i) => `<li><button class="${d[i] ? 'done' : i === n ? 'now' : ''}" data-step="${p.id}:${i}"><span class="n">${d[i] ? ico('check') : i + 1}</span><span><b>${s[1]}</b><span>${s[2] ? refLabel(s[0]) : ''}</span></span></button></li>`).join('')}</ol></div>`;
   },
   schritt(live) {
     const p = PLANS.find(p => p.id === view.id), s = p.steps[view.i], refs = s[0].split(';').map(parse), done = store.get(`d:${p.id}:${view.i}`) != null;
-    main.innerHTML = head(`${view.i + 1} von ${p.steps.length}`, sizeBtn()) + `<div class="wrap" style="--c:var(--${p.color})"><div class="why"><h2>${s[1]}</h2><p>${s[2]}</p></div><div class="text" id="text"><p class="empty">Text wird geladen …</p></div><button class="btn wide" id="done" style="margin-top:28px;background:var(--c)" data-do="done">${ico('check')}${done ? 'Gelesen, weiter' : 'Als gelesen abhaken'}</button><button class="btn quiet wide" style="margin-top:12px" data-ask="${s[0]}" data-label="${s[1]}">${ico('fragen')}Über diesen Text sprechen</button></div>`;
+    main.innerHTML = head(`${view.i + 1} von ${p.steps.length}`, sizeBtn()) + `<div class="wrap" style="--c:var(--${p.color})"><div class="why"><h2>${s[1]}</h2><p>${s[2]}</p></div><div class="text" id="text"><p class="empty">Text wird geladen …</p></div><button class="btn wide" id="done" style="margin-top:28px;background:var(--c)" data-do="done">${ico('check')}${done ? 'Gelesen, weiter' : 'Als gelesen abhaken'}</button><button class="btn quiet wide" style="margin-top:12px" data-ask="${s[0]}" data-label="${s[1]}"${aiOn() ? '' : ' hidden'}>${ico('fragen')}Über diesen Text sprechen</button></div>`;
     fill(refs, live);
   },
   lesen() {
@@ -95,13 +113,16 @@ const VIEWS = {
   },
   buch() {
     const b = BOOKS.get(view.b);
-    main.innerHTML = head(b[3]) + `<div class="wrap"><p class="soft" style="margin:18px 0">Wähle ${view.b === 'Ps' ? 'einen Psalm' : 'ein Kapitel'}. Blau heißt: schon gelesen.</p><div class="nums" ${view.b === 'Ps' ? 'style="grid-template-columns:repeat(auto-fill,minmax(98px,1fr))"' : ''}>${Array.from({ length: b[2] }, (_, i) => `<button data-open="${view.b} ${i + 1}" class="${store.get(`c:${view.b} ${i + 1}`) ? 'read' : ''}">${view.b === 'Ps' ? psalm(i + 1) : i + 1}</button>`).join('')}</div>${view.b === 'Ps' ? '<p class="soft small" style="margin-top:16px">Diese Übersetzung zählt die Psalmen nach der Vulgata. Vorne steht die heute übliche Nummer, in Klammern die alte.</p>' : ''}</div>`;
+    main.innerHTML = head(b[3]) + banner(groupPic(view.b), b[3], `${readIn(view.b)} von ${b[2]} ${view.b === 'Ps' ? 'Psalmen' : 'Kapiteln'} gelesen`) + `<div class="wrap"><p class="soft" style="margin:18px 0">Wähle ${view.b === 'Ps' ? 'einen Psalm' : 'ein Kapitel'}. Blau heißt: schon gelesen.</p><div class="nums" ${view.b === 'Ps' ? 'style="grid-template-columns:repeat(auto-fill,minmax(98px,1fr))"' : ''}>${Array.from({ length: b[2] }, (_, i) => `<button data-open="${view.b} ${i + 1}" class="${store.get(`c:${view.b} ${i + 1}`) ? 'read' : ''}">${view.b === 'Ps' ? psalm(i + 1) : i + 1}</button>`).join('')}</div>${view.b === 'Ps' ? '<p class="soft small" style="margin-top:16px">Diese Übersetzung zählt die Psalmen nach der Vulgata. Vorne steht die heute übliche Nummer, in Klammern die alte.</p>' : ''}${told(view.b).length ? `<section><h2>Deine Nacherzählungen</h2><div class="rows">${told(view.b).map(toldRow).join('')}</div></section>` : ''}${credit(groupPic(view.b))}</div>`;
   },
   kapitel(live) {
-    const { b, c } = view, i = ORDER.indexOf(b), n = BOOKS.get(b)[2];
-    const prev = c > 1 ? [b, c - 1] : i > 0 ? [ORDER[i - 1], BOOKS.get(ORDER[i - 1])[2]] : null, next = c < n ? [b, c + 1] : i < ORDER.length - 1 ? [ORDER[i + 1], 1] : null;
-    main.innerHTML = head(chap(b, c), sizeBtn()) + `<div class="wrap"><div class="text" id="text"><p class="empty">Text wird geladen …</p></div><button class="btn quiet wide" style="margin-top:28px" data-ask="${b} ${c}" data-label="${chap(b, c)}">${ico('fragen')}Über dieses Kapitel sprechen</button><div class="pn" style="margin-top:12px">${prev ? `<button class="btn quiet" data-turn="${prev.join(' ')}">${chap(...prev)}</button>` : ''}${next ? `<button class="btn" data-turn="${next.join(' ')}" data-read="${b} ${c}">${chap(...next)}</button>` : ''}</div></div>`;
-    store.set('s:last', `${b} ${c}`); fill([{ b, c, v: 0 }], live, view.v, view.z);
+    const { b, c } = view, me = `${b} ${c}`, prev = prevOf(b, c), next = nextOf(b, c), name = chap(b, c), before = prev && prev[0] === b && store.get('z:' + prev.join(' ')), three = [c - 2, c - 1, c].map(x => `${b} ${x}`).join(';');
+    main.innerHTML = head(name, sizeBtn()) + `<div class="wrap">${before ? `<p class="before"><b>Zuletzt in ${chap(...prev)}</b>${esc(before)}</p>` : ''}<div class="text" id="text"><p class="empty">Text wird geladen …</p></div>
+      <section class="recap"><h2>Was ist passiert?</h2><p class="soft">Erzähl das Kapitel in zwei, drei Sätzen nach. So bleibt es im Kopf, und beim nächsten Kapitel siehst du es oben wieder.</p><textarea id="mem" maxlength="1500" placeholder="In diesem Kapitel …" aria-label="Deine Nacherzählung">${esc(store.get('z:' + me) || '')}</textarea>
+      ${aiOn() ? `<button class="btn wide" data-do="check">${ico('check')}Von Claude prüfen lassen</button><div class="chips"><button data-ask="${me}" data-label="${name}" data-say="Geh dieses Kapitel noch einmal mit mir durch: Erzähl mir der Reihe nach in einfachen Worten, was passiert, und sag mir am Ende in einem Satz, was ich mir merken soll.">Noch einmal durchgehen</button><button data-ask="${me}" data-label="${name}" data-say="${QUIZ}">Stell mir Fragen</button>${c > 2 ? `<button data-ask="${three}" data-label="${name} und die zwei davor" data-say="Fass mir diese drei Kapitel als eine zusammenhängende Geschichte zusammen, damit ich den roten Faden behalte.">Die letzten 3 Kapitel</button>` : ''}<button data-ask="${me}" data-label="${name}">Eigene Frage</button></div><p class="soft small" style="margin-top:10px">Gespräche mit Claude zählen zu deinem Claude-Kontingent.</p>` : ''}</section>
+      <button class="btn wide" style="margin-top:32px" ${next ? `data-turn="${next.join(' ')}" data-read="${me}"` : 'data-do="lastread"'}>${ico('check')}${next ? `Gelesen, weiter zu ${chap(...next)}` : 'Gelesen, du bist am Ende der Bibel'}</button>
+      <div class="pn" style="margin-top:12px">${prev ? `<button class="btn quiet" data-turn="${prev.join(' ')}">Zurück: ${chap(...prev)}</button>` : ''}${me === pos() && store.get('s:plan') === 'bibel' ? '' : `<button class="btn quiet" data-do="setpos">${ico('merken')}Lesezeichen hier</button>`}</div></div>`;
+    store.set('s:last', me); fill([{ b, c, v: 0 }], live, view.v, view.z);
   },
   fragen() {
     const old = chats.all().filter(c => c.msgs.length), q = view.q || '', found = q ? findAnswers(q) : [];
@@ -119,29 +140,33 @@ const VIEWS = {
   },
   heiliger() {
     const s = SAINTS[view.k], ks = Object.keys(SAINTS), i = ks.indexOf(view.k), d = kdate(view.k), to = n => ks[(i + n + ks.length) % ks.length];
-    main.innerHTML = head(dlong(d), readBtn()) + `<div class="wrap"><div class="big">${pane(SCOL[d.getDate() % 5])}<h1>${s[0]}</h1><p class="soft">${s[1]}</p></div><p class="prayer" style="white-space:normal">${linkRefs(s[2])}</p>
-      <div class="pn" style="margin-bottom:12px"><button class="btn quiet" data-swap="${to(-1)}">${dlong(kdate(to(-1)))}</button><button class="btn quiet" data-swap="${to(1)}">${dlong(kdate(to(1)))}</button></div><button class="btn wide" data-go="heilige">Namenstag suchen</button></div>`;
+    main.innerHTML = head(dlong(d), readBtn()) + (DAY_PICS[view.k] ? banner(DAY_PICS[view.k], s[0], s[1]) + '<div class="wrap" style="padding-top:22px">' : `<div class="wrap"><div class="big">${pane(SCOL[d.getDate() % 5])}<h1>${s[0]}</h1><p class="soft">${s[1]}</p></div>`) + `<p class="prayer" style="white-space:normal">${linkRefs(s[2])}</p>
+      <div class="pn" style="margin-bottom:12px"><button class="btn quiet" data-swap="${to(-1)}">${dlong(kdate(to(-1)))}</button><button class="btn quiet" data-swap="${to(1)}">${dlong(kdate(to(1)))}</button></div><button class="btn wide" data-go="heilige">Namenstag suchen</button>${DAY_PICS[view.k] ? credit(DAY_PICS[view.k]) : ''}</div>`;
   },
   heilige() {
     main.innerHTML = head('Heilige') + `<div class="wrap"><label class="search" style="margin-top:18px">${ico('search')}<input id="name" type="search" autocomplete="off" placeholder="Name, z. B. Anna oder Martin" aria-label="Heilige suchen"></label><div id="names"></div></div>`; names('');
   },
   musik() {
-    const f = view.f || '', ok = x => !f || x === f;
-    main.innerHTML = head('Musik') + `<div class="wrap"><div class="top" style="padding-top:20px"><h1>Musik</h1><p>Tippe auf ein Lied, dann sucht Spotify es für dich.</p></div><div class="seg" style="margin:0">${[['', 'Alles'], ['d', 'Deutsch'], ['e', 'Englisch'], ['l', 'Andere']].map(([k, l]) => `<button data-lang="${k || '-'}" aria-pressed="${k === f}">${l}</button>`).join('')}</div>
-      ${MUSIC.map(([g, c, l]) => [g, c, l.filter(x => ok(x[2]))]).filter(x => x[2].length).map(([g, c, l]) => `<section><h2>${g}</h2><div class="rows">${l.map(x => songRow(x, c)).join('')}</div></section>`).join('')}
-      <section><h2>Künstler zum Reinhören</h2><div class="rows">${ARTISTS.filter(a => ok(a[1])).map(a => `<a href="${spotify(a[0])}" target="_blank" rel="noopener"><span class="t"><b>${a[0]}</b><span>${a[2]}</span></span>${ico('go')}</a>`).join('')}</div></section></div>`;
+    main.innerHTML = head('Musik') + `<div class="wrap"><div class="top" style="padding-top:20px"><h1>Musik</h1><p>Wähle eine Richtung. Jedes Lied öffnet sich in Spotify.</p></div><div class="tiles">${MUSIC.map((m, i) => tile(MUSIC_PICS[i], m[0], `${m[2].length} Lieder`, `data-music="${i}"`)).join('')}${tile('katharina', 'Künstler', 'Zum Reinhören', 'data-music="k"')}</div><section><h2>Lied des Tages</h2><div class="rows">${songRow(songOf(new Date()))}</div></section></div>`;
+  },
+  lieder() {
+    const f = view.f || '', ok = x => !f || x === f, art = view.i === 'k', m = art ? ['Künstler', '', ARTISTS] : MUSIC[view.i], lang = x => art ? x[1] : x[2], k = art ? 'katharina' : MUSIC_PICS[view.i], has = new Set(m[2].map(lang)), L = [['', 'Alles'], ['d', 'Deutsch'], ['e', 'Englisch'], ['l', 'Andere']].filter(x => !x[0] || has.has(x[0]));
+    main.innerHTML = head(m[0]) + banner(k, m[0]) + `<div class="wrap">${L.length > 2 ? `<div class="seg">${L.map(([k, l]) => `<button data-lang="${k || '-'}" aria-pressed="${k === f}">${l}</button>`).join('')}</div>` : ''}<div class="rows" style="margin-top:10px">${m[2].filter(x => ok(lang(x))).map(x => songRow(art ? [x[0], '', x[1], x[2]] : x)).join('')}</div>${credit(k)}</div>`;
   },
   chat() {
     const c = chats.get(view.id); if (!c) return tab('fragen');
-    main.innerHTML = head(esc(c.label || 'Gespräch')) + `<div class="wrap talk"><div id="msgs">${c.msgs.map(bubble).join('')}</div>${c.msgs.length ? '' : `<h1 style="font-size:28px;margin:24px 0 8px">Was möchtest du wissen?</h1><p class="soft" style="margin-bottom:16px">Claude kennt ${c.ans ? 'die Antwort' : 'den Text'}, ${c.ans ? 'die' : 'den'} du gerade gelesen hast.</p><div class="chips">${c.ans ? `<button data-q="Das überzeugt mich noch nicht ganz. Was spricht dagegen, und wie antwortet die Kirche darauf?">Das überzeugt mich nicht</button><button data-q="Kannst du mir das mit einem Beispiel aus dem Alltag erklären?">Gib mir ein Beispiel</button>` : `<button data-q="Erkläre mir diese Stelle in einfachen Worten.">Erkläre es mir einfach</button><button data-fill="Ich habe es so verstanden: ">Habe ich es richtig verstanden?</button><button data-q="Was kann diese Stelle für mein Leben heute bedeuten?">Was heißt das für mich heute?</button><button data-q="Stell mir nacheinander drei Fragen zu dieser Stelle, immer eine auf einmal, und sag mir nach jeder Antwort, ob ich es richtig verstanden habe.">Stell du mir Fragen dazu</button><button data-q="Was ist der geschichtliche Hintergrund dieser Stelle?">Was ist der Hintergrund?</button>`}</div>`}<p id="fail" role="alert"></p>${composer(c.msgs.length ? 'Antworte oder frag weiter' : 'Deine Frage oder Meinung')}</div>`;
+    main.innerHTML = head(esc(c.label || 'Gespräch')) + `<div class="wrap talk"><div id="msgs">${c.msgs.map(bubble).join('')}</div>${c.msgs.length ? '' : `<h1 style="font-size:28px;margin:24px 0 8px">Was möchtest du wissen?</h1><p class="soft" style="margin-bottom:16px">Claude kennt ${c.ans ? 'die Antwort' : 'den Text'}, ${c.ans ? 'die' : 'den'} du gerade gelesen hast.</p><div class="chips">${c.ans ? `<button data-q="Das überzeugt mich noch nicht ganz. Was spricht dagegen, und wie antwortet die Kirche darauf?">Das überzeugt mich nicht</button><button data-q="Kannst du mir das mit einem Beispiel aus dem Alltag erklären?">Gib mir ein Beispiel</button>` : `<button data-q="Erkläre mir diese Stelle in einfachen Worten.">Erkläre es mir einfach</button><button data-fill="Ich habe es so verstanden: ">Habe ich es richtig verstanden?</button><button data-q="Was kann diese Stelle für mein Leben heute bedeuten?">Was heißt das für mich heute?</button><button data-q="${QUIZ}">Stell du mir Fragen dazu</button><button data-q="Was ist der geschichtliche Hintergrund dieser Stelle?">Was ist der Hintergrund?</button>`}</div>`}<p id="fail" role="alert"></p>${composer(c.msgs.length ? 'Antworte oder frag weiter' : 'Deine Frage oder Meinung')}</div>`;
     status();
   },
   gebete() {
     const my = MYSTERY_BY_DAY[new Date().getDay()];
-    main.innerHTML = `<div class="wrap"><div class="top"><h1>Gebete</h1><p>Zum Mitbeten, Lernen und Wiederfinden.</p></div><button class="cont" style="--c:var(--cobalt)" data-rosary="${my}"><span class="small">Perle für Perle geführt</span><h3>Rosenkranz beten</h3><span>Heute: ${MYSTERIES[my][0]}</span><br><span class="btn">Beginnen</span></button>
+    main.innerHTML = `<div class="wrap"><div class="top"><h1>Gebete</h1><p>Zum Mitbeten, Lernen und Wiederfinden.</p></div>${bigCard('lilien', 'Perle für Perle geführt', 'Rosenkranz beten', 'Heute: ' + MYSTERIES[my][0], 'Beginnen', `data-rosary="${my}"`)}
       <h3 class="g">Andere Geheimnisse</h3><div class="books">${Object.entries(MYSTERIES).filter(([k]) => k !== my).map(([k, m]) => `<button data-rosary="${k}">${m[0].split(' ')[0]}</button>`).join('')}</div>
-      <section><h2>Entdecken</h2><div class="rows"><button data-go="heilige">${pane('gold')}<span class="t"><b>Heilige und Namenstage</b><span>Das ganze Jahr zum Nachschlagen</span></span>${ico('go')}</button><button data-go="musik"><span class="pane ic">${ico('noten')}</span><span class="t"><b>Musik</b><span>Lieder und Künstler für Spotify</span></span>${ico('go')}</button></div></section>
-      ${PRAYERS.map(([g, l]) => `<section><h2>${g}</h2><div class="rows">${l.map(p => `<button data-prayer="${p[0]}"><span class="t"><b>${p[0]}</b></span>${ico('go')}</button>`).join('')}</div></section>`).join('')}</div>`;
+      <section><h2>Alle Gebete</h2><div class="tiles">${PRAYERS.map(([g, l], i) => tile(PRAYER_PICS[i], g, l.length > 1 ? `${l.length} Gebete` : l[0][0], `data-prayers="${i}"`)).join('')}</div></section></div>`;
+  },
+  gebetgruppe() {
+    const [g, l] = PRAYERS[view.i], k = PRAYER_PICS[view.i];
+    main.innerHTML = head(g) + banner(k, g) + `<div class="wrap"><div class="rows">${l.map(p => `<button data-prayer="${p[0]}"><span class="t"><b>${p[0]}</b></span>${ico('go')}</button>`).join('')}</div>${credit(k)}</div>`;
   },
   gebet() {
     const p = PRAYERS.flatMap(g => g[1]).find(p => p[0] === view.p);
@@ -155,10 +180,13 @@ const VIEWS = {
     const fav = store.keys('f:'), mk = store.keys('h:'), nt = store.keys('n:');
     const list = (keys, f) => keys.map(k => { const r = parse(k.slice(2)); return `<button data-open="${k.slice(2)}"><span class="t"><b>${refName(r.b, r.c, r.v)}</b><span>${esc(f(store.get(k)))}</span></span>${ico('go')}</button>`; }).join('');
     const sec = (t, ks, f) => ks.length ? `<section><h2>${t}</h2><div class="rows">${list(ks, f)}</div></section>` : '';
-    main.innerHTML = `<div class="wrap"><div class="top"><h1>Gemerkt</h1></div>${fav.length + mk.length + nt.length ? '' : '<p class="empty">Hier sammeln sich deine Lieblingsverse, Markierungen und Notizen. Tippe beim Lesen auf einen Vers, um ihn festzuhalten.</p><button class="btn" data-open="Joh 1">Johannes 1 öffnen</button>'}${sec('Lieblingsverse', fav, String)}${sec('Notizen', nt, String)}${sec('Markiert', mk, String)}
-      <section><h2>Über den Text</h2><p class="soft">Bibeltext: Allioli-Bibel, bearbeitet von Augustin Arndt SJ, 6. Auflage, Regensburg 1914, gedruckt mit Approbation des Apostolischen Stuhles. Der Text ist über 100 Jahre alt, manche Wörter klingen deshalb ungewohnt. In der Messe hörst du die Einheitsübersetzung. Digitalisierung: Michael Ullinger, vulgata.info.</p></section></div>`;
+    main.innerHTML = `<div class="wrap"><div class="top"><h1>Gemerkt</h1></div>${fav.length + mk.length + nt.length + told().length ? '' : '<p class="empty">Hier sammeln sich deine Lieblingsverse, Markierungen und Notizen. Tippe beim Lesen auf einen Vers, um ihn festzuhalten.</p><button class="btn" data-open="Joh 1">Johannes 1 öffnen</button>'}${told().length ? `<section><h2>Deine Nacherzählungen</h2><div class="rows">${told().map(toldRow).join('')}</div></section>` : ''}${sec('Lieblingsverse', fav, String)}${sec('Notizen', nt, String)}${sec('Markiert', mk, String)}
+      <section><h2>Über den Text</h2><p class="soft">Bibeltext: Allioli-Bibel, bearbeitet von Augustin Arndt SJ, 6. Auflage, Regensburg 1914, gedruckt mit Approbation des Apostolischen Stuhles. Der Text ist über 100 Jahre alt, manche Wörter klingen deshalb ungewohnt. In der Messe hörst du die Einheitsübersetzung. Digitalisierung: Michael Ullinger, vulgata.info.</p></section><section><details><summary>Über die Bilder</summary><p class="soft">Alle Gemälde sind gemeinfrei. Die Museen stellen sie frei zur Verfügung.</p><div class="rows">${Object.values(PICS).map(p => `<div><span class="t"><b>${p[0]}</b><span>${p[1]}, ${p[2]}</span></span></div>`).join('')}</div></details></section></div>`;
   },
 };
+const told = b => store.keys('z:').map(k => k.slice(2)).filter(k => !b || parse(k).b === b).sort((x, y) => { const p = parse(x), q = parse(y); return ORDER.indexOf(p.b) - ORDER.indexOf(q.b) || p.c - q.c; });
+const toldRow = k => { const r = parse(k); return `<button data-open="${k}"><span class="t"><b>${chap(r.b, r.c)}</b><span>${esc(store.get('z:' + k))}</span></span>${ico('go')}</button>`; };
+const QUIZ = 'Stell mir nacheinander drei Fragen zu diesem Text, immer eine auf einmal, und sag mir nach jeder Antwort, ob ich es richtig verstanden habe.';
 const songRow = (x, c = 'cobalt') => `<a href="${spotify(x[0], x[1])}" target="_blank" rel="noopener"><span class="pane ic" style="background:var(--${c})">${ico('play')}</span><span class="t"><b>${x[0]}</b><span>${[esc(x[1]).replace(' Tenebrae', ''), x[3]].filter(Boolean).join('. ')}</span></span></a>`;
 const ansRow = i => `<button data-ans="${i}"><span class="t"><b>${ANSWERS[i][1]}</b></span>${ico('go')}</button>`;
 const aiOn = () => !!window.claude;
@@ -190,7 +218,8 @@ const readBtn = () => `<button class="icon rd" data-do="read" aria-label="Vorles
 const sizeBtn = () => readBtn() + `<button class="icon" data-do="size" aria-label="Schriftgröße ändern">${ico('size')}</button>`;
 function shelf() {
   const last = store.get('s:last'), t = BOOK_GROUPS[tst === 'at' ? 0 : 1], r = last && parse(last);
-  $('#shelf').innerHTML = `${r ? `<button class="btn quiet wide" style="margin-top:14px" data-open="${last}">Zuletzt gelesen: ${chap(r.b, r.c)}</button>` : ''}<div class="seg"><button data-tst="nt" aria-pressed="${tst === 'nt'}">Neues Testament</button><button data-tst="at" aria-pressed="${tst === 'at'}">Altes Testament</button></div>${t[1].map(([g, l]) => `<h3 class="g">${g}</h3><div class="books">${l.map(b => `<button data-book="${b[0]}">${b[3]}</button>`).join('')}</div>`).join('')}`;
+  const off = tst === 'at' ? 0 : BOOK_GROUPS[0][1].length;
+  $('#shelf').innerHTML = `<div style="margin-top:16px">${bibleCard()}</div>${r && last !== pos() ? `<button class="btn quiet wide" style="margin-top:12px" data-open="${last}">Zuletzt geöffnet: ${chap(r.b, r.c)}</button>` : ''}<div class="seg"><button data-tst="nt" aria-pressed="${tst === 'nt'}">Neues Testament</button><button data-tst="at" aria-pressed="${tst === 'at'}">Altes Testament</button></div>${t[1].map(([g, l], i) => `<div class="banner in">${img(GROUP_PICS[off + i])}<div class="cap"><h2>${g}</h2></div></div><div class="books">${l.map(b => { const n = readIn(b[0]); return `<button data-book="${b[0]}">${b[3]}${n ? `<span class="soft small"> ${n === b[2] ? 'fertig' : `${n} von ${b[2]}`}</span>` : ''}</button>`; }).join('')}</div>`).join('')}`;
 }
 async function fill(refs, live, hit, to) {
   try {
@@ -274,13 +303,13 @@ async function send(text, toAi) {
   if (here()) { const y = scrollY; draw(); scrollTo(0, y); if (!me.text) { $('#frage').value = text; grow(); } if (fail) $('#fail').textContent = fail; }
 }
 const grow = () => { const f = $('#frage'); if (f) { f.style.height = 'auto'; f.style.height = Math.min(f.scrollHeight, 180) + 'px'; } };
-document.addEventListener('input', e => { if (e.target.id === 'frage') grow(); if (e.target.id === 'name') names(e.target.value); });
+document.addEventListener('input', e => { if (e.target.id === 'frage') grow(); if (e.target.id === 'name') names(e.target.value); if (e.target.id === 'mem') store.set(`z:${view.b} ${view.c}`, e.target.value.trim() || null); });
 
 // ---------- Vers antippen ----------
 function openVerse(k) {
   const r = parse(k); load(r.b).then(B => {
     const t = B[r.c - 1].find(v => v[0] === r.v)[1], h = store.get('h:' + k), f = store.get('f:' + k);
-    sheet.innerHTML = `<h3>${refName(r.b, r.c, r.v)}</h3><p class="q">${esc(t)}</p><div class="duo"><button class="btn quiet" data-s="mark">${h ? 'Markierung entfernen' : 'Markieren'}</button><button class="btn quiet" data-s="fav">${f ? 'Nicht mehr merken' : 'Merken'}</button></div><button class="btn quiet wide" style="margin-bottom:12px" data-s="ask">${ico('fragen')}Dazu eine Frage stellen</button><label for="note" class="soft">Deine Notiz</label><textarea id="note" placeholder="Was sagt dir dieser Vers?"></textarea><div class="duo" style="margin:0"><button class="btn quiet" data-s="copy">Kopieren</button><button class="btn" data-s="save">Fertig</button></div>`;
+    sheet.innerHTML = `<h3>${refName(r.b, r.c, r.v)}</h3><p class="q">${esc(t)}</p><div class="duo"><button class="btn quiet" data-s="mark">${h ? 'Markierung entfernen' : 'Markieren'}</button><button class="btn quiet" data-s="fav">${f ? 'Nicht mehr merken' : 'Merken'}</button></div><button class="btn quiet wide" style="margin-bottom:12px" data-s="ask"${aiOn() ? '' : ' hidden'}>${ico('fragen')}Dazu eine Frage stellen</button><label for="note" class="soft">Deine Notiz</label><textarea id="note" placeholder="Was sagt dir dieser Vers?"></textarea><div class="duo" style="margin:0"><button class="btn quiet" data-s="copy">Kopieren</button><button class="btn" data-s="save">Fertig</button></div>`;
     $('#note').value = store.get('n:' + k) || '';
     const saveNote = () => { const v = $('#note').value.trim() || null; if (v !== store.get('n:' + k)) store.set('n:' + k, v); };
     const again = () => { const el = [...document.querySelectorAll('.v')].find(e => e.dataset.v === k); if (el) el.outerHTML = verseHtml(r.b, r.c, r.v, t, el.classList.contains('hit')); else draw(); };
@@ -293,6 +322,10 @@ let tt; const toast = s => { $('#toast').textContent = s; $('#toast').classList.
 const copy = (t, r) => navigator.clipboard.writeText(`„${t}“\n${r}`).then(() => toast('Vers kopiert'), () => toast('Kopieren ist hier nicht möglich'));
 
 const DO = {
+  bibel() { store.set('s:plan', 'bibel'); store.set('s:pos', pos()); const r = parse(pos()); show({ n: 'kapitel', b: r.b, c: r.c }); },
+  setpos() { store.set('s:pos', `${view.b} ${view.c}`); store.set('s:plan', 'bibel'); const y = scrollY; $('[data-do=setpos]').remove(); scrollTo(0, y); toast('Hier liest du weiter'); },
+  lastread() { markRead(`${view.b} ${view.c}`); toast('Als gelesen markiert'); },
+  check() { const t = $('#mem').value.trim(); if (!t) { $('#mem').focus(); return toast('Schreib zuerst, was passiert ist'); } if (busy) return toast('Claude antwortet noch im anderen Gespräch'); startChat(`${view.b} ${view.c}`, chap(view.b, view.c)); send(`So habe ich das Kapitel verstanden:\n${t}\n\nStimmt das? Was fehlt oder ist anders?`); },
   read() { if (reader.now) return reader.stop(); const l = readLines(); if (!l.length) return toast('Der Text lädt noch'); reader.start(l, m => m && toast(m)); if (reader.now) { reader.now.view = view; } },
   rtoggle: () => reader.toggle(), rspeed: () => reader.speed(), rstop: () => reader.stop(),
   askai() { send(view.q, true); }, topics() { view = { n: 'fragen' }; draw(); scrollTo(0, 0); }, deeper() { startChat('', ANSWERS[view.i][1], view.i); },
@@ -301,19 +334,19 @@ const DO = {
   fav() { const [b, c, a, , t] = verseNow(), k = 'f:' + key(b, c, a), on = store.get(k); store.set(k, on ? null : t); draw(); toast(on ? 'Nicht mehr gemerkt' : 'Gemerkt'); },
   copyv() { const [b, c, a, z, t] = verseNow(); copy(t, refName(b, c, a, z)); },
   size() { const l = [17, 19, 22, 26], n = l[(l.indexOf(store.get('s:size') || 19) + 1) % 4]; store.set('s:size', n); document.documentElement.style.setProperty('--size', n + 'px'); },
-  done() { const p = PLANS.find(p => p.id === view.id); store.set(`d:${p.id}:${view.i}`, 1); store.set('s:plan', p.id); for (const r of p.steps[view.i][0].split(';').map(parse)) if (!r.v) store.set(`c:${r.b} ${r.c}`, 1);
+  done() { const p = PLANS.find(p => p.id === view.id); store.set(`d:${p.id}:${view.i}`, 1); store.set('s:plan', p.id); for (const r of p.steps[view.i][0].split(';').map(parse)) if (!r.v) markRead(`${r.b} ${r.c}`);
     const l = steps(p).indexOf(false); if (l < 0) { toast('Weg geschafft'); return goBack(); } toast('Abgehakt'); view = { n: 'schritt', id: p.id, i: view.i + 1 < p.steps.length && !steps(p)[view.i + 1] ? view.i + 1 : l }; draw(); scrollTo(0, 0); },
   bead() { if (view.i + 1 >= beads(MYSTERIES[view.m][1]).length) return goBack(); view.i++; draw(); scrollTo(0, 0); navigator.vibrate?.(8); },
   beadback() { view.i--; draw(); scrollTo(0, 0); },
 };
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-do],[data-tab],[data-open],[data-turn],[data-plan],[data-step],[data-book],[data-tst],[data-prayer],[data-rosary],[data-v],[data-ask],[data-q],[data-fill],[data-chat],[data-delchat],[data-go],[data-saint],[data-swap],[data-ans],[data-lang]'); if (!el || sheet.contains(el)) return; const d = el.dataset;
-  if (d.do) DO[d.do](); else if (d.go) show({ n: d.go }); else if (d.saint) show({ n: 'heiliger', k: d.saint }); else if (d.swap) { view = { n: 'heiliger', k: d.swap }; draw(); scrollTo(0, 0); } else if (d.ans) { const g = el.closest('details')?.dataset.g; if (g) view.g = g; show({ n: 'antwort', i: +d.ans }); }
+  const el = e.target.closest('[data-do],[data-tab],[data-open],[data-turn],[data-plan],[data-step],[data-book],[data-tst],[data-prayer],[data-rosary],[data-v],[data-ask],[data-q],[data-fill],[data-chat],[data-delchat],[data-go],[data-saint],[data-swap],[data-ans],[data-lang],[data-music],[data-prayers]'); if (!el || sheet.contains(el)) return; const d = el.dataset;
+  if (d.do) DO[d.do](); else if (d.music) show({ n: 'lieder', i: d.music }); else if (d.prayers) show({ n: 'gebetgruppe', i: +d.prayers }); else if (d.go) show({ n: d.go }); else if (d.saint) show({ n: 'heiliger', k: d.saint }); else if (d.swap) { view = { n: 'heiliger', k: d.swap }; draw(); scrollTo(0, 0); } else if (d.ans) { const g = el.closest('details')?.dataset.g; if (g) view.g = g; show({ n: 'antwort', i: +d.ans }); }
   else if (d.lang) { view.f = d.lang === '-' ? '' : d.lang; draw(); } else if (d.tab) tab(d.tab); else if (d.plan) show({ n: 'plan', id: d.plan }); else if (d.book) show({ n: 'buch', b: d.book });
   else if (d.step) { const [id, i] = d.step.split(':'); show({ n: 'schritt', id, i: +i }); } else if (d.open) { const r = parse(d.open); show({ n: 'kapitel', b: r.b, c: r.c, v: r.v, z: +d.to || r.v }); }
-  else if (d.turn) { if (d.read) store.set('c:' + d.read, 1); const r = parse(d.turn); view = { n: 'kapitel', b: r.b, c: r.c }; draw(); scrollTo(0, 0); }
+  else if (d.turn) { if (d.read) markRead(d.read); const r = parse(d.turn); view = { n: 'kapitel', b: r.b, c: r.c }; draw(); scrollTo(0, 0); }
   else if (d.tst) { tst = d.tst; shelf(); } else if (d.prayer) show({ n: 'gebet', p: d.prayer }); else if (d.rosary) show({ n: 'rosenkranz', m: d.rosary, i: 0 }); else if (d.v) openVerse(d.v);
-  else if (d.ask) startChat(d.ask, d.label); else if (d.q) send(d.q); else if (d.chat) show({ n: 'chat', id: d.chat }); else if (d.delchat) { chats.remove(d.delchat); draw(); }
+  else if (d.ask) { if (d.say && busy) toast('Claude antwortet noch im anderen Gespräch'); else { startChat(d.ask, d.label); if (d.say) send(d.say); } } else if (d.q) send(d.q); else if (d.chat) show({ n: 'chat', id: d.chat }); else if (d.delchat) { chats.remove(d.delchat); draw(); }
   else if (d.fill) { const f = $('#frage'); f.value = d.fill; f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
 });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.v')) { e.preventDefault(); openVerse(e.target.dataset.v); } });
@@ -321,7 +354,7 @@ document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id =
 document.addEventListener('visibilitychange', () => { if (!document.hidden && view.n === 'heute') draw(); });
 setInterval(() => { if (view.n === 'heute' && !pick && VERSES) { const s = verseSlot(new Date()).slot; if (s !== lastSlot) { lastSlot = s; draw(); } } }, 30000); let lastSlot = verseSlot(new Date()).slot;
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TABS.some(t => t[0] === h) && h !== view.n) tab(h); });
-store.onSync(() => { if (!sheet.open && !['schritt', 'kapitel', 'rosenkranz', 'chat', 'fragen', 'heilige', 'musik', 'antwort'].includes(view.n) && !reader.now && document.activeElement?.id !== 'q') draw(); });
+store.onSync(() => { if (!sheet.open && !['schritt', 'kapitel', 'rosenkranz', 'chat', 'fragen', 'heilige', 'musik', 'lieder', 'antwort'].includes(view.n) && !reader.now && document.activeElement?.id !== 'q') draw(); });
 tab(TABS.some(t => t[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'heute');
 try { if (!window.claude) navigator.serviceWorker?.register('sw.js').catch(() => {}); } catch {}
 }
