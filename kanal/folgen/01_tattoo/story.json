@@ -1,27 +1,129 @@
 {
  "titel": "Darf ich mir als Christ ein Tattoo stechen lassen?",
  "stimmen": {
-  "N": {"voice": "de-DE-SeraphinaMultilingualNeural", "rate": "+4%", "pitch": "+0Hz"},
-  "J": {"voice": "de-DE-FlorianMultilingualNeural", "rate": "+0%", "pitch": "+0Hz"},
-  "C": {"voice": "de-DE-ConradNeural", "rate": "-8%", "pitch": "-6Hz"},
-  "K": {"voice": "de-DE-KillianNeural", "rate": "+10%", "pitch": "-4Hz"}
+  "N": {
+   "voice": "de-DE-SeraphinaMultilingualNeural",
+   "rate": "+4%",
+   "pitch": "+0Hz"
+  },
+  "J": {
+   "voice": "de-DE-FlorianMultilingualNeural",
+   "rate": "+0%",
+   "pitch": "+0Hz"
+  },
+  "C": {
+   "voice": "de-DE-ConradNeural",
+   "rate": "-8%",
+   "pitch": "-6Hz"
+  },
+  "K": {
+   "voice": "de-DE-KillianNeural",
+   "rate": "+10%",
+   "pitch": "-4Hz"
+  }
  },
  "zeilen": [
-  {"id": "hook1", "wer": "N", "text": "Das Kreuz auf seinem Arm ist drei Stunden alt.", "danach": 0.12},
-  {"id": "hook2", "wer": "N", "text": "Und Jonas hat schon Angst, dass es eine Sünde war.", "danach": 0.25},
-  {"id": "foto", "wer": "N", "text": "Denn unter seinem Foto schreibt jemand:", "danach": 0.2},
-  {"id": "komm", "wer": "K", "text": "Tattoos sind Sünde! Steht in der Bibel.", "danach": 0.25},
-  {"id": "nach", "wer": "N", "text": "Er schlägt nach. Und da steht es wirklich.", "danach": 0.7},
-  {"id": "mist", "wer": "J", "text": "Jesus, hab ich einen Fehler gemacht?", "danach": 1.3},
-  {"id": "ganz", "wer": "C", "text": "Lies den ganzen Vers, Jonas.", "danach": 0.6},
-  {"id": "vers", "wer": "J", "text": "Wegen eines Toten sollt ihr keine Einschnitte in euer Fleisch machen.", "danach": 0.3},
-  {"id": "damals", "wer": "C", "text": "Damals ritzten sich Menschen die Haut auf, um ihre Toten zu betrauern. Davor wollte mein Vater sein Volk bewahren.", "danach": 0.35},
-  {"id": "suende", "wer": "J", "text": "Dann ist mein Kreuz keine Sünde?", "danach": 0.35},
-  {"id": "nein", "wer": "C", "text": "Nein. Aber frag dich vorher immer: Tut es mir gut? Alles ist erlaubt, aber nicht alles nützt.", "danach": 0.4},
-  {"id": "immer", "wer": "J", "text": "Es bleibt halt für immer.", "danach": 0.45},
-  {"id": "weiss", "wer": "C", "text": "Ich weiß, wie das ist.", "danach": 0.55},
-  {"id": "hand", "wer": "C", "text": "In meine Hände habe ich dich gezeichnet.", "danach": 1.2},
-  {"id": "kirche", "wer": "N", "text": "Die katholische Kirche verbietet Tattoos nicht. Überleg es dir trotzdem in Ruhe.", "danach": 0.3},
-  {"id": "frage", "wer": "N", "text": "Und du? Würdest du dir ein Kreuz stechen lassen?", "danach": 1.4}
+  {
+   "id": "hook1",
+   "wer": "N",
+   "text": "Das Kreuz auf seinem Arm ist drei Stunden alt.",
+   "danach": 0.12
+  },
+  {
+   "id": "hook2",
+   "wer": "N",
+   "text": "Und Jonas hat schon Angst, dass es eine Sünde war.",
+   "danach": 0.25
+  },
+  {
+   "id": "foto",
+   "wer": "N",
+   "text": "Denn unter seinem Foto schreibt jemand:",
+   "danach": 0.2
+  },
+  {
+   "id": "komm",
+   "wer": "K",
+   "text": "Tattoos sind Sünde! Steht in der Bibel.",
+   "danach": 0.25
+  },
+  {
+   "id": "nach",
+   "wer": "N",
+   "text": "Er schlägt nach. Und da steht es wirklich.",
+   "danach": 0.7
+  },
+  {
+   "id": "mist",
+   "wer": "J",
+   "text": "Jesus, hab ich einen Fehler gemacht?",
+   "danach": 2.0
+  },
+  {
+   "id": "ganz",
+   "wer": "C",
+   "text": "Lies den ganzen Vers, Jonas.",
+   "danach": 0.6
+  },
+  {
+   "id": "vers",
+   "wer": "J",
+   "text": "Wegen eines Toten sollt ihr keine Einschnitte in euer Fleisch machen.",
+   "danach": 0.35
+  },
+  {
+   "id": "komm2",
+   "wer": "C",
+   "text": "Komm, wir gehen ein Stück.",
+   "danach": 0.9
+  },
+  {
+   "id": "damals",
+   "wer": "C",
+   "text": "Damals ritzten sich Menschen die Haut auf, um ihre Toten zu betrauern. Davor wollte mein Vater sein Volk bewahren.",
+   "danach": 0.9
+  },
+  {
+   "id": "suende",
+   "wer": "J",
+   "text": "Dann ist mein Kreuz keine Sünde?",
+   "danach": 0.35
+  },
+  {
+   "id": "nein",
+   "wer": "C",
+   "text": "Nein. Aber frag dich vorher immer: Tut es mir gut? Alles ist erlaubt, aber nicht alles nützt.",
+   "danach": 0.4
+  },
+  {
+   "id": "immer",
+   "wer": "J",
+   "text": "Es bleibt halt für immer.",
+   "danach": 0.45
+  },
+  {
+   "id": "weiss",
+   "wer": "C",
+   "text": "Ich weiß, wie das ist.",
+   "danach": 0.55
+  },
+  {
+   "id": "hand",
+   "wer": "C",
+   "text": "In meine Hände habe ich dich gezeichnet.",
+   "danach": 1.2
+  },
+  {
+   "id": "kirche",
+   "wer": "N",
+   "text": "Die katholische Kirche verbietet Tattoos nicht. Überleg es dir trotzdem in Ruhe.",
+   "danach": 0.3
+  },
+  {
+   "id": "frage",
+   "wer": "N",
+   "text": "Und du? Würdest du dir ein Kreuz stechen lassen?",
+   "danach": 1.4
+  }
  ]
 }
