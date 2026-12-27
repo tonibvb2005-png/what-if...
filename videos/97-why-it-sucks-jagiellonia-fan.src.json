@@ -1,0 +1,161 @@
+{
+  "title": "Why it sucks being a Jagiellonia Białystok fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "jag",
+  "clubAt": 3.24,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffd200",
+    "stripes": null,
+    "trim": "#d6001c",
+    "pants": "#d6001c"
+  },
+  "flatCrowd": [
+    "#ffd200",
+    "#d6001c",
+    "#ffd200",
+    "#d6001c"
+  ],
+  "scarf": [
+    "#ffd200",
+    "#d6001c"
+  ],
+  "tagLine": "JAGA 💛❤️",
+  "titleBg": "#d6001c",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Jagiellonia Białystok fan!",
+      "club": "JAGIELLONIA",
+      "seed": 97
+    },
+    {
+      "shot": "jag5",
+      "text": "It starts when you're five. Your grandpa tells you Jagiellonia have never won the league. In ninety years. You ask if that's normal. He says: \"For us? Yes.\"",
+      "club": "JAGIELLONIA",
+      "seed": 97,
+      "cueWords": {
+        "ninety": "ninety",
+        "normal": "normal",
+        "yes": "Yes"
+      }
+    },
+    {
+      "shot": "jag8",
+      "text": "Age eight. Second place! Behind Legia. Age nine. Second place! Behind Legia. Your dad buys a silver scarf. It matches everything.",
+      "club": "JAGIELLONIA",
+      "seed": 97,
+      "cueWords": {
+        "a9": [
+          "Age",
+          2
+        ],
+        "silver": "silver",
+        "matches": "matches"
+      }
+    },
+    {
+      "shot": "jag10",
+      "text": "Age ten. The Polish Cup final. Ninety-five minutes played. They score. You lose. Your dad stares at the pitch until the cleaners ask him to leave.",
+      "club": "JAGIELLONIA",
+      "seed": 97,
+      "cueWords": {
+        "score": "score",
+        "stares": "stares",
+        "cleaners": "cleaners"
+      }
+    },
+    {
+      "shot": "jag11",
+      "text": "Age eleven. Your cousin from Warsaw asks where Białystok is. You say: \"In the east.\" He says: \"East of what?\" You say: \"East of everything.\"",
+      "club": "JAGIELLONIA",
+      "seed": 97,
+      "cueWords": {
+        "where": "where",
+        "east": "east",
+        "what": "what",
+        "everything": "everything"
+      }
+    },
+    {
+      "shot": "jag12",
+      "text": "Age twelve. The most famous thing in your region is a bison. Your dad says the bison is more famous than the club. Your grandpa says the bison has more trophies.",
+      "club": "JAGIELLONIA",
+      "seed": 97,
+      "cueWords": {
+        "bison": "bison",
+        "famous": [
+          "famous",
+          2
+        ],
+        "trophies": "trophies"
+      }
+    },
+    {
+      "shot": "jag15",
+      "text": "Age fifteen. You win the league! For the first time in a hundred and four years! The whole city goes crazy! Your grandpa says he can finally die happy. Your grandma says: \"Not before you fix the roof.\"",
+      "club": "JAGIELLONIA",
+      "seed": 97,
+      "cueWords": {
+        "hundred": "hundred",
+        "die": "die",
+        "roof": "roof"
+      }
+    },
+    {
+      "shot": "jag15b",
+      "text": "Same summer. The Champions League qualifiers! Against a team from above the Arctic Circle. You lose. Your dad blames the midnight sun.",
+      "club": "JAGIELLONIA",
+      "seed": 97,
+      "cueWords": {
+        "arctic": "Arctic",
+        "lose": "lose",
+        "sun": "sun"
+      }
+    },
+    {
+      "shot": "jag16",
+      "text": "Age sixteen. The Conference League quarter-final! Further than any Polish club in years! Then Real Betis. You go out. Your dad books a holiday in Seville anyway. Just to look at their stadium angrily.",
+      "club": "JAGIELLONIA",
+      "seed": 97,
+      "cueWords": {
+        "further": "Further",
+        "betis": "Betis",
+        "out": "out",
+        "seville": "Seville",
+        "angrily": "angrily"
+      }
+    },
+    {
+      "shot": "jagthing",
+      "text": "That's the thing about being a Jaga fan. Everyone in Poland laughed at you for a hundred years... and then, for one glorious season, nobody did.",
+      "club": "JAGIELLONIA",
+      "seed": 97,
+      "cueWords": {
+        "laughed": "laughed",
+        "glorious": "glorious"
+      }
+    },
+    {
+      "shot": "jagbison",
+      "text": "But when the whole stadium turns yellow and red, and the Pride of Podlasie sings as one... there's nowhere else you'd rather be. Even the bison is impressed.",
+      "club": "JAGIELLONIA",
+      "seed": 97,
+      "cueWords": {
+        "yellow": "yellow",
+        "pride": "Pride",
+        "bison": "bison"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Jaga fan. And which club is next? Drop it in the comments!",
+      "club": "JAGIELLONIA",
+      "seed": 97,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

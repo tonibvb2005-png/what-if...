@@ -1,0 +1,524 @@
+{
+  "title": "Why it sucks being a Fulham fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "ful",
+  "clubAt": 2.3,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffffff",
+    "stripes": null,
+    "trim": "#111111",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#ffffff",
+    "#111111",
+    "#ffffff",
+    "#d6001c"
+  ],
+  "scarf": [
+    "#ffffff",
+    "#111111"
+  ],
+  "tagLine": "COME ON FULHAM ⚪⚫",
+  "titleBg": "#111111",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Fulham fan!",
+      "club": "FULHAM",
+      "seed": 98,
+      "audio": "../audio/98-why-it-sucks-fulham-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.32,
+        0.48,
+        0.8,
+        1.22,
+        3.15,
+        3.62
+      ],
+      "cues": {
+        "land": 3.15
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "ful5",
+      "text": "It starts when you're five. Your grandpa takes you to Craven Cottage. It's right by the river. It's beautiful. You ask where the trophies are. He points at the cottage. It's very small.",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "river": "river",
+        "trophies": "trophies",
+        "points": "points",
+        "small": "small"
+      },
+      "audio": "../audio/98-why-it-sucks-fulham-fan/02.wav",
+      "wordTimes": [
+        0.0,
+        0.28,
+        0.52,
+        0.72,
+        0.92,
+        1.74,
+        1.76,
+        2.14,
+        2.38,
+        2.56,
+        2.68,
+        3.04,
+        4.08,
+        4.24,
+        4.36,
+        4.54,
+        4.66,
+        5.5,
+        5.7,
+        6.72,
+        6.88,
+        7.1,
+        7.28,
+        7.42,
+        7.7,
+        8.62,
+        8.76,
+        9.0,
+        9.18,
+        9.28,
+        10.34,
+        10.52,
+        10.72
+      ],
+      "cues": {
+        "river": 4.66,
+        "trophies": 7.42,
+        "points": 8.76,
+        "small": 10.72
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "ful6",
+      "text": "Age six. The Europa League final! You knocked out Juventus on the way! Four-one! Then Atlético Madrid. Extra time. You lose. Your dad says: \"We'll be back.\" You're still waiting.",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "juve": "Juventus",
+        "atletico": "Atlético",
+        "lose": "lose",
+        "back": "back",
+        "waiting": "waiting"
+      },
+      "audio": "../audio/98-why-it-sucks-fulham-fan/03.wav",
+      "wordTimes": [
+        0.1,
+        0.12,
+        0.98,
+        1.06,
+        1.36,
+        1.68,
+        2.54,
+        2.72,
+        2.92,
+        3.12,
+        3.5,
+        3.76,
+        3.86,
+        4.66,
+        5.46,
+        5.52,
+        5.9,
+        6.62,
+        6.82,
+        7.38,
+        7.48,
+        8.18,
+        8.28,
+        8.46,
+        9.12,
+        9.34,
+        9.42,
+        9.94,
+        10.08,
+        10.2
+      ],
+      "cues": {
+        "juve": 3.12,
+        "atletico": 5.52,
+        "lose": 7.48,
+        "back": 9.42,
+        "waiting": 10.2
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "ful7",
+      "text": "Age seven. The owner puts up a statue of Michael Jackson. Outside your stadium. He came to one game. Your grandpa has been to two thousand. No statue.",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "statue": "statue",
+        "one": "one",
+        "nostatue": [
+          "statue",
+          2
+        ]
+      },
+      "audio": "../audio/98-why-it-sucks-fulham-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.24,
+        0.86,
+        0.94,
+        1.14,
+        1.38,
+        1.52,
+        1.66,
+        2.0,
+        2.22,
+        2.46,
+        3.28,
+        3.5,
+        3.78,
+        4.48,
+        4.56,
+        4.72,
+        4.9,
+        5.18,
+        5.54,
+        5.84,
+        6.26,
+        6.48,
+        6.64,
+        7.05,
+        7.47,
+        7.88,
+        7.9
+      ],
+      "cues": {
+        "statue": 1.66,
+        "one": 4.9,
+        "nostatue": 7.9
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "ful10",
+      "text": "Age ten. Three managers in one season. One of them tells an injured player to put cheese on his knee. You get relegated. The cheese didn't help.",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "three": "Three",
+        "cheese": "cheese",
+        "relegated": "relegated",
+        "help": "help"
+      },
+      "audio": "../audio/98-why-it-sucks-fulham-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.64,
+        1.18,
+        1.2,
+        1.58,
+        1.92,
+        2.18,
+        2.96,
+        3.04,
+        3.12,
+        3.24,
+        3.42,
+        3.58,
+        3.86,
+        4.12,
+        4.32,
+        4.48,
+        4.78,
+        4.98,
+        5.12,
+        5.54,
+        5.62,
+        5.78,
+        6.44,
+        6.5,
+        6.7,
+        6.98
+      ],
+      "cues": {
+        "three": 1.18,
+        "cheese": 4.48,
+        "relegated": 5.78,
+        "help": 6.98
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "ful14",
+      "text": "Age fourteen. Promoted! Age fifteen. Relegated. Age sixteen. Promoted! Age seventeen. Relegated. Your dad asks if they do season tickets with a return option.",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "a15": [
+          "Age",
+          2
+        ],
+        "a16": [
+          "Age",
+          3
+        ],
+        "a17": [
+          "Age",
+          4
+        ],
+        "return": "return"
+      },
+      "audio": "../audio/98-why-it-sucks-fulham-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.58,
+        1.06,
+        1.8,
+        2.29,
+        2.78,
+        3.38,
+        3.87,
+        4.36,
+        5.12,
+        5.64,
+        6.16,
+        6.74,
+        6.82,
+        7.0,
+        7.26,
+        7.5,
+        7.62,
+        7.8,
+        8.08,
+        8.38,
+        8.6,
+        8.7,
+        9.0
+      ],
+      "cues": {
+        "a15": 1.8,
+        "a16": 3.38,
+        "a17": 5.12,
+        "return": 8.7
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "ful18",
+      "text": "Age eighteen. Back in the Premier League! Your stadium has a neutral section. Your mum sits there now. She says it's better for her heart.",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "neutral": "neutral",
+        "mum": "mum",
+        "heart": "heart"
+      },
+      "audio": "../audio/98-why-it-sucks-fulham-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.65,
+        1.2,
+        1.34,
+        1.48,
+        1.6,
+        1.8,
+        2.46,
+        2.52,
+        2.9,
+        3.2,
+        3.36,
+        3.6,
+        4.32,
+        4.42,
+        4.62,
+        4.86,
+        5.08,
+        5.54,
+        5.62,
+        5.76,
+        5.98,
+        6.14,
+        6.36,
+        6.52
+      ],
+      "cues": {
+        "neutral": 3.36,
+        "mum": 4.42,
+        "heart": 6.52
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "ful20",
+      "text": "Age twenty. Your new stand finally opens. It took five years to build. Your dad calls it the best signing in a decade.",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "five": "five",
+        "signing": "signing"
+      },
+      "audio": "../audio/98-why-it-sucks-fulham-fan/08.wav",
+      "wordTimes": [
+        0.09,
+        0.63,
+        1.17,
+        1.23,
+        1.49,
+        1.87,
+        2.33,
+        3.29,
+        3.35,
+        3.49,
+        3.91,
+        4.27,
+        4.51,
+        5.05,
+        5.15,
+        5.37,
+        5.61,
+        5.81,
+        5.91,
+        6.19,
+        6.53,
+        6.81,
+        6.97
+      ],
+      "cues": {
+        "five": 3.49,
+        "signing": 6.19
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fulthing",
+      "text": "That's the thing about being a Fulham fan. You support London's oldest professional club... and you still haven't won a single major trophy.",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "oldest": "oldest",
+        "single": "single"
+      },
+      "audio": "../audio/98-why-it-sucks-fulham-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.26,
+        0.34,
+        0.48,
+        0.66,
+        0.84,
+        1.06,
+        1.26,
+        1.7,
+        1.8,
+        2.16,
+        2.64,
+        2.98,
+        3.52,
+        3.9,
+        4.26,
+        4.38,
+        4.7,
+        5.04,
+        5.24,
+        5.46,
+        5.86,
+        6.22
+      ],
+      "cues": {
+        "oldest": 2.64,
+        "single": 5.46
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fulthames",
+      "text": "But when the sun sets over the Thames, and the whole of the Cottage is singing... it's the most beautiful ground in England. Shame about the trophy cabinet. Wait. What trophy cabinet?",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "thames": "Thames",
+        "beautiful": "beautiful",
+        "shame": "Shame",
+        "what": "What"
+      },
+      "audio": "../audio/98-why-it-sucks-fulham-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.14,
+        0.28,
+        0.42,
+        0.56,
+        0.86,
+        1.14,
+        1.32,
+        1.54,
+        2.08,
+        2.2,
+        2.5,
+        2.66,
+        2.76,
+        3.04,
+        3.28,
+        3.76,
+        3.96,
+        4.08,
+        4.24,
+        4.68,
+        5.06,
+        5.28,
+        5.76,
+        5.82,
+        6.02,
+        6.16,
+        6.36,
+        6.84,
+        7.24,
+        7.32,
+        7.6
+      ],
+      "cues": {
+        "thames": 1.32,
+        "beautiful": 4.24,
+        "shame": 5.76,
+        "what": 7.24
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Fulham fan. And which club is next? Drop it in the comments!",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/98-why-it-sucks-fulham-fan/11.wav",
+      "wordTimes": [
+        0.1,
+        0.2,
+        0.34,
+        0.62,
+        1.06,
+        1.24,
+        1.46,
+        1.68,
+        1.8,
+        2.46,
+        2.6,
+        2.7,
+        2.78,
+        2.9
+      ],
+      "cues": {
+        "next": 1.06
+      },
+      "pad": 0.9
+    }
+  ],
+  "punch": true
+}

@@ -1,0 +1,158 @@
+{
+  "title": "Why it sucks being a Fulham fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "ful",
+  "clubAt": 2.3,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffffff",
+    "stripes": null,
+    "trim": "#111111",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#ffffff",
+    "#111111",
+    "#ffffff",
+    "#d6001c"
+  ],
+  "scarf": [
+    "#ffffff",
+    "#111111"
+  ],
+  "tagLine": "COME ON FULHAM ⚪⚫",
+  "titleBg": "#111111",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Fulham fan!",
+      "club": "FULHAM",
+      "seed": 98
+    },
+    {
+      "shot": "ful5",
+      "text": "It starts when you're five. Your grandpa takes you to Craven Cottage. It's right by the river. It's beautiful. You ask where the trophies are. He points at the cottage. It's very small.",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "river": "river",
+        "trophies": "trophies",
+        "points": "points",
+        "small": "small"
+      }
+    },
+    {
+      "shot": "ful6",
+      "text": "Age six. The Europa League final! You knocked out Juventus on the way! Four-one! Then Atlético Madrid. Extra time. You lose. Your dad says: \"We'll be back.\" You're still waiting.",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "juve": "Juventus",
+        "atletico": "Atlético",
+        "lose": "lose",
+        "back": "back",
+        "waiting": "waiting"
+      }
+    },
+    {
+      "shot": "ful7",
+      "text": "Age seven. The owner puts up a statue of Michael Jackson. Outside your stadium. He came to one game. Your grandpa has been to two thousand. No statue.",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "statue": "statue",
+        "one": "one",
+        "nostatue": [
+          "statue",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "ful10",
+      "text": "Age ten. Three managers in one season. One of them tells an injured player to put cheese on his knee. You get relegated. The cheese didn't help.",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "three": "Three",
+        "cheese": "cheese",
+        "relegated": "relegated",
+        "help": "help"
+      }
+    },
+    {
+      "shot": "ful14",
+      "text": "Age fourteen. Promoted! Age fifteen. Relegated. Age sixteen. Promoted! Age seventeen. Relegated. Your dad asks if they do season tickets with a return option.",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "a15": [
+          "Age",
+          2
+        ],
+        "a16": [
+          "Age",
+          3
+        ],
+        "a17": [
+          "Age",
+          4
+        ],
+        "return": "return"
+      }
+    },
+    {
+      "shot": "ful18",
+      "text": "Age eighteen. Back in the Premier League! Your stadium has a neutral section. Your mum sits there now. She says it's better for her heart.",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "neutral": "neutral",
+        "mum": "mum",
+        "heart": "heart"
+      }
+    },
+    {
+      "shot": "ful20",
+      "text": "Age twenty. Your new stand finally opens. It took five years to build. Your dad calls it the best signing in a decade.",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "five": "five",
+        "signing": "signing"
+      }
+    },
+    {
+      "shot": "fulthing",
+      "text": "That's the thing about being a Fulham fan. You support London's oldest professional club... and you still haven't won a single major trophy.",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "oldest": "oldest",
+        "single": "single"
+      }
+    },
+    {
+      "shot": "fulthames",
+      "text": "But when the sun sets over the Thames, and the whole of the Cottage is singing... it's the most beautiful ground in England. Shame about the trophy cabinet. Wait. What trophy cabinet?",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "thames": "Thames",
+        "beautiful": "beautiful",
+        "shame": "Shame",
+        "what": "What"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Fulham fan. And which club is next? Drop it in the comments!",
+      "club": "FULHAM",
+      "seed": 98,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
