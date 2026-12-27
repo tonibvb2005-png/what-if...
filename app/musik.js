@@ -5,6 +5,7 @@ const MUSIC = [
   ['Use This Gospel', 'Kanye West', 'e', 'Bitte um Schutz auf dem Weg'],
   ['Selah', 'Kanye West', 'e', 'Halleluja mit Chor und Wucht'],
   ['I’ll Find You', 'Lecrae', 'e', 'Hip-Hop für schwere Zeiten, mit Tori Kelly'],
+  ['Melodie', 'Symba', 'd', 'Dank und Bitte an Gott, mitten in Berlin. Beginnt mit einem Schimpfwort'],
   ['Amen Bruder', 'O’Bros', 'd', 'Deutscher Rap von zwei Brüdern aus München'],
   ['Follow God', 'Kanye West', 'e', 'Kurz und schnell, auch vom Album Jesus Is King'],
   ['Good Day', 'Forrest Frank', 'e', 'Gute Laune und Dankbarkeit'],
