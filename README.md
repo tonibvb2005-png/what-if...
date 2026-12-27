@@ -9,7 +9,7 @@ Kostenlose katholische Bibel-App auf Deutsch, ohne Werbung und ohne Anmeldung.
 - **Fragen:** eigene Sammlung mit Antworten, ohne KI und offline (`app/antworten.js`). Auf Wunsch Gespräche mit Claude (`app/fragen.js`), nur in Claude geöffnet verfügbar und auf Kontingent der Person, die fragt
 - **Heilige:** Gedenktage mit Suche nach Namenstagen (`app/heilige.js`)
 - **Vorlesen:** Bibel, Tagesvers, Gebete, Heilige, Antworten (`app/vorlesen.js`)
-- **Musik:** Lieder und Künstler mit Suche in Spotify (`app/musik.js`)
+- **Musik:** eigener Bereich mit Liedern nach Genre, Künstlern und Suche, öffnet Spotify (`app/musik.js`)
 - **Gebete:** Grundgebete, Beichthilfe, Kreuzweg, geführter Rosenkranz
 
 ## Aufbau

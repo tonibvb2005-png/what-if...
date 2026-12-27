@@ -1,20 +1,26 @@
 // Musikvorschläge: [Titel, Interpret oder Komponist, Sprache, Hinweis]. d = Deutsch, e = Englisch, l = Latein und ohne Worte
 const MUSIC = [
-['Gospel und Hip-Hop', 'ruby', [
+['Hip-Hop', 'ruby', [
   ['God Is', 'Kanye West', 'e', 'Vom Album Jesus Is King, ein großes Danke an Gott'],
   ['Use This Gospel', 'Kanye West', 'e', 'Bitte um Schutz auf dem Weg'],
   ['Selah', 'Kanye West', 'e', 'Halleluja mit Chor und Wucht'],
-  ['Revelation 19:1', 'Sunday Service Choir', 'e', 'Der Chor aus Kanyes Sunday Service singt Offb 19,1'],
-  ['Father I Stretch My Hands', 'Pastor T.L. Barrett', 'e', 'Das Original, das Kanye gesampelt hat'],
   ['I’ll Find You', 'Lecrae', 'e', 'Hip-Hop für schwere Zeiten, mit Tori Kelly'],
   ['Amen Bruder', 'O’Bros', 'd', 'Deutscher Rap von zwei Brüdern aus München'],
-  ['Hard Fought Hallelujah', 'Brandon Lake', 'e', 'Gott loben, wenn es Kraft kostet'],
+  ['Follow God', 'Kanye West', 'e', 'Kurz und schnell, auch vom Album Jesus Is King'],
+  ['Good Day', 'Forrest Frank', 'e', 'Gute Laune und Dankbarkeit'],
+  ['UP!', 'Forrest Frank', 'e', 'Energie für den Tag, mit Connor Price'],
+  ['Coming In Hot', 'Andy Mineo Lecrae', 'e', 'Zwei Rapper mit viel Bass'],
+  ['Tell the World', 'Lecrae', 'e', 'Von der Erlösung erzählen, mit Mali Music']]],
+['Gospel', 'gold', [
+  ['Revelation 19:1', 'Sunday Service Choir', 'e', 'Der Chor aus Kanyes Sunday Service singt Offb 19,1'],
+  ['Father I Stretch My Hands', 'Pastor T.L. Barrett', 'e', 'Das Original, das Kanye gesampelt hat'],
   ['I Smile', 'Kirk Franklin', 'e', 'Lächeln, obwohl es regnet'],
   ['Take Me to the King', 'Tamela Mann', 'e', 'Müde zu Jesus kommen'],
   ['Every Praise', 'Hezekiah Walker', 'e', 'Gospelchor zum Mitklatschen'],
   ['Oh Happy Day', 'The Edwin Hawkins Singers', 'e', 'Der Gospelklassiker über die Taufe'],
   ['Up Above My Head', 'Sister Rosetta Tharpe', 'e', 'Gospel mit E-Gitarre, Wurzel des Rock’n’Roll']]],
 ['Moderner Lobpreis', 'cobalt', [
+  ['Hard Fought Hallelujah', 'Brandon Lake', 'e', 'Gott loben, wenn es Kraft kostet'],
   ['Lege deine Sorgen nieder', 'Sefora Nelson', 'd', 'Alles bei Gott ablegen'],
   ['Mittelpunkt', 'Outbreakband', 'd', 'Jesus in die Mitte stellen'],
   ['Weil du es sagst', 'Outbreakband', 'd', 'Vertrauen auf Gottes Wort'],
@@ -90,7 +96,7 @@ const spotify = (t, a = '') => 'https://open.spotify.com/search/' + encodeURICom
 // Lied des Tages: im Advent, an Weihnachten, in der Fasten- und Osterzeit aus der passenden Liste
 function songOf(date) {
   const s = churchDay(date), w = s.season + ' ' + (s.name || ''), n = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5);
-  const pool = /Advent|Weihnacht/.test(w) ? MUSIC[5][2] : /Fasten|Oster|Kar/.test(w) && n % 2 ? MUSIC[6][2] : MUSIC.slice(0, 5).flatMap(g => g[2]);
+  const pool = /Advent|Weihnacht/.test(w) ? MUSIC[6][2] : /Fasten|Oster|Kar/.test(w) && n % 2 ? MUSIC[7][2] : MUSIC.slice(0, 6).flatMap(g => g[2]);
   const st = pool.length === 8 ? 3 : 37; return pool[n * st % pool.length];
 }
 if (typeof module !== 'undefined') module.exports = { MUSIC, ARTISTS };

@@ -1,7 +1,7 @@
 {
 const $ = s => document.querySelector(s), main = $('#main'), sheet = $('#sheet');
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
-const PATHS = { heute: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>', lesen: '<path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14"/>',
+const PATHS = { musik: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>', heute: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>', lesen: '<path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14"/>',
   wege: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h8"/>', gebete: '<path d="M12 3v18M6.5 8.5h11"/>', merken: '<path d="M7 4h10v16l-5-4-5 4z"/>',
   fragen: '<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M10 9a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9M12 13.6v.1"/>', send: '<path d="M12 19V5M6 11l6-6 6 6"/>', stop: '<path d="M7 7h10v10H7z"/>',
   ton: '<path d="M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>', pause: '<path d="M8 5v14M16 5v14"/>', play: '<path d="M8 5v14l11-7z"/>', zu: '<path d="m6 6 12 12M18 6 6 18"/>', noten: '<circle cx="7" cy="18" r="2.6"/><circle cx="17" cy="16" r="2.6"/><path d="M9.6 18V6l10-2v12"/>',
@@ -42,7 +42,7 @@ const bigCard = (k, small, title, sub, btn, attr) => `<button class="tile wide" 
 const GROUP_PICS = ['mose', 'koenige', 'weisheit', 'propheten', 'evangelium', 'paulus', 'offenbarung'], GROUPS = BOOK_GROUPS.flatMap(t => t[1]);
 const groupPic = b => GROUP_PICS[GROUPS.findIndex(g => g[1].some(x => x[0] === b))];
 const PLAN_PICS = { start: 'evangelium', story: 'noah', trost: 'petrus', psalm: 'mond', nt: 'offenbarung' };
-const MUSIC_PICS = ['noah', 'feld', 'mond', 'gebet', 'musik', 'krippe', 'kreuz'], PRAYER_PICS = ['gebet', 'feld', 'verkuendigung', 'taufe', 'petrus', 'kreuz'];
+const MUSIC_PICS = ['noah', 'taufe', 'feld', 'mond', 'gebet', 'musik', 'krippe', 'kreuz'], PRAYER_PICS = ['gebet', 'feld', 'verkuendigung', 'taufe', 'petrus', 'kreuz'];
 
 // ---------- Die Bibel von vorne bis hinten ----------
 const CHAPTERS = [...BOOKS.values()].reduce((a, b) => a + b[2], 0), pos = () => store.get('s:pos') || 'Gen 1';
@@ -60,7 +60,7 @@ const refLabel = s => { const l = s.split(';').map(parse); return l.length > 6 ?
 
 // ---------- Ansichten ----------
 let view = { n: 'heute' }, trail = [], pick = null, tst = 'nt', drawn = 0;
-const TABS = [['heute', 'Heute'], ['wege', 'Guide'], ['lesen', 'Bibel'], ['fragen', 'Fragen'], ['gebete', 'Gebete'], ['merken', 'Gemerkt']];
+const TABS = [['heute', 'Heute'], ['wege', 'Guide'], ['lesen', 'Bibel'], ['fragen', 'Fragen'], ['gebete', 'Gebete'], ['musik', 'Musik'], ['merken', 'Gemerkt']];
 function show(v, back) { if (!back) { view.y = scrollY; trail.push(view); } view = v; draw(); scrollTo(0, back ? v.y || 0 : 0); }
 function goBack() { const v = trail.pop(); if (v) show(v, true); else tab('heute'); }
 function tab(n) { trail = []; view = { n }; pick = null; draw(); scrollTo(0, 0); if (location.hash !== '#' + n) history.replaceState(null, '', '#' + n); }
@@ -88,11 +88,11 @@ const VIEWS = {
       <div class="acts"><button data-do="fav" class="${fav ? 'on' : ''}" aria-pressed="${!!fav}">${ico('merken')}${fav ? 'Gemerkt' : 'Merken'}</button><button data-do="copyv">${ico('copy')}Kopieren</button><button data-do="random">${ico('dice')}Zufallsvers</button><button data-do="read" class="rd">${ico('ton')}Vorlesen</button></div>
       <p class="next">${pick ? '<button data-do="unpick" style="text-decoration:underline;min-height:32px">Zurück zum Vers des Tages</button>' : evening ? 'Dein Vers für den Abend. Um 6 Uhr kommt der nächste.' : 'Dein Vers für den Tag. Um 18 Uhr kommt der nächste.'}</p></div></div>
     <div class="wrap"><section><h2>${free || done ? 'Weiterlesen' : 'Wie möchtest du lesen?'}</h2>${free ? bibleCard() : done ? bigCard(PLAN_PICS[cur.id], `${cur.title}, ${done} von ${cur.steps.length} gelesen`, st[1], st[2] || '', 'Jetzt lesen', `data-step="${cur.id}:${i}"`) : `<div class="tiles">${tile('mose', 'Von vorne bis hinten', 'Beginne bei Genesis 1', 'data-do="bibel"')}${tile('evangelium', 'Mit Guide', 'Schritt für Schritt geführt', 'data-tab="wege"')}</div>`}</section>
-    <section><h2>Entdecken</h2><div class="tiles">${tile('lilien', 'Rosenkranz', 'Heute: ' + MYSTERIES[my][0].split(' ')[0], `data-rosary="${my}"`)}${tile('ambrosius', 'Fragen', 'Zu Glaube und Bibel', 'data-tab="fragen"')}${tile('musik', 'Musik', 'Gospel, Lobpreis, Klassik', 'data-go="musik"')}${tile('hieronymus', 'Heilige', 'Finde deinen Namenstag', 'data-go="heilige"')}</div></section>
+    <section><h2>Entdecken</h2><div class="tiles">${tile('lilien', 'Rosenkranz', 'Heute: ' + MYSTERIES[my][0].split(' ')[0], `data-rosary="${my}"`)}${tile('ambrosius', 'Fragen', 'Zu Glaube und Bibel', 'data-tab="fragen"')}${tile('musik', 'Musik', 'Hip-Hop, Gospel, Klassik', 'data-tab="musik"')}${tile('hieronymus', 'Heilige', 'Finde deinen Namenstag', 'data-go="heilige"')}</div></section>
     <section><h2>${hl.today ? 'Heute im Kalender' : 'Nächster Gedenktag'}</h2><button class="saint" data-saint="${dkey(hl.date)}">${DAY_PICS[dkey(hl.date)] ? img(DAY_PICS[dkey(hl.date)]) : pane(SCOL[hl.date.getDate() % 5])}<span class="t"><b>${hl.s[0]}</b><span class="soft">${hl.today ? '' : dlong(hl.date) + ', '}${hl.s[1]}</span><span class="txt">${esc(hl.s[2])}</span></span></button></section>
     <section><h2>Heute beten</h2><div class="rows"><button data-prayer="${evening ? 'Am Abend' : 'Am Morgen'}">${pane(evening ? 'violet' : 'gold')}<span class="t"><b>${evening ? 'Abendgebet' : 'Morgengebet'}</b><span>Eine ruhige Minute</span></span>${ico('go')}</button>
       <a href="https://schott.erzabtei-beuron.de/" target="_blank" rel="noopener">${pane('ruby')}<span class="t"><b>Lesungen der heutigen Messe</b><span>Öffnet das Schott-Messbuch der Erzabtei Beuron</span></span>${ico('go')}</a></div></section>
-    <section><h2>Lied des Tages</h2><div class="rows">${songRow(song)}</div></section></div>`;
+    <section><h2>Lied des Tages</h2><div class="rows">${songRow(song)}<button data-tab="musik"><span class="t"><b>Alle Lieder nach Genre</b></span>${ico('go')}</button></div></section></div>`;
   },
   wege() {
     main.innerHTML = `<div class="wrap"><div class="top"><h1>Dein Guide durch die Bibel</h1><p>Wähle einen Weg. Du liest Schritt für Schritt, und die App merkt sich, wo du bist.</p></div><div class="tiles one">${PLANS.map(p => tile(PLAN_PICS[p.id], p.title, `${p.sub}<br>${count(p)} von ${p.steps.length} Schritten`, `data-plan="${p.id}"`, count(p) / p.steps.length * 100)).join('')}</div><section><h2>Lieber ohne Guide?</h2>${bibleCard()}</section></div></div>`;
@@ -147,7 +147,7 @@ const VIEWS = {
     main.innerHTML = head('Heilige') + `<div class="wrap"><label class="search" style="margin-top:18px">${ico('search')}<input id="name" type="search" autocomplete="off" placeholder="Name, z. B. Anna oder Martin" aria-label="Heilige suchen"></label><div id="names"></div></div>`; names('');
   },
   musik() {
-    main.innerHTML = head('Musik') + `<div class="wrap"><div class="top" style="padding-top:20px"><h1>Musik</h1><p>Wähle eine Richtung. Jedes Lied öffnet sich in Spotify.</p></div><div class="tiles">${MUSIC.map((m, i) => tile(MUSIC_PICS[i], m[0], `${m[2].length} Lieder`, `data-music="${i}"`)).join('')}${tile('katharina', 'Künstler', 'Zum Reinhören', 'data-music="k"')}</div><section><h2>Lied des Tages</h2><div class="rows">${songRow(songOf(new Date()))}</div></section></div>`;
+    main.innerHTML = `<div class="wrap"><div class="top"><h1>Musik</h1><p>Wähle ein Genre. Jedes Lied öffnet sich in Spotify.</p></div><label class="search">${ico('search')}<input id="mq" type="search" autocomplete="off" placeholder="Lied oder Künstler suchen" aria-label="Lieder durchsuchen"></label><div id="mres"></div><div id="genres"><div class="tiles" style="margin-top:18px">${MUSIC.map((m, i) => tile(MUSIC_PICS[i], m[0], `${m[2].length} Lieder`, `data-music="${i}"`)).join('')}</div><button class="heft" data-music="k">${ico('noten')}<span class="t"><b>Künstler</b><span>${ARTISTS.length} zum Reinhören</span></span>${ico('go')}</button><section><h2>Lied des Tages</h2><div class="rows">${songRow(songOf(new Date()))}</div></section></div></div>`;
   },
   lieder() {
     const f = view.f || '', ok = x => !f || x === f, art = view.i === 'k', m = art ? ['Künstler', '', ARTISTS] : MUSIC[view.i], lang = x => art ? x[1] : x[2], k = art ? 'katharina' : MUSIC_PICS[view.i], has = new Set(m[2].map(lang)), L = [['', 'Alles'], ['d', 'Deutsch'], ['e', 'Englisch'], ['l', 'Andere']].filter(x => !x[0] || has.has(x[0]));
@@ -195,6 +195,10 @@ const VIEWS = {
 const told = b => store.keys('z:').map(k => k.slice(2)).filter(k => !b || parse(k).b === b).sort((x, y) => { const p = parse(x), q = parse(y); return ORDER.indexOf(p.b) - ORDER.indexOf(q.b) || p.c - q.c; });
 const toldRow = k => { const r = parse(k); return `<button data-open="${k}"><span class="t"><b>${chap(r.b, r.c)}</b><span>${esc(store.get('z:' + k))}</span></span>${ico('go')}</button>`; };
 const heftCard = () => { const l = told(), r = parse(l.at(-1)); return `<button class="heft" data-go="heft">${ico('lesen')}<span class="t"><b>Mein Bibelheft</b><span>${l.length === 1 ? 'Eine Zusammenfassung' : `${l.length} Zusammenfassungen`}, bis ${chap(r.b, r.c)}</span></span>${ico('go')}</button>`; };
+function songSearch(q) {
+  const w = simple(q.trim()), hit = w ? MUSIC.flatMap(m => m[2]).filter(x => simple(`${x[0]} ${x[1]} ${x[3]}`).includes(w)) : [];
+  $('#genres').hidden = !!w; $('#mres').innerHTML = !w ? '' : `<div class="rows" style="margin-top:10px">${hit.map(x => songRow(x)).join('')}</div>${hit.length ? '' : '<p class="empty">Das habe ich nicht in der Sammlung.</p>'}<a class="btn quiet wide" style="margin-top:16px" target="_blank" rel="noopener" href="${spotify(q.trim())}">In Spotify suchen</a>`;
+}
 function heftSearch(q) {
   const w = simple(q.trim()), hit = w ? told().filter(k => { const r = parse(k); return simple(chap(r.b, r.c) + ' ' + store.get('z:' + k)).includes(w); }) : [];
   $('#hbooks').hidden = !!w; $('#hres').innerHTML = !w ? '' : hit.length ? `<div class="rows" style="margin-top:10px">${hit.map(toldRow).join('')}</div>` : '<p class="empty">Dazu steht nichts in deinem Heft.</p>';
@@ -322,7 +326,7 @@ async function send(text, toAi) {
   if (here()) { const y = scrollY; draw(); scrollTo(0, y); if (!me.text) { $('#frage').value = text; grow(); } if (fail) $('#fail').textContent = fail; }
 }
 const grow = () => { const f = $('#frage'); if (f) { f.style.height = 'auto'; f.style.height = Math.min(f.scrollHeight, 180) + 'px'; } };
-document.addEventListener('input', e => { if (e.target.id === 'frage') grow(); if (e.target.id === 'name') names(e.target.value); if (e.target.id === 'hq') heftSearch(e.target.value); if (e.target.id === 'mem') store.set(`z:${view.b} ${view.c}`, e.target.value.trim() || null); });
+document.addEventListener('input', e => { if (e.target.id === 'frage') grow(); if (e.target.id === 'name') names(e.target.value); if (e.target.id === 'mq') songSearch(e.target.value); if (e.target.id === 'hq') heftSearch(e.target.value); if (e.target.id === 'mem') store.set(`z:${view.b} ${view.c}`, e.target.value.trim() || null); });
 
 // ---------- Vers antippen ----------
 function openVerse(k) {
