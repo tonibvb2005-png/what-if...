@@ -6,7 +6,8 @@ Gezeichnete 2D-Kurzvideos (1080×1920) zu Glaubensfragen. Unabhängig von der Ap
 
 Bauen (in `kanal/`, braucht Playwright, ffmpeg, `pip install edge-tts numpy`):
 ```
-python3 tools/stimme.py folgen/01_tattoo     # Stimmen und Zeitplan; eigene/<zeile>.mp3 hat Vorrang
+python3 tools/schnitt.py folgen/01_tattoo    # eigene/jesus.mp3 + jonas.mp3 in Saetze schneiden, Wortzeiten messen (pip install faster-whisper)
+python3 tools/stimme.py folgen/01_tattoo     # Zeitplan; geschnittene Saetze in eigene/ haben Vorrang vor Platzhalterstimmen
 node tools/render.mjs folgen/01_tattoo       # Bild
 python3 tools/ton.py folgen/01_tattoo folgen/01_tattoo/testvideo_tattoo.mp4
 ```
