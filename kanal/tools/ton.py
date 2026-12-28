@@ -21,19 +21,19 @@ for w in "JC":
 fx = np.zeros(n); weiss = rg.normal(size=n)
 # Schritte
 def schritt(): k = int(.13*SR); t = np.arange(k)/SR; return band(rg.normal(size=k), 90, 900)*np.exp(-t*42)*.8+np.sin(2*np.pi*70*t)*np.exp(-t*50)*.35
-davor = wort("damals", "Davor"); tat = wort("komm", "Tattoos"); feuer_an = e("damals")+.45; morgen = s("arm2")-.7; schluss = e("name")+1.5
-gehen = [(e("frage")+.3, tat-.35), (e("komm2")+.2, s("damals")+1.6), (davor-.2, feuer_an), (morgen, schluss)]
+davor = wort("damals", "Davor"); tat = wort("komm", "Tattoos"); feuer_an = e("damals")+.15; morgen = s("arm2")-.4; schluss = e("name")+1.0; vergangen = wort("damals", "Menschen")-.1
+gehen = [(wort("frage", "eine"), tat-.2), (e("komm2")+.12, vergangen), (davor-.12, feuer_an), (morgen, schluss)]
 for a, z in gehen:
-    for k in range(int(a*4.8/np.pi)+1, int(z*4.8/np.pi)+1): bei(fx, (k+.5)*np.pi/4.8, schritt(), .07)
+    for k in range(int(a*5.2/np.pi)+1, int(z*5.2/np.pi)+1): bei(fx, (k+.5)*np.pi/5.2, schritt(), .07)
 # Benachrichtigung
 t = np.arange(int(.5*SR))/SR; bei(fx, tat-.2, (np.sin(2*np.pi*988*t)+.6*np.sin(2*np.pi*1319*np.maximum(t-.09, 0))*(t > .09))*np.exp(-t*11), .05)
 # Seiten
-for a, v in ((wort("nach", "Da")-.2, .5), (s("vers")-.6, .3)): k = int(.42*SR); u = np.arange(k)/k; bei(fx, a, band(rg.normal(size=k), 1500, 7000)*np.sin(np.pi*u)**2*(.6+.4*np.sin(u*34)), v*.12)
+for a, v in ((wort("nach", "Da")-.2, .5), (s("vers")-.35, .3)): k = int(.42*SR); u = np.arange(k)/k; bei(fx, a, band(rg.normal(size=k), 1500, 7000)*np.sin(np.pi*u)**2*(.6+.4*np.sin(u*34)), v*.12)
 # Feuer: Knistern mit tiefem Rauschen
 kn = np.zeros(n)
 for a in rg.uniform(0, P["dauer"], int(P["dauer"]*15)): k = int(rg.uniform(.003, .016)*SR); bei(kn, a, rg.normal(size=k)*np.exp(-np.arange(k)/k*5), rg.uniform(.05, .55)**2*2)
 feuer = band(kn, 700, 9000)*.55+band(weiss, 60, 420)*.16
-fx += feuer*(huell(s("damals")+1.6, davor-.15, .25, .25)*.5+huell(feuer_an, morgen, .8, .8)*.5)
+fx += feuer*(huell(vergangen, davor-.12, .25, .25)*.5+huell(feuer_an, morgen, .8, .8)*.5)
 # Voegel am Morgen
 for a in (morgen+.6, morgen+3.2, morgen+6.1):
     for j in range(4): k = int(.09*SR); u = np.arange(k)/k; bei(fx, a+j*.14, np.sin(2*np.pi*(3400*u*.09+500*u*u*.09*(1+j % 2)))*np.sin(np.pi*u)**2, .018)
@@ -52,13 +52,13 @@ def streicher(a, z, ms, v):
 A = [((45, 52), (60, 64, 60), [(0, 76), (2.5, 74)]), ((41, 48), (57, 60, 57), [(0, 72), (3, 69)]), ((48, 55), (60, 64, 60), [(0, 67), (2, 72)]), ((43, 50), (59, 62, 59), [(0, 71), (3, 74)]),
      ((45, 52), (60, 64, 60), [(0, 76), (2, 79), (3, 76)]), ((41, 48), (57, 60, 57), [(0, 77), (2.5, 76)]), ((38, 45), (57, 62, 57), [(0, 74), (3, 72)]), ((40, 47), (56, 59, 56), [(0, 71)])]
 E = [((41, 48), (57, 60, 57), [(0, 72), (2, 76)]), ((43, 50), (59, 62, 59), [(0, 74), (2, 79)]), ((48, 55), (60, 64, 67), [(0, 76), (2, 72)]), ((48, 55), (60, 64, 67), [(0, 79)])]
-takt = 4.8; wende = s("hand")+.9; a, i = -.02, 0
+takt = 4.2; wende = s("hand")+.9; a, i = -.02, 0
 while a < P["dauer"]:
     rest = a >= wende-.6; bass, beg, mel = (E[min(3, max(0, int(round((a-wende)/takt))))] if rest else A[i % 8]); schlag = takt/4
     taste(a, bass[0], .085); taste(a+schlag*.5, bass[1], .045)
     for j, m in enumerate(beg): taste(a+schlag*(1+j), m, .034)
     if a > 2: [taste(a+schlag*q, m, .062) for q, m in mel]
-    if a > e("nach"): streicher(a, a+takt, (bass[1], *beg[:2]), .05 if not rest else .075)
+    if a > e("halb"): streicher(a, a+takt, (bass[1], *beg[:2]), .05 if not rest else .075)
     a += takt; i += 1
     if not rest and a > wende-takt*.55 and a < wende: a = wende
     elif not rest and a+takt > wende and a < wende: a = wende if wende-a < takt*.55 else a

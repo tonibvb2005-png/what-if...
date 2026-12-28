@@ -1,25 +1,28 @@
 {
  "titel": "Darf ich mir als Christ ein Tattoo stechen lassen?",
+ "tempo": 1.06,
+ "pause": 0.32,
  "stimmen": {
   "J": {"voice": "de-DE-FlorianMultilingualNeural", "rate": "-10%", "pitch": "-3Hz"},
   "C": {"voice": "de-DE-ConradNeural", "rate": "-15%", "pitch": "-8Hz"}
  },
  "zeilen": [
-  {"id": "frage", "wer": "J", "text": "Jesus, ist mein Tattoo eine Sünde?", "danach": 1.7},
-  {"id": "komm", "wer": "J", "text": "Jemand hat mir geschrieben: Tattoos sind Sünde. Steht in der Bibel.", "danach": 0.7},
-  {"id": "nach", "wer": "J", "text": "Ich hab nachgeschlagen. Da steht es wirklich.", "danach": 2.6},
-  {"id": "ganz", "wer": "C", "text": "Lies den ganzen Vers, Jonas.", "danach": 0.9},
-  {"id": "vers", "wer": "J", "text": "Wegen eines Toten sollt ihr keine Einschnitte in euer Fleisch machen.", "danach": 0.7},
-  {"id": "komm2", "wer": "C", "text": "Komm, wir gehen ein Stück.", "danach": 1.2},
-  {"id": "damals", "wer": "C", "text": "Damals ritzten sich Menschen die Haut auf, um ihre Toten zu betrauern. Davor wollte mein Vater sein Volk bewahren.", "danach": 1.6},
-  {"id": "suende", "wer": "J", "text": "Dann ist mein Kreuz keine Sünde?", "danach": 0.7},
-  {"id": "nein", "wer": "C", "text": "Nein. Aber frag dich vorher immer: Tut es mir gut? Alles ist erlaubt, aber nicht alles nützt.", "danach": 0.8},
-  {"id": "kirche", "wer": "J", "text": "Und was sagt die Kirche?", "danach": 0.5},
-  {"id": "verbot", "wer": "C", "text": "Sie verbietet es nicht. Aber nimm dir Zeit, bevor du dich entscheidest.", "danach": 0.9},
-  {"id": "immer", "wer": "J", "text": "Es bleibt halt für immer.", "danach": 0.9},
-  {"id": "weiss", "wer": "C", "text": "Ich weiß, wie das ist.", "danach": 1.1},
-  {"id": "hand", "wer": "C", "text": "In meine Hände habe ich dich gezeichnet.", "danach": 3.4},
-  {"id": "arm2", "wer": "J", "text": "Dann trage ich dein Kreuz auf dem Arm.", "danach": 0.8},
-  {"id": "name", "wer": "C", "text": "Und ich deinen Namen in meiner Hand.", "danach": 5.6}
+  {"id": "frage", "wer": "J", "text": "Jesus, ist mein Tattoo eine Sünde?", "danach": 0.95},
+  {"id": "komm", "wer": "J", "text": "Jemand hat mir geschrieben: Tattoos sind Sünde. Steht in der Bibel.", "danach": 0.35},
+  {"id": "nach", "wer": "J", "text": "Ich hab nachgeschlagen. Da steht es wirklich.", "danach": 0.3},
+  {"id": "halb", "wer": "J", "text": "…sollt ihr keine Einschnitte in euer Fleisch machen.", "aus": "vers", "ab": 3, "danach": 1.35},
+  {"id": "ganz", "wer": "C", "text": "Lies den ganzen Vers, Jonas.", "danach": 0.5},
+  {"id": "vers", "wer": "J", "text": "Wegen eines Toten sollt ihr keine Einschnitte in euer Fleisch machen.", "danach": 0.45},
+  {"id": "komm2", "wer": "C", "text": "Komm, wir gehen ein Stück.", "danach": 0.7},
+  {"id": "damals", "wer": "C", "text": "Damals ritzten sich Menschen die Haut auf, um ihre Toten zu betrauern. Davor wollte mein Vater sein Volk bewahren.", "danach": 0.75},
+  {"id": "suende", "wer": "J", "text": "Dann ist mein Kreuz keine Sünde?", "danach": 0.35},
+  {"id": "nein", "wer": "C", "text": "Nein. Aber frag dich vorher immer: Tut es mir gut? Alles ist erlaubt, aber nicht alles nützt.", "danach": 0.45},
+  {"id": "kirche", "wer": "J", "text": "Und was sagt die Kirche?", "danach": 0.25},
+  {"id": "verbot", "wer": "C", "text": "Sie verbietet es nicht. Aber nimm dir Zeit, bevor du dich entscheidest.", "danach": 0.5},
+  {"id": "immer", "wer": "J", "text": "Es bleibt halt für immer.", "danach": 0.5},
+  {"id": "weiss", "wer": "C", "text": "Ich weiß, wie das ist.", "danach": 0.65},
+  {"id": "hand", "wer": "C", "text": "In meine Hände habe ich dich gezeichnet.", "danach": 1.9},
+  {"id": "arm2", "wer": "J", "text": "Dann trage ich dein Kreuz auf dem Arm.", "danach": 0.45},
+  {"id": "name", "wer": "C", "text": "Und ich deinen Namen in meiner Hand.", "danach": 4.3}
  ]
 }

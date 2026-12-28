@@ -3,13 +3,14 @@ const FIG = {
   jonas: { skin: '#d9a283', dark: '#7d4540', mid: '#b97a63', light: '#f6cfae', lip: '#b56a5f', lipD: '#84433f', iris: '#5b7f8c', brow: '#3a2620', hair: ['#35231a', '#3e2a20', '#462f24', '#4d3528'], jaw: 0 },
   jesus: { skin: '#b97d58', dark: '#55291f', mid: '#96593f', light: '#e6b080', lip: '#9a574a', lipD: '#643029', iris: '#5a3520', brow: '#24140f', hair: ['#2a1a14', '#32201a', '#39251c', '#3f2a20'], jaw: 6 }
 };
-function faceShape(j) { return S([[0, -262], [-92, -236], [-142, -160], [-151, -70], [-149, 15], [-140, 85], [-116 - j, 150], [-66, 206], [0, 226], [66, 206], [116 + j, 150], [140, 85], [149, 15], [151, -70], [142, -160], [92, -236]]); }
+const JONAS_GESICHT = [[0, -262], [-92, -236], [-140, -160], [-149, -70], [-148, -8], [-143, 44], [-134, 92], [-117, 136], [-84, 174], [-46, 200], [0, 208], [46, 200], [84, 174], [117, 136], [134, 92], [143, 44], [148, -8], [149, -70], [140, -160], [92, -236]];
+function faceShape(j, who) { if (who === 'jonas') return S(JONAS_GESICHT); return S([[0, -262], [-92, -236], [-142, -160], [-151, -70], [-149, 15], [-140, 85], [-116 - j, 150], [-66, 206], [0, 226], [66, 206], [116 + j, 150], [140, 85], [149, 15], [151, -70], [142, -160], [92, -236]]); }
 // key: Lichtfarbe, side: Seite des Lichts (-1 links, 1 rechts), yaw: Kopfdrehung -1..1
 function buildHead(who, { scale = 1.6, side = 1, key = '#ffd9a0', rim = '#7fa6ff', shade = .3, yaw = 0, licht = 'zimmer' } = {}) {
   const F = FIG[who], w = 760 * scale, h = 1000 * scale;
   const back = layer(w, h), face = layer(w, h), front = layer(w, h);
   for (const g of [back, face, front]) { g.translate(w / 2, 420 * scale); g.scale(scale, scale); }
-  const y = yaw * 24, shape = faceShape(F.jaw), sh = -side;
+  const y = yaw * 24, shape = faceShape(F.jaw, who), sh = -side;
   if (who === 'jesus') { // Haar hinter dem Gesicht, schulterlang
     fill(back, S([[0, -300], [-110, -284], [-176, -200], [-192, -60], [-190, 90], [-196, 220], [-170, 310], [-90, 300], [90, 300], [170, 310], [196, 220], [190, 90], [192, -60], [176, -200], [110, -284]]), mix(F.hair[0], '#000000', .3));
     const r = rng(17);
@@ -23,7 +24,7 @@ function buildHead(who, { scale = 1.6, side = 1, key = '#ffd9a0', rim = '#7fa6ff
     // grosse Lichtfuehrung
     g.fillStyle = hgrad(g, side * 165, -side * 165, [[0, rgba(key, .12)], [.38, rgba(key, .02)], [.62, rgba(F.dark, .2 * shade)], [1, rgba(F.dark, .95 * shade)]]); g.fillRect(-200, -300, 400, 560);
     soft(g, S([[sh * 34 + y, -70], [sh * 168, -110], [sh * 175, 250], [sh * 10, 250], [sh * 44, 160], [sh * 76, 100], [sh * 104, 40], [sh * 60, -10]]), rgba(F.dark, .5 * shade), 16);
-    soft(g, S([[-170, 175], [-90, 192], [0, 214], [90, 192], [170, 175], [160, 260], [-160, 260]]), rgba(F.dark, .5), 14); // Kinnunterseite
+    if (who === 'jesus') soft(g, S([[-170, 175], [-90, 192], [0, 214], [90, 192], [170, 175], [160, 260], [-160, 260]]), rgba(F.dark, .5), 14); // Kinnunterseite
     soft(g, S([[-160, -270], [160, -270], [150, -170], [0, -205], [-150, -170]]), rgba(F.dark, .6), 14); // Haaransatz
     soft(g, S([[side * 78, 30], [side * 130, 0], [side * 126, 70], [side * 90, 92]]), rgba(F.light, .55), 16);
     soft(g, S([[-50 + y, -165], [50 + y, -165], [62 + y, -100], [-46 + y, -100]]), rgba(F.light, .35), 20);
@@ -41,8 +42,8 @@ function buildHead(who, { scale = 1.6, side = 1, key = '#ffd9a0', rim = '#7fa6ff
   // Philtrum, Mundwinkel, Falten
   soft(g, L([[ny, 112], [ny, 126]]), rgba(F.dark, .3), 3, 6);
   for (const s of [-1, 1]) soft(g, L([[s * 38 + ny, 88], [s * 58 + y, 116], [s * 62 + y, 140]]), rgba(F.dark, .32), 4, 5);
-  if (who === 'jonas') inside(g, shape, () => { soft(g, S([[-150, 70], [-104, 118], [-52, 118], [0, 116], [52, 118], [104, 118], [150, 70], [120, 260], [-120, 260]]), rgba('#4a2f2c', .24), 12); // Bartschatten
-    const r = rng(4); for (let i = 0; i < 900; i++) { const a = r() * Math.PI, R = r(); const x = Math.cos(a) * (60 + 78 * R), yy = 100 + Math.sin(a) * (70 + 55 * R); g.globalAlpha = .2; line(g, L([[x, yy], [x + (r() - .5) * 2, yy + 5]]), F.brow, 1.4); } g.globalAlpha = 1; });
+  if (who === 'jonas') inside(g, shape, () => { // nur ein weicher Bartschatten, keine Striche
+    soft(g, S([[-150, 84], [-108, 104], [-70, 118], [-40, 112], [0, 116], [40, 112], [70, 118], [108, 104], [150, 84], [120, 240], [-120, 240]]), rgba('#4a2f2c', .2), 16); soft(g, L([[-140, 60], [-117, 138], [-84, 176], [-44, 204], [0, 212], [44, 204], [84, 176], [117, 138], [140, 60]]), rgba(F.dark, .3), 12, 14); });
   // Stirn
   if (who === 'jesus') for (const o of [0, 26]) soft(g, L([[-60 + y, -118 - o], [y, -124 - o], [60 + y, -118 - o]]), rgba(F.dark, .16), 3, 4);
   // Hautstruktur
@@ -57,7 +58,7 @@ function buildHead(who, { scale = 1.6, side = 1, key = '#ffd9a0', rim = '#7fa6ff
     });
   }
   // Kantenlicht auf der Schattenseite
-  if (who !== 'jesus') inside(g, shape, () => soft(g, L([[sh * 146, -150], [sh * 152, -60], [sh * 150, 20], [sh * 141, 88], [sh * 118, 152]]), rgba(rim, .5), 5, 9));
+  if (who !== 'jesus') inside(g, shape, () => soft(g, L([[sh * 146, -150], [sh * 152, -60], [sh * 150, 20], [sh * 141, 88], [sh * 126, 120]]), rgba(rim, .22), 8, 9));
   // Haar vorn
   const q = front;
   if (who === 'jesus') { const r = rng(29);
@@ -78,13 +79,21 @@ function buildHead(who, { scale = 1.6, side = 1, key = '#ffd9a0', rim = '#7fa6ff
       lock(q, [[x - 6, y0 + 6], [x + 1, y0 - 30 * k], [x + 26 * k, y0 - 56 * k], [x + 62 * k, y0 - 58 * k], [x + 92 * k, y0 - 32 * k], [x + 104 * k, y0 - 2 * k]], 34 * (.7 + .3 * k), F.hair[1 + Math.floor(r() * 3)], r); } }
     shadeHair(q, side, F.hair[2], [[side > 0 ? [[20, -282], [80, -274], [128, -226], [148, -160]] : [[-20, -282], [-80, -274], [-128, -226], [-148, -160]], 60, .38]]);
   }
+  if (who === 'jonas') { const z = rng(9), H = [[-146, 10], [-145, -40], [-141, -92], [-131, -128], [-106, -154], [-70, -166], [-28, -170], [18, -174], [62, -172], [102, -160], [130, -130], [141, -92], [145, -40], [146, 10]], yl = x => { for (let k = 1; k < H.length; k++) if (x <= H[k][0]) { const u = (x - H[k - 1][0]) / (H[k][0] - H[k - 1][0]); return lerp(H[k - 1][1], H[k][1], u); } return 0; };
+    fill(q, S([...H, [152, -60], [158, -150], [120, -230], [0, -260], [-120, -230], [-158, -150], [-152, -60]], .9), F.hair[1]);
+    // vordere Straehnen wachsen am Haaransatz und fallen zur Seite
+    for (let i = 0; i < 30; i++) { const x = lerp(-126, 122, (i + z() * .6) / 30), y0 = yl(x) + 6; lock(q, [[x - 4, y0], [x + 2, y0 - 26], [x + 22, y0 - 50], [x + 50, y0 - 60], [x + 74, y0 - 50]].map(([a, b]) => [Math.min(a, 150), b]), 24, F.hair[1 + Math.floor(z() * 2)], z); }
+    q.save(); q.globalCompositeOperation = 'destination-out'; const HW = H.map(([a, b], i) => [a, b + (i > 3 && i < 11 ? [5, -4, 6, -3, 4, -5, 3][i - 4] : 0)]); soft(q, S([...HW, [140, 90], [0, 120], [-140, 90]], .9), '#000', 2.6); q.restore();
+  }
   const lt = LICHT[licht](side), rel = q => { q.translate(w / 2, 420 * scale); q.scale(scale, scale); const up = (p, a, b, l) => soft(q, p, `rgba(255,255,255,${a})`, b, l), dn = (p, a, b, l) => soft(q, p, `rgba(0,0,0,${a})`, b, l);
     up(ell(y, -130, 105, 80), .22, 34); for (const s of [-1, 1]) { up(ell(s * 98 + y * .6, 48, 44, 34), .38, 20); dn(ell(s * 64 + y, -6, 46, 26), .55, 13); up(L([[s * 26 + y, -46], [s * 66 + y, -58], [s * 108 + y * .6, -40]]), .34, 10, 16); up(ell(s * 64 + y, -8, 25, 14), .4, 8); dn(ell(s * 92 + y * .4, 118, 34, 40), .3, 20); up(ell(s * 20 + ny, 86, 13, 12), .4, 6); }
-    up(S([[-9 + y, -46], [9 + y, -46], [12 + ny, 20], [20 + ny, 78], [0 + ny, 98], [-20 + ny, 78], [-12 + ny, 20]]), .75, 8); up(ell(ny, 78, 17, 15), .55, 8); dn(ell(ny, 108, 30, 9), .4, 7); up(ell(ny * .85, 137, 40, 9), .3, 6); up(ell(ny * .85, 156, 32, 9), .36, 6); dn(ell(ny * .85, 178, 38, 9), .4, 8); up(ell(y * .5, 202, 40, 22), .4, 14); };
-  const kf = lichtkarte(face.canvas, lt, { rad: [120 * scale, 40 * scale], tief: .8, relief: rel, rk: scale * .62, haut: 1 }); if (who === 'jesus') { // Bart behaelt seine Farbe
+    up(S([[-9 + y, -46], [9 + y, -46], [12 + ny, 20], [20 + ny, 78], [0 + ny, 98], [-20 + ny, 78], [-12 + ny, 20]]), .75, 8); up(ell(ny, 78, 17, 15), .55, 8); dn(ell(ny, 108, 30, 9), .4, 7); up(ell(ny * .85, 137, 40, 9), .3, 6); up(ell(ny * .85, 156, 32, 9), .36, 6); dn(ell(ny * .85, who === 'jonas' ? 170 : 178, 34, 7), who === 'jonas' ? .28 : .4, 8); if (who === 'jesus') up(ell(y * .5, 202, 40, 22), .4, 14); else up(ell(y * .6, 186, 32, 15), .22, 14); };
+  // Rundung aus einer etwas groesseren Form rechnen, damit an der Kieferkante kein heller Saum entsteht
+  let form = null; if (who === 'jonas') { form = layer(face.canvas.width, face.canvas.height); const cx = w / 2, cy = 395 * scale, k = 1.1; form.setTransform(k, 0, 0, k, cx - cx * k, cy - cy * k); form.drawImage(face.canvas, 0, 0); form = form.canvas; }
+  const kf = lichtkarte(face.canvas, who === 'jonas' ? { ...lt, rim: lt.rim.map(v => v * .45), sp: lt.sp * .7 } : lt, { rad: who === 'jonas' ? [150 * scale, 90 * scale] : [120 * scale, 40 * scale], tief: .8, form, relief: rel, rk: scale * .62, haut: 1 }); if (who === 'jesus') { // Bart behaelt seine Farbe
     const bz = S([[-160, 34], [-128, 92], [-60 + y, 112], [ny, 114], [60 + y, 112], [128, 92], [160, 34], [160, 300], [-160, 300]]); for (const [k, op, a] of [['mul', 'saturation', .9], ['add', 'destination-out', .75]]) { const z = kf[k].getContext('2d'); z.setTransform(scale, 0, 0, scale, w / 2, 420 * scale); z.globalAlpha = a; z.globalCompositeOperation = op; const lip = new Path2D(bz); soft(z, lip, '#777777', 8); z.globalAlpha = 1; z.setTransform(1, 0, 0, 1, 0, 0); if (k === 'mul') { z.globalCompositeOperation = 'destination-in'; z.drawImage(face.canvas, 0, 0); } } }
   const ohr = who === 'jonas' ? { rad: [16 * scale] } : { rad: [90 * scale, 14 * scale], tief: .7 };
-  belichte(back.canvas, who === 'jonas' ? lt : haarlicht(lt), ohr); { const hl = haarlicht(lt); belichte(front.canvas, hl, { rad: [70 * scale, 16 * scale], tief: .8 }); }
+  belichte(back.canvas, who === 'jonas' ? lt : haarlicht(lt), ohr); { const hl = haarlicht(lt); belichte(front.canvas, hl, { rad: [70 * scale, 16 * scale], tief: .8 }); if (who === 'jonas') { q.save(); q.globalCompositeOperation = 'source-atop'; soft(q, L([[-144, -20], [-141, -92], [-131, -128], [-106, -154], [-70, -166], [-28, -171], [18, -174], [62, -172], [102, -160], [130, -130], [141, -92], [144, -20]]), rgba(mix(F.hair[0], '#000000', .35), .85), 4, 11); q.restore(); } }
   // Haar wirft Schatten auf das Gesicht
   { const f = face.getTransform(); face.save(); face.setTransform(1, 0, 0, 1, 0, 0); face.globalCompositeOperation = 'source-atop'; face.filter = `brightness(0) blur(${9 * scale}px)`; face.globalAlpha = .5; face.drawImage(front.canvas, -side * 5 * scale, (licht === 'feuer' ? -2 : 12) * scale); face.restore(); }
   return { kf, who, F, scale, side, key, rim, yaw, y, ny, back: back.canvas, face: face.canvas, front: front.canvas, ox: w / 2, oy: 420 * scale, shade };
@@ -135,7 +144,8 @@ function drawHead(g, hd, { blick = [0, 0], lid = 0, brow = 0, mund = 0, smile = 
 function buildBust(who, { scale = 1.6, side = 1, key = '#ffd9a0', rim = '#7fa6ff', shade = .3, licht = 'zimmer', roh = false } = {}) {
   const F = FIG[who], w = 1300 * scale, h = 1440 * scale, g = layer(w, h), sh = -side; g.translate(w / 2, 20 * scale); g.scale(scale, scale);
   const neck = S([[-88, 60], [88, 60], [90, 220], [110, 300], [170, 345], [0, 460], [-170, 345], [-110, 300], [-90, 220]], .7);
-  fill(g, neck, F.skin); inside(g, neck, () => { g.fillStyle = hgrad(g, side * 120, -side * 120, [[0, rgba(key, .25)], [.45, rgba(F.dark, .25)], [1, rgba(F.dark, .95 * shade)]]); g.fillRect(-220, 0, 440, 500);
+  const hals = who === 'jonas' ? S([[-76, 60], [76, 60], [78, 200], [90, 278], [170, 345], [0, 460], [-170, 345], [-90, 278], [-78, 200]], .7) : neck;
+  fill(g, hals, F.skin); inside(g, hals, () => { if (who === 'jonas') soft(g, S([[-150, 60], [150, 60], [118, 196], [60, 250], [0, 266], [-60, 250], [-118, 196]]), rgba('#3a1a1e', .8), 9); g.fillStyle = hgrad(g, side * 120, -side * 120, [[0, rgba(key, .25)], [.45, rgba(F.dark, .25)], [1, rgba(F.dark, .95 * shade)]]); g.fillRect(-220, 0, 440, 500);
     soft(g, S([[-150, 100], [150, 100], [120, 230], [40, 296], [-40, 296], [-120, 230]]), rgba(F.dark, .85), 18);
     for (const s of [-1, 1]) soft(g, L([[s * 80, 220], [s * 44, 320], [s * 16, 372]]), rgba(F.dark, .35), 7, 12); soft(g, L([[-150, 366], [-60, 376], [-16, 390]]), rgba(F.light, .3), 6, 8); soft(g, L([[150, 366], [60, 376], [16, 390]]), rgba(F.light, .3), 6, 8); });
   const cloth = (p, col, dk, lt, folds) => { fill(g, p, col); inside(g, p, () => { g.fillStyle = hgrad(g, side * 420, -side * 420, [[0, rgba(key, .1)], [.4, rgba(key, .02)], [.6, rgba(dk, .12)], [1, rgba(dk, .4)]]); g.fillRect(-700, 0, 1400, 1500); g.fillStyle = vgrad(g, 500, 950, [[0, rgba(dk, 0)], [1, rgba(dk, .75)]]); g.fillRect(-700, 0, 1400, 1500);

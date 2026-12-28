@@ -82,8 +82,8 @@ const LICHT = {
   morgen: s => ({ L: norm([s * .5, -.6, .62]), key: [1, .8, .68], R: norm([-s * .85, -.35, .15]), rim: [1, .7, .5], amb: [.36, .35, .45], sp: .1 })
 };
 // rad: Rundung in Pixeln des Bildes, relief: optionale Zeichnung (grau 128 = eben)
-function lichtkarte(c, lt, { rad = [90, 26], tief = 1, relief = null, rk = 1, haut = 0, D = 3 } = {}) {
-  const w = Math.ceil(c.width / D), h = Math.ceil(c.height / D), m = layer(w, h); m.drawImage(c, 0, 0, w, h); const A = m.getImageData(0, 0, w, h).data, al = new Float32Array(w * h); for (let i = 0; i < al.length; i++) al[i] = A[i * 4 + 3] / 255;
+function lichtkarte(c, lt, { rad = [90, 26], tief = 1, relief = null, rk = 1, haut = 0, D = 3, form = null } = {}) {
+  const w = Math.ceil(c.width / D), h = Math.ceil(c.height / D), m = layer(w, h); m.drawImage(form || c, 0, 0, w, h); const A = m.getImageData(0, 0, w, h).data, al = new Float32Array(w * h); for (let i = 0; i < al.length; i++) al[i] = A[i * 4 + 3] / 255;
   const H = new Float32Array(w * h); rad.forEach((r, k) => { const b = boxblur(al.slice(), w, h, r / D / 1.6), g = r / D * tief * (k ? .55 : 1); for (let i = 0; i < H.length; i++) H[i] += Math.sqrt(clamp(2 * b[i] - 1 + .02)) * g; });
   if (relief) { const q = layer(w, h); q.fillStyle = '#808080'; q.fillRect(0, 0, w, h); q.scale(1 / D, 1 / D); relief(q); const B = q.getImageData(0, 0, w, h).data, e = new Float32Array(w * h); for (let i = 0; i < e.length; i++) e[i] = (B[i * 4] - 128) / 128; boxblur(e, w, h, 1.6); for (let i = 0; i < H.length; i++) H[i] += e[i] * 60 / D * rk; }
   boxblur(H, w, h, 1.4); const mu = layer(w, h), ad = layer(w, h), M = mu.createImageData(w, h), Q = ad.createImageData(w, h), hv = norm([lt.L[0], lt.L[1], lt.L[2] + 1]);

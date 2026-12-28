@@ -25,14 +25,23 @@ async def tts(z):
     return out, words
 
 async def main():
-    todo = [z for z in story["zeilen"] if not os.path.exists(f"{d}/eigene/{z['id']}.wav")]
+    todo = [z for z in story["zeilen"] if not z.get("aus") and not os.path.exists(f"{d}/eigene/{z['id']}.wav")]
     fertig = dict(zip([z["id"] for z in todo], await asyncio.gather(*map(tts, todo))))
     wz = json.load(open(f"{d}/eigene/worte.json")) if os.path.exists(f"{d}/eigene/worte.json") else {}
     t, plan, spur = 0.15, [], []
     for z in story["zeilen"]:
         toks = z["text"].split()
         path, words = fertig.get(z["id"], (f"{d}/eigene/{z['id']}.wav", wz.get(z["id"], [])))
-        a = pcm(path); laut = np.where(np.abs(a) > 0.012)[0]; i0 = max(0, laut[0]-SR//50); i1 = min(len(a), laut[-1]+SR//12)
+        a = pcm(path if not z.get("aus") else f"{d}/eigene/{z['aus']}.wav")
+        if z.get("aus"): words = [[u, v] for u, v in wz[z["aus"]]]; i = int((words[z["ab"]][0]-.05)*SR); words = [[u-i/SR, v-i/SR] for u, v in words[z["ab"]:]]; a = a[i:]; a[:480] *= np.linspace(0, 1, 480)
+        if len(words) == len(toks) and "pause" in story:  # lange Pausen im Satz kuerzen, dann leicht schneller
+            for i in range(len(words)-1, 0, -1):
+                weg = words[i][0]-words[i-1][1]-story["pause"]
+                if weg > .02:
+                    c = int((words[i-1][1]+story["pause"]*.55)*SR); n = int(weg*SR); f = 480; mitte = a[c-f:c]*np.linspace(1, 0, f)+a[c+n-f:c+n]*np.linspace(0, 1, f)
+                    a = np.concatenate([a[:c-f], mitte, a[c+n:]]); words[i:] = [[u-n/SR, v-n/SR] for u, v in words[i:]]
+            k = story["tempo"]; a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={k}", "-f", "f32le", "-"], input=a.astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32).copy(); words = [[u/k, v/k] for u, v in words]
+        laut = np.where(np.abs(a) > 0.012)[0]; i0 = max(0, laut[0]-SR//50); i1 = min(len(a), laut[-1]+SR//12)
         a = a[i0:i1]; a *= 10**(-20/20) / np.sqrt(np.mean(a[np.abs(a) > .02]**2))
         if len(words) == len(toks): words = [[max(0, x-i0/SR), y-i0/SR] for x, y in words]
         else:  # ohne Wortzeiten: nach Wortlaenge verteilen

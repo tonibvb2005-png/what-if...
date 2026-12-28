@@ -10,7 +10,7 @@ m = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4)
 for wer, datei in DATEI.items():
     f = f"{d}/eigene/{datei}.mp3"; a = pcm(f, SR)
     seg, _ = m.transcribe(pcm(f, 16000), language="de", word_timestamps=True, beam_size=5, condition_on_previous_text=False)
-    hw = [w for s in seg for w in s.words]; zl = [z for z in story["zeilen"] if z["wer"] == wer]; soll = [(z["id"], w) for z in zl for w in z["text"].split()]
+    hw = [w for s in seg for w in s.words]; zl = [z for z in story["zeilen"] if z["wer"] == wer and not z.get("aus")]; soll = [(z["id"], w) for z in zl for w in z["text"].split()]
     x, y = [norm(w.word) for w in hw], [norm(w) for _, w in soll]
     for op, i, j, k, l in difflib.SequenceMatcher(None, y, x, False).get_opcodes():
         if op != "equal": print("Abweichung:", datei, y[i:j], "->", x[k:l])
