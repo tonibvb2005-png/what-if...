@@ -1,0 +1,23 @@
+// node tools/profil.mjs   -> profil/youtube_banner.jpg (2560x1440, alles Wichtige in der Mitte 1546x423) und profil/profilbild.png
+import { createRequire } from 'module'; import fs from 'fs'; import path from 'path';
+const { chromium } = createRequire(import.meta.url)('playwright'), plan = JSON.parse(fs.readFileSync('folgen/01_tattoo/build/plan.json'));
+const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }), p = await b.newPage(); p.on('pageerror', e => console.log('FEHLER', e.message)); await p.goto('file://' + path.resolve('engine/index.html')); await p.evaluate(x => init(x), plan);
+const banner = () => { const BW = 2560, BH = 1440, g = layer(BW, BH), r = rng(21);
+  g.fillStyle = vgrad(g, 0, 1000, [[0, '#050a22'], [.5, '#101a48'], [.85, '#2c3d76'], [1, '#4a5990']]); g.fillRect(0, 0, BW, BH);
+  g.save(); g.globalCompositeOperation = 'screen'; g.translate(1500, 330); g.rotate(-.28); for (let i = 0; i < 40; i++) soft(g, ell((r() - .5) * 2700, (r() - .5) * 170, 110 + r() * 160, 40 + r() * 50), rgba(r() < .5 ? '#5566b0' : '#7a5f9c', .085), 30); g.restore();
+  for (let i = 0; i < 620; i++) { const h = r(), s = h > .95 ? 3 : .8 + r() * 1.5; g.fillStyle = `rgba(${225 + r() * 30},${232 + r() * 20},255,${.2 + h * .7})`; g.fill(ell(r() * BW, r() * 900, s, s)); }
+  const tanne = (x, y, h, c) => { const pts = [[x, y - h]], n = 7; for (let i = 1; i <= n; i++) { const w = h * .2 * i / n, yy = y - h + h * .95 * i / n; pts.push([x + w, yy + r() * 6], [x + w * .5, yy - h * .015]); } const re = pts.slice(1).map(([a, q]) => [2 * x - a, q]).reverse(); g.fillStyle = c; g.beginPath(); [...pts, ...re].forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.fill(); };
+  for (const [y, h, n, c] of [[1010, 260, 64, '#1c2a5a'], [1060, 380, 46, '#121c42'], [1120, 520, 30, '#0a1130']]) { for (let i = 0; i < n; i++) { const x = (i + r()) / n * (BW + 100) - 50, mitte = Math.exp(-Math.pow((x - 1500) / 620, 2)); tanne(x, y, h * (.55 + r() * .55) * (1 - .42 * mitte), c); } g.fillStyle = c; g.fillRect(0, y - 8, BW, BH); }
+  g.fillStyle = vgrad(g, 1080, BH, [[0, '#0b1230'], [1, '#070913']]); g.fillRect(0, 1110, BW, BH);
+  const c = layer(BW, BH); c.filter = 'blur(3px)'; c.drawImage(g.canvas, 0, 0); g.drawImage(c.canvas, 0, 0);
+  glow(g, 850, 1420, 1100, '#ff8a3a', .5); glow(g, 1660, 720, 620, '#1a2a70', .35);
+  person(g, 'jesus', 'feuer', -1, 1022, 712, .585, 1, { smile: .5, blick: [-.25, .05], brow: .1 }, -.35); person(g, 'jonas', 'feuer', 1, 712, 738, .57, 1, { smile: .45, blick: [.3, 0], brow: .15 }, .35);
+  fire(g, 870, 1480, .68, 1.3); glow(g, 870, 1400, 900, '#ff9a48', .16);
+  // Schrift im sicheren Bereich
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const X = 1655; g.shadowColor = 'rgba(4,8,30,.85)'; g.shadowBlur = 26; g.font = '600 104px Spectral'; g.fillStyle = '#ffd98a'; g.fillText('Wort und Licht', X, 716); g.shadowBlur = 14; g.fillStyle = 'rgba(255,217,138,.6)'; g.fillRect(X - 60, 752, 120, 3); g.font = '600 48px Figtree'; g.fillStyle = '#ffffff'; g.fillText('Deine Fragen an Jesus.', X, 822); g.fillStyle = '#c3cdf6'; g.fillText('Mit Antworten aus der Bibel.', X, 882); g.shadowBlur = 0;
+  const v = g.createRadialGradient(1280, 720, 760, 1280, 720, 1560); v.addColorStop(0, 'rgba(4,6,20,0)'); v.addColorStop(1, 'rgba(4,6,20,.6)'); g.fillStyle = v; g.fillRect(0, 0, BW, BH); g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = .7; for (let x = 0; x < BW; x += 540) for (let y = 0; y < BH; y += 960) g.drawImage(GRAIN[0], x, y); g.restore();
+  return g.canvas.toDataURL('image/jpeg', .94).split(',')[1]; };
+const bild = () => { const g = layer(1080, 1080), C = 540; g.fillStyle = '#0b1230'; g.fillRect(0, 0, 1080, 1080); glow(g, C, C, 800, '#2b3f9a', .8);
+  g.save(); g.globalCompositeOperation = 'screen'; g.translate(C, 470); for (let i = 0; i < 12; i++) { g.save(); g.rotate((i + .5) / 12 * TAU); const q = g.createLinearGradient(0, 0, 0, -800); q.addColorStop(0, 'rgba(255,220,150,.2)'); q.addColorStop(1, 'rgba(255,220,150,0)'); g.fillStyle = q; g.beginPath(); g.moveTo(-14, 0); g.lineTo(-80, -800); g.lineTo(80, -800); g.lineTo(14, 0); g.fill(); g.restore(); } g.restore();
+  const c = new Path2D(); c.roundRect(C - 38, 235, 76, 610, 9); c.roundRect(C - 195, 400, 390, 76, 9); g.shadowColor = '#ffc861'; g.shadowBlur = 90; g.fillStyle = vgrad(g, 235, 845, [[0, '#fffdf2'], [1, '#ffd36a']]); g.fill(c); g.fill(c); return g.canvas.toDataURL('image/png').split(',')[1]; };
+fs.writeFileSync('profil/youtube_banner.jpg', Buffer.from(await p.evaluate(`(${banner})()`), 'base64')); fs.writeFileSync('profil/profilbild.png', Buffer.from(await p.evaluate(`(${bild})()`), 'base64')); await b.close();
