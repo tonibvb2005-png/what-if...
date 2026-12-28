@@ -28,91 +28,91 @@
    "id": "c1",
    "wer": "C",
    "text": "Worauf, Jonas?",
-   "danach": 0.5
+   "danach": 0.45
   },
   {
    "id": "j2",
    "wer": "J",
    "text": "Ich hab jede Nacht für Opa gebetet. Er ist trotzdem gestorben.",
-   "danach": 0.5
+   "danach": 0.55
   },
   {
    "id": "c2",
    "wer": "C",
    "text": "Ich weiß. Ich habe jedes Wort gehört.",
-   "danach": 0.5
+   "danach": 0.45
   },
   {
    "id": "j3",
    "wer": "J",
    "text": "Warum hast du dann nichts gemacht?",
-   "danach": 0.5
+   "danach": 0.55
   },
   {
    "id": "c3",
    "wer": "C",
    "text": "Darauf gibt es heute keine Antwort, die dir den Schmerz nimmt. Aber ich kenne dieses Gebet.",
-   "danach": 0.5
+   "danach": 0.35
   },
   {
    "id": "j4",
    "wer": "J",
    "text": "Du?",
-   "danach": 0.5
+   "danach": 0.3
   },
   {
    "id": "c4",
    "wer": "C",
    "text": "In der Nacht vor meinem Tod habe ich gebetet: Vater, wenn es möglich ist, lass diesen Kelch an mir vorübergehen.",
-   "danach": 0.5
+   "danach": 0.45
   },
   {
    "id": "j5",
    "wer": "J",
    "text": "Und?",
-   "danach": 0.5
+   "danach": 0.3
   },
   {
    "id": "c5",
    "wer": "C",
    "text": "Er ging nicht vorüber.",
-   "danach": 0.5
+   "danach": 0.7
   },
   {
    "id": "j6",
    "wer": "J",
    "text": "Ich dachte, ich hab zu wenig geglaubt.",
-   "danach": 0.5
+   "danach": 0.45
   },
   {
    "id": "c6",
    "wer": "C",
    "text": "Nein. Es lag nicht an dir.",
-   "danach": 0.5
+   "danach": 0.6
   },
   {
    "id": "j7",
    "wer": "J",
    "text": "War er allein, als er gestorben ist?",
-   "danach": 0.5
+   "danach": 0.6
   },
   {
    "id": "c7",
    "wer": "C",
    "text": "Keinen Augenblick. Ich war bei ihm.",
-   "danach": 0.5
+   "danach": 0.75
   },
   {
    "id": "j8",
    "wer": "J",
    "text": "Bleibst du auch bei mir?",
-   "danach": 0.5
+   "danach": 0.6
   },
   {
    "id": "c8",
    "wer": "C",
    "text": "Alle Tage. Bis ans Ende der Welt.",
-   "danach": 0.5
+   "danach": 4.4
   }
  ]
 }

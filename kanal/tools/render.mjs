@@ -2,7 +2,7 @@
 // node tools/render.mjs folgen/01_tattoo still ZIEL  je Einstellung ein Standbild als Uebersicht
 import { createRequire } from 'module'; import { spawn, execFileSync } from 'child_process'; import fs from 'fs'; import path from 'path'; import os from 'os';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const [d, mode, ziel, ...zeiten] = process.argv.slice(2), B = path.resolve(d, 'build'), plan = JSON.parse(fs.readFileSync(`${B}/plan.json`)), url = 'file://' + path.resolve('engine/index.html'), N = Math.floor(plan.dauer * 30);
+const [d, mode, ziel, ...zeiten] = process.argv.slice(2), B = path.resolve(d, 'build'), plan = JSON.parse(fs.readFileSync(`${B}/plan.json`)), url = 'file://' + path.resolve('engine/index.html'), N = Math.floor(plan.dauer * 30); plan.folge = path.basename(path.resolve(d));
 const open = async () => { const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }), p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.on('pageerror', e => console.log('FEHLER', e.message)); await p.goto(url); return [b, p, await p.evaluate(x => init(x), plan)]; };
 if (mode === 'still') { const [b, p, shots] = await open(); fs.mkdirSync(ziel, { recursive: true }); const ts = zeiten.length ? zeiten.map(Number) : shots.map(([a, e]) => a + (e - a) * .6); for (const [i, t] of ts.entries()) { const s = Date.now(); fs.writeFileSync(`${ziel}/${String(i).padStart(2, '0')}.jpg`, Buffer.from(await p.evaluate(f => jpg(f), Math.floor(t * 30)), 'base64')); console.log(i, t.toFixed(2), Date.now() - s, 'ms'); } await b.close(); process.exit(); }
 const K = os.cpus().length, S = K * 5; let next = 0; const t0 = Date.now(); // viele kurze Stuecke, damit alle Kerne ausgelastet sind

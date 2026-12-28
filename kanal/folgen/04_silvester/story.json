@@ -22,25 +22,25 @@
    "id": "j1",
    "wer": "J",
    "text": "Jesus, ich hab Angst vor dem neuen Jahr.",
-   "danach": 0.5
+   "danach": 0.55
   },
   {
    "id": "c1",
    "wer": "C",
    "text": "Alle feiern, und du stehst hier oben.",
-   "danach": 0.5
+   "danach": 0.4
   },
   {
    "id": "j2",
    "wer": "J",
    "text": "Ich gehe durch, was alles schiefgehen kann.",
-   "danach": 0.5
+   "danach": 0.35
   },
   {
    "id": "c2",
    "wer": "C",
    "text": "Und wie weit bist du gekommen?",
-   "danach": 0.5
+   "danach": 0.3
   },
   {
    "id": "j3",
@@ -52,7 +52,7 @@
    "id": "c3",
    "wer": "C",
    "text": "Und heute Nacht? Was fehlt dir heute Nacht?",
-   "danach": 0.5
+   "danach": 0.45
   },
   {
    "id": "j4",
@@ -76,43 +76,43 @@
    "id": "c5",
    "wer": "C",
    "text": "In der Nacht vor meinem Tod hatte ich selbst Angst.",
-   "danach": 0.5
+   "danach": 0.4
   },
   {
    "id": "j6",
    "wer": "J",
    "text": "Und was hast du gemacht?",
-   "danach": 0.5
+   "danach": 0.4
   },
   {
    "id": "c6",
    "wer": "C",
    "text": "Gebetet. Und dann den nächsten Schritt getan. Nur den nächsten.",
-   "danach": 0.5
+   "danach": 0.6
   },
   {
    "id": "j7",
    "wer": "J",
    "text": "Und wenn es trotzdem schiefgeht?",
-   "danach": 0.5
+   "danach": 0.45
   },
   {
    "id": "c7",
    "wer": "C",
    "text": "Dann bin ich auch im März da.",
-   "danach": 0.5
+   "danach": 1.3
   },
   {
    "id": "j8",
    "wer": "J",
    "text": "Frohes neues Jahr, Jesus.",
-   "danach": 0.5
+   "danach": 0.45
   },
   {
    "id": "c8",
    "wer": "C",
    "text": "Frohes neues Jahr, Jonas.",
-   "danach": 0.5
+   "danach": 4.6
   }
  ]
 }

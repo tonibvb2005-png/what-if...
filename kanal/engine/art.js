@@ -48,20 +48,21 @@ function strands(g, A, B, n, cols, { w = 3, jit = 6, seed = 1, a = .8, wave = 0 
     g.globalAlpha = a * (.45 + r() * .55); fill(g, taper(pts, w * (.6 + r() * 1.1)), cols[Math.floor(r() * cols.length)]); }
   g.globalAlpha = 1;
 }
+let GLANZ = '#c08a62'; // Haarglanz: braun, bei grauem Haar hell
 // Haarlocke: breite, spitz zulaufende Form mit weichem Schatten, sanftem Glanz und feinen Haaren in derselben Farbe
 function lock(g, pts, w, col, r) {
   const body = taper(pts, w, .55), off = (k, o) => pts.map(([x, y], i) => [x + o * w, y + o * w * k]), v = (r() - .5) * .16;
   g.save(); g.globalCompositeOperation = 'source-atop'; soft(g, taper(off(.3, .1), w * 1.05, .5), rgba(mix(col, '#000000', .65), .5), 3); g.restore();
-  fill(g, body, mix(col, v > 0 ? '#c08a62' : '#000000', Math.abs(v)));
+  fill(g, body, mix(col, v > 0 ? GLANZ : '#000000', Math.abs(v)));
   inside(g, body, () => {
     soft(g, taper(off(.1, .34), w * .5, .6), rgba(mix(col, '#000000', .6), .55), w * .12);
-    soft(g, taper(off(.1, -.16), w * .34, .3), rgba(mix(col, '#c08a62', .3), .5), w * .1);
-    for (let i = 0; i < 7; i++) { g.globalAlpha = .4; fill(g, taper(off(.05, (r() - .5) * .85), 1.6 + r() * 1.6, .5), mix(col, r() < .6 ? '#000000' : '#c08a62', .28)); } g.globalAlpha = 1; });
+    soft(g, taper(off(.1, -.16), w * .34, .3), rgba(mix(col, GLANZ, .3), .5), w * .1);
+    for (let i = 0; i < 7; i++) { g.globalAlpha = .4; fill(g, taper(off(.05, (r() - .5) * .85), 1.6 + r() * 1.6, .5), mix(col, r() < .6 ? '#000000' : GLANZ, .28)); } g.globalAlpha = 1; });
 }
 // Licht und Schatten auf fertigem Haar: gleiche Farbe, nur heller oder dunkler
 function shadeHair(g, side, col, bands) { g.save(); g.globalCompositeOperation = 'source-atop';
-  g.fillStyle = hgrad(g, side * 210, -side * 210, [[0, rgba(mix(col, '#c08a62', .45), .3)], [.4, rgba(col, 0)], [.6, rgba('#0a0507', .12)], [1, rgba('#0a0507', .62)]]); g.fillRect(-380, -420, 760, 1000);
-  bands.forEach(([pts, w, a]) => soft(g, taper(pts, w, .1), rgba(mix(col, '#d09a70', .55), a), 14)); g.restore(); }
+  g.fillStyle = hgrad(g, side * 210, -side * 210, [[0, rgba(mix(col, GLANZ, .45), .3)], [.4, rgba(col, 0)], [.6, rgba('#0a0507', .12)], [1, rgba('#0a0507', .62)]]); g.fillRect(-380, -420, 760, 1000);
+  bands.forEach(([pts, w, a]) => soft(g, taper(pts, w, .1), rgba(mix(col, mix(GLANZ, '#ffc090', .15), .55), a), 14)); g.restore(); }
 // Staub im Licht
 function dust(g, t, n, c, a, seed = 5) { const r = rng(seed); g.save(); g.globalCompositeOperation = 'screen';
   for (let i = 0; i < n; i++) { const x = (r() * W + Math.sin(t * .3 + i) * 40 + W) % W, y = (r() * H - t * (8 + r() * 16) + H * 9) % H, s = 1.5 + r() * 4; g.fillStyle = rgba(c, a * (.3 + .7 * Math.abs(Math.sin(t * .7 + i * 2)))); g.beginPath(); g.arc(x, y, s, 0, TAU); g.fill(); } g.restore(); }

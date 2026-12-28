@@ -28,7 +28,7 @@
    "id": "c1",
    "wer": "C",
    "text": "Was ist passiert, Lena?",
-   "danach": 0.5
+   "danach": 0.4
   },
   {
    "id": "l2",
@@ -40,7 +40,7 @@
    "id": "c2",
    "wer": "C",
    "text": "Und seit einem Jahr verurteilst du dich dafür.",
-   "danach": 0.5
+   "danach": 0.4
   },
   {
    "id": "l3",
@@ -52,61 +52,61 @@
    "id": "c3",
    "wer": "C",
    "text": "Ich habe einmal von einem Sohn erzählt. Er hatte alles verloren und wollte nur noch als Knecht nach Hause.",
-   "danach": 0.5
+   "danach": 0.35
   },
   {
    "id": "l4",
    "wer": "L",
    "text": "Und sein Vater?",
-   "danach": 0.5
+   "danach": 0.3
   },
   {
    "id": "c4",
    "wer": "C",
    "text": "Der sah ihn schon von Weitem. Und lief ihm entgegen.",
-   "danach": 0.5
+   "danach": 0.45
   },
   {
    "id": "l5",
    "wer": "L",
    "text": "Bevor er sich entschuldigt hat?",
-   "danach": 0.5
+   "danach": 0.35
   },
   {
    "id": "c5",
    "wer": "C",
    "text": "Noch vor dem ersten Wort.",
-   "danach": 0.5
+   "danach": 0.7
   },
   {
    "id": "l6",
    "wer": "L",
    "text": "Dann vergibst du mir alles?",
-   "danach": 0.5
+   "danach": 0.4
   },
   {
    "id": "c6",
    "wer": "C",
    "text": "Wenn es dir leidtut und du umkehren willst: Ja. Alles.",
-   "danach": 0.5
+   "danach": 0.6
   },
   {
    "id": "l7",
    "wer": "L",
    "text": "Und meine Schwester?",
-   "danach": 0.5
+   "danach": 0.4
   },
   {
    "id": "c7",
    "wer": "C",
    "text": "Das kann ich dir nicht versprechen. Aber den ersten Schritt kannst du gehen.",
-   "danach": 0.5
+   "danach": 2.7
   },
   {
    "id": "l8",
    "wer": "L",
    "text": "Hallo? Ich bin's. Es tut mir leid.",
-   "danach": 0.5
+   "danach": 4.6
   }
  ]
 }

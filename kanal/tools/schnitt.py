@@ -1,20 +1,25 @@
-"""Schneidet eigene/jesus.mp3 und eigene/jonas.mp3 in Einzelsaetze und misst die Wortzeiten (pip install faster-whisper).
+"""Schneidet eigene/jesus.mp3, jonas.mp3 bzw. lena.mp3 in Einzelsaetze und misst die Wortzeiten (pip install faster-whisper).
 Aufruf: python3 tools/schnitt.py folgen/01_tattoo   -> eigene/<id>.wav + eigene/worte.json"""
 import difflib, json, re, subprocess, sys, wave
 import numpy as np
 from faster_whisper import WhisperModel
 d = sys.argv[1]; story = json.load(open(f"{d}/story.json")); SR = 48000; worte = {}
-DATEI = {"J": "jonas", "C": "jesus"}; norm = lambda w: re.sub(r"\W", "", w.lower())
+DATEI = {k: v for k, v in {"J": "jonas", "L": "lena", "C": "jesus"}.items() if k in story["stimmen"]}; norm = lambda w: re.sub(r"\W", "", w.lower())
 def pcm(f, sr): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-f", "f32le", "-ac", "1", "-ar", str(sr), "-"], capture_output=True, check=True).stdout, np.float32).copy()
-m = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4)
+m = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=2)
 for wer, datei in DATEI.items():
     f = f"{d}/eigene/{datei}.mp3"; a = pcm(f, SR)
     seg, _ = m.transcribe(pcm(f, 16000), language="de", word_timestamps=True, beam_size=5, condition_on_previous_text=False)
     hw = [w for s in seg for w in s.words]; zl = [z for z in story["zeilen"] if z["wer"] == wer and not z.get("aus")]; soll = [(z["id"], w) for z in zl for w in z["text"].split()]
-    x, y = [norm(w.word) for w in hw], [norm(w) for _, w in soll]
+    x, y, t = [norm(w.word) for w in hw], [norm(w) for _, w in soll], []
+    # Erkannte Woerter dem Skript zuordnen; anders getrennte Woerter ("schief geht") teilen sich ihre Zeit
     for op, i, j, k, l in difflib.SequenceMatcher(None, y, x, False).get_opcodes():
-        if op != "equal": print("Abweichung:", datei, y[i:j], "->", x[k:l])
-    assert len(x) == len(y), f"{datei}: {len(x)} statt {len(y)} Woerter"
+        if op == "equal": t += [[w.start, w.end] for w in hw[k:l]]; continue
+        print("Abweichung:", datei, y[i:j], "->", x[k:l])
+        if op == "insert": continue
+        assert l > k, f"{datei}: {y[i:j]} fehlt in der Aufnahme"
+        g = np.cumsum([0]+[len(v)+1 for v in y[i:j]]); u, v = hw[k].start, hw[l-1].end
+        t += [[u+(v-u)*g[n]/g[-1], u+(v-u)*g[n+1]/g[-1]] for n in range(j-i)] if l-k != j-i else [[w.start, w.end] for w in hw[k:l]]
     # Stille ab .28 s: Wortgrenzen dort exakt an den Ton legen
     r = np.sqrt(np.convolve(a**2, np.ones(960)/960, "same"))[::480]; laut = r > 10**(-40/20); st, i = [], 0
     while i < len(laut):
@@ -24,7 +29,7 @@ for wer, datei in DATEI.items():
             if j-i >= 28: st.append((i/100, j/100))
             i = j
         else: i += 1
-    t = [[w.start, w.end] for w in hw]; ende = len(a)/SR
+    ende = len(a)/SR
     if not laut[:5].any(): st = st or [(0, 0)]
     for s, e in st:
         mitte = (s+e)/2; k = min(range(len(t)+1), key=lambda k: abs((0 if k == 0 else t[k-1][1])-s)+abs((ende if k == len(t) else t[k][0])-e))
