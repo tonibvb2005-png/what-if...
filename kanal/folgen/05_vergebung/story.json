@@ -1,0 +1,112 @@
+{
+ "titel": "Vergibt Gott mir wirklich alles?",
+ "schlussfrage": "Wen würdest du heute gern anrufen?",
+ "bibel": "Lukas 15,20",
+ "bilder": "Neujahrsmorgen im Schnee: Lena sitzt auf einer Parkbank, die Nummer ihrer Schwester auf dem Handy. Rückblick: Der Vater läuft dem verlorenen Sohn entgegen. Am Ende ruft sie an.",
+ "tempo": 1.06,
+ "pause": 0.32,
+ "stimmen": {
+  "L": {
+   "voice": "de-DE-SeraphinaMultilingualNeural",
+   "rate": "-8%",
+   "pitch": "-2Hz"
+  },
+  "C": {
+   "voice": "de-DE-ConradNeural",
+   "rate": "-15%",
+   "pitch": "-8Hz"
+  }
+ },
+ "zeilen": [
+  {
+   "id": "l1",
+   "wer": "L",
+   "text": "Jesus, kannst du mir das wirklich vergeben?",
+   "danach": 0.5
+  },
+  {
+   "id": "c1",
+   "wer": "C",
+   "text": "Was ist passiert, Lena?",
+   "danach": 0.5
+  },
+  {
+   "id": "l2",
+   "wer": "L",
+   "text": "Ich hab meiner Schwester etwas gesagt, das man nicht zurücknehmen kann. Seit einem Jahr reden wir nicht mehr.",
+   "danach": 0.5
+  },
+  {
+   "id": "c2",
+   "wer": "C",
+   "text": "Und seit einem Jahr verurteilst du dich dafür.",
+   "danach": 0.5
+  },
+  {
+   "id": "l3",
+   "wer": "L",
+   "text": "Das hab ich verdient.",
+   "danach": 0.5
+  },
+  {
+   "id": "c3",
+   "wer": "C",
+   "text": "Ich habe einmal von einem Sohn erzählt. Er hatte alles verloren und wollte nur noch als Knecht nach Hause.",
+   "danach": 0.5
+  },
+  {
+   "id": "l4",
+   "wer": "L",
+   "text": "Und sein Vater?",
+   "danach": 0.5
+  },
+  {
+   "id": "c4",
+   "wer": "C",
+   "text": "Der sah ihn schon von Weitem. Und lief ihm entgegen.",
+   "danach": 0.5
+  },
+  {
+   "id": "l5",
+   "wer": "L",
+   "text": "Bevor er sich entschuldigt hat?",
+   "danach": 0.5
+  },
+  {
+   "id": "c5",
+   "wer": "C",
+   "text": "Noch vor dem ersten Wort.",
+   "danach": 0.5
+  },
+  {
+   "id": "l6",
+   "wer": "L",
+   "text": "Dann vergibst du mir alles?",
+   "danach": 0.5
+  },
+  {
+   "id": "c6",
+   "wer": "C",
+   "text": "Wenn es dir leidtut und du umkehren willst: Ja. Alles.",
+   "danach": 0.5
+  },
+  {
+   "id": "l7",
+   "wer": "L",
+   "text": "Und meine Schwester?",
+   "danach": 0.5
+  },
+  {
+   "id": "c7",
+   "wer": "C",
+   "text": "Das kann ich dir nicht versprechen. Aber den ersten Schritt kannst du gehen.",
+   "danach": 0.5
+  },
+  {
+   "id": "l8",
+   "wer": "L",
+   "text": "Hallo? Ich bin's. Es tut mir leid.",
+   "danach": 0.5
+  }
+ ]
+}

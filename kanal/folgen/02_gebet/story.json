@@ -1,0 +1,118 @@
+{
+ "titel": "Warum antwortet Gott nicht auf mein Gebet?",
+ "schlussfrage": "Hast du schon mal gebetet und keine Antwort bekommen?",
+ "bibel": "Matthäus 26,39 · Matthäus 28,20",
+ "bilder": "Jonas sitzt nachts am leeren Krankenhausbett seines Opas. Danach gehen beide durch den dunklen Garten Gethsemane, am Ende wird es Morgen.",
+ "tempo": 1.06,
+ "pause": 0.32,
+ "stimmen": {
+  "J": {
+   "voice": "de-DE-FlorianMultilingualNeural",
+   "rate": "-10%",
+   "pitch": "-3Hz"
+  },
+  "C": {
+   "voice": "de-DE-ConradNeural",
+   "rate": "-15%",
+   "pitch": "-8Hz"
+  }
+ },
+ "zeilen": [
+  {
+   "id": "j1",
+   "wer": "J",
+   "text": "Jesus, warum hast du nicht geantwortet?",
+   "danach": 0.5
+  },
+  {
+   "id": "c1",
+   "wer": "C",
+   "text": "Worauf, Jonas?",
+   "danach": 0.5
+  },
+  {
+   "id": "j2",
+   "wer": "J",
+   "text": "Ich hab jede Nacht für Opa gebetet. Er ist trotzdem gestorben.",
+   "danach": 0.5
+  },
+  {
+   "id": "c2",
+   "wer": "C",
+   "text": "Ich weiß. Ich habe jedes Wort gehört.",
+   "danach": 0.5
+  },
+  {
+   "id": "j3",
+   "wer": "J",
+   "text": "Warum hast du dann nichts gemacht?",
+   "danach": 0.5
+  },
+  {
+   "id": "c3",
+   "wer": "C",
+   "text": "Darauf gibt es heute keine Antwort, die dir den Schmerz nimmt. Aber ich kenne dieses Gebet.",
+   "danach": 0.5
+  },
+  {
+   "id": "j4",
+   "wer": "J",
+   "text": "Du?",
+   "danach": 0.5
+  },
+  {
+   "id": "c4",
+   "wer": "C",
+   "text": "In der Nacht vor meinem Tod habe ich gebetet: Vater, wenn es möglich ist, lass diesen Kelch an mir vorübergehen.",
+   "danach": 0.5
+  },
+  {
+   "id": "j5",
+   "wer": "J",
+   "text": "Und?",
+   "danach": 0.5
+  },
+  {
+   "id": "c5",
+   "wer": "C",
+   "text": "Er ging nicht vorüber.",
+   "danach": 0.5
+  },
+  {
+   "id": "j6",
+   "wer": "J",
+   "text": "Ich dachte, ich hab zu wenig geglaubt.",
+   "danach": 0.5
+  },
+  {
+   "id": "c6",
+   "wer": "C",
+   "text": "Nein. Es lag nicht an dir.",
+   "danach": 0.5
+  },
+  {
+   "id": "j7",
+   "wer": "J",
+   "text": "War er allein, als er gestorben ist?",
+   "danach": 0.5
+  },
+  {
+   "id": "c7",
+   "wer": "C",
+   "text": "Keinen Augenblick. Ich war bei ihm.",
+   "danach": 0.5
+  },
+  {
+   "id": "j8",
+   "wer": "J",
+   "text": "Bleibst du auch bei mir?",
+   "danach": 0.5
+  },
+  {
+   "id": "c8",
+   "wer": "C",
+   "text": "Alle Tage. Bis ans Ende der Welt.",
+   "danach": 0.5
+  }
+ ]
+}

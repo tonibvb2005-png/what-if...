@@ -1,0 +1,106 @@
+{
+ "titel": "Darf ich als Christ zweifeln?",
+ "schlussfrage": "Hast du auch manchmal Zweifel?",
+ "bibel": "Johannes 20,27 · Markus 9,24",
+ "bilder": "Lena sitzt nach dem Gottesdienst allein in der dunklen Kirche. Rückblick: Jesus hält Thomas die Hände hin. Am Ende zündet sie eine Kerze an.",
+ "tempo": 1.06,
+ "pause": 0.32,
+ "stimmen": {
+  "L": {
+   "voice": "de-DE-SeraphinaMultilingualNeural",
+   "rate": "-8%",
+   "pitch": "-2Hz"
+  },
+  "C": {
+   "voice": "de-DE-ConradNeural",
+   "rate": "-15%",
+   "pitch": "-8Hz"
+  }
+ },
+ "zeilen": [
+  {
+   "id": "l1",
+   "wer": "L",
+   "text": "Jesus, ich glaube, ich glaube nicht mehr.",
+   "danach": 0.5
+  },
+  {
+   "id": "c1",
+   "wer": "C",
+   "text": "Und trotzdem redest du mit mir.",
+   "danach": 0.5
+  },
+  {
+   "id": "l2",
+   "wer": "L",
+   "text": "Alle hier sind sich so sicher. Nur ich nicht.",
+   "danach": 0.5
+  },
+  {
+   "id": "c2",
+   "wer": "C",
+   "text": "Thomas war es auch nicht.",
+   "danach": 0.5
+  },
+  {
+   "id": "l3",
+   "wer": "L",
+   "text": "Der Zweifler?",
+   "danach": 0.5
+  },
+  {
+   "id": "c3",
+   "wer": "C",
+   "text": "Er wollte erst meine Wunden sehen. Ich habe ihn nicht weggeschickt. Ich habe ihm meine Hände hingehalten.",
+   "danach": 0.5
+  },
+  {
+   "id": "l4",
+   "wer": "L",
+   "text": "Und wenn meine Fragen nie aufhören?",
+   "danach": 0.5
+  },
+  {
+   "id": "c4",
+   "wer": "C",
+   "text": "Dann stell sie mir. Ein Vater hat einmal unter Tränen zu mir gerufen: Ich glaube. Hilf meinem Unglauben.",
+   "danach": 0.5
+  },
+  {
+   "id": "l5",
+   "wer": "L",
+   "text": "So darf man beten?",
+   "danach": 0.5
+  },
+  {
+   "id": "c5",
+   "wer": "C",
+   "text": "Es war eines der ehrlichsten Gebete, die ich je gehört habe.",
+   "danach": 0.5
+  },
+  {
+   "id": "l6",
+   "wer": "L",
+   "text": "Und was hast du gemacht?",
+   "danach": 0.5
+  },
+  {
+   "id": "c6",
+   "wer": "C",
+   "text": "Ich habe seinem Kind geholfen.",
+   "danach": 0.5
+  },
+  {
+   "id": "l7",
+   "wer": "L",
+   "text": "Dann bete ich das heute auch. Ich glaube. Hilf meinem Unglauben.",
+   "danach": 0.5
+  },
+  {
+   "id": "c7",
+   "wer": "C",
+   "text": "Das reicht mir, Lena.",
+   "danach": 0.5
+  }
+ ]
+}
