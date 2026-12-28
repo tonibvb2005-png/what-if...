@@ -43,7 +43,7 @@ async def main():
         plan.append(dict(id=z["id"], wer=z["wer"], start=t, ende=t+len(a)/SR, worte=[[w, t+x, t+y] for w, (x, y) in zip(toks, words)], env=[round(e, 3) for e in env]))
         spur.append((t, a, z["wer"])); t += len(a)/SR + z["danach"]
     json.dump(dict(dauer=t, zeilen=plan), open(f"{b}/plan.json", "w"), ensure_ascii=False)
-    for w in "NJCK":
+    for w in story["stimmen"]:
         x = np.zeros(int(t*SR)+SR, np.float32)
         for s, a, wer in spur:
             if wer == w: i = int(s*SR); x[i:i+len(a)] += a

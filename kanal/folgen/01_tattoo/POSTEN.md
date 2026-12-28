@@ -9,7 +9,7 @@ Jonas hat sich ein Kreuz stechen lassen. Dann schreibt jemand: „Tattoos sind S
 Bibelstellen: Levitikus 19,28 · 1 Korinther 6,12 · Jesaja 49,16
 Das Gespräch mit Jesus ist frei erzählt, die Stimmen sind mit KI erzeugt.
 
-#Bibel #Tattoo #Glaube #katholisch #Shorts
+#Bibel #Tattoo #Glaube #Jesus #Shorts
 
 ## TikTok
 Tattoos sind Sünde? Lies den ganzen Vers. ✝️ Würdest du dir ein Kreuz stechen lassen?
@@ -18,7 +18,7 @@ Tattoos sind Sünde? Lies den ganzen Vers. ✝️ Würdest du dir ein Kreuz stec
 ## Instagram Reels
 „Tattoos sind Sünde, steht in der Bibel.“ Wirklich? Der Vers hat einen Anfang, den viele weglassen: Levitikus 19,28.
 Würdest du dir ein Kreuz stechen lassen? Schreib es in die Kommentare.
-#bibel #tattoo #glaube #jesus #katholisch
+#bibel #tattoo #glaube #jesus #christ
 
 ## Beim Hochladen
 Auf allen drei Plattformen den Schalter für KI-generierte Inhalte einschalten.

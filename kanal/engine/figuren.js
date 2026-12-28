@@ -5,7 +5,7 @@ const FIG = {
 };
 function faceShape(j) { return S([[0, -262], [-92, -236], [-142, -160], [-151, -70], [-149, 15], [-140, 85], [-116 - j, 150], [-66, 206], [0, 226], [66, 206], [116 + j, 150], [140, 85], [149, 15], [151, -70], [142, -160], [92, -236]]); }
 // key: Lichtfarbe, side: Seite des Lichts (-1 links, 1 rechts), yaw: Kopfdrehung -1..1
-function buildHead(who, { scale = 1.6, side = 1, key = '#ffd9a0', rim = '#7fa6ff', shade = .75, yaw = 0 } = {}) {
+function buildHead(who, { scale = 1.6, side = 1, key = '#ffd9a0', rim = '#7fa6ff', shade = .3, yaw = 0, licht = 'zimmer' } = {}) {
   const F = FIG[who], w = 760 * scale, h = 1000 * scale;
   const back = layer(w, h), face = layer(w, h), front = layer(w, h);
   for (const g of [back, face, front]) { g.translate(w / 2, 420 * scale); g.scale(scale, scale); }
@@ -21,7 +21,7 @@ function buildHead(who, { scale = 1.6, side = 1, key = '#ffd9a0', rim = '#7fa6ff
   fill(g, shape, F.skin);
   inside(g, shape, () => {
     // grosse Lichtfuehrung
-    g.fillStyle = hgrad(g, side * 165, -side * 165, [[0, rgba(key, .42)], [.38, rgba(key, .06)], [.62, rgba(F.dark, .2 * shade)], [1, rgba(F.dark, .95 * shade)]]); g.fillRect(-200, -300, 400, 560);
+    g.fillStyle = hgrad(g, side * 165, -side * 165, [[0, rgba(key, .12)], [.38, rgba(key, .02)], [.62, rgba(F.dark, .2 * shade)], [1, rgba(F.dark, .95 * shade)]]); g.fillRect(-200, -300, 400, 560);
     soft(g, S([[sh * 34 + y, -70], [sh * 168, -110], [sh * 175, 250], [sh * 10, 250], [sh * 44, 160], [sh * 76, 100], [sh * 104, 40], [sh * 60, -10]]), rgba(F.dark, .5 * shade), 16);
     soft(g, S([[-170, 175], [-90, 192], [0, 214], [90, 192], [170, 175], [160, 260], [-160, 260]]), rgba(F.dark, .5), 14); // Kinnunterseite
     soft(g, S([[-160, -270], [160, -270], [150, -170], [0, -205], [-150, -170]]), rgba(F.dark, .6), 14); // Haaransatz
@@ -45,6 +45,8 @@ function buildHead(who, { scale = 1.6, side = 1, key = '#ffd9a0', rim = '#7fa6ff
     const r = rng(4); for (let i = 0; i < 900; i++) { const a = r() * Math.PI, R = r(); const x = Math.cos(a) * (60 + 78 * R), yy = 100 + Math.sin(a) * (70 + 55 * R); g.globalAlpha = .2; line(g, L([[x, yy], [x + (r() - .5) * 2, yy + 5]]), F.brow, 1.4); } g.globalAlpha = 1; });
   // Stirn
   if (who === 'jesus') for (const o of [0, 26]) soft(g, L([[-60 + y, -118 - o], [y, -124 - o], [60 + y, -118 - o]]), rgba(F.dark, .16), 3, 4);
+  // Hautstruktur
+  inside(g, shape, () => { const r = rng(77); for (let i = 0; i < 3600; i++) { g.fillStyle = rgba(r() < .5 ? F.dark : F.light, .03 + r() * .05); g.fill(ell(-160 + r() * 320, -250 + r() * 480, .8 + r() * 1.1, .8 + r())); } });
   if (who === 'jesus') { // Bart
     inside(g, S([[-160, 20], [160, 20], [170, 300], [-170, 300]]), () => {
       const beard = S([[-150, 32], [-134, 78], [-104, 118], [-60 + y, 116], [-34 + ny, 110], [ny, 119], [34 + ny, 110], [60 + y, 116], [104, 118], [134, 78], [150, 32], [146, 110], [124, 176], [82, 232], [36, 268], [0, 276], [-36, 268], [-82, 232], [-124, 176], [-146, 110]]);
@@ -76,7 +78,16 @@ function buildHead(who, { scale = 1.6, side = 1, key = '#ffd9a0', rim = '#7fa6ff
       lock(q, [[x - 6, y0 + 6], [x + 1, y0 - 30 * k], [x + 26 * k, y0 - 56 * k], [x + 62 * k, y0 - 58 * k], [x + 92 * k, y0 - 32 * k], [x + 104 * k, y0 - 2 * k]], 34 * (.7 + .3 * k), F.hair[1 + Math.floor(r() * 3)], r); } }
     shadeHair(q, side, F.hair[2], [[side > 0 ? [[20, -282], [80, -274], [128, -226], [148, -160]] : [[-20, -282], [-80, -274], [-128, -226], [-148, -160]], 60, .38]]);
   }
-  return { who, F, scale, side, key, rim, yaw, y, ny, back: back.canvas, face: face.canvas, front: front.canvas, ox: w / 2, oy: 420 * scale, shade };
+  const lt = LICHT[licht](side), rel = q => { q.translate(w / 2, 420 * scale); q.scale(scale, scale); const up = (p, a, b, l) => soft(q, p, `rgba(255,255,255,${a})`, b, l), dn = (p, a, b, l) => soft(q, p, `rgba(0,0,0,${a})`, b, l);
+    up(ell(y, -130, 105, 80), .22, 34); for (const s of [-1, 1]) { up(ell(s * 98 + y * .6, 48, 44, 34), .38, 20); dn(ell(s * 64 + y, -6, 46, 26), .55, 13); up(L([[s * 26 + y, -46], [s * 66 + y, -58], [s * 108 + y * .6, -40]]), .34, 10, 16); up(ell(s * 64 + y, -8, 25, 14), .4, 8); dn(ell(s * 92 + y * .4, 118, 34, 40), .3, 20); up(ell(s * 20 + ny, 86, 13, 12), .4, 6); }
+    up(S([[-9 + y, -46], [9 + y, -46], [12 + ny, 20], [20 + ny, 78], [0 + ny, 98], [-20 + ny, 78], [-12 + ny, 20]]), .75, 8); up(ell(ny, 78, 17, 15), .55, 8); dn(ell(ny, 108, 30, 9), .4, 7); up(ell(ny * .85, 137, 40, 9), .3, 6); up(ell(ny * .85, 156, 32, 9), .36, 6); dn(ell(ny * .85, 178, 38, 9), .4, 8); up(ell(y * .5, 202, 40, 22), .4, 14); };
+  const kf = lichtkarte(face.canvas, lt, { rad: [120 * scale, 40 * scale], tief: .8, relief: rel, rk: scale * .62, haut: 1 }); if (who === 'jesus') { // Bart behaelt seine Farbe
+    const bz = S([[-160, 34], [-128, 92], [-60 + y, 112], [ny, 114], [60 + y, 112], [128, 92], [160, 34], [160, 300], [-160, 300]]); for (const [k, op, a] of [['mul', 'saturation', .9], ['add', 'destination-out', .75]]) { const z = kf[k].getContext('2d'); z.setTransform(scale, 0, 0, scale, w / 2, 420 * scale); z.globalAlpha = a; z.globalCompositeOperation = op; const lip = new Path2D(bz); soft(z, lip, '#777777', 8); z.globalAlpha = 1; z.setTransform(1, 0, 0, 1, 0, 0); if (k === 'mul') { z.globalCompositeOperation = 'destination-in'; z.drawImage(face.canvas, 0, 0); } } }
+  const ohr = who === 'jonas' ? { rad: [16 * scale] } : { rad: [90 * scale, 14 * scale], tief: .7 };
+  belichte(back.canvas, who === 'jonas' ? lt : haarlicht(lt), ohr); { const hl = haarlicht(lt); belichte(front.canvas, hl, { rad: [70 * scale, 16 * scale], tief: .8 }); }
+  // Haar wirft Schatten auf das Gesicht
+  { const f = face.getTransform(); face.save(); face.setTransform(1, 0, 0, 1, 0, 0); face.globalCompositeOperation = 'source-atop'; face.filter = `brightness(0) blur(${9 * scale}px)`; face.globalAlpha = .5; face.drawImage(front.canvas, -side * 5 * scale, (licht === 'feuer' ? -2 : 12) * scale); face.restore(); }
+  return { kf, who, F, scale, side, key, rim, yaw, y, ny, back: back.canvas, face: face.canvas, front: front.canvas, ox: w / 2, oy: 420 * scale, shade };
 }
 // Augen, Brauen und Mund werden je Bild gezeichnet.
 // st: blick [x,y], lid 0 offen..1 zu, brow (Sorge) -1..1, mund 0..1, smile -1..1
@@ -117,16 +128,17 @@ function drawHead(g, hd, { blick = [0, 0], lid = 0, brow = 0, mund = 0, smile = 
   if (mund <= .04) line(g, L(top), rgba('#33120f', .85), 3);
   soft(g, L([[x0 - 26, my + 27 + o], [x0, my + 31 + o], [x0 + 26, my + 27 + o]]), rgba(F.dark, .4), 4, 6);
   if (hd.who === 'jesus') for (const s of [-1, 1]) strands(g, [[x0 + s * 6, 122], [x0 + s * 28, 124], [x0 + s * 52, 136], [x0 + s * 64, 158]], [[x0 + s * 4, 131], [x0 + s * 26, 135], [x0 + s * 46, 143], [x0 + s * 58, 162]], 40, F.hair, { w: 4, jit: 3, seed: 121 + s });
+  g.save(); g.globalCompositeOperation = 'multiply'; put(hd.kf.mul); g.globalCompositeOperation = 'lighter'; put(hd.kf.add); g.restore();
   put(hd.front);
 }
 // Hals und Schultern; Ursprung wie Kopf
-function buildBust(who, { scale = 1.6, side = 1, key = '#ffd9a0', rim = '#7fa6ff', shade = .75 } = {}) {
+function buildBust(who, { scale = 1.6, side = 1, key = '#ffd9a0', rim = '#7fa6ff', shade = .3, licht = 'zimmer', roh = false } = {}) {
   const F = FIG[who], w = 1300 * scale, h = 1440 * scale, g = layer(w, h), sh = -side; g.translate(w / 2, 20 * scale); g.scale(scale, scale);
   const neck = S([[-88, 60], [88, 60], [90, 220], [110, 300], [170, 345], [0, 460], [-170, 345], [-110, 300], [-90, 220]], .7);
   fill(g, neck, F.skin); inside(g, neck, () => { g.fillStyle = hgrad(g, side * 120, -side * 120, [[0, rgba(key, .25)], [.45, rgba(F.dark, .25)], [1, rgba(F.dark, .95 * shade)]]); g.fillRect(-220, 0, 440, 500);
     soft(g, S([[-150, 100], [150, 100], [120, 230], [40, 296], [-40, 296], [-120, 230]]), rgba(F.dark, .85), 18);
     for (const s of [-1, 1]) soft(g, L([[s * 80, 220], [s * 44, 320], [s * 16, 372]]), rgba(F.dark, .35), 7, 12); soft(g, L([[-150, 366], [-60, 376], [-16, 390]]), rgba(F.light, .3), 6, 8); soft(g, L([[150, 366], [60, 376], [16, 390]]), rgba(F.light, .3), 6, 8); });
-  const cloth = (p, col, dk, lt, folds) => { fill(g, p, col); inside(g, p, () => { g.fillStyle = hgrad(g, side * 420, -side * 420, [[0, rgba(key, .38)], [.4, rgba(key, .04)], [.6, rgba(dk, .3)], [1, rgba(dk, .95)]]); g.fillRect(-700, 0, 1400, 1500); g.fillStyle = vgrad(g, 500, 950, [[0, rgba(dk, 0)], [1, rgba(dk, .75)]]); g.fillRect(-700, 0, 1400, 1500);
+  const cloth = (p, col, dk, lt, folds) => { fill(g, p, col); inside(g, p, () => { g.fillStyle = hgrad(g, side * 420, -side * 420, [[0, rgba(key, .1)], [.4, rgba(key, .02)], [.6, rgba(dk, .12)], [1, rgba(dk, .4)]]); g.fillRect(-700, 0, 1400, 1500); g.fillStyle = vgrad(g, 500, 950, [[0, rgba(dk, 0)], [1, rgba(dk, .75)]]); g.fillRect(-700, 0, 1400, 1500);
     folds.forEach((f, i) => { soft(g, taper(f, 38 + i % 3 * 12, .1), rgba(dk, .42), 11); soft(g, taper(f.map(([x, y]) => [x + side * 24, y - 4]), 24, .1), rgba(lt, .26), 9); }); soft(g, p, rgba(rim, 0), 1); }); };
   if (who === 'jonas') {
     const p = S([[-112, 268], [-200, 316], [-330, 372], [-420, 470], [-470, 700], [-490, 1420], [490, 1420], [470, 700], [420, 470], [330, 372], [200, 316], [112, 268], [92, 330], [0, 396], [-92, 330]], .8);
@@ -142,7 +154,44 @@ function buildBust(who, { scale = 1.6, side = 1, key = '#ffd9a0', rim = '#7fa6ff
     soft(g, L([[-150, 340], [-120, 520], [-20, 700], [110, 880]]), 'rgba(40,20,24,.6)', 16, 30);
     cloth(m, '#8a3a34', '#2a0f1c', '#e08a68', [[[-250, 360], [-280, 560], [-130, 820]], [[-330, 420], [-350, 640], [-230, 940]], [[-210, 400], [-200, 560], [-50, 800]], [[-410, 520], [-430, 720], [-360, 980]]]);
   }
+  // Kopfschatten auf Hals und Brust, Stoffstruktur
+  g.save(); g.globalCompositeOperation = 'source-atop'; soft(g, ell(-side * 40, 210, 170, 150), 'rgba(12,8,22,.42)', 40); const r = rng(5); for (let i = 0; i < 5000; i++) { g.fillStyle = r() < .5 ? 'rgba(255,255,255,.035)' : 'rgba(0,0,0,.06)'; g.fillRect(-520 + r() * 1040, 270 + r() * 1100, 2 + r() * 9, 1.6); } g.restore();
+  if (!roh) belichte(g.canvas, stofflicht(LICHT[licht](side)), { rad: [150 * scale, 34 * scale], tief: .75, relief: q => faltenrelief(q, who, w / 2, 20 * scale, scale), rk: scale * .24, haut: 0 });
   return { c: g.canvas, ox: w / 2, oy: 20 * scale, scale };
 }
 function drawBust(g, b) { g.drawImage(b.c, -b.ox / b.scale, -b.oy / b.scale, b.c.width / b.scale, b.c.height / b.scale); }
 function drawBack(g, hd) { g.drawImage(hd.back, -hd.ox / hd.scale, -hd.oy / hd.scale, hd.back.width / hd.scale, hd.back.height / hd.scale); }
+
+// Falten als Hoehenbild: Taeler und Ruecken im Stoff
+function faltenrelief(q, who, ox, oy, sc) { q.translate(ox, oy); q.scale(sc, sc); const r = rng(who === 'jonas' ? 21 : 22), f = (p, w, a) => { soft(q, taper(p, w, .1), `rgba(0,0,0,${a})`, 7); soft(q, taper(p.map(([x, y]) => [x + w * .8, y]), w, .1), `rgba(255,255,255,${a * .8})`, 8); };
+  for (const s of [-1, 1]) { f([[s * 300, 420], [s * 285, 600], [s * 300, 860]], 40, .55); f([[s * 400, 560], [s * 360, 640], [s * 330, 660]], 30, .4); f([[s * 440, 700], [s * 390, 760], [s * 340, 770]], 30, .4); for (let i = 0; i < 5; i++) { const x = s * (40 + i * 48 + r() * 20), y = 470 + r() * 160; f([[x, y], [x + (r() - .5) * 50, y + 160], [x + (r() - .5) * 90, y + 360]], 20 + r() * 20, .3 + r() * .2); } }
+  if (who === 'jesus') for (let i = 0; i < 7; i++) f([[-230 + i * 22, 340 + i * 10], [-250 + i * 34, 540], [-160 + i * 52, 860]], 24, .5);
+  else for (const s of [-1, 1]) { soft(q, L([[s * 150, 280], [s * 190, 340], [s * 140, 400], [s * 20, 440]]), 'rgba(255,255,255,.6)', 12, 44); soft(q, L([[s * 230, 330], [s * 190, 420], [s * 60, 480]]), 'rgba(0,0,0,.6)', 8, 16); } }
+// Ganze Figur, sitzend, von vorn: aufrechter Ruecken, Unterarme auf den Oberschenkeln, Haende gefaltet
+function buildSit(who, { side = 1, key, rim, scale = .75, licht = 'feuer' } = {}) {
+  const F = FIG[who], jo = who === 'jonas', w = 1300 * scale, h = 2080 * scale, g = layer(w, h); g.translate(w / 2, 20 * scale); g.scale(scale, scale); const LH = LICHT[licht](side), LT = stofflicht(LH);
+  // leicht vorgebeugt: Oberkoerper wirkt von vorn etwas kuerzer
+  const my = y => y < 440 ? y : y < 900 ? 440 + (y - 440) * .7 : y - 138, M = p => p.map(([x, y]) => [x, my(y)]), S = (p, k = 1) => spline(M(p), true, k), L = (p, k = 1) => spline(M(p), false, k), taper = (p, a, b) => window.taper(M(p), a, b), rect = (x, y, a, b, r) => window.rect(x, my(y), a, b, r);
+  const teil = (zeichne, o) => { const q = layer(w, h); q.translate(w / 2, 20 * scale); q.scale(scale, scale); zeichne(q); belichte(q.canvas, o.haut ? LH : LT, { D: 2, ...o, rad: (o.rad || [70, 20]).map(v => v * scale) }); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.globalCompositeOperation = 'source-atop'; g.filter = `brightness(0) blur(${16 * scale}px)`; g.globalAlpha = .55; g.drawImage(q.canvas, -side * 8 * scale, 12 * scale); g.restore(); g.drawImage(q.canvas, 0, 0); g.restore(); };
+  // Oberkoerper und Oberarme aus einem Stueck, Arme liegen locker an
+  teil(q => { const b = buildBust(who, { side, key, rim, scale, roh: true }); q.save(); q.clip(S([[-160, -40], [160, -40], [180, 280], [330, 330], [452, 430], [480, 640], [474, 820], [440, 930], [350, 940], [300, 1060], [310, 1180], [-310, 1180], [-300, 1060], [-350, 940], [-440, 930], [-474, 820], [-480, 640], [-452, 430], [-330, 330], [-180, 280]], .95)); drawBust(q, b); q.restore(); q.save(); q.globalCompositeOperation = 'source-atop'; for (const s of [-1, 1]) soft(q, taper([[s * 316, 560], [s * 322, 740], [s * 330, 960]], 40, .3), 'rgba(6,5,16,.6)', 9); q.restore(); }, { rad: [130, 40], tief: .85, relief: q => { faltenrelief(q, who, w / 2, 20 * scale, scale); for (const s of [-1, 1]) { soft(q, L([[s * 316, 540], [s * 322, 740], [s * 334, 960]]), 'rgba(0,0,0,.9)', 16, 30); soft(q, L([[s * 396, 460], [s * 402, 700], [s * 396, 900]]), 'rgba(255,255,255,.8)', 28, 60); } }, rk: scale * .34 });
+  const st = jo ? '#343d5c' : '#cbb999', nah = jo ? '#4d6270' : null;
+  const ell = (x, y, a, b) => window.ell(x, y, a, b), falten = (q, l) => l.forEach(([p, b]) => { soft(q, taper(p, b, .1), 'rgba(0,0,0,.6)', 7); soft(q, taper(p.map(([x, y]) => [x + b * .9, y]), b, .1), 'rgba(255,255,255,.5)', 8); }), rl = l => q => { q.translate(w / 2, 20 * scale); q.scale(scale, scale); falten(q, l); };
+  if (jo) for (const s of [-side, side]) {
+    // Schuh, Unterschenkel, Knie mit verkuerztem Oberschenkel
+    teil(q => { fill(q, S([[s * 150, 1800], [s * 290, 1800], [s * 318, 1880], [s * 316, 1936], [s * 134, 1936], [s * 132, 1880]]), '#d6cec2'); fill(q, rect(s * 225 - 96, 1916, 192, 30, 12), '#efe9dd'); for (let i = 0; i < 4; i++) line(q, L([[s * 190, 1822 + i * 20], [s * 262, 1816 + i * 20]]), '#8d8a92', 7); }, { rad: [50, 16] });
+    teil(q => { fill(q, S([[s * 4, 1010], [s * 160, 960], [s * 300, 1000], [s * 352, 1100], [s * 350, 1230], [s * 322, 1420], [s * 306, 1640], [s * 298, 1846], [s * 150, 1850], [s * 146, 1640], [s * 132, 1420], [s * 112, 1270], [s * 50, 1170]], .95), st); q.save(); q.globalCompositeOperation = 'source-atop'; soft(q, L([[s * 130, 1310], [s * 230, 1350], [s * 330, 1300]]), 'rgba(4,5,18,.5)', 22, 50); q.restore(); }, { rad: [90, 30], relief: q => { q.translate(w / 2, 20 * scale); q.scale(scale, scale); soft(q, ell(s * 236, my(1130), 88, 88), 'rgba(255,255,255,.75)', 30); falten(q, [[[[s * 40, 1040], [s * 110, 1090], [s * 180, 1085]], 24], [[[s * 60, 1110], [s * 110, 1150], [s * 170, 1160]], 18], [[[s * 180, 1300], [s * 230, 1390], [s * 220, 1560]], 24], [[[s * 160, 1760], [s * 220, 1795], [s * 290, 1780]], 22], [[[s * 290, 1680], [s * 230, 1720], [s * 160, 1710]], 20]]); }, rk: scale * .42 });
+  } else {
+    for (const s of [-1, 1]) teil(q => { fill(q, S([[s * 120, 1850], [s * 262, 1850], [s * 286, 1916], [s * 270, 1940], [s * 116, 1940], [s * 104, 1916]]), F.skin); fill(q, rect(s * 192 - 98, 1926, 196, 20, 8), '#3a241a'); line(q, L([[s * 110, 1890], [s * 190, 1874], [s * 280, 1892]]), '#4a2f20', 15); }, { rad: [44, 14] });
+    // Gewand ueber den Knien, faellt bis zu den Knoecheln
+    teil(q => fill(q, S([[0, 1010], [-170, 960], [-316, 1000], [-370, 1120], [-360, 1290], [-352, 1560], [-372, 1860], [-200, 1896], [0, 1872], [200, 1896], [372, 1860], [352, 1560], [360, 1290], [370, 1120], [316, 1000], [170, 960]], .95), st), { rad: [120, 40], relief: q => { q.translate(w / 2, 20 * scale); q.scale(scale, scale); for (const s of [-1, 1]) soft(q, ell(s * 230, my(1120), 110, 100), 'rgba(255,255,255,.75)', 36); soft(q, S([[-70, 1060], [70, 1060], [90, 1400], [60, 1880], [-60, 1880], [-90, 1400]]), 'rgba(0,0,0,.6)', 34); falten(q, [[[[-240, 1230], [-250, 1500], [-280, 1860]], 34], [[[-150, 1220], [-160, 1520], [-150, 1870]], 28], [[[150, 1220], [170, 1500], [150, 1870]], 30], [[[250, 1240], [262, 1500], [290, 1860]], 34], [[[-20, 1160], [-30, 1500], [-40, 1860]], 30], [[[-180, 1040], [0, 1130], [180, 1050]], 26]]); }, rk: scale * .22 });
+  }
+  // Arme: Oberarm haengt locker, Ellbogen neben der Taille, Unterarm liegt auf dem Oberschenkel
+  for (const s of [-side, side]) { const col = jo ? '#4d6270' : (s < 0 ? '#8a3a34' : '#d8c9ac');
+    teil(q => fill(q, S([[s * 446, 800], [s * 458, 900], [s * 380, 986], [s * 230, 1062], [s * 96, 1104], [s * 70, 1010], [s * 200, 950], [s * 330, 850]], .95), col), { rad: [66, 22], relief: rl([[[[s * 380, 860], [s * 340, 920], [s * 350, 970]], 20], [[[s * 270, 920], [s * 240, 980], [s * 250, 1030]], 18], [[[s * 160, 980], [s * 140, 1030], [s * 150, 1070]], 16]]), rk: scale * .3 }); }
+  // Haende, Finger ineinandergelegt
+  teil(q => { fill(q, S([[-104, 1010], [-40, 994], [40, 994], [104, 1010], [96, 1096], [40, 1136], [-40, 1136], [-96, 1096]]), F.skin); }, { rad: [44, 16], haut: 1 });
+  for (let i = 0; i < 8; i++) { const s = i % 2 ? 1 : -1, yy = 1016 + i * 14; teil(q => { fill(q, S([[s * 78, yy - 14], [-s * 26, yy - 5], [-s * 50, yy + 8], [-s * 28, yy + 20], [s * 78, yy + 16]]), F.skin); }, { rad: [15], tief: 1.1, haut: 1 }); }
+  for (const s of [-1, 1]) teil(q => fill(q, S([[s * 66, 1000], [s * 20, 978], [-s * 14, 984], [-s * 18, 1002], [s * 16, 1012], [s * 62, 1034]]), F.skin), { rad: [16], tief: 1.1, haut: 1 });
+  return { c: g.canvas, ox: w / 2, oy: 20 * scale, scale };
+}

@@ -1,7 +1,9 @@
 # ElevenLabs-Skript: Folge 01 „Tattoo“
 
-Du brauchst **drei Stimmen**: Jesus, Jonas und eine Erzählerin. Alle drei bleiben für jede weitere Folge gleich.
-Am Ende schickst du mir **drei Dateien**: `jesus.mp3`, `jonas.mp3`, `erzaehlerin.mp3`. Die einzelnen Sätze schneide ich selbst.
+Du brauchst **zwei Stimmen**: Jesus und Jonas. Beide Stimmen bleiben für jede weitere Folge gleich.
+Am Ende schickst du mir **zwei Dateien**: `jesus.mp3` und `jonas.mp3`. Die einzelnen Sätze schneide ich selbst.
+
+Grundstimmung: **nachts, leise, langsam, nah am Mikrofon.** Lieber zu ruhig als zu lebhaft.
 
 ## Schritt 1: Stimmen erstellen (nur einmal)
 
@@ -27,63 +29,48 @@ Vorschautext:
 Ich weiß auch nicht. Eigentlich war ich mir sicher, und jetzt liege ich wach und denke die ganze Zeit darüber nach. Meinst du, das war ein Fehler?
 ```
 
-### Erzählerin (speichern als „WuL Erzählerin“)
-Beschreibung:
-```
-A native German woman in her early thirties with a clear, warm, slightly low storytelling voice. Engaging and direct, like the narrator of a modern documentary podcast. Confident pace with small natural pauses, standard German, no advertising tone. Perfect studio audio quality.
-```
-Vorschautext:
-```
-Manchmal beginnt eine große Frage ganz klein. Mit einem Satz, den jemand unter ein Foto schreibt. Und plötzlich lässt sie einen nicht mehr los.
-```
-
 ## Schritt 2: Text sprechen lassen
 
 **Text to Speech**, Modell **Eleven v3**, Stabilität **Natural**. Jeden Block komplett in ein Feld kopieren, mit der passenden Stimme.
 Die eckigen Klammern sind Regieanweisungen und werden nicht mitgesprochen. Bitte keinen Satz weglassen und die Reihenfolge lassen.
 Wird eine Klammer doch vorgelesen oder klingt ein Satz falsch, einfach neu erzeugen.
 
-### Datei 1: `erzaehlerin.mp3`
+### Datei 1: `jonas.mp3`
 ```
-[quietly, building suspense] Das Kreuz auf seinem Arm ist drei Stunden alt.
+[whispering, troubled, slowly] Jesus... ist mein Tattoo eine Sünde?
 [long pause]
-[serious] Und Jonas hat schon Angst, dass es eine Sünde war.
+[quietly, hurt] Jemand hat mir geschrieben: [short pause] Tattoos sind Sünde. [short pause] Steht in der Bibel.
 [long pause]
-[matter-of-fact] Denn unter seinem Foto schreibt jemand:
+[quietly, worried] Ich hab nachgeschlagen. [short pause] Da steht es wirklich.
 [long pause]
-[harsh, accusing] Tattoos sind Sünde! Steht in der Bibel.
+[reading slowly, with growing surprise] Wegen eines Toten [short pause] sollt ihr keine Einschnitte in euer Fleisch machen.
 [long pause]
-[quietly] Er schlägt nach. [short pause] Und da steht es wirklich.
+[softly, hopeful] Dann ist mein Kreuz keine Sünde?
 [long pause]
-[warm, calm] Die katholische Kirche verbietet Tattoos nicht. [short pause] Überleg es dir trotzdem in Ruhe.
+[calm, thoughtful] Und was sagt die Kirche?
 [long pause]
-[curious, friendly] Und du? [short pause] Würdest du dir ein Kreuz stechen lassen?
-```
-
-### Datei 2: `jonas.mp3`
-```
-[whispering, worried] Jesus, hab ich einen Fehler gemacht?
+[very quietly, to himself] Es bleibt halt für immer.
 [long pause]
-[reading slowly, surprised] Wegen eines Toten sollt ihr keine Einschnitte in euer Fleisch machen.
-[long pause]
-[hopeful, unsure] Dann ist mein Kreuz keine Sünde?
-[long pause]
-[thoughtful, quietly] Es bleibt halt für immer.
+[softly, moved, at peace] Dann trage ich dein Kreuz auf dem Arm.
 ```
 
-### Datei 3: `jesus.mp3`
+### Datei 2: `jesus.mp3`
 ```
-[gently, with a smile] Lies den ganzen Vers, Jonas.
+[gently, calm] Lies den ganzen Vers, Jonas.
 [long pause]
-[warm, inviting] Komm, wir gehen ein Stück.
+[warm, quietly] Komm, wir gehen ein Stück.
 [long pause]
-[calm, explaining] Damals ritzten sich Menschen die Haut auf, um ihre Toten zu betrauern. [short pause] Davor wollte mein Vater sein Volk bewahren.
+[calm, serious, slowly] Damals ritzten sich Menschen die Haut auf, um ihre Toten zu betrauern. [short pause] Davor wollte mein Vater sein Volk bewahren.
 [long pause]
-[kindly] Nein. [short pause] Aber frag dich vorher immer: Tut es mir gut? [short pause] Alles ist erlaubt, aber nicht alles nützt.
+[kindly, softly] Nein. [short pause] Aber frag dich vorher immer: [short pause] Tut es mir gut? [short pause] Alles ist erlaubt, aber nicht alles nützt.
 [long pause]
-[softly, knowing] Ich weiß, wie das ist.
+[calm, warm] Sie verbietet es nicht. [short pause] Aber nimm dir Zeit, bevor du dich entscheidest.
 [long pause]
-[very softly, full of love, slowly] In meine Hände habe ich dich gezeichnet.
+[very softly, knowing] Ich weiß, wie das ist.
+[long pause]
+[whispering, full of love, very slowly] In meine Hände habe ich dich gezeichnet.
+[long pause]
+[softly, with a quiet smile] Und ich deinen Namen in meiner Hand.
 ```
 
-Der wichtigste Satz ist der letzte von Jesus. Davon lohnen sich zwei oder drei Versuche.
+Die wichtigsten Sätze sind die letzten beiden von Jesus. Davon lohnen sich zwei oder drei Versuche.
