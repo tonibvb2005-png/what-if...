@@ -40,5 +40,12 @@ const store = (() => {
     set(k, v) { items[k] = { v, t: Date.now() }; local(); later(); },
     keys: p => Object.keys(items).filter(k => k.startsWith(p) && items[k].v != null).sort((a, b) => items[b].t - items[a].t),
     onSync: f => subs.push(f),
+    dump: () => JSON.stringify(items),
+    // Sicherung einspielen: je Eintrag gewinnt der jüngste Stand. ok prüft jeden Eintrag.
+    restore(text, ok) {
+      const other = {}, raw = JSON.parse(text), max = Date.now(); let n = 0;
+      for (const k in raw) if (raw[k] && Number.isFinite(raw[k].t) && ok(k, raw[k].v ?? null)) { other[k] = { v: raw[k].v ?? null, t: Math.min(raw[k].t, max) }; n++; }
+      if (n) { merge(other); local(); later(); } return n;
+    },
   };
 })();

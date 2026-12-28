@@ -19,6 +19,9 @@ Kostenlose katholische Bibel-App auf Deutsch, ohne Werbung und ohne Anmeldung.
 - `tools/build_data.py` erzeugt `app/data/` aus der Zefania-XML, `tools/tagesverse.txt` ist die Versliste.
 - `node tools/test_kalender.js` prüft Kirchenjahr und Verswechsel, `node tools/test_antworten.js` die Suche in der Antwortsammlung, `node tools/test_heilige.js` vergleicht die Heiligen mit dem deutschen Kalender aus romcal (MIT-Lizenz, `tools/heiligenkalender.json`).
 
+## Eigene Webseite
+`python3 tools/build_site.py --vorschau` baut aus `app/` und `web/` die Webseite in `site/` (nicht eingecheckt). Zum Veröffentlichen `web/angaben.beispiel.json` als `web/angaben.json` kopieren, ausfüllen und `--adresse https://…/` angeben. Das Skript stellt nichts online. Schriften liegen in `app/fonts/` (SIL Open Font License), die Seite verbindet sich mit keinem fremden Server.
+
 Lokal starten: `python3 -m http.server -d app`
 
 ## Bibeltext

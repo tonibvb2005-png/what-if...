@@ -2,3 +2,5 @@ widget/*
 !widget/widget.js
 !widget/widget.json
 !widget/look.json
+site/
+web/angaben.json
