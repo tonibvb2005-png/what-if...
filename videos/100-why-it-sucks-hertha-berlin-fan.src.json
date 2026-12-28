@@ -1,0 +1,150 @@
+{
+  "title": "Why it sucks being a Hertha Berlin fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "hertha",
+  "clubAt": 3.2,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#005ca9",
+    "stripes": null,
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#005ca9",
+    "#ffffff",
+    "#005ca9",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#005ca9",
+    "#ffffff"
+  ],
+  "tagLine": "HA HO HE 💙🤍",
+  "titleBg": "#005ca9",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Hertha Berlin fan!",
+      "club": "HERTHA BERLIN",
+      "seed": 100
+    },
+    {
+      "shot": "her5",
+      "text": "It starts when you're five. Your grandpa tells you Hertha are German champions! You ask when. He says: \"Nineteen thirty-one.\" You ask if he was there. He says: \"Not even my dad was there.\"",
+      "club": "HERTHA BERLIN",
+      "seed": 100,
+      "cueWords": {
+        "when": "when",
+        "thirtyone": "thirtyone",
+        "there": "there",
+        "dad": "dad"
+      }
+    },
+    {
+      "shot": "her7",
+      "text": "Age seven. Your stadium is the Olympic Stadium. Seventy-four thousand seats. You go to a Tuesday game. You can hear the man three sections over opening his crisps.",
+      "club": "HERTHA BERLIN",
+      "seed": 100,
+      "cueWords": {
+        "seats": "seats",
+        "tuesday": "Tuesday",
+        "crisps": "crisps"
+      }
+    },
+    {
+      "shot": "her8",
+      "text": "Age eight. Every year, the German Cup final is played in your stadium. Every year, you watch two other teams play in it. Your dad calls it renting out the living room.",
+      "club": "HERTHA BERLIN",
+      "seed": 100,
+      "cueWords": {
+        "final": "final",
+        "watch": "watch",
+        "renting": "renting"
+      }
+    },
+    {
+      "shot": "her10",
+      "text": "Age ten. Relegated. Age eleven. Promoted! Age twelve. Relegated again. Your dad buys a season ticket in pencil.",
+      "club": "HERTHA BERLIN",
+      "seed": 100,
+      "cueWords": {
+        "a11": [
+          "Age",
+          2
+        ],
+        "a12": [
+          "Age",
+          3
+        ],
+        "pencil": "pencil"
+      }
+    },
+    {
+      "shot": "her19",
+      "text": "Age nineteen. An investor arrives with three hundred and seventy-four million euros! He calls you a Big City Club! You buy players. You change managers. One of them quits on Facebook.",
+      "club": "HERTHA BERLIN",
+      "seed": 100,
+      "cueWords": {
+        "million": "million",
+        "big": "Big",
+        "players": "players",
+        "facebook": "Facebook"
+      }
+    },
+    {
+      "shot": "her23",
+      "text": "Age twenty-three. The money is gone. The investor is gone. And you're relegated. The Big City Club is now playing in Elversberg.",
+      "club": "HERTHA BERLIN",
+      "seed": 100,
+      "cueWords": {
+        "money": "money",
+        "investor": "investor",
+        "relegated": "relegated",
+        "elversberg": "Elversberg"
+      }
+    },
+    {
+      "shot": "herunion",
+      "text": "Same year. Your neighbours from Union? The club you used to laugh at? They're in the Champions League. Your dad hasn't left the flat since.",
+      "club": "HERTHA BERLIN",
+      "seed": 100,
+      "cueWords": {
+        "laugh": "laugh",
+        "champions": "Champions",
+        "flat": "flat"
+      }
+    },
+    {
+      "shot": "herthing",
+      "text": "That's the thing about being a Hertha fan. You live in the biggest city in Germany... and you still have to explain to people that you're not a Union fan.",
+      "club": "HERTHA BERLIN",
+      "seed": 100,
+      "cueWords": {
+        "biggest": "biggest",
+        "union": "Union"
+      }
+    },
+    {
+      "shot": "hersing",
+      "text": "But when the Ostkurve is full, and the whole Olympic Stadium sings \"Nur nach Hause\"... you know you'll never support anyone else. Even if you need binoculars to see the pitch.",
+      "club": "HERTHA BERLIN",
+      "seed": 100,
+      "cueWords": {
+        "ostkurve": "Ostkurve",
+        "nur": "Nur",
+        "binoculars": "binoculars"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Hertha fan. And which club is next? Drop it in the comments!",
+      "club": "HERTHA BERLIN",
+      "seed": 100,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

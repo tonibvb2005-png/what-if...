@@ -1,0 +1,508 @@
+{
+  "title": "Why it sucks being a Zwolle fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "zwolle",
+  "clubAt": 2.2,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#0057b8",
+    "stripes": null,
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#0057b8",
+    "#ffffff",
+    "#0057b8",
+    "#7fd8ff"
+  ],
+  "scarf": [
+    "#0057b8",
+    "#ffffff"
+  ],
+  "tagLine": "BLAUWVINGERS 💙🤍",
+  "titleBg": "#0057b8",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Zwolle fan!",
+      "club": "PEC ZWOLLE",
+      "seed": 99,
+      "audio": "../audio/99-why-it-sucks-zwolle-fan/01.wav",
+      "wordTimes": [
+        0,
+        0.26,
+        0.44,
+        0.84,
+        1.26,
+        2.85,
+        3.45
+      ],
+      "cues": {
+        "land": 2.85
+      },
+      "pad": 0.35
+    },
+    {
+      "shot": "zwo5",
+      "text": "It starts when you're five. Your grandpa tells you the club went bankrupt. Then changed its name. Then changed it back. You ask what the club is called. He says: \"Depends on the year.\"",
+      "club": "PEC ZWOLLE",
+      "seed": 99,
+      "cueWords": {
+        "name": "name",
+        "back": "back",
+        "called": "called",
+        "depends": "Depends"
+      },
+      "audio": "../audio/99-why-it-sucks-zwolle-fan/02.wav",
+      "wordTimes": [
+        0.0,
+        0.36,
+        0.64,
+        0.9,
+        1.12,
+        1.94,
+        2.0,
+        2.42,
+        2.62,
+        2.82,
+        2.98,
+        3.24,
+        3.52,
+        4.78,
+        5.04,
+        5.36,
+        5.54,
+        6.44,
+        6.76,
+        7.24,
+        7.4,
+        8.34,
+        8.44,
+        8.68,
+        8.86,
+        9.02,
+        9.22,
+        9.36,
+        10.2,
+        10.42,
+        11.26,
+        11.48,
+        11.7,
+        11.82
+      ],
+      "cues": {
+        "name": 5.54,
+        "back": 7.4,
+        "called": 9.36,
+        "depends": 11.26
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "zwo6",
+      "text": "Age six. Your dad explains why you're called the Blue Fingers. Hundreds of years ago, the people of Zwolle counted coins for so long their fingers turned blue. You look at your dad's wallet. Nothing has changed.",
+      "club": "PEC ZWOLLE",
+      "seed": 99,
+      "cueWords": {
+        "coins": "coins",
+        "wallet": "wallet",
+        "changed": "changed"
+      },
+      "audio": "../audio/99-why-it-sucks-zwolle-fan/03.wav",
+      "wordTimes": [
+        0.0,
+        0.327,
+        1.307,
+        1.347,
+        1.547,
+        1.947,
+        2.267,
+        2.447,
+        2.787,
+        3.007,
+        3.207,
+        4.227,
+        4.387,
+        4.647,
+        4.807,
+        5.267,
+        5.387,
+        5.627,
+        5.767,
+        6.187,
+        6.427,
+        6.847,
+        7.027,
+        7.327,
+        7.647,
+        7.807,
+        8.287,
+        8.687,
+        9.407,
+        9.507,
+        9.627,
+        9.727,
+        9.867,
+        10.147,
+        10.827,
+        10.947,
+        11.267
+      ],
+      "cues": {
+        "coins": 6.427,
+        "wallet": 10.147,
+        "changed": 11.267
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "zwo8",
+      "text": "Age eight. The Dutch Cup final! Against Ajax! Their fans throw fireworks. The game gets stopped. Then you win five-one! Your grandpa cries so much he misses the trophy lift.",
+      "club": "PEC ZWOLLE",
+      "seed": 99,
+      "cueWords": {
+        "fireworks": "fireworks",
+        "stopped": "stopped",
+        "fiveone": "fiveone",
+        "cries": "cries"
+      },
+      "audio": "../audio/99-why-it-sucks-zwolle-fan/04.wav",
+      "wordTimes": [
+        0.1,
+        0.1,
+        0.8,
+        0.9,
+        1.22,
+        1.54,
+        1.98,
+        2.64,
+        3.94,
+        3.94,
+        4.32,
+        4.6,
+        5.62,
+        5.72,
+        5.96,
+        6.3,
+        7.34,
+        7.34,
+        7.52,
+        8.26,
+        9.0,
+        9.08,
+        9.48,
+        9.76,
+        10.08,
+        10.32,
+        10.54,
+        10.82,
+        11.08,
+        11.34
+      ],
+      "cues": {
+        "fireworks": 4.6,
+        "stopped": 6.3,
+        "fiveone": 8.26,
+        "cries": 9.48
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "zwo8b",
+      "text": "Same summer. You play Ajax again for the Super Cup. And you win again! Your dad buys a T-shirt that says: \"Ajax? Never heard of them.\"",
+      "club": "PEC ZWOLLE",
+      "seed": 99,
+      "cueWords": {
+        "again": [
+          "again",
+          2
+        ],
+        "tshirt": "Tshirt"
+      },
+      "audio": "../audio/99-why-it-sucks-zwolle-fan/05.wav",
+      "wordTimes": [
+        0.1,
+        0.22,
+        0.96,
+        1.06,
+        1.26,
+        1.62,
+        1.94,
+        2.16,
+        2.28,
+        2.52,
+        3.02,
+        3.16,
+        3.36,
+        3.64,
+        4.62,
+        4.78,
+        4.98,
+        5.22,
+        5.42,
+        5.76,
+        5.92,
+        6.72,
+        7.34,
+        7.44,
+        7.66,
+        7.74
+      ],
+      "cues": {
+        "again": 3.64,
+        "tshirt": 5.42
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "zwo8c",
+      "text": "Then Europe! One qualifier. You lose. Your dad still wears the T-shirt. Mostly to bed.",
+      "club": "PEC ZWOLLE",
+      "seed": 99,
+      "cueWords": {
+        "lose": "lose",
+        "tshirt": "Tshirt",
+        "bed": "bed"
+      },
+      "audio": "../audio/99-why-it-sucks-zwolle-fan/06.wav",
+      "wordTimes": [
+        0.1,
+        0.6,
+        1.3,
+        1.42,
+        2.32,
+        2.44,
+        3.38,
+        3.46,
+        3.66,
+        3.92,
+        4.14,
+        4.34,
+        4.96,
+        5.16,
+        5.38
+      ],
+      "cues": {
+        "lose": 2.44,
+        "tshirt": 4.34,
+        "bed": 5.38
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "zwo12",
+      "text": "Age twelve. Every big club in Holland watches your best players. Every summer, they leave. Your dad says: \"We're not a football club anymore. We're a shop window.\"",
+      "club": "PEC ZWOLLE",
+      "seed": 99,
+      "cueWords": {
+        "watches": "watches",
+        "leave": "leave",
+        "window": "window"
+      },
+      "audio": "../audio/99-why-it-sucks-zwolle-fan/07.wav",
+      "wordTimes": [
+        0.1,
+        0.56,
+        1.02,
+        1.26,
+        1.56,
+        1.84,
+        2.0,
+        2.28,
+        2.7,
+        2.94,
+        3.24,
+        4.16,
+        4.4,
+        5.06,
+        5.16,
+        5.82,
+        5.88,
+        6.1,
+        6.8,
+        6.88,
+        7.0,
+        7.14,
+        7.42,
+        7.72,
+        8.36,
+        8.46,
+        8.62,
+        8.82
+      ],
+      "cues": {
+        "watches": 2.28,
+        "leave": 5.16,
+        "window": 8.82
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "zwo16",
+      "text": "Age sixteen. Relegated. Age seventeen. Promoted! Your grandpa says it's the most exciting thing that's happened in Zwolle since the coins.",
+      "club": "PEC ZWOLLE",
+      "seed": 99,
+      "cueWords": {
+        "a17": [
+          "Age",
+          2
+        ],
+        "coins": "coins"
+      },
+      "audio": "../audio/99-why-it-sucks-zwolle-fan/08.wav",
+      "wordTimes": [
+        0.1,
+        0.59,
+        1.08,
+        1.68,
+        2.18,
+        2.68,
+        3.48,
+        3.64,
+        4.04,
+        4.24,
+        4.5,
+        4.6,
+        4.78,
+        5.28,
+        5.58,
+        5.78,
+        5.98,
+        6.22,
+        6.42,
+        6.82,
+        7.1
+      ],
+      "cues": {
+        "a17": 1.68,
+        "coins": 7.1
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "zwothing",
+      "text": "That's the thing about being a Zwolle fan. You once beat Ajax twice in one summer... and nobody outside of Zwolle remembers.",
+      "club": "PEC ZWOLLE",
+      "seed": 99,
+      "cueWords": {
+        "twice": "twice",
+        "remembers": "remembers"
+      },
+      "audio": "../audio/99-why-it-sucks-zwolle-fan/09.wav",
+      "wordTimes": [
+        0.1,
+        0.36,
+        0.5,
+        0.68,
+        0.9,
+        1.14,
+        1.28,
+        1.28,
+        2.18,
+        2.32,
+        2.56,
+        2.8,
+        3.26,
+        3.66,
+        4.06,
+        4.3,
+        4.88,
+        5.02,
+        5.32,
+        5.76,
+        5.9,
+        6.24
+      ],
+      "cues": {
+        "twice": 3.26,
+        "remembers": 6.24
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "zwosing",
+      "text": "But when the stadium goes blue and white, and the whole town sings like it's two thousand fourteen again... you wouldn't trade it for anything. Mainly because nobody wants to buy it.",
+      "club": "PEC ZWOLLE",
+      "seed": 99,
+      "cueWords": {
+        "blue": "blue",
+        "fourteen": "fourteen",
+        "buy": "buy"
+      },
+      "audio": "../audio/99-why-it-sucks-zwolle-fan/10.wav",
+      "wordTimes": [
+        0.1,
+        0.18,
+        0.3,
+        0.48,
+        0.82,
+        1.12,
+        1.46,
+        1.6,
+        2.16,
+        2.32,
+        2.46,
+        2.76,
+        3.14,
+        3.6,
+        3.86,
+        4.12,
+        4.37,
+        4.62,
+        4.88,
+        5.74,
+        5.96,
+        6.3,
+        6.62,
+        6.76,
+        6.98,
+        7.8,
+        7.98,
+        8.22,
+        8.58,
+        8.88,
+        9.08,
+        9.26
+      ],
+      "cues": {
+        "blue": 1.12,
+        "fourteen": 4.62,
+        "buy": 9.08
+      },
+      "pad": 0.1
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Zwolle fan. And which club is next? Drop it in the comments!",
+      "club": "PEC ZWOLLE",
+      "seed": 99,
+      "cueWords": {
+        "next": "And"
+      },
+      "audio": "../audio/99-why-it-sucks-zwolle-fan/11.wav",
+      "wordTimes": [
+        0.1,
+        0.24,
+        0.42,
+        0.42,
+        1.38,
+        1.5,
+        1.74,
+        1.98,
+        2.14,
+        2.92,
+        3.02,
+        3.16,
+        3.26,
+        3.36
+      ],
+      "cues": {
+        "next": 1.38
+      },
+      "pad": 0.9
+    }
+  ],
+  "punch": true
+}
