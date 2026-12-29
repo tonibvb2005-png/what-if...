@@ -48,6 +48,9 @@ export function handAim(R, sd, fd, pd) { const H = R.B[sd + 'Hand']; H.quaternio
 export function fingers(R, sd, curl = [0.3, 0.35, 0.4, 0.45], th = 0.3, thIn = 0.3) { const names = ['Index', 'Middle', 'Ring', 'Pinky'];
   names.forEach((nm, i) => { for (let j = 1; j <= 3; j++) { const k = sd + 'Hand' + nm + j; const b = R.B[k]; if (!b) continue; b.quaternion.copy(R.rest[k].q); } });
   R.root.updateMatrixWorld(true);
+  if (R.fingerClose) { const { n } = handBasis(R, sd); const md = wp(R, sd + 'HandMiddle2').sub(wp(R, sd + 'HandMiddle1')).projectOnPlane(n).normalize();   // Finger aneinander legen
+    for (const nm of ['Index', 'Ring', 'Pinky']) { const k = sd + 'Hand' + nm + '1'; if (!R.B[k]) continue; const d = wp(R, sd + 'Hand' + nm + '2').sub(wp(R, k)).projectOnPlane(n).normalize();
+      const ang = Math.acos(Math.min(1, d.dot(md))) * Math.sign(d.clone().cross(md).dot(n)); rotW(R, k, n, ang * R.fingerClose); } }
   names.forEach((nm, i) => { for (let j = 1; j <= 3; j++) { const k = sd + 'Hand' + nm + j; if (!R.B[k]) continue; const { n } = handBasis(R, sd);
     const a = wp(R, k), c = wp(R, sd + 'Hand' + nm + (j + 1)); const f = c.sub(a).normalize(); rotW(R, k, f.clone().cross(n), (curl[i] ?? curl[0]) * (j === 1 ? 1 : 0.85)); } });
   for (let j = 1; j <= 3; j++) { const k = sd + 'HandThumb' + j; const b = R.B[k]; if (!b) continue; b.quaternion.copy(R.rest[k].q); } R.root.updateMatrixWorld(true);
@@ -152,4 +155,7 @@ export function toonify(R, o = {}) { const line = o.line ?? 0.0035, col = new TH
     OL.morphTargetInfluences = M.morphTargetInfluences; OL.morphTargetDictionary = M.morphTargetDictionary; M.parent.add(OL); OL.position.copy(M.position); OL.quaternion.copy(M.quaternion); OL.scale.copy(M.scale);
     if (/hair/i.test(M.name)) { om.alphaTest = 0.5; om.alphaMap = M.material.map; }
     M.userData.line = OL; } }
-export function initPalm(R) { for (const sd of ['Left', 'Right']) { const n = palmRaw(R, sd); R['palm' + sd] = n.y > 0 ? -1 : 1; } }
+export function initPalm(R) { for (const sd of ['Left', 'Right']) { const n = palmRaw(R, sd);
+  if (R.mh) { // A-Pose (MakeHuman): Daumenwurzel liegt auf der Handflaechenseite
+    const h = wp(R, sd + 'Hand'), f = wp(R, sd + 'HandMiddle1').sub(h).normalize(), t = wp(R, sd + 'HandThumb2').sub(h); t.sub(f.clone().multiplyScalar(t.dot(f))); R['palm' + sd] = n.dot(t) > 0 ? 1 : -1; }
+  else R['palm' + sd] = n.y > 0 ? -1 : 1; } }

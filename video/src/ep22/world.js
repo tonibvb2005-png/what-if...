@@ -89,6 +89,7 @@ function room(A) { const S = A.S = new THREE.Scene(); S.background = new THREE.C
   A.hemi = new THREE.HemisphereLight(0x4a5f8c, 0x1a1410, 0.5); S.add(A.hemi);
   A.moon = new THREE.DirectionalLight(0x7a96ff, 1.1); A.moon.position.set(2.2, 4.2, -6); A.moon.target.position.set(-0.6, 0, 0.2); S.add(A.moon, A.moon.target);
   A.moon.castShadow = true; A.moon.shadow.mapSize.set(2048, 2048); Object.assign(A.moon.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 1, far: 14 }); A.moon.shadow.bias = -0.001; A.moon.shadow.normalBias = 0.02;
+  A.rim = new THREE.DirectionalLight(0x6f8cff, 0.0); A.rim.position.set(-3.2, 2.6, -2.4); A.rim.target.position.set(-0.6, 1.0, -0.95); S.add(A.rim, A.rim.target);
   A.lampL = new THREE.PointLight(0xffa860, 3.2, 5, 1.6); A.lampL.position.set(-0.3, 0.8, -1.72); S.add(A.lampL); A.lampL.castShadow = true; A.lampL.shadow.mapSize.set(1024, 1024); A.lampL.shadow.bias = -0.002; A.lampL.shadow.normalBias = 0.02; A.lampL.shadow.camera.near = 0.05;
   A.lampF = new THREE.PointLight(0xffb070, 0.6, 6, 1.6); A.lampF.position.set(0.6, 1.8, -0.8); S.add(A.lampF);
   A.lampG = glow(0.7, [255, 190, 110]); A.lampG.position.set(-0.3, 0.78, -1.82); S.add(A.lampG);
@@ -253,17 +254,17 @@ function jonasSit(A, t, o = {}) { const R = A.J; G.rest(R); R.root.position.copy
   ph.position.copy(hd).add(f.clone().multiplyScalar(L(0.2, 0.24, raise))).add(V(0, L(-0.38, -0.28, raise), 0)).add(l.clone().multiplyScalar(-0.05));
   { const Z = hd.clone().sub(ph.position).normalize(), Y = f.clone().add(V(0, 0.5, 0)).projectOnPlane(Z).normalize(), Xa = Y.clone().cross(Z);
     ph.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(Xa, Y, Z)); ph.rotateZ(0.1); } ph.updateMatrixWorld(true);
-  G.gripPhone(R, 'Right', ph, { curl: [1.25, 1.3, 1.35, 1.4], down: -0.05, side: 0.058, back: 0.04, th: 0.1, thIn: 0.0, pole: V(0, -1, 0).add(f.clone().multiplyScalar(-0.3)).add(l.clone().multiplyScalar(-0.35)) });
+  G.gripPhone(R, 'Right', ph, Object.assign({ curl: [1.35, 1.4, 1.45, 1.5], down: -0.09, side: 0.05, back: 0.04, th: 0.3, thIn: -0.3, pole: V(0, -1, 0).add(f.clone().multiplyScalar(-0.3)).add(l.clone().multiplyScalar(-0.35)) }, window.GP || {}));
   // linke Hand: Unterarm liegt locker auf dem Oberschenkel, Hand haengt entspannt
-  const kn = G.wp(R, 'LeftLeg'), hp = G.wp(R, 'LeftUpLeg'); const wr = hp.clone().lerp(kn, 0.5).add(V(0, 0.095, 0)).add(l.clone().multiplyScalar(-0.015));
-  G.armIK(R, 'Left', wr, V(0, -0.5, 0).add(f.clone().multiplyScalar(-1)).add(l.clone().multiplyScalar(0.5))); G.handAim(R, 'Left', f.clone().add(V(0, -0.3, 0)).add(l.clone().multiplyScalar(-0.15)), V(0, -1, 0));
-  G.fingers(R, 'Left', [0.3, 0.35, 0.4, 0.45], 0.15, 0.2);
-  A.phL.position.copy(ph.position.clone().lerp(hd, 0.55)); A.phL.intensity = (o.light ?? 1.2) * 0.08; }
+  const kn = G.wp(R, 'LeftLeg'), hp = G.wp(R, 'LeftUpLeg'); const td = kn.clone().sub(hp).normalize(); const wr = hp.clone().lerp(kn, 0.5).add(V(0, 0.135, 0)).add(l.clone().multiplyScalar(0.01));
+  G.armIK(R, 'Left', wr, V(0, -0.4, 0).add(f.clone().multiplyScalar(-1)).add(l.clone().multiplyScalar(0.6))); G.handAim(R, 'Left', td.clone().add(V(0, -0.45, 0)).add(l.clone().multiplyScalar(-0.1)), V(0, -1, 0));
+  G.fingers(R, 'Left', [0.42, 0.48, 0.52, 0.58], 0.1, 0.15); if (window.DBGH) console.error('WR', wr.toArray().map(x=>x.toFixed(2)), 'HAND', G.wp(R,'LeftHand').toArray().map(x=>x.toFixed(2)), 'ELB', G.wp(R,'LeftForeArm').toArray().map(x=>x.toFixed(2)), 'SH', G.wp(R,'LeftArm').toArray().map(x=>x.toFixed(2)), 'KN', kn.toArray().map(x=>x.toFixed(2)), 'HP', hp.toArray().map(x=>x.toFixed(2)));
+  A.phL.position.copy(ph.position.clone().lerp(hd, 0.45)).add(l.clone().multiplyScalar(0.08)); A.phL.decay = 1; A.phL.distance = 2.0; A.phL.intensity = (o.light ?? 1.2) * 0.22; }
 function jonasFace(A, t, o = {}) { TC.setFace(A.J, { blink: Math.max(o.blink ?? 0, blink(t, 2)), look: o.look ?? sacc(t, 2), brow: o.brow ?? 0, frown: o.frown ?? 0, open: o.open ?? 0, wide: o.wide ?? 0, smile: o.smile ?? 0, wideEye: o.wideEye ?? 0, squint: o.squint ?? 0 }); }
-function headPos(A) { A.J.root.updateMatrixWorld(true); return G.wp(A.J, 'Head').add(V(0, 0.09, 0.02)); }
+function headPos(A) { A.J.root.updateMatrixWorld(true); return G.wp(A.J, 'Head').add(V(0, 0.115, 0.02)); }
 function eyePos(A) { const R = A.J; return R.F.eyes[0].getWorldPosition(V()).lerp(R.F.eyes[1].getWorldPosition(V()), 0.5); }
-function lights(A, o = {}) { const k = o.lamp ?? 1; A.lampL.intensity = 3.2 * k; A.lampF.intensity = 0.6 * k; A.lampG.visible = k > 0.05; A.bulb.material.color.setScalar(L(0.25, 1, k));
-  A.moon.intensity = o.moon ?? 1.1; A.hemi.intensity = o.hemi ?? 0.5; A.J.root.visible = true; }
+function lights(A, o = {}) { const k = o.lamp ?? 1; A.lampL.intensity = 2.3 * k; A.lampF.intensity = 0.6 * k; A.lampG.visible = k > 0.05; A.bulb.material.color.setScalar(L(0.25, 1, k));
+  A.moon.intensity = (o.moon ?? 1.1) * 0.4; A.hemi.intensity = (o.hemi ?? 0.5) * 0.45; A.rim.intensity = o.rim ?? 0.9; A.J.root.visible = true; }
 function look(cam, pos, tgt, fov) { cam.up.set(0, 1, 0); cam.position.copy(pos); cam.lookAt(tgt); if (fov && cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); } }
 function hand(cam, t, a = 1) { cam.rotation.x += (Math.sin(t * 1.3) * 0.004 + nz(t * 0.8, 1) * 0.004) * a; cam.rotation.y += nz(t * 0.6, 2) * 0.006 * a; cam.rotation.z += Math.sin(t * 0.9) * 0.004 * a; }
 function porchCam(P, fov) { P.cam.position.set(0.66, 1.32, 0.12); P.cam.lookAt(0.3, 0.8, 4); if (P.cam.fov !== fov) { P.cam.fov = fov; P.cam.updateProjectionMatrix(); } }
@@ -273,14 +274,14 @@ function womanPose(P, t, turn = 0) { const R = P.W; if (!R) return; G.rest(R); R
   G.rotW(R, 'Head', X.left, 0.12); G.rotW(R, 'Head', X.fwd, 0.12 + Math.sin(t * 0.4) * 0.015); }
 
 export async function build() { const A = {}, P = {}; room(A); porch(P);
-  A.J = await TC.loadChar('assets/chars/jonas.json'); A.S.add(A.J.root); A.J.root.traverse(o => { if (o.isMesh) o.receiveShadow = false; });
-  try { P.W = await TC.loadChar('assets/chars/woman.json', { iris: ['#1a1a1a', '#0a0a0a', '#000000'] }); P.S.add(P.W.root); P.W.root.traverse(o => { if (o.isMesh) o.layers.set(9); }); } catch (e) { P.W = null; }
+  A.J = await TC.loadMH('assets/chars/jonas.json'); A.J.B.Head.scale.setScalar(1.06); A.S.add(A.J.root); A.J.root.traverse(o => { if (o.isMesh) o.receiveShadow = false; });
+  try { P.W = await TC.loadMH('assets/chars/woman.json'); P.S.add(P.W.root); P.W.root.traverse(o => { if (o.isMesh) o.layers.set(9); }); } catch (e) { P.W = null; }
   window.__W = { A, P }; return { A, P }; }
 // Kopf (inkl. Haare, Augen, Mund) ausblenden fuer die Ich-Perspektive
-function pov(A, on) { const R = A.J; for (const M of R.meshes) if (/head|hair/.test(M.name)) { M.visible = !on; if (M.userData.line) M.userData.line.visible = !on; }
+function pov(A, on) { const R = A.J; for (const M of R.meshes) if (/head|hair|brows|lashes/.test(M.name)) { M.visible = !on; if (M.userData.line) M.userData.line.visible = !on; }
   for (const c of R.B.Head.children) if (!c.isBone) c.visible = !on; }
 function povCam(A, t, o = {}) { const e = eyePos(A); const ph = A.phone.getWorldPosition(V()); const X = G.axes(A.J);
-  A.cam.position.copy(e).add(X.fwd.clone().multiplyScalar(-0.06)).add(V(0, 0.03, 0)); A.cam.up.set(0, 1, 0).applyQuaternion(A.phone.quaternion).add(V(0, 0.6, 0)).normalize(); A.cam.lookAt(ph.clone().add(V(0, o.dy ?? 0.0, 0))); if (A.cam.fov !== (o.fov ?? 52)) { A.cam.fov = o.fov ?? 52; A.cam.updateProjectionMatrix(); } hand(A.cam, t, 0.7);
+  A.cam.position.copy(e).add(X.fwd.clone().multiplyScalar(window.PCF ?? 0.085)).add(V(0, 0.0, 0)); A.cam.up.set(0, 1, 0).applyQuaternion(A.phone.quaternion).add(V(0, 0.6, 0)).normalize(); A.cam.lookAt(ph.clone().add(V(0, o.dy ?? 0.0, 0))); if (A.cam.fov !== (o.fov ?? 52)) { A.cam.fov = o.fov ?? 52; A.cam.updateProjectionMatrix(); } hand(A.cam, t, 0.7);
   if (window.DBGCAM) { const X2 = G.axes(A.J); A.cam.position.copy(e).add(X2.fwd.clone().multiplyScalar(0.7)).add(X2.left.clone().multiplyScalar(-0.5)).add(V(0, 0.1, 0)); A.cam.lookAt(ph); pov(A, false); } }
 export const SHOTS = {
   // Kalt-Einstieg: im Dunkeln auf der Bettkante, nur das Handy leuchtet ins Gesicht; er sagt den Satz in die Kamera
@@ -288,10 +289,10 @@ export const SHOTS = {
     // kein Mitsprechen: er starrt erschrocken aufs Handy, zuckt kurz, dann wandert der Blick angstvoll zur Seite (Richtung Tuer)
     const jolt = sm(0.25, 0.4, tt) * (1 - sm(0.4, 0.9, tt)), side = ease(sm(2.2, 2.8, tt));
     jonasSit(A, t, { light: 1.6, up: 0.5 + jolt * 0.15 + side * 0.15, raise: 0.6, turn: -side * 0.35 });
-    jonasFace(A, t, { look: [L(0, -0.75, side), L(-0.35, 0, side)], brow: 1, frown: 0, open: 0.18 + jolt * 0.2, wideEye: 1, blink: tt < 2.0 ? 0 : undefined });
+    jonasFace(A, t, { look: [L(0, -0.75, side), L(-0.35, 0, side)], brow: 1, frown: 0, open: 0.18 + jolt * 0.2, wideEye: 0.55 + jolt * 0.3, blink: tt < 2.0 ? 0 : undefined });
     womanPose(P, t); lockUI(1, t); SCR.uniforms.camOn.value = 0; SCR.uniforms.bright.value = 1;
     const hp = headPos(A); const X = G.axes(A.J); look(A.cam, hp.clone().add(X.fwd.clone().multiplyScalar(L(0.95, 0.8, ease(p)))).add(X.left.clone().multiplyScalar(-0.06)).add(V(0, -0.16, 0)), hp.clone().add(V(0, -0.06, 0)), 34); hand(A.cam, t, 0.6);
-    return { world: { cam: A.cam }, render: renderMain(W, { focus: A.cam.position.distanceTo(hp), ap: 0.5, expo: 1.0, cool: 0.6 }), vig: 0.6,
+    return { world: { cam: A.cam }, render: renderMain(W, { focus: A.cam.position.distanceTo(hp), ap: 0.5, expo: 0.78, cool: 0.6 }), vig: 0.6,
       post2d: g => title(g, sm(0, 0.04, p) * (1 - sm(0.86, 1, p)), window.TL) }; },
   // Frueher: Zimmer mit Lampe, er sitzt auf dem Bett und scrollt – dann summt das Handy
   early: (W, p, t, sh) => { const A = W.A; pov(A, false); lights(A, { lamp: 1, moon: 0.8 }); const tt = t - sh.s, bz = tt > 1.9; const k = sm(1.9, 2.3, tt);
@@ -319,7 +320,7 @@ export const SHOTS = {
     camUI(tk.on ? 'talk' : 'live', t); SCR.uniforms.camOn.value = 1;
     jonasSit(A, t, { raise: ease(sm(0, 0.2, p)), light: 1.3, up: 0.7 }); jonasFace(A, t, { look: [0.0, 0.05], brow: 0.35, frown: -0.2, open: tk.open, wide: tk.wide });
     const hp = headPos(A); const X = G.axes(A.J); look(A.cam, hp.clone().add(X.fwd.clone().multiplyScalar(L(0.85, 0.75, p))).add(X.left.clone().multiplyScalar(0.07)).add(V(0, -0.07, 0)), hp.clone().add(V(0, -0.04, 0)), 34); hand(A.cam, t, 0.5);
-    return { world: { cam: A.cam }, render: renderMain(W, { focus: A.cam.position.distanceTo(hp), ap: 0.5, feed: true, t }), vig: 0.55 }; },
+    return { world: { cam: A.cam }, render: renderMain(W, { focus: A.cam.position.distanceTo(hp), ap: 0.5, feed: true, t, expo: 0.85 }), vig: 0.6 }; },
   // Vollbild Klingelkamera: sie dreht sich langsam ganz um ... Bildstoerung, weg
   turn: (W, p, t, sh) => { const A = W.A, P = W.P; const tt = t - sh.s; const gl = sm(2.35, 2.5, tt) * (1 - sm(3.0, 3.4, tt)) + (tt > 2.4 && tt < 2.6 ? 0.5 : 0);
     womanPose(P, t, ease(sm(0.6, 2.3, tt))); if (P.W) P.W.root.visible = tt < 2.55; const k = ease(p); P.cam.position.set(0.66, 1.32, 0.12); P.cam.lookAt(0.3, 0.75 + k * 0.05, 4);
@@ -332,6 +333,6 @@ export const SHOTS = {
     jonasSit(A, t, { raise: 0.8 * (1 - d), light: 1.2, up: 0.25 + d * 0.5, turn: -d * 0.9 });
     jonasFace(A, t, { look: [L(0, -0.7, d), L(-0.25, 0.1, d)], brow: L(0.4, 0.9, d), frown: L(0.2, -0.5, d), open: Math.max(tk.open, d * 0.35), wide: tk.wide, wideEye: L(0.2, 1, d), blink: d > 0.2 ? 0 : undefined });
     const hp = headPos(A); const X = G.axes(A.J); look(A.cam, hp.clone().add(X.fwd.clone().multiplyScalar(L(0.8, 0.65, d))).add(X.left.clone().multiplyScalar(L(0.06, -0.12, d))).add(V(0, -0.05, 0)), hp.clone().add(V(0, -0.04, 0)), L(34, 30, d)); hand(A.cam, t, 0.5 + d);
-    return { world: { cam: A.cam }, render: renderMain(W, { focus: A.cam.position.distanceTo(hp), ap: 0.5, feed: true, t }), vig: 0.6 }; },
+    return { world: { cam: A.cam }, render: renderMain(W, { focus: A.cam.position.distanceTo(hp), ap: 0.5, feed: true, t, expo: 0.85 }), vig: 0.65 }; },
   _billboard: () => {}, _shake: (cam, a, t) => { cam.rotation.z += Math.sin(t * 61) * a; cam.rotation.x += Math.sin(t * 47 + 1) * a; },
 };

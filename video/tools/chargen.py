@@ -195,7 +195,7 @@ def hand_prims(P, sd, s, S, mat='skin', thick=1.0):
     pr = []; hs = S['hand']; w = P[sd + 'Hand']; fr = S['fingerR']
     palm_c = w + np.array([s * 0.05 * hs, -0.003, 0.0]); pr.append(RBox(palm_c, (0.047 * hs, 0.0145 * hs * thick, 0.041 * hs), 0.012 * hs, bone=sd + 'Hand', k=0.012, mat=mat))
     pr.append(Ell(w + np.array([s * 0.03 * hs, -0.012, 0.022 * hs]), (0.03 * hs, 0.014 * hs, 0.02 * hs), bone=sd + 'HandThumb1', k=0.014, mat=mat))  # Daumenballen
-    pr.append(RCone(w - np.array([s * 0.03, 0, 0]), w + np.array([s * 0.01, 0, 0]), 0.03 * hs, 0.031 * hs, bone=sd + 'Hand', k=0.015, mat=mat))   # Handgelenk
+    pr.append(RCone(w - np.array([s * 0.016, 0, 0]), w + np.array([s * 0.01, 0, 0]), 0.028 * hs, 0.031 * hs, bone=sd + 'Hand', k=0.015, mat=mat))   # Handgelenk
     for i, fn in enumerate(['Index', 'Middle', 'Ring', 'Pinky']):
         r0 = fr[i]
         for j in range(3):
@@ -311,6 +311,73 @@ def hair_long(c, R, rng, body_d, length=0.62):
         pr.append(Bez(P[idx], rng.uniform(0.016, 0.024), 0.006, n=12, bone='Head', k=0.012, mat='hair'))
     return pr
 
+
+# ----------------------------------------------------------------------------- Tusche-Linien (Falten, Naehte) auf der Oberflaeche
+def surf_proj(prims, P, off=0.0012):
+    P = np.array(P, float)
+    for _ in range(14):
+        d = field(prims, P); e = 1e-4
+        g = np.stack([(field(prims, P + np.eye(3)[i] * e) - d) / e for i in range(3)], 1)
+        n = g / (np.linalg.norm(g, axis=1, keepdims=True) + 1e-9); P = P - n * (d - off)[:, None]
+    return P
+
+def make_strokes(groups, defs, bones, n=12):
+    out = []
+    for df in defs:
+        grp, ctrl, r = df[:3]; col = df[3] if len(df) > 3 else None
+        if grp not in groups: continue
+        C = np.array(ctrl, float); seg = np.linspace(0, len(C) - 1, n); P = np.array([C[int(min(t, len(C) - 2))] + (C[int(min(t, len(C) - 2)) + 1] - C[int(min(t, len(C) - 2))]) * (t - int(min(t, len(C) - 2))) for t in seg])
+        # weich glaetten (Kettenlinie -> Kurve), dann auf die Flaeche legen
+        for _ in range(2): P[1:-1] = (P[:-2] + 2 * P[1:-1] + P[2:]) / 4
+        P = surf_proj(groups[grp], P); si, sw = skin_weights(P, groups[grp], bones)
+        out.append({'p': [round(float(x), 5) for x in P.ravel()], 'si': [int(x) for x in np.asarray(si).ravel()], 'sw': [round(float(x), 4) for x in np.asarray(sw).ravel()], 'r': r, 'col': col})
+    return out
+
+def arc(c, axis, r, a0, a1, n=7, bend=0.0):
+    """Bogen um eine Achse ('x' = Arm, 'y' = Bein/Rumpf), Winkel 0 = vorn (+Z). bend: Winkelform (Falte als Chevron)."""
+    out = []
+    for a in np.linspace(a0, a1, n):
+        if axis == 'x': out.append(np.array(c) + np.array([bend * math.cos(a), r * math.sin(a), r * math.cos(a)]))
+        else: out.append(np.array(c) + np.array([r * math.sin(a), bend * math.cos(a), r * math.cos(a)]))
+    return out
+
+def hoodie_strokes(P, S):
+    hy = S['hipY']; d = []
+    for sd, s in (('Left', 1), ('Right', -1)):
+        a = P[sd + 'Arm']; e = P[sd + 'ForeArm']; w = P[sd + 'Hand']
+        d += [('top', arc(e + [-s * 0.012, 0, 0], 'x', 0.09, -1.0, 0.9, bend=s * 0.012), 0.0013),
+              ('top', arc(e + [s * 0.022, 0, 0], 'x', 0.09, -0.5, 0.7, bend=s * 0.01), 0.0011),
+              ('top', arc(w + [-s * 0.07, 0, 0], 'x', 0.09, -0.8, 0.5, bend=-s * 0.008), 0.0011),
+              ('top', arc(w + [-s * 0.1, 0, 0], 'x', 0.09, 0.3, 1.4, bend=s * 0.008), 0.001),
+              ('top', arc(w + [-s * 0.05, 0, 0], 'x', 0.09, -3.0, 3.0, n=13), 0.0011),          # Buendchen-Naht
+              ('top', arc(a + [s * 0.07, 0, 0], 'x', 0.1, -2.3, -0.9, bend=s * 0.01), 0.0012),   # Achsel
+              ('top', [(s * 0.055, S['neckY'] - 0.035, 0.2), (s * 0.1, S['shY'] - 0.04, 0.2), (s * 0.15, S['shY'] - 0.11, 0.2)], 0.0012),   # Raglan-Naht vorn
+              ('top', [(s * 0.055, S['neckY'] - 0.035, -0.2), (s * 0.1, S['shY'] - 0.03, -0.2), (s * 0.15, S['shY'] - 0.11, -0.2)], 0.0012),
+              ('top', [(s * 0.13, S['shY'] - 0.15, 0.2), (s * 0.09, S['chestY'] - 0.09, 0.2), (s * 0.06, hy + 0.14, 0.2)], 0.0011),        # Brustfalte
+              ('top', [(s * 0.03, S['neckY'] - 0.06, 0.2), (s * 0.034, S['neckY'] - 0.12, 0.2), (s * 0.031, S['neckY'] - 0.18, 0.2)], 0.0026, 'cuffL')]  # Kordel
+    d += [('top', [(-0.085, hy + 0.0, 0.13), (-0.07, hy + 0.098, 0.13)], 0.0012), ('top', [(-0.07, hy + 0.098, 0.13), (0.0, hy + 0.1, 0.135), (0.07, hy + 0.098, 0.13)], 0.0012),
+          ('top', [(0.07, hy + 0.098, 0.13), (0.085, hy + 0.0, 0.13)], 0.0012),   # Bauchtasche
+          ('top', arc((0, hy - 0.046, -0.004), 'y', 0.3, -1.45, 1.45, n=11), 0.0012), ('top', arc((0, hy - 0.046, -0.004), 'y', 0.3, 1.7, 4.58, n=11), 0.0012),   # Saum-Naht
+          ('top', [(-0.12, hy + 0.03, 0.3), (-0.06, hy + 0.045, 0.3)], 0.001), ('top', [(0.13, hy + 0.06, 0.3), (0.08, hy + 0.035, 0.3)], 0.001)]
+    return d
+
+def pants_strokes(P, S):
+    hy = S['hipY']; d = []
+    for sd, s in (('Left', 1), ('Right', -1)):
+        u = P[sd + 'UpLeg']; k = P[sd + 'Leg']; f = P[sd + 'Foot']
+        d += [('pants', arc(k + [0, 0.035, 0.0], 'y', 0.15, -0.9, 0.9, bend=0.012), 0.0013),
+              ('pants', arc(k + [0, -0.015, 0.0], 'y', 0.15, -0.6, 0.7, bend=-0.01), 0.0011),
+              ('pants', [(s * 0.025, hy - 0.11, 0.2), (s * 0.06, hy - 0.16, 0.2), (s * 0.085, hy - 0.22, 0.2)], 0.0012),
+              ('pants', arc(f + [0, 0.12, 0], 'y', 0.12, -0.7, 0.8, bend=0.01), 0.0011),
+              ('pants', [u + [s * 0.2, 0.0, 0.0], k + [s * 0.2, 0, 0], f + [s * 0.2, 0.12, 0]], 0.0011)]    # Seitennaht
+    return d
+
+def gown_strokes(P, S):
+    hy = S['hipY']; d = []
+    for b in np.linspace(-2.6, 2.6, 9):
+        d.append(('top', [(0.4 * math.sin(b), hy - 0.12, 0.4 * math.cos(b)), (0.5 * math.sin(b + 0.05), hy - 0.5, 0.5 * math.cos(b + 0.05)), (0.6 * math.sin(b), 0.12, 0.6 * math.cos(b))], 0.0012))
+    return d
+
 # ----------------------------------------------------------------------------- Figuren
 JONAS = dict(H=1.76, hipY=0.98, chestY=1.29, neckY=1.47, headY=1.545, shY=1.43, shX=0.185, upArm=0.275, foreArm=0.25, hand=1.06, W=1.0,
              legX=0.092, kneeY=0.52, ankleY=0.085, armR=(0.047, 0.04, 0.03), legR=(0.082, 0.056, 0.038), neckR=0.05,
@@ -338,21 +405,32 @@ def make(name, S, F, cloth, palette, hair, seed=1, q=1.0):
         meshes.append(build_mesh(sd + 'HandMesh', hpr, lo, hi, 0.0011 / q, 16000, bones, palette, 'skin', wprims=wpr, soft=0.006, smooth_it=1))
     bp = body_prims(P, S, cloth) + cloth.get('extra', lambda P, S: [])(P, S)
     lo = np.array([-(S['shX'] + S['upArm'] + S['foreArm']) - 0.02, -0.01, -0.22]); hi = -lo * [1, 0, 1] + [0, S['neckY'] + 0.06, 0.03]
-    meshes.append(build_mesh('body', bp, lo, hi, 0.0028 / q, 70000, bones, palette, cloth['top'][0], soft=0.02, smooth_it=2, bias={'skin': 0.012}))
+    # Kleidung als eigene Meshes (eigene Kontur -> Saum, Buendchen, Kragen, Hosenbeine wirken angezogen statt aufgemalt)
+    gm = {cloth['top'][0]: 'top', cloth.get('cuff'): 'top', cloth.get('collar'): 'top', cloth['pants'][0]: 'pants', cloth['feet']: 'feet', 'skin': 'neck'}
+    groups = {}
+    for x in bp: groups.setdefault(getattr(x, 'grp', None) or gm.get(x.mat, 'top'), []).append(x)
+    for g, gp in groups.items():
+        if all(x.inter or x.sub for x in gp): continue
+        meshes.append(build_mesh('body_' + g, gp, lo, hi, 0.0026 / q, 50000, bones, palette, gp[0].mat, soft=0.02, smooth_it=2))
+    strokes = make_strokes(groups, cloth.get('strokes', lambda P, S: [])(P, S), bones)
     bpt = [x for x in bp if not any(k in (x.bone or '') for k in ('Arm', 'Hand'))]
     hpr = hair(hc + np.array(F['skullO']), np.array(F['skull']), rng, lambda p: np.minimum(field(hp, p), field(bpt, p)))
     hb = np.array([b for pr in hpr if not pr.inter for b in pr.bbox()]); lo = hb.min(0) - 0.01; hi = hb.max(0) + 0.01
     meshes.append(build_mesh('hair', hpr, lo, hi, 0.0018 / q, 40000, bones, palette, 'hair', soft=0.03, smooth_it=1, kind='hair'))
     extra = {'eyes': [[float(x) for x in hc + np.array([s * F['eyeX'], F['eyeY'], F['eyeZ']])] for s in (1, -1)], 'eyeR': F['eyeR'], 'headC': [float(x) for x in hc],
-             'mouth': [float(x) for x in hc + np.array([0, -0.072, F['mouthZ_s'] + 0.001])], 'browZ': F['browZ_s'], 'headC2': [float(x) for x in hc], 'palette': {k: list(v) for k, v in palette.items()}}
+             'mouth': [float(x) for x in hc + np.array([0, -0.072, F['mouthZ_s'] + 0.001])], 'browZ': F['browZ_s'], 'headC2': [float(x) for x in hc], 'strokes': strokes, 'palette': {k: list(v) for k, v in palette.items()}}
     export(name, bones, meshes, extra)
 
 def jonas(q=1.0):
-    pal = {'skin': (0.93, 0.68, 0.52), 'hoodie': (0.16, 0.42, 0.38), 'cuff': (0.12, 0.33, 0.3), 'pants': (0.36, 0.37, 0.42), 'sock': (0.92, 0.92, 0.9), 'hair': (0.36, 0.22, 0.13)}
+    pal = {'skin': (0.93, 0.68, 0.52), 'hoodie': (0.16, 0.42, 0.38), 'cuff': (0.12, 0.33, 0.3), 'pants': (0.36, 0.37, 0.42), 'sock': (0.92, 0.92, 0.9), 'hair': (0.36, 0.22, 0.13), 'cuffL': (0.86, 0.86, 0.82)}
     def extra(P, S):   # Kapuze hinten am Hals, Kaengurutasche, Kordeln
         return [Ell((0, S['neckY'] - 0.0, -0.075), (0.11, 0.05, 0.06), bone='Spine2', k=0.03, mat='hoodie'),
-                RBox((0, S['hipY'] + 0.06, 0.1), (0.085, 0.05, 0.008), 0.008, bone='Spine', k=0.006, mat='hoodie')]
-    cloth = {'top': ('hoodie', 0.012), 'pants': ('pants', 0.01), 'feet': 'sock', 'cuff': 'cuff', 'collar': 'cuff', 'extra': extra}
+                RBox((0, S['hipY'] + 0.05, 0.118), (0.085, 0.05, 0.008), 0.008, bone='Spine', k=0.006, mat='hoodie'),
+                # weiter Unterteil, haengt ueber den Hosenbund; unten Buendchen, gerade abgeschnitten
+                Ell((0, S['hipY'] + 0.01, -0.004), (0.192, 0.17, 0.13), bone='Hips', k=0.05, mat='hoodie'),
+                Ell((0, S['hipY'] - 0.062, -0.004), (0.196, 0.03, 0.134), bone='Hips', k=0.01, mat='cuff'),
+                Plane([0, -1, 0], S['hipY'] - 0.075, bone=None, k=0.008, inter=True, mat='hoodie')]
+    cloth = {'top': ('hoodie', 0.012), 'pants': ('pants', 0.01), 'feet': 'sock', 'cuff': 'cuff', 'collar': 'cuff', 'extra': extra, 'strokes': lambda P, S: hoodie_strokes(P, S) + pants_strokes(P, S)}
     make('jonas', JONAS, FACE_J, cloth, pal, hair_short, seed=3, q=q)
 
 def woman(q=1.0):
@@ -363,7 +441,7 @@ def woman(q=1.0):
             y = hy - 0.15 - i * 0.15; r = 0.17 + i * 0.022
             out.append(Ell((0, y, 0.005), (r, 0.12, r * 0.82), bone='Hips', k=0.12, mat='gown'))
         return out
-    cloth = {'top': ('gown', 0.008), 'pants': ('gown', 0.02), 'feet': 'feet', 'cuff': 'cuff', 'collar': 'cuff', 'extra': extra}
+    cloth = {'top': ('gown', 0.008), 'pants': ('gown', 0.02), 'feet': 'feet', 'cuff': 'cuff', 'collar': 'cuff', 'extra': extra, 'strokes': gown_strokes}
     make('woman', WOMAN, FACE_W, cloth, pal, lambda c, R, rng, bd: hair_long(c, R, rng, bd), seed=7, q=q)
 
 if __name__ == '__main__':
