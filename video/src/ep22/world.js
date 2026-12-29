@@ -310,7 +310,7 @@ export const SHOTS = {
   // Nahaufnahme: er spricht durchs Handy (Blick in die Kamera = aufs Handy)
   hello: (W, p, t, sh) => { const A = W.A, P = W.P; pov(A, false); lights(A, { lamp: 1, moon: 0.8 }); womanPose(P, t); porchCam(P, 88); const tk = talk(sh, t, 0);
     camUI(tk.on ? 'talk' : 'live', t); SCR.uniforms.camOn.value = 1;
-    jonasSit(A, t, { raise: ease(sm(0, 0.2, p)), light: 1.3, up: 0.25 }); jonasFace(A, t, { look: [0.0, -0.25], brow: 0.35, frown: -0.2, open: tk.open, wide: tk.wide });
+    jonasSit(A, t, { raise: ease(sm(0, 0.2, p)), light: 1.3, up: 0.7 }); jonasFace(A, t, { look: [0.0, 0.05], brow: 0.35, frown: -0.2, open: tk.open, wide: tk.wide });
     const hp = headPos(A); const X = G.axes(A.J); look(A.cam, hp.clone().add(X.fwd.clone().multiplyScalar(L(0.85, 0.75, p))).add(X.left.clone().multiplyScalar(0.07)).add(V(0, -0.07, 0)), hp.clone().add(V(0, -0.04, 0)), 34); hand(A.cam, t, 0.5);
     return { world: { cam: A.cam }, render: renderMain(W, { focus: A.cam.position.distanceTo(hp), ap: 0.5, feed: true, t }), vig: 0.55 }; },
   // Vollbild Klingelkamera: sie dreht sich langsam ganz um ... Bildstoerung, weg
