@@ -1,0 +1,144 @@
+{
+  "title": "Why it sucks being a Schalke fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "schalke",
+  "clubAt": 2.48,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#004d9d",
+    "stripes": null,
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#004d9d",
+    "#ffffff",
+    "#004d9d",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#004d9d",
+    "#ffffff"
+  ],
+  "tagLine": "GLÜCK AUF 💙🤍",
+  "titleBg": "#004d9d",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Schalke fan!",
+      "club": "SCHALKE 04",
+      "seed": 101
+    },
+    {
+      "shot": "s04_1",
+      "text": "It starts when you're one. Your grandpa says Schalke just won the UEFA Cup! You can't remember it. Neither can anyone under thirty.",
+      "club": "SCHALKE 04",
+      "seed": 101,
+      "cueWords": {
+        "remember": "remember",
+        "thirty": "thirty"
+      }
+    },
+    {
+      "shot": "s04_5",
+      "text": "Age five. The last day of the season. Your game is over. You're champions! The whole stadium is celebrating. For four minutes. Then Bayern score in the ninety-fourth minute. Somewhere else. On a giant screen. Your dad is still looking at that screen.",
+      "club": "SCHALKE 04",
+      "seed": 101,
+      "cueWords": {
+        "champions": "champions",
+        "four": "four",
+        "ninetyfourth": "ninetyfourth",
+        "screen": "screen",
+        "still": "still"
+      }
+    },
+    {
+      "shot": "s04heart",
+      "text": "They call you the Champions of the Heart. Your grandpa says: \"That's like being Employee of the Month. At a company that just closed.\"",
+      "club": "SCHALKE 04",
+      "seed": 101,
+      "cueWords": {
+        "heart": "Heart",
+        "employee": "Employee",
+        "closed": "closed"
+      }
+    },
+    {
+      "shot": "s04_15",
+      "text": "Age fifteen. The Champions League semi-final! Against Manchester United. You lose six-one on aggregate. Your dad says: \"At least we scored.\"",
+      "club": "SCHALKE 04",
+      "seed": 101,
+      "cueWords": {
+        "united": "United",
+        "sixone": "sixone",
+        "scored": "scored"
+      }
+    },
+    {
+      "shot": "s04roof",
+      "text": "Your stadium has a roof that closes. And a pitch that slides outside. Your grandpa says it's the only thing at the club that's ever moved forward.",
+      "club": "SCHALKE 04",
+      "seed": 101,
+      "cueWords": {
+        "closes": "closes",
+        "slides": "slides",
+        "forward": "forward"
+      }
+    },
+    {
+      "shot": "s04_24",
+      "text": "Age twenty-four. Thirty games in a row without a win. Your dad buys a calendar just to cross off the weeks. He runs out of calendar.",
+      "club": "SCHALKE 04",
+      "seed": 101,
+      "cueWords": {
+        "thirty": "Thirty",
+        "calendar": "calendar",
+        "runs": "runs"
+      }
+    },
+    {
+      "shot": "s04down",
+      "text": "Relegated. Promoted! Relegated again. Your grandpa used to work down the mines. He says even the mines never went down this fast.",
+      "club": "SCHALKE 04",
+      "seed": 101,
+      "cueWords": {
+        "promoted": "Promoted",
+        "again": "again",
+        "mines": "mines",
+        "fast": "fast"
+      }
+    },
+    {
+      "shot": "s04thing",
+      "text": "That's the thing about being a Schalke fan. You've got the most beautiful stadium, the loudest fans and the biggest heart in Germany... and your last league title was in nineteen fifty-eight.",
+      "club": "SCHALKE 04",
+      "seed": 101,
+      "cueWords": {
+        "stadium": "stadium",
+        "heart": "heart",
+        "fiftyeight": "fiftyeight"
+      }
+    },
+    {
+      "shot": "s04sing",
+      "text": "But when sixty thousand people stand up and sing the miners' song together... there's nothing in the world like it. Even in the second division.",
+      "club": "SCHALKE 04",
+      "seed": 101,
+      "cueWords": {
+        "sixty": "sixty",
+        "song": "song",
+        "second": "second"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Schalke fan. And which club is next? Drop it in the comments!",
+      "club": "SCHALKE 04",
+      "seed": 101,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
