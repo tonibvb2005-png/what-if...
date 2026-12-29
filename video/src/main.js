@@ -10,7 +10,7 @@ await Promise.all(['400 40px Anton', '800 40px Montserrat', '900 40px Montserrat
 const EP = new URLSearchParams(location.search).get('ep') || '';
 const TL = await (await fetch((EP ? EP + '/build/' : 'build/') + 'timeline.json')).json();
 const MOD = EP ? await import(`./${EP}/world.js`) : await import('./world.js');
-const SHOTS = MOD.SHOTS, worlds = MOD.build(); O.initPost();
+const SHOTS = MOD.SHOTS, worlds = await MOD.build(); O.initPost();
 const TWO = { roulette: 1, red_tall: 1, red_face: 1, cta: 1, endcard: 1, ...(MOD.TWO || {}) };
 
 window.TL = TL;
