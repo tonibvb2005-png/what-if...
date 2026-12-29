@@ -1,0 +1,13 @@
+{
+ "title": ["DIE KLINGEL", "UM 3:14"],
+ "pause": 0.25,
+ "shots": [
+  {"id": "cold",  "scene": "cold",  "pre": 0.3, "hold": 0.5, "segs": [{"v": "jonas", "t": "Sie hat geklingelt. Aber nicht an der Haustür.", "hl": ["geklingelt", "Haustür"]}]},
+  {"id": "early", "scene": "early", "dur": 3.2, "segs": [], "sfx": [{"n": "buzz", "at": 1.9}]},
+  {"id": "notif", "scene": "notif", "pre": 0.5, "hold": 0.4, "segs": [{"v": "jonas", "t": "Wer klingelt um drei Uhr nachts?", "hl": ["drei", "Uhr"]}]},
+  {"id": "feed",  "scene": "feed",  "dur": 3.6, "segs": [], "sfx": [{"n": "tap", "at": 0.35}, {"n": "live", "at": 0.5}]},
+  {"id": "hello", "scene": "hello", "pre": 0.2, "hold": 0.6, "segs": [{"v": "jonas", "t": "Hallo? Kann ich Ihnen helfen?", "hl": ["Hallo?", "helfen?"]}]},
+  {"id": "turn",  "scene": "turn",  "dur": 3.4, "segs": [], "sfx": [{"n": "glitch", "at": 2.5}]},
+  {"id": "gone",  "scene": "gone",  "pre": 0.4, "hold": 1.2, "segs": [{"v": "jonas", "t": "Sie ist weg.", "hl": ["weg."]}], "sfx": [{"n": "ding", "at": 1.6}]}
+ ]
+}
