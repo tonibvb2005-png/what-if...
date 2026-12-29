@@ -12,6 +12,7 @@ srv.listen(0, async () => {
   await pg.goto(`http://localhost:${srv.address().port}/index.html${EP ? '?ep=' + EP : ''}`);
   await pg.waitForFunction('window.done', null, { timeout: 180000 });
   const total = await pg.evaluate('TL.total');
+  const ev = arg('eval'); if (ev) await pg.evaluate(ev);
   const stills = arg('stills');
   if (stills) {
     fs.mkdirSync(path.join(root, BD, 'stills'), { recursive: true });

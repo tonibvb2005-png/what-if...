@@ -152,3 +152,4 @@ export function toonify(R, o = {}) { const line = o.line ?? 0.0035, col = new TH
     OL.morphTargetInfluences = M.morphTargetInfluences; OL.morphTargetDictionary = M.morphTargetDictionary; M.parent.add(OL); OL.position.copy(M.position); OL.quaternion.copy(M.quaternion); OL.scale.copy(M.scale);
     if (/hair/i.test(M.name)) { om.alphaTest = 0.5; om.alphaMap = M.material.map; }
     M.userData.line = OL; } }
+export function initPalm(R) { for (const sd of ['Left', 'Right']) { const n = palmRaw(R, sd); R['palm' + sd] = n.y > 0 ? -1 : 1; } }
