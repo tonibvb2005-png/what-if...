@@ -177,7 +177,8 @@ function renderCam(R, P, t, gl, toScreen) { const ac = R.autoClear; R.shadowMap.
   R.setRenderTarget(PP.crt); R.setClearColor(0, 1); R.clear(); P.cam.layers.enable(9); P.cam.layers.disable(10); R.render(P.S, P.cam);
   PP.q.material = PP.camm; PP.camm.uniforms.time.value = t; PP.camm.uniforms.gl.value = gl;
   R.setRenderTarget(toScreen ? null : PP.cout); R.render(PP.scene, PP.ocam); PP.q.material = PP.dof; R.autoClear = ac; }
-function renderMain(W, o = {}) { return (R, cam) => { initPP(R); const A = W.A, P = W.P; R.shadowMap.autoUpdate = false;
+function renderMain(W, o = {}) { return (R, cam) => { initPP(R); const A = W.A, P = W.P;
+  if (window.DBGV) { const v = window.DBGV; pov(A, false); cam.up.set(0, 1, 0); cam.position.set(v[0], v[1], v[2]); cam.lookAt(v[3], v[4], v[5]); cam.fov = v[6]; cam.updateProjectionMatrix(); } R.shadowMap.autoUpdate = false;
     if (o.feed) { renderCam(R, P, o.t, o.gl || 0, false); SCR.uniforms.tCam.value = PP.cout.texture; }
     if (o.full) { renderCam(R, P, o.t, o.gl || 0, true); return; }
     R.shadowMap.needsUpdate = true; A.S.updateMatrixWorld(); cam.updateMatrixWorld();
@@ -239,21 +240,24 @@ export function subtitles(g, t, TL) { const c = chunks(TL).find(c => t >= c.s - 
 // ------------------------------------------------------------------ Figuren (eigene Cartoon-Modelle aus tools/chargen.py)
 const JSEAT = V(-0.62, 0, -0.95);   // Bettkante, Blick nach +X (ins Zimmer)
 function jonasSit(A, t, o = {}) { const R = A.J; G.rest(R); R.root.position.copy(JSEAT); R.root.rotation.set(0, Math.PI / 2, 0); R.root.updateMatrixWorld(true);
-  const X = G.axes(R); G.sit(R, 0.55, 0, { spread: 0.1, thick: 0.09 });
-  const br = Math.sin(t * 1.6) * 0.008;   // Atmen
-  G.rotW(R, 'Spine', X.left, 0.16 + br); G.rotW(R, 'Spine1', X.left, 0.06); G.rotW(R, 'Spine2', X.left, 0.04 - br * 0.5);
-  const up = o.up ?? 0, turn = o.turn ?? 0;
-  G.rotW(R, 'Neck', X.left, 0.22 - up * 0.35); G.rotW(R, 'Head', X.left, 0.18 - up * 0.3 + nz(t * 0.4, 3) * 0.015); if (turn) { G.rotW(R, 'Neck', V(0, 1, 0), turn * 0.45); G.rotW(R, 'Head', V(0, 1, 0), turn * 0.5); }
-  G.rotW(R, 'Head', G.axes(R).fwd, nz(t * 0.3, 5) * 0.02);
-  // Handy in der rechten Hand vor der Brust, Bildschirm zum Gesicht
-  const hd = G.wp(R, 'Head').add(V(0, 0.1, 0)); const ch = G.wp(R, 'Spine2'); const f = X.fwd, l = X.left;
-  const raise = o.raise ?? 0; const ph = A.phone; ph.visible = true;
-  ph.position.copy(ch).add(f.clone().multiplyScalar(L(0.34, 0.33, raise))).add(V(0, L(-0.2, 0.02, raise), 0)).add(l.clone().multiplyScalar(-0.02));
-  { const Z = hd.clone().sub(ph.position).normalize(), Y = f.clone().add(V(0, 0.3, 0)).projectOnPlane(Z).normalize(), Xa = Y.clone().cross(Z);
-    ph.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(Xa, Y, Z)); ph.rotateZ(L(0.12, 0.08, raise)); } ph.updateMatrixWorld(true); G.gripPhone(R, 'Right', ph, { curl: [0.95, 1.0, 1.05, 1.1], down: -0.05, side: 0.062, back: 0.046, th: 0.1, thIn: 0.0 });
-  // linke Hand: liegt auf dem Oberschenkel (oder tippt)
-  const kn = G.wp(R, 'LeftLeg'), hp = G.wp(R, 'LeftUpLeg'); const thigh = hp.clone().lerp(kn, 0.62).add(V(0, 0.1, 0));
-  G.armIK(R, 'Left', thigh, l.clone().add(V(0, -0.4, 0))); G.handAim(R, 'Left', f.clone().add(V(0, -0.35, 0)), V(0, -1, 0)); G.fingers(R, 'Left', [0.55, 0.6, 0.65, 0.7], 0.25, 0.3);
+  const X = G.axes(R); const f = X.fwd, l = X.left; G.sit(R, 0.55, 0, { spread: 0.13, thick: 0.09 });
+  const br = Math.sin(t * 1.6) * 0.008, up = o.up ?? 0, turn = o.turn ?? 0, raise = o.raise ?? 0;   // Atmen
+  // lockerer, leicht runder Ruecken; Schultern etwas nach vorn
+  G.rotW(R, 'Spine', l, 0.1 + br); G.rotW(R, 'Spine1', l, 0.1); G.rotW(R, 'Spine2', l, 0.08 - br * 0.5);
+  G.rotW(R, 'LeftShoulder', V(0, 1, 0), -0.08); G.rotW(R, 'RightShoulder', V(0, 1, 0), 0.08);
+  G.rotW(R, 'Neck', l, L(0.2, -0.02, up)); G.rotW(R, 'Head', l, L(0.26, -0.06, up) + nz(t * 0.4, 3) * 0.012);
+  if (turn) { G.rotW(R, 'Neck', V(0, 1, 0), turn * 0.45); G.rotW(R, 'Head', V(0, 1, 0), turn * 0.5); }
+  G.rotW(R, 'Head', G.axes(R).fwd, nz(t * 0.3, 5) * 0.015);
+  // Handy in der rechten Hand, ca. 35 cm vor dem Gesicht und tiefer, Bildschirm zum Gesicht; Ellbogen haengt locker nach unten
+  const hd = G.wp(R, 'Head').add(V(0, 0.1, 0)); const ph = A.phone; ph.visible = true;
+  ph.position.copy(hd).add(f.clone().multiplyScalar(L(0.2, 0.24, raise))).add(V(0, L(-0.38, -0.28, raise), 0)).add(l.clone().multiplyScalar(-0.05));
+  { const Z = hd.clone().sub(ph.position).normalize(), Y = f.clone().add(V(0, 0.5, 0)).projectOnPlane(Z).normalize(), Xa = Y.clone().cross(Z);
+    ph.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(Xa, Y, Z)); ph.rotateZ(0.1); } ph.updateMatrixWorld(true);
+  G.gripPhone(R, 'Right', ph, { curl: [1.25, 1.3, 1.35, 1.4], down: -0.05, side: 0.058, back: 0.04, th: 0.1, thIn: 0.0, pole: V(0, -1, 0).add(f.clone().multiplyScalar(-0.3)).add(l.clone().multiplyScalar(-0.35)) });
+  // linke Hand: Unterarm liegt locker auf dem Oberschenkel, Hand haengt entspannt
+  const kn = G.wp(R, 'LeftLeg'), hp = G.wp(R, 'LeftUpLeg'); const wr = hp.clone().lerp(kn, 0.5).add(V(0, 0.095, 0)).add(l.clone().multiplyScalar(-0.015));
+  G.armIK(R, 'Left', wr, V(0, -0.5, 0).add(f.clone().multiplyScalar(-1)).add(l.clone().multiplyScalar(0.5))); G.handAim(R, 'Left', f.clone().add(V(0, -0.3, 0)).add(l.clone().multiplyScalar(-0.15)), V(0, -1, 0));
+  G.fingers(R, 'Left', [0.3, 0.35, 0.4, 0.45], 0.15, 0.2);
   A.phL.position.copy(ph.position.clone().lerp(hd, 0.55)); A.phL.intensity = (o.light ?? 1.2) * 0.08; }
 function jonasFace(A, t, o = {}) { TC.setFace(A.J, { blink: Math.max(o.blink ?? 0, blink(t, 2)), look: o.look ?? sacc(t, 2), brow: o.brow ?? 0, frown: o.frown ?? 0, open: o.open ?? 0, wide: o.wide ?? 0, smile: o.smile ?? 0, wideEye: o.wideEye ?? 0, squint: o.squint ?? 0 }); }
 function headPos(A) { A.J.root.updateMatrixWorld(true); return G.wp(A.J, 'Head').add(V(0, 0.09, 0.02)); }
@@ -280,10 +284,13 @@ function povCam(A, t, o = {}) { const e = eyePos(A); const ph = A.phone.getWorld
   if (window.DBGCAM) { const X2 = G.axes(A.J); A.cam.position.copy(e).add(X2.fwd.clone().multiplyScalar(0.7)).add(X2.left.clone().multiplyScalar(-0.5)).add(V(0, 0.1, 0)); A.cam.lookAt(ph); pov(A, false); } }
 export const SHOTS = {
   // Kalt-Einstieg: im Dunkeln auf der Bettkante, nur das Handy leuchtet ins Gesicht; er sagt den Satz in die Kamera
-  cold: (W, p, t, sh) => { const A = W.A, P = W.P; pov(A, false); lights(A, { lamp: 0, moon: 0.9, hemi: 0.3 }); const tk = talk(sh, t, 0); const up = sm(0.05, 0.25, p);
-    jonasSit(A, t, { light: 1.6, up: up * 0.9 }); jonasFace(A, t, { look: [0, L(-0.6, 0.05, up)], brow: 0.5, frown: -0.3, open: tk.open, wide: tk.wide, wideEye: 0.3 });
+  cold: (W, p, t, sh) => { const A = W.A, P = W.P; pov(A, false); lights(A, { lamp: 0, moon: 0.9, hemi: 0.3 }); const tt = t - sh.s;
+    // kein Mitsprechen: er starrt erschrocken aufs Handy, zuckt kurz, dann wandert der Blick angstvoll zur Seite (Richtung Tuer)
+    const jolt = sm(0.25, 0.4, tt) * (1 - sm(0.4, 0.9, tt)), side = ease(sm(2.2, 2.8, tt));
+    jonasSit(A, t, { light: 1.6, up: 0.5 + jolt * 0.15 + side * 0.15, raise: 0.6, turn: -side * 0.35 });
+    jonasFace(A, t, { look: [L(0, -0.75, side), L(-0.35, 0, side)], brow: 1, frown: 0, open: 0.18 + jolt * 0.2, wideEye: 1, blink: tt < 2.0 ? 0 : undefined });
     womanPose(P, t); lockUI(1, t); SCR.uniforms.camOn.value = 0; SCR.uniforms.bright.value = 1;
-    const hp = headPos(A); const X = G.axes(A.J); look(A.cam, hp.clone().add(X.fwd.clone().multiplyScalar(L(0.95, 0.8, ease(p)))).add(X.left.clone().multiplyScalar(-0.06)).add(V(0, -0.04, 0)), hp.clone().add(V(0, -0.03, 0)), 34); hand(A.cam, t, 0.6);
+    const hp = headPos(A); const X = G.axes(A.J); look(A.cam, hp.clone().add(X.fwd.clone().multiplyScalar(L(0.95, 0.8, ease(p)))).add(X.left.clone().multiplyScalar(-0.06)).add(V(0, -0.16, 0)), hp.clone().add(V(0, -0.06, 0)), 34); hand(A.cam, t, 0.6);
     return { world: { cam: A.cam }, render: renderMain(W, { focus: A.cam.position.distanceTo(hp), ap: 0.5, expo: 1.0, cool: 0.6 }), vig: 0.6,
       post2d: g => title(g, sm(0, 0.04, p) * (1 - sm(0.86, 1, p)), window.TL) }; },
   // Frueher: Zimmer mit Lampe, er sitzt auf dem Bett und scrollt – dann summt das Handy

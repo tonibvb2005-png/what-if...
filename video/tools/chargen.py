@@ -176,7 +176,7 @@ def skeleton(S):
     for sd, s in (('Left', 1), ('Right', -1)):
         sy = S['shY']; add(sd + 'Shoulder', (s * 0.035, sy - 0.01, -0.015), 'Spine2'); add(sd + 'Arm', (s * S['shX'], sy, -0.02), sd + 'Shoulder')
         ex = S['shX'] + S['upArm']; wx = ex + S['foreArm']; add(sd + 'ForeArm', (s * ex, sy, -0.02), sd + 'Arm'); add(sd + 'Hand', (s * wx, sy, -0.02), sd + 'ForeArm')
-        hs = S['hand']; fz = [0.033, 0.011, -0.011, -0.031]; fx = [0.092, 0.097, 0.093, 0.084]; fa = [0.1, 0.03, -0.04, -0.12]; fl = S['fingers']
+        hs = S['hand']; fz = [0.033, 0.011, -0.011, -0.031]; fx = [0.092, 0.097, 0.093, 0.084]; fa = [0.05, 0.015, -0.02, -0.06]; fl = S['fingers']
         for i, fn in enumerate(['Index', 'Middle', 'Ring', 'Pinky']):
             x = wx + fx[i] * hs; z = -0.02 + fz[i] * hs; par = sd + 'Hand'
             for j in range(3): add(f'{sd}Hand{fn}{j + 1}', (s * x, sy - 0.004, z), par); par = f'{sd}Hand{fn}{j + 1}'; x += fl[i][j] * hs * math.cos(fa[i]); z += fl[i][j] * hs * math.sin(fa[i])
