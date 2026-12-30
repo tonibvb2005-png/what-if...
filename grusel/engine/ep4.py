@@ -1,4 +1,6 @@
 from ep3 import *
+import bmesh
+from mathutils import Matrix
 SH.clear()
 HZ=3.3; TL=-34.    # Hoehe der Kanzel, Waldrand vorn
 gh=lambda x,y: .35*fbm(np.asarray(x,float),np.asarray(y,float),.06,3,2)
@@ -152,15 +154,17 @@ def warm(name,v,nz=0,sc=3.):
     if nz: n=nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=sc; n.inputs['Detail'].default_value=5; g=nt.nodes.new('ShaderNodeNewGeometry'); nt.links.new(g.outputs['Position'],n.inputs['Vector']); a=nt.nodes.new('ShaderNodeMath'); a.operation='MULTIPLY_ADD'; nt.links.new(n.outputs[0],a.inputs[0]); a.inputs[1].default_value=nz; a.inputs[2].default_value=v-nz/2; nt.links.new(a.outputs[0],em.inputs[1])
     nt.links.new(em.outputs[0],o.inputs[0]); return m
 def reh():
-    """Reh aus Skin-Modifier: aesend, mit Ohren."""
-    P=[(0,.42,.74,.115),(0,.20,.73,.125),(0,-.08,.72,.13),(0,-.32,.74,.12),(0,-.50,.80,.070),(0,-.68,.70,.050),(0,-.82,.52,.047),(0,-.90,.36,.052),(0,-.985,.24,.030)]; v=[p[:3] for p in P]; r=[p[3] for p in P]; E=[(i,i+1) for i in range(len(P)-1)]
-    for x in (-.075,.075):
-        for (y0,at,Q) in ((-.30,3,((-.30,.46,.040),(-.28,.26,.022),(-.30,.02,.020))),(.38,0,((.44,.50,.058),(.50,.30,.024),(.43,.02,.020)))):
-            a=at
-            for y,z,rr in Q: v.append((x*(1 if z<.4 else 1.1),y,z)); r.append(rr); E.append((a,len(v)-1)); a=len(v)-1
-    for s in (-1,1): v.append((s*.10,-.80,.50)); r.append(.022); E.append((6,len(v)-1))
-    v.append((0,.55,.72)); r.append(.03); E.append((0,len(v)-1))
-    me=bpy.data.meshes.new('reh'); me.from_pydata(v,E,[]); o=link(bpy.data.objects.new('reh',me)); o.modifiers.new('s','SKIN'); sv=me.skin_vertices[0].data; [setattr(sv[i],'radius',(r[i],r[i])) for i in range(len(v))]; sv[2].use_root=True; m=o.modifiers.new('u','SUBSURF'); m.levels=m.render_levels=2; return o
+    """Reh, aufmerksam stehend: Kugelketten, zu einer glatten Oberflaeche verschmolzen."""
+    K=[[(-.34,0,.67,.140),(-.1,0,.645,.150),(.15,0,.655,.148),(.36,0,.69,.145),(.47,0,.68,.115)],[(-.36,0,.72,.115),(-.45,0,.86,.078),(-.515,0,.99,.062),(-.535,0,1.05,.060)],[(-.535,0,1.06,.066),(-.61,0,1.045,.054),(-.70,0,1.005,.036),(-.75,0,.985,.030)],[(.55,0,.74,.035),(.60,0,.66,.022)]]
+    for s,dx in ((1,.035),(-1,-.055)):
+        K+=[[(-.505,.045*s,1.11,.020),(-.470,.095*s,1.185,.033),(-.44,.135*s,1.26,.010)],[(-.31,.075*s,.58,.075),(-.31+dx*.5,.08*s,.40,.036),(-.31+dx,.08*s,.34,.030),(-.31+dx,.08*s,.12,.0185),(-.325+dx,.08*s,.05,.018),(-.35+dx,.08*s,.012,.022)],
+            [(.41,.085*s,.60,.110),(.37+dx*.5,.095*s,.44,.062),(.47+dx,.095*s,.31,.029),(.45+dx,.095*s,.12,.0195),(.435+dx,.095*s,.05,.018),(.41+dx,.095*s,.012,.022)]]
+    bm=bmesh.new()
+    for c in K:
+        for a,b in zip(c,c[1:]):
+            n=max(2,int(math.dist(a[:3],b[:3])/(.35*min(a[3],b[3]))))
+            for q in range(n+1): u=q/n; p=[x+(y-x)*u for x,y in zip(a,b)]; bmesh.ops.create_icosphere(bm,subdivisions=2,radius=p[3],matrix=Matrix.Translation(p[:3]))
+    me=bpy.data.meshes.new('reh'); bm.to_mesh(me); bm.free(); o=link(bpy.data.objects.new('reh',me)); m=o.modifiers.new('r','REMESH'); m.mode='VOXEL'; m.voxel_size=.007; m.use_smooth_shade=True; m=o.modifiers.new('g','SMOOTH'); m.factor=.5; m.iterations=6; return o
 def waerme(fig=None,deer=None,rz=0):
     open_char(None); boden(); baeume(n=1.0,near=False); gras(16000,(-7,7,TL-1,-14),h=(.15,.5)); D_=reh() if deer else None
     es=gestalt(fig,rz,s=1.36) if fig else None
@@ -181,18 +185,18 @@ def waerme(fig=None,deer=None,rz=0):
             if o.type=='MESH' and len(o.data.materials)>1: o.data.materials.clear()
             if len(o.data.materials): o.data.materials[0]=mt
             else: o.data.materials.append(mt)
-    if D_: D_.data.materials.append(warm('w_reh',1.25,.55,6)); D_.location=(*deer,float(gh([deer[0]],[deer[1]])[0]))
+    if D_: D_.data.materials.append(warm('w_reh',1.05,.75,9)); D_.rotation_euler=(0,0,math.radians(62)); D_.location=(*deer,float(gh([deer[0]],[deer[1]])[0]))
     world((.05,.05,.05),1); return es,D_
 def tele(c,to,lens,t,sh=.05):
     n=lambda k:noise.noise(V((t*.9,k*7.7,0))); c.location=(0,-.9,HZ+1.2); c.rotation_euler=(V(to)+V((n(1),0,n(2)))*sh*3-c.location).to_track_quat('-Z','Y').to_euler(); c.data.lens=lens
 @shot('c',12)
 def c4(D):
-    es,R=waerme((1.75,-31.0),(-.35,-25.5)); R.rotation_euler=(0,0,math.radians(66)); c=camera(150,None); z0=R.location.z
-    def f(t): k=smooth(.42*D,.78*D,t); R.rotation_euler[2]=math.radians(66+3*math.sin(t*1.3)); steh(es,t); tele(c,lerp((-.18,-25.5,.80),(.95,-29,1.50),k),lerp(235,190,k),t)
+    es,R=waerme((1.75,-31.0),(-.35,-25.5)); R.rotation_euler=(0,0,math.radians(142)); c=camera(150,None); z0=R.location.z
+    def f(t): k=smooth(.42*D,.78*D,t); steh(es,t); tele(c,lerp((-.18,-25.5,.80),(.62,-28.2,1.42),k),lerp(235,168,k),t)
     return f
 @shot('d',12)
 def d4(D):
-    es,R=waerme((1.75,-31.0),(-.35,-25.5)); R.rotation_euler=(0,0,math.radians(66)); c=camera(200,None)
+    es,R=waerme((1.75,-31.0),(-.35,-25.5)); R.rotation_euler=(0,0,math.radians(142)); c=camera(200,None)
     def f(t): k=smooth(.05*D,.55*D,t); steh(es,t); q=smooth(.62*D,.64*D,t); tele(c,lerp((1.2,-30,1.7),(1.75,-31,2.0),k) if q<.5 else (1.75,-31,2.35),lerp(230,330,k) if q<.5 else 520,t,.03)
     return f
 @shot('f',12)

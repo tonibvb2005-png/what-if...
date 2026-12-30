@@ -56,7 +56,26 @@ def open_char(n,*a,**k):
                         L=b.inputs['Base Color'].links
                         if L: h=m.node_tree.nodes.new('ShaderNodeMix'); h.data_type='RGBA'; h.blend_type='MULTIPLY'; h.inputs[0].default_value=1; h.inputs[7].default_value=(.45,.43,.42,1); m.node_tree.links.new(L[0].from_socket,h.inputs[6]); m.node_tree.links.new(h.outputs[2],b.inputs['Base Color'])
                         print('HAAR',o.name,[ (l.to_socket.name) for l in m.node_tree.links if l.to_node==b],flush=True)
+    if n=='frau' or any(o.name.startswith('Fr_') for o in bpy.data.objects): kleid()
     return r
+def kleid():
+    """Frau: weite dunkle Strickjacke und Hose statt enger, hautfarbener Kleidung."""
+    for o in bpy.data.objects:
+        if o.type!='MESH' or not (o.name.startswith('Fr_') and 'suit' in o.name) or o.get('weit'): continue
+        o['weit']=1; me=o.data; N=np.array([v.normal[:] for v in me.vertices]); C=np.array([v.co[:] for v in me.vertices]); z=(C[:,2]-C[:,2].min())/np.ptp(C[:,2]); d=.014+.022*np.exp(-((z-.58)/.10)**2)*(np.abs(C[:,0])<.24)
+        off=N*d[:,None]; off[:,2]*=.3
+        if me.shape_keys:
+            for kb in me.shape_keys.key_blocks:
+                for i,q in enumerate(kb.data): q.co=q.co+V(off[i])
+        for i,v in enumerate(me.vertices): v.co=v.co+V(off[i])
+        me.update()
+        for m in me.materials:
+            for b in [x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED']:
+                L=b.inputs['Base Color'].links; h=m.node_tree.nodes.new('ShaderNodeMix'); h.data_type='RGBA'; h.blend_type='MULTIPLY'; h.inputs[0].default_value=1; h.inputs[7].default_value=(.16,.24,.42,1)
+                if L: m.node_tree.links.new(L[0].from_socket,h.inputs[6])
+                else: h.inputs[6].default_value=b.inputs['Base Color'].default_value
+                m.node_tree.links.new(h.outputs[2],b.inputs['Base Color']); b.inputs['Sheen Weight'].default_value=0
+        print('KLEID',o.name,len(me.vertices),flush=True)
 @shot('a',10)
 def a3(D):
     open_char('mann'); piv,L,L2=kueche(licht=.35,innen=True); L.location.z=L2.location.z=1.62; dose(FX-.15,2.56,.925,(.12,.26,.35)); schale(FX+.14,2.60,.925,s=.75); ch=Char('Mann'); ch.r.location=(FX+.03,1.86,0); ch.r.rotation_euler=(0,0,math.pi); c=camera(28,3.2); area((FX,2.2,1.05),(FX,1.7,1.45),.75,(.86,.95,1),.3)
@@ -172,7 +191,7 @@ def i13(D):
     open_char(None); zimmer(moon=.5); T=torch(70,34); li=flat('Laken',(.36,.35,.32),.95); box((-.75,2.33,.37),(.94,2.0,.18),li,bevel=.05); prop('rubber_boots' if False else 'wicker_basket_01',(-.95,2.9,0),20,.8,gain=.5); c=camera(24,None); pack(-.55,2.5,0,(.3,.22,.12),(.25,.2,.14),.4)
     def f(t): k=smooth(0,D,t); aimt(T,(.75,1.0,.26),(lerp(-.2,-1.2,smooth(.1*D,.8*D,t)),2.7,.05)); look(c,(.85-.2*k,1.05+.05*k,lerp(.75,.13,smooth(-.3*D,.45*D,t))),(-.75,2.55,.12),23,roll=5-3*k,t=t,shake=.02)
     return f
-@shot('i2',12)
+@shot('i2',24)
 def i23(D):
     open_char(None); zimmer(moon=.5); T=torch(60,24); V_=[o for o in bpy.data.objects if o.name.startswith('vorhang')]; bx=[o.data.vertices for o in V_]; base=[np.array([v.co[:] for v in o.data.vertices]) for o in V_]; c=camera(30,None)
     def f(t):
@@ -244,7 +263,7 @@ def m3(D):
 def n3(D):
     open_char('frau'); d=zimmer(moon=.9,brett=False); ch=Char('Frau'); [setattr(o,'hide_render',True) for o in ch.parts if 'hair' in o.name]; ch.r.rotation_euler=(0,0,math.pi); x0=d[0].location.x; ex=-.700; h=ch.wp('eye.L'); ch.reset(); e=(ch.wp('eye.L')+ch.wp('eye.R'))/2; ch.r.location=(ex-e.x+.031,-.15-e.y,0); sf=strands(ch,1100,(.4,.7),part=1.); G=area((ex+.35,1.3,1.35),(ex,-.1,1.30),0,(.62,.76,1),.10); c=camera(35,2.6); [setattr(o,'visible_shadow',False) for o in bpy.data.objects if o.name.startswith('xx')]
     def f(t):
-        op=.046+.064*smooth(.42*D,.66*D,t); d[0].location.x=x0+op*.6; d[1].location.x=(d[1].location.x if False else CX0+((CX1-CX0)/2+.02)/2-op*.4); ch.reset(); ch.arm('L',(.14,.03,-1),(.05,-.06,-1)); ch.rot('head',(0,1,0),7*smooth(.62*D,.86*D,t)); e=(ch.wp('eye.L')+ch.wp('eye.R'))/2; o=smooth(.70*D,.715*D,t); bl=lid(t,[.88*D]); ch.eyes(c.location if t>0 else (0,3,1.3)); ch.face(eyeBlink=max(1-o,bl),eyeWide=.7*o*(1-bl)); sf(t,.004); G.data.energy=5*smooth(.50*D,.72*D,t)
+        op=.046+.064*smooth(.42*D,.66*D,t); d[0].location.x=x0+op*.6; d[1].location.x=(d[1].location.x if False else CX0+((CX1-CX0)/2+.02)/2-op*.4); ch.reset(); ch.arm('L',(.14,.05,-1),(.05,.02,-1)); ch.arm('R',(-.14,.05,-1),(-.05,.02,-1)); ch.rot('head',(0,1,0),7*smooth(.62*D,.86*D,t)); e=(ch.wp('eye.L')+ch.wp('eye.R'))/2; o=smooth(.70*D,.715*D,t); bl=lid(t,[.88*D]); ch.eyes(c.location if t>0 else (0,3,1.3)); ch.face(eyeBlink=max(1-o,bl),eyeWide=.7*o*(1-bl)); sf(t,.004); G.data.energy=5*smooth(.50*D,.72*D,t)
         k=smooth(-.05*D,.92*D,t); look(c,lerp((.15,2.7,1.34),(ex+.03,.78,e.z+.01),k),lerp((-.65,0,1.15),(ex,-.1,e.z-.01),k),lerp(28,84,k**1.5),focus=(ex,-.08,e.z),t=t,shake=.007)
     return f
 if __name__=='__main__': main()
