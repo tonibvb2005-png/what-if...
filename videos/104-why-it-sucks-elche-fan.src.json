@@ -1,0 +1,143 @@
+{
+  "title": "Why it sucks being an Elche fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "elche",
+  "clubAt": 3.5,
+  "article": "AN",
+  "fanKit": {
+    "shirt": "#ffffff",
+    "stripes": null,
+    "trim": "#00843d",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#00843d",
+    "#ffffff",
+    "#00843d",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#00843d",
+    "#ffffff"
+  ],
+  "tagLine": "FRANJIVERDES 💚🤍",
+  "titleBg": "#00843d",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being an... Elche fan!",
+      "club": "ELCHE",
+      "seed": 104
+    },
+    {
+      "shot": "elc5",
+      "text": "It starts when you're five. Your grandpa tells you Elche once played in the Spanish Cup final! You ask what happened. He says: \"We don't talk about nineteen sixty-nine.\"",
+      "club": "ELCHE",
+      "seed": 104,
+      "cueWords": {
+        "happened": "happened",
+        "sixtynine": "sixtynine"
+      }
+    },
+    {
+      "shot": "elc6",
+      "text": "Age six. Your city is famous for two things. Palm trees. And shoes. Your dad says that's perfect. Because the club always ends up on the beach with its shoes off.",
+      "club": "ELCHE",
+      "seed": 104,
+      "cueWords": {
+        "palm": "Palm",
+        "shoes": "shoes",
+        "perfect": "perfect",
+        "beach": "beach"
+      }
+    },
+    {
+      "shot": "elc10",
+      "text": "Age ten. A great season! Thirteenth place! Safe! Then they relegate you anyway. Because of unpaid taxes. Your dad says: \"Finally, a club that's just like me.\"",
+      "club": "ELCHE",
+      "seed": 104,
+      "cueWords": {
+        "anyway": "anyway",
+        "taxes": "taxes",
+        "finally": "Finally"
+      }
+    },
+    {
+      "shot": "elc11",
+      "text": "Age eleven. Your best friend supports Hércules. From Alicante. Twenty kilometres away. He says his club is bigger. You check the table. His club is in the third division. You've never felt so happy about being in the second.",
+      "club": "ELCHE",
+      "seed": 104,
+      "cueWords": {
+        "alicante": "Alicante",
+        "bigger": "bigger",
+        "table": "table",
+        "third": "third",
+        "happy": "happy"
+      }
+    },
+    {
+      "shot": "elc15",
+      "text": "Age fifteen. Promoted! In the play-offs! With a team nobody believed in! Your dad buys a new pair of shoes to celebrate. Made in Elche, of course.",
+      "club": "ELCHE",
+      "seed": 104,
+      "cueWords": {
+        "playoffs": "playoffs",
+        "nobody": "nobody",
+        "shoes": "shoes",
+        "elche": "Elche"
+      }
+    },
+    {
+      "shot": "elc18",
+      "text": "Age eighteen. Relegated. With the fewest points in the league. Your grandpa says the palm trees scored more than the strikers.",
+      "club": "ELCHE",
+      "seed": 104,
+      "cueWords": {
+        "fewest": "fewest",
+        "palm": "palm"
+      }
+    },
+    {
+      "shot": "elc20",
+      "text": "Age twenty. Promoted again! Your dad says it's a new era. Your grandpa says he's seen eleven new eras. And most of them were in the second division.",
+      "club": "ELCHE",
+      "seed": 104,
+      "cueWords": {
+        "era": "era",
+        "eleven": "eleven",
+        "second": "second"
+      }
+    },
+    {
+      "shot": "elcthing",
+      "text": "That's the thing about being an Elche fan. You live in a city with the biggest palm grove in Europe... and somehow the club still can't stay out of the shade.",
+      "club": "ELCHE",
+      "seed": 104,
+      "cueWords": {
+        "palm": "palm",
+        "shade": "shade"
+      }
+    },
+    {
+      "shot": "elcsing",
+      "text": "But when the Martínez Valero turns green and white, and the whole city sings under the palm trees... you wouldn't swap it for anywhere in Spain. Not even for a club with money.",
+      "club": "ELCHE",
+      "seed": 104,
+      "cueWords": {
+        "green": "green",
+        "palm": "palm",
+        "money": "money"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag an Elche fan. And which club is next? Drop it in the comments!",
+      "club": "ELCHE",
+      "seed": 104,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

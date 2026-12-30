@@ -1,0 +1,147 @@
+{
+  "title": "Why it sucks being a Southampton fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "southampton",
+  "clubAt": 2.4,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffffff",
+    "stripes": "#d71920",
+    "trim": "#111111",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#d71920",
+    "#ffffff",
+    "#d71920",
+    "#111111"
+  ],
+  "scarf": [
+    "#d71920",
+    "#ffffff"
+  ],
+  "tagLine": "COME ON YOU SAINTS 😇",
+  "titleBg": "#d71920",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Southampton fan!",
+      "club": "SOUTHAMPTON",
+      "seed": 105
+    },
+    {
+      "shot": "sou5",
+      "text": "It starts when you're five. Your grandpa tells you Southampton won the FA Cup! Against Manchester United! As a second division team! You ask when. He says: \"Nineteen seventy-six.\" And then he goes quiet for the rest of the day.",
+      "club": "SOUTHAMPTON",
+      "seed": 105,
+      "cueWords": {
+        "united": "United",
+        "when": "when",
+        "seventysix": "seventysix",
+        "quiet": "quiet"
+      }
+    },
+    {
+      "shot": "sou6",
+      "text": "Age six. The club goes into administration. Minus ten points. Relegated to League One. Your dad says: \"At least it can't get worse.\" Your grandpa says: \"Never say that.\"",
+      "club": "SOUTHAMPTON",
+      "seed": 105,
+      "cueWords": {
+        "ten": "ten",
+        "league": "League",
+        "worse": "worse",
+        "never": "Never"
+      }
+    },
+    {
+      "shot": "sou8",
+      "text": "Age eight. Promoted! Age nine. Promoted again! Back in the Premier League! Your dad cries in the car park. Then he cries again when he sees the ticket prices.",
+      "club": "SOUTHAMPTON",
+      "seed": 105,
+      "cueWords": {
+        "a9": [
+          "Age",
+          2
+        ],
+        "premier": "Premier",
+        "cries": "cries",
+        "ticket": "ticket"
+      }
+    },
+    {
+      "shot": "sou12",
+      "text": "Age twelve. Your best players are brilliant! So Liverpool buys them. Your new players are brilliant! So Liverpool buys them too. Your dad says: \"We're not a football club. We're Liverpool's shop.\"",
+      "club": "SOUTHAMPTON",
+      "seed": 105,
+      "cueWords": {
+        "buys": "buys",
+        "too": "too",
+        "shop": "shop"
+      }
+    },
+    {
+      "shot": "sou16",
+      "text": "Age sixteen. You lose nine-nil at home. To Leicester. Your dad says: \"Once in a lifetime.\" Age eighteen. You lose nine-nil again. To Manchester United. Your dad stops saying things.",
+      "club": "SOUTHAMPTON",
+      "seed": 105,
+      "cueWords": {
+        "lifetime": "lifetime",
+        "a18": [
+          "Age",
+          2
+        ],
+        "again": "again",
+        "stops": "stops"
+      }
+    },
+    {
+      "shot": "sou20",
+      "text": "Age twenty. Relegated. Age twenty-one. Promoted at Wembley! Age twenty-two. Relegated again. In April. With seven games still to play. Your grandpa says it's a new record. Finally, something we won.",
+      "club": "SOUTHAMPTON",
+      "seed": 105,
+      "cueWords": {
+        "a21": [
+          "Age",
+          2
+        ],
+        "a22": [
+          "Age",
+          3
+        ],
+        "april": "April",
+        "record": "record"
+      }
+    },
+    {
+      "shot": "southing",
+      "text": "That's the thing about being a Saints fan. You've produced half the best players in England... and you've watched every single one of them win trophies somewhere else.",
+      "club": "SOUTHAMPTON",
+      "seed": 105,
+      "cueWords": {
+        "produced": "produced",
+        "else": "else"
+      }
+    },
+    {
+      "shot": "sousing",
+      "text": "But when St Mary's sings \"When the Saints Go Marching In\", and the whole south coast joins in... there's no better feeling in football. Unless you're from Portsmouth.",
+      "club": "SOUTHAMPTON",
+      "seed": 105,
+      "cueWords": {
+        "saints": "Saints",
+        "coast": "coast",
+        "portsmouth": "Portsmouth"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Southampton fan. And which club is next? Drop it in the comments!",
+      "club": "SOUTHAMPTON",
+      "seed": 105,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
