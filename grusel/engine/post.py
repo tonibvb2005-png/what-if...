@@ -1,0 +1,135 @@
+import sys,os,json,math,glob; sys.path.insert(0,'src')
+from tm import *
+from PIL import Image,ImageDraw,ImageFont,ImageFilter
+cv2.setNumThreads(1)
+def FT(p,z):
+    f=ImageFont.truetype(p,z)
+    if 'Montserrat' in p:
+        try: f.set_variation_by_axes([900 if '900' in p else 700])
+        except OSError: pass
+    return f
+CUTS=json.load(open('src/cuts.json')); OFPS=24; OW,OH=1080,1920
+import re; FPS={m[0]:int(m[1]) for m in re.findall(r"@shot\('(\w+)',(\d+)\)",open('src/shots.py').read())}
+EXT=set('a b c d k n p s r2'.split())
+#        ev  kontrast saett  Schwarz-Tint  Bloom
+G=dict(a=(-.15,1.42,.92),b=(.0,1.35,.95),c=(-.15,1.40,.92),d=(-.25,1.45,.90),k=(-.05,1.35,.95),r2=(-.35,1.40,.88),n=(.15,1.32,.95),s=(.25,1.30,.95),p=(.40,1.22,1.05),
+ e=(.45,1.15,.95),f=(.70,1.12,.95),g=(.45,1.15,.95),h1=(.50,1.15,.95),h2=(.95,1.08,.95),i=(.15,1.18,.92),j=(.45,1.15,.92),l=(.75,1.12,.95),o=(.85,1.10,.92),q=(.55,1.15,.88),r1=(.95,1.10,.92),t=(.80,1.10,.98),v=(.95,1.12,.95))
+def enc(x): return (np.clip(agx(cv2.resize(x,(360,640),interpolation=cv2.INTER_AREA),1.2)@np.array([.3,.6,.1],np.float32),0,1)*255).astype(np.uint8)
+DIS=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+def flow(a,b): f=DIS.calc(a,b,None); return cv2.GaussianBlur(f,(0,0),1.5)
+gx,gy=np.meshgrid(np.arange(720,dtype=np.float32),np.arange(1280,dtype=np.float32))
+def warp(im,f,k): F=cv2.resize(f,(720,1280))*2*k; return cv2.remap(im,gx+F[...,0],gy+F[...,1],cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+class Seq:
+    def __init__(s,k): s.k=k; s.n=len(glob.glob(f'fr/{k}/????.exr')); s.c={}; s.e={}; s.f={}; s.cl={}
+    def raw(s,i):
+        i=min(max(i,0),s.n-1)
+        if i not in s.c:
+            if len(s.c)>7: s.c.pop(min(s.c)) 
+            s.c[i]=load(f'fr/{s.k}/{i:04d}.exr')[0]; s.e[i]=enc(s.c[i])
+        return s.c[i]
+    def fl(s,a,b):
+        s.raw(a);s.raw(b)
+        if (a,b) not in s.f: s.f[a,b]=flow(s.e[a],s.e[b])
+        return s.f[a,b]
+    def clean(s,i):
+        """zeitlich entrauschen: Nachbarbilder auf dieses Bild ziehen, nur wo sie passen"""
+        if i in s.cl: return s.cl[i]
+        x=np.log1p(s.raw(i)*8); acc=x.copy(); w=np.ones(x.shape[:2]+(1,),np.float32)
+        for j in (i-1,i+1):
+            if 0<=j<s.n:
+                y=warp(np.log1p(s.raw(j)*8),s.fl(i,j),1); d=cv2.GaussianBlur(np.abs(y-x).mean(-1),(0,0),2); q=(np.exp(-(d/.05)**2)*.8)[...,None]; acc+=y*q; w+=q
+        if len(s.cl)>4: s.cl.pop(min(s.cl))
+        s.cl[i]=np.expm1(acc/w)/8; return s.cl[i]
+    def at(s,p):
+        i=min(int(p),s.n-1); f=p-i
+        if f<.03 or i>=s.n-1: return s.clean(i)
+        a,b=s.clean(i),s.clean(i+1); fab,fba=s.fl(i,i+1),s.fl(i+1,i)
+        # Rueckwaertswarp naeherungsweise linear
+        A=warp(a,fba,f); B=warp(b,fab,1-f)
+        return A*(1-f)+B*f
+rng=np.random.default_rng(5); GR=[cv2.GaussianBlur(rng.normal(0,1,(OH+64,OW+64)).astype(np.float32),(0,0),.8) for _ in range(6)]
+yy,xx=np.mgrid[0:OH,0:OW].astype(np.float32); VIG=1-.52*np.clip((((xx-OW/2)/(OW*.72))**2+((yy-OH*.47)/(OH*.66))**2),0,1.4)**1.25; VIG=VIG[...,None]
+# Schnee / Staub
+P=np.random.default_rng(9).random((420,6))
+def particles(k,t,L):
+    snow=k in EXT; n=dict(s=420,n=260,p=240,a=170,b=150,c=150,d=260,k=130,r2=200).get(k,46); q=P[:n]; lay=np.zeros((OH//2,OW//2),np.float32); H,Wd=lay.shape
+    for x,y,z,a,b,c in q:
+        if snow: v=.10+.32*z**2; r=.7+2.6*z**4; X=(x+.05*math.sin(t*(.7+b)+a*6)+.05*t*(.4+z))%1.1-.05; Y=(y+v*t)%1.1-.05; al=.55*(1-.55*z**3)
+        else: r=.6+1.5*z**4; X=(x+.012*t*(a-.3)+.012*math.sin(t*.6*b+a*6))%1; Y=(y-.008*t*(b-.2)+.01*math.sin(t*.5+c*6))%1; al=.30*(.5+.5*math.sin(t*.8+c*6))
+        cv2.circle(lay,(int(X*Wd*16),int(Y*H*16)),int(r*16),al,-1,cv2.LINE_AA,4)
+    lay=cv2.GaussianBlur(lay,(0,0),.9); lay=cv2.resize(lay,(OW,OH)); 
+    if not snow: lay=lay*np.clip(cv2.resize(cv2.GaussianBlur(cv2.resize(L,(135,240)),(0,0),12),(OW,OH))*5,0,1)*.9
+    return lay[...,None]*(np.array([.86,.92,1.0],np.float32) if snow else np.array([1,.78,.5],np.float32))
+# Untertitel
+TL=json.load(open('vo/timing.json'))
+RED={'keine','weg','Schritte','niemand','tot','Kamin','Mulde','Mensch','nie','jemand','fremde','verschwunden','Dachziegel','raucht'}
+def chunks():
+    out=[]
+    for l in TL['lines']:
+        ws=[w[:] for w in l['words']]; toks=l['text'].split(); 
+        if len(toks)==len(ws):
+            for w,tk in zip(ws,toks): w[2]=tk
+        cur=[]
+        for i,w in enumerate(ws):
+            cur.append(w); s=' '.join(x[2] for x in cur); nx=ws[i+1][2] if i+1<len(ws) else ''
+            if i==len(ws)-1 or w[2][-1] in '.,:?!' or len(s)+1+len(nx)>15 or len(cur)==3: out.append(cur); cur=[]
+    r=[]
+    for i,c in enumerate(out):
+        e=c[-1][1]+.25; 
+        if i+1<len(out): e=min(e if out[i+1][0][0]-c[-1][1]>.5 else 1e9,out[i+1][0][0])
+        r.append((c[0][0]-.03,e,c))
+    return r
+CH=chunks(); FB=FT('fonts/Montserrat-900.ttf',84); TC={}
+def caption(T):
+    for a,b,c in CH:
+        if a<=T<b:
+            txt=[w[2].rstrip('.,:') for w in c]; key=tuple(txt)
+            if key not in TC:
+                f=FB; sp=f.getlength(' '); wd=sum(f.getlength(x) for x in txt)+sp*(len(txt)-1)
+                if wd>930: f=FT('fonts/Montserrat-900.ttf',int(84*930/wd)); sp=f.getlength(' '); wd=sum(f.getlength(x) for x in txt)+sp*(len(txt)-1)
+                im=Image.new('RGBA',(OW,220),(0,0,0,0)); sh=Image.new('L',(OW,220),0); d=ImageDraw.Draw(im); ds=ImageDraw.Draw(sh); x=(OW-wd)/2
+                for w in txt: 
+                    ds.text((x,60),w,font=f,fill=255,stroke_width=7,stroke_fill=255); d.text((x,60),w,font=f,fill=(226,58,44,255) if w in RED else (246,241,230,255),stroke_width=5,stroke_fill=(10,9,9,255)); x+=f.getlength(w)+sp
+                s=np.asarray(sh.filter(ImageFilter.GaussianBlur(12)),np.float32)/255; TC[key]=(np.asarray(im,np.float32)/255,s)
+            return TC[key],min(1,(T-a)/.09)
+    return None,0
+def text_layer(items):
+    im=Image.new('RGBA',(OW,OH),(0,0,0,0)); d=ImageDraw.Draw(im)
+    for t,fn,sz,y,col in items: f=FT('fonts/'+fn,sz); d.text(((OW-d.textlength(t,font=f))/2,y),t,font=f,fill=col)
+    a=np.asarray(im,np.float32)/255; s=cv2.GaussianBlur(a[...,3],(0,0),14); return a,s
+TITLE=text_layer([('Hinterkaifeck','UnifrakturCook-Bold.ttf',168,300,(244,238,224,255)),('BAYERN · 1922','Montserrat-800.ttf',44,505,(244,238,224,230))])
+END=text_layer([('Hinterkaifeck','UnifrakturCook-Bold.ttf',150,800,(228,220,204,255)),('UNGEKLÄRT SEIT 1922','Montserrat-800.ttf',42,985,(200,60,48,255))])
+def over(im,lay,al):
+    a,s=lay; im=im*(1-.55*(s*al)[...,None]); A=a[...,3:4]*al; return im*(1-A)+a[...,:3]*A
+ss=lambda a,b,x: (lambda q:q*q*(3-2*q))(min(1,max(0,(x-a)/(b-a))))
+SQ={}
+def frame(n):
+    T=n/OFPS; k,a,b=[c for c in CUTS if c[1]<=T+1e-6][-1]
+    if k not in SQ: SQ.clear(); SQ[k]=Seq(k)
+    t=T-a; x=SQ[k].at(t*FPS[k]); ev,con,sat=G[k]
+    x=cv2.resize(np.log1p(x*8),(OW,OH),interpolation=cv2.INTER_CUBIC); bl=cv2.GaussianBlur(x,(0,0),1.6); x=np.expm1(np.clip(x+.55*(x-bl),0,None))/8
+    sm=cv2.resize(np.minimum(x,6),(270,480),interpolation=cv2.INTER_AREA); hi=np.maximum(sm-.45,0); g=cv2.GaussianBlur(hi,(0,0),5)*.30+cv2.GaussianBlur(hi,(0,0),22)*.42; x=x+cv2.resize(g,(OW,OH))
+    y=agx(x,ev,1.12*sat,1.0); L=y@np.array([.21,.72,.07],np.float32); piv=.36 if k in EXT else .22
+    y=np.clip(piv*(np.clip(y,1e-4,1)/piv)**con,0,1.2); y=y/(1+np.maximum(y-.85,0)); 
+    if k in EXT: y=y*np.array([.93,.985,1.05],np.float32)
+    else: y=y+np.array([.000,.004,.012],np.float32)*(1-y)
+    pa=particles(k,T,L); y=y+pa*(1-y)*(.85 if k in EXT else .6); y*=VIG
+    r=np.random.default_rng(n); gr=GR[n%6]; ox,oy=r.integers(0,64,2); gn=gr[oy:oy+OH,ox:ox+OW][...,None]; y=y+gn*.020*(.35+np.sqrt(np.clip(y,0,1)))*(1-.5*y)
+    if k=='d': y=over(y,TITLE,ss(.35,1.1,t)*(1-ss(b-a-.6,b-a-.05,t)))
+    if k=='v':
+        D=b-a; f=1-ss(.835*D,.87*D,t); y=y*f; y=over(y,END,ss(.875*D,.94*D,t))
+    c,al=caption(T)
+    if c:
+        im,s=c; y0=1290+int(10*(1-al)); q=y[y0:y0+220]; q=q*(1-.5*(s*al)[...,None]); A=im[...,3:4]*al; y[y0:y0+220]=q*(1-A)+im[...,:3]*A
+    return (np.clip(y,0,1)*255+.5).astype(np.uint8)
+if __name__=='__main__':
+    m=sys.argv[1]
+    if m=='still':
+        ims=[]
+        for t in sys.argv[3:]: ims.append(cv2.resize(frame(int(float(t)*OFPS)),(432,768),interpolation=cv2.INTER_AREA)[...,::-1])
+        n=6; ims+= [np.zeros_like(ims[0])]*((-len(ims))%n) if len(ims)>n else []; cv2.imwrite(sys.argv[2],np.vstack([np.hstack(ims[i:i+n]) for i in range(0,len(ims),n)]))
+    else:
+        import subprocess
+        a,b=float(sys.argv[3]),float(sys.argv[4]); p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{OW}x{OH}','-r',str(OFPS),'-i','-','-c:v','libx264','-preset','medium','-crf','15','-threads','1','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv',sys.argv[2]],stdin=subprocess.PIPE)
+        for n in range(round(a*OFPS),round(b*OFPS)): p.stdin.write(frame(n).tobytes())
+        p.stdin.close(); sys.exit(p.wait())
