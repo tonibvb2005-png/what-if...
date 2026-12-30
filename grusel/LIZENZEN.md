@@ -6,4 +6,4 @@
 - Eule und Herzschlag: aus dem früheren Horror-Projekt in diesem Repository übernommen
 - Dröhnen, Schläge, Schritte und hohe Klänge: selbst erzeugt (`engine/audio.py`)
 - Schrift: Montserrat (SIL Open Font License)
-- Stimme im Testvideo: nur ein Platzhalter (edge-tts), vor dem Veröffentlichen durch die ElevenLabs-Stimme ersetzen
+- Stimme: ElevenLabs, vom Kanalinhaber erzeugt (`stimme.mp3` je Folge)

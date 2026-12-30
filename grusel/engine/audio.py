@@ -43,9 +43,10 @@ def cr(src,s0,d,t0,g,pan=0,lp=None,rev=.3): x=src[int(s0*SR):int((s0+d)*SR)].cop
 S=lambda k,f=0:CUT[k][0]+f*(CUT[k][1]-CUT[k][0])
 boom(.05,.9); shimmer(1.2,2.2,.05); boom(CUT['b'][0],.5)
 boom(S('d'),.8)
-for i in range(4): thud(CUT['f'][0]+max(0,.62*i-.02),.75+.1*i,-.35+.14*i)
+fc=[c for c in CL if c['src']=='f'][0]; fs=(fc['b']-fc['a'])/(fc['o']-fc['i'])
+for i in range(4): thud(CUT['f'][0]+max(0,(.62*i+.03-fc['i'])*fs),.75+.1*i,-.35+.14*i)
 cr(c1,1,1.4,CUT['f'][0]+.5,.17,-.2,1800); cr(c2,6,1.6,CUT['f'][0]+2.0,.17,.3,1800); cr(c2,14,1.2,S('e',.32),.10,.2,1400)
-G=lambda u:CUT['g'][0]+u*2.33
+G=lambda u:CUT['g'][0]+u*(CUT['g'][1]-CUT['g'][0])
 thud(G(.115),.30,-.3)
 for u,s0,g in ((.02,5,.20),(.29,9,.19),(.64,6,.21)): cr(c1,s0,.62,G(u),g,-.1,2600); thud(G(u+.21),.22,.05)
 cr(c2,20,1.5,S('h1',.4),.11,.5,1800); shimmer(S('h2'),2.2,.055,700); thud(S('h2',.8),.35,-.6); cr(c2,30,1.3,S('h2',.55),.12,-.7,1500)
@@ -62,10 +63,10 @@ vo=np.zeros(N)
 def voice_file():
     for l in VOICE['lines']:
         x=rd(f"vo/{l['id']}.wav"); a=max(0,l['off']-.05); x=x[int(a*SR):int((l['off']+l['end']-l['start']+.18)*SR)]; x*=env(len(x),.01,.08); i=int((l['start']-(l['off']-a))*SR); m=min(len(x),N-i); vo[i:i+m]+=x[:m]
-voice_file(); vo=filt(vo,75); vo=vo+.25*filt(vo,None,220); e=np.sqrt(fftconvolve(vo**2,np.ones(2400)/2400,'same').clip(0)); vo=vo/np.maximum(e,.06)**.45; vo/=np.abs(vo).max(); vo=np.tanh(vo*1.5)*.78
+voice_file(); vo=filt(vo,75); vo=vo+.25*filt(vo,None,220); e=np.sqrt(fftconvolve(vo**2,np.ones(2400)/2400,'same').clip(0)); vo=vo/np.maximum(e,.06)**.45; e2=np.sqrt(fftconvolve(vo**2,np.ones(2400)/2400,'same').clip(0)); vo*=.30/np.percentile(e2[e2>.02],80); vo=np.tanh(vo*1.15)*.80
 vr=np.stack([fftconvolve(vo,ir[:,i])[:N] for i in(0,1)],1)*.035
 duck=1-.45*np.clip(fftconvolve(e,np.ones(9600)/9600,'same')/.10,0,1)
-GAIN=-1.0
+GAIN=-2.3
 def out(m,p):
     m=np.tanh(m*1.05); f=int(.05*SR); m[-f:]*=np.linspace(1,0,f)[:,None]
     subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','volume=%.2fdB,alimiter=limit=0.87:level=false'%GAIN,'-ar',str(SR),p],input=m.astype(np.float32).tobytes(),check=True)
