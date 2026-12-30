@@ -4,7 +4,7 @@ from greif import *
 SH.clear()
 # =================================================================== MODERNES SCHLAFZIMMER
 RX0,RX1,RY1,RH=-1.95,2.0,3.62,2.42; DX=.95   # Tuer in der Vorderwand (y=0)
-def modern(moon=1.0,lamp=0.,cab=True,door=0.):
+def modern(moon=1.0,lamp=0.,cab=True,door=0.,stuhl=True):
     wl=pbr('white_plaster_02',2.4,(.40,.44,.48),.5,.35); fl=pbr('laminate_floor_02',1.6,(.55,.42,.32),.8,.5); wh=flat('Lack',(.50,.50,.49),.45); dk=flat('Anthrazit',(.05,.052,.058),.6); gr=flat('Stoff',(.13,.15,.18),.95)
     ce=pbr('white_plaster_02',2.0,(.42,.43,.45),.3,.3)
     q=lambda *p,m=wl: quad(p,m)
@@ -35,8 +35,10 @@ def modern(moon=1.0,lamp=0.,cab=True,door=0.):
     beam((.45,RY1-.12,2.2),(1.8,RY1-.12,2.2),.022,.022,dk)
     prop('painted_wooden_nightstand',(.08,3.30,0),0,.95,tint=(.6,.6,.62),sat=.2,gain=.8)
     prop('drawer_cabinet',(1.73,2.42,0),-90,1.0,tint=(.6,.58,.56),sat=.3,gain=.6);
-    prop('hanging_picture_frame_02',(RX1-.03,1.25,1.55),-90,1.1,gain=.7); prop('hanging_picture_frame_03',(RX0+.03,1.6,1.55),90,1.1,gain=.7); prop('dining_chair_02',(-1.50,.55,0),40,1,gain=.5)
-    box((-1.50,.55,.50),(.36,.34,.05),gr,rot=(.05,.08,.6),bevel=.02); prop('modern_ceiling_lamp_01',(.45,1.6,RH-.585),0,.5,gain=.6)
+    prop('hanging_picture_frame_02',(RX1-.03,1.25,1.55),-90,1.1,gain=.7); prop('hanging_picture_frame_03',(RX0+.03,1.6,1.55),90,1.1,gain=.7)
+    if stuhl: prop('dining_chair_02',(-1.50,.55,0),40,1,gain=.5)
+    if stuhl: box((-1.50,.55,.50),(.36,.34,.05),gr,rot=(.05,.08,.6),bevel=.02)
+    prop('modern_ceiling_lamp_01',(.45,1.6,RH-.585),0,.5,gain=.6)
     rg=flat('Teppich',(.17,.17,.19),1); box((.45,1.9,.008),(1.3,1.9,.014),rg,bevel=.004)
     if cab: cabinet((DX,.32,0))
     world((.0016,.0025,.0050),1); area((1.12,RY1-.16,1.5),(-.55,1.9,.5),4.5*moon,(.40,.58,1),.8); area((1.6,.5,2.2),(-.6,2.8,.5),.22*moon,(.40,.52,.9),1.2); area((-1.6,.4,2.0),(.9,.0,1.0),.35*moon,(.45,.58,.95),.8)
@@ -194,7 +196,7 @@ def licht_tuer(LX): area((LX+.62,.20,1.36),(LX+.02,.07,.98),1.5,(1,.66,.36),.06)
 # f: Schrank vor die Tuer schieben
 @shot('f',16)
 def f2(D):
-    open_char('ben'); modern(cab=False); ch=Char('Ben'); cb=cabinet((0,.32,0)); c=camera(30,3.5); ch.r.rotation_euler=(0,0,math.radians(90)); area((-1.5,1.7,1.9),(.2,.35,1.1),2.6,(1,.62,.32),.10); area((1.7,1.6,2.1),(.2,.4,1.2),1.2,(.42,.60,1),.25)
+    open_char('ben'); modern(cab=False,stuhl=False); ch=Char('Ben'); cb=cabinet((0,.32,0)); c=camera(30,3.5); ch.r.rotation_euler=(0,0,math.radians(90)); area((-1.5,1.7,1.9),(.2,.35,1.1),2.6,(1,.62,.32),.10); area((1.7,1.6,2.1),(.2,.4,1.2),1.2,(.42,.60,1),.25)
     def f(t):
         T=.62; u=t/T; n=math.floor(u); fr=u-n; go=lambda q:(math.floor(q)+smooth(.12,.85,q-math.floor(q)))*.30; x=-.42+go(u); x=min(x,DX); cb.location.x=x; cb.rotation_euler[2]=math.pi+.012*math.sin(t*9)*math.sin(math.pi*min(1,fr))
         bx=x-HW-.56; ch.r.location=(bx,.40,-.07); ch.reset(); ch.rot('spine05',(0,1,0),0)
@@ -219,8 +221,8 @@ def g2(D):
         look(c,(.50-.05*k,2.52+.05*k,NZ+.40),(-.05,3.25,NZ+.03),40,focus=(.05,3.2,NZ+.03),t=t,shake=.004)
     return f
 # h/i: im Bett, Handy vor dem Gesicht
-def liegt(ch,ph,t,k=0,px=(-.70,2.80,1.13)):
-    ch.pose(); ch.rot('neck02',(1,0,0),4); e=(ch.wp('eye.L')+ch.wp('eye.R'))/2; hand(ch,ph,px,e,t=t,pole=(-1,-.5,-.8)); return e
+def liegt(ch,ph,t,k=0,px=(-.70,2.80,1.13),dz=(0,0,0)):
+    ch.pose(); ch.rot('neck02',(1,0,0),4); e=(ch.wp('eye.L')+ch.wp('eye.R'))/2; hand(ch,ph,px,e+V(dz),t=t,pole=(-1,-.5,-.8)); return e
 @shot('h',10)
 def h_(D):
     ch=bett(); ph=phone('foto2',1.3); c=camera(50,2.2); g=area((0,0,0),(0,0,1),1.3,(.75,.87,1),.1)
@@ -263,7 +265,7 @@ def hide_long(ch):
 def l2(D):
     ch=bett(); es=add_es(); hide_long(es); sf=strands(es,1700,(.5,1.0)); ph=phone('foto3',1.3); c=camera(24,None); area((1.3,3.2,1.5),(-.7,2.2,2.3),.40,(.42,.60,1),.4)
     def f(t):
-        e=liegt(ch,ph,t); ch.eyes(ph['root'].matrix_world.translation); ch.face(eyeWide=.7,browInnerUp=.8); decke(es,t,.02,grin=dict(eyeWide=.6),arm=((.62,-.16,.72),(.42,.42,.80),(.1,.75,.65))); sf(t); k=smooth(0,D,t); look(c,(1.62,.75-.05*k,1.10+.10*k),lerp((-.72,2.85,.80),(-.72,2.75,1.55),k),lerp(27,24,k),t=t,shake=.007)
+        e=liegt(ch,ph,t,px=(-.94,2.66,1.10),dz=(.62,-.22,.16)); ch.eyes(ph['root'].matrix_world.translation); ch.face(eyeWide=.7,browInnerUp=.8); decke(es,t,.02,grin=dict(eyeWide=.6),arm=((.62,-.16,.72),(.42,.42,.80),(.1,.75,.65))); sf(t); k=smooth(0,D,t); look(c,(1.62,.75-.05*k,1.10+.10*k),lerp((-.72,2.85,.80),(-.72,2.75,1.55),k),lerp(27,24,k),t=t,shake=.007)
     return f
 @shot('m',10)
 def m2(D):
