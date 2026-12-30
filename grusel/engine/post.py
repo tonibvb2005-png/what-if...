@@ -114,7 +114,7 @@ def frame(n):
         zw,zh=720/C['z'],1280/C['z']; M=np.array([[zw/720,0,(720-zw)*C['cx']],[0,zh/1280,(1280-zh)*C['cy']]],np.float32); x=np.expm1(cv2.warpAffine(np.log1p(x*8),M,(720,1280),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE))/8
     x=cv2.resize(np.log1p(x*8),(OW,OH),interpolation=cv2.INTER_CUBIC); bl=cv2.GaussianBlur(x,(0,0),1.6); x=np.expm1(np.clip(x+.55*(x-bl),0,None))/8
     if k in ('g','h1','r1'):  # Laterne dicht am Koerper: helle Flaechen sanft zurueckholen (Abwedeln/Nachbelichten)
-        lm=cv2.GaussianBlur(cv2.resize(x,(270,480),interpolation=cv2.INTER_AREA)@np.array([.4,.5,.1],np.float32),(0,0),2.5); x=x*cv2.resize(np.maximum(1/(1+np.maximum(lm-.12,0)/.24),.22),(OW,OH))[...,None]
+        lm=cv2.GaussianBlur(cv2.resize(x,(270,480),interpolation=cv2.INTER_AREA)@np.array([.4,.5,.1],np.float32),(0,0),2.5); x=x*cv2.resize(np.maximum(1/(1+np.maximum(lm-.12,0)/.24),.075),(OW,OH))[...,None]
     sm=cv2.resize(np.minimum(x,6),(270,480),interpolation=cv2.INTER_AREA); hi=np.maximum(sm-.45,0); g=cv2.GaussianBlur(hi,(0,0),5)*.30+cv2.GaussianBlur(hi,(0,0),22)*.42; gl=(g@np.array([.45,.45,.1],np.float32))[...,None]; g=np.where(g[...,:1]>g[...,2:]*1.3,g*.35+gl*np.array([1.05,.62,.30],np.float32)*.65*(.45 if k=='p' else 1),g); x=x+cv2.resize(g,(OW,OH))
     if k=='p':  # Fensterlicht: warm verlaufend statt flach gelb
         w=np.clip((x[...,:1]-x[...,2:]*1.6)/.5,0,1); x=x*(1-w)+w*np.minimum(x,1.1)*np.array([.62,.50,.42],np.float32)
