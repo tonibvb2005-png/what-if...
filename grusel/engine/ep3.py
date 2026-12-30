@@ -42,9 +42,24 @@ def person(blend,body,loc,rz,link_=False):
         with bpy.data.libraries.load(f'{W}/blend/{blend}.blend') as (a,b): b.objects=a.objects
         [link(o) for o in b.objects if o]; bpy.context.view_layer.update()
     ch=Char(body); ch.r.location=loc; ch.r.rotation_euler=(0,0,math.radians(rz)); return ch
+_oc=open_char
+def open_char(n,*a,**k):
+    """Haare des Mannes ohne Streiflicht-Glanz, sonst wirken sie im Gegenlicht wie eine graue Haube."""
+    r=_oc(n,*a,**k)
+    if n=='mann':
+        for o in bpy.data.objects:
+            if o.type=='MESH' and 'hair' in o.name.lower():
+                for m in o.data.materials:
+                    for b in [x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED']:
+                        for q,v in (('Specular IOR Level',0),('Sheen Weight',0),('Coat Weight',0),('Transmission Weight',0)):
+                            [m.node_tree.links.remove(l) for l in list(b.inputs[q].links)]; b.inputs[q].default_value=v
+                        L=b.inputs['Base Color'].links
+                        if L: h=m.node_tree.nodes.new('ShaderNodeMix'); h.data_type='RGBA'; h.blend_type='MULTIPLY'; h.inputs[0].default_value=1; h.inputs[7].default_value=(.45,.43,.42,1); m.node_tree.links.new(L[0].from_socket,h.inputs[6]); m.node_tree.links.new(h.outputs[2],b.inputs['Base Color'])
+                        print('HAAR',o.name,[ (l.to_socket.name) for l in m.node_tree.links if l.to_node==b],flush=True)
+    return r
 @shot('a',10)
 def a3(D):
-    open_char('mann'); piv,L,L2=kueche(licht=.35,innen=True); L.location.z=L2.location.z=1.62; dose(FX-.15,2.56,.925,(.12,.26,.35)); schale(FX+.14,2.60,.925,s=.75); ch=Char('Mann'); ch.r.location=(FX+.03,1.86,0); ch.r.rotation_euler=(0,0,math.pi); c=camera(28,3.2); area((FX,2.2,1.05),(FX,1.7,1.45),1.1,(.86,.95,1),.3)
+    open_char('mann'); piv,L,L2=kueche(licht=.35,innen=True); L.location.z=L2.location.z=1.62; dose(FX-.15,2.56,.925,(.12,.26,.35)); schale(FX+.14,2.60,.925,s=.75); ch=Char('Mann'); ch.r.location=(FX+.03,1.86,0); ch.r.rotation_euler=(0,0,math.pi); c=camera(28,3.2); area((FX,2.2,1.05),(FX,1.7,1.45),.75,(.86,.95,1),.3)
     def f(t):
         k=smooth(0,D,t); ch.reset(); ch.arm('L',(.16,.02,-1),(.05,-.12,-1)); ch.arm('R',(-.18,.02,-1),(-.05,-.15,-1)); ch.curl('L',30); ch.curl('R',30); lk=smooth(.30*D,.42*D,t)-smooth(.62*D,.74*D,t)*1.6
         ch.rot('spine02',(1,0,0),9); ch.rot('neck02',(1,0,0),7); ch.rot('head',(1,0,0),15-3*k); ch.rot('head',(0,0,1),7*lk); e=(ch.wp('eye.L')+ch.wp('eye.R'))/2; bl=lid(t,[.24*D,.66*D]); ch.eyes(sacc(t,[(0,FX+.1,FYK,.92),(.30*D,FX-.2,FYK,.70),(.55*D,FX+.15,FYK,.95),(.74*D,FX+.9,FYK-.4,1.35)]))
@@ -119,7 +134,7 @@ def e3(D):
         ch.eyes(V((1.2,-2,1.3)).lerp(p,smooth(.50*D,.53*D,t))); w=smooth(.60*D,.75*D,t); bl=lid(t,[.48*D]); ch.face(eyeBlink=bl,eyeWide=.7*w,browInnerUp=.7*w,jawOpen=.03+.12*w); look(c,e+V((.42-.10*k,-.92+.12*k,.05)),e+V((.03,-.05,-.11)),lerp(46,50,k),focus=e,t=t,shake=.012)
     return f
 # f: Bild der Ueberwachungskamera. Bildfehler, dann steht sie da, dann sieht sie her
-@shot('f',24)
+@shot('f',8)
 def f3(D):
     open_char('frau'); piv,L,L2=kueche(day=.10,moon=1.2,licht=0,offen=0); ch=Char('Frau'); c=camera(19,None); eg=[]
     for sd in 'LR':

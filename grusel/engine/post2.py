@@ -125,7 +125,7 @@ def geraet(x,k,t,T,n):
         I,d=osd(I,[('WÄRMEBILD',70,150,34),('%.1fx'%({'c':3.2,'d':4.8,'f':3.6,'i':3.4}[k]),OW-190,150,34),('02:%02d:%02d'%({'c':3,'d':3,'f':4,'i':9}[k],int(12+T)%60),70,1660,34),('AKKU 41 %',OW-275,1660,34)]); cx,cy=OW//2,900
         for a,b in (((cx-70,cy),(cx-22,cy)),((cx+22,cy),(cx+70,cy)),((cx,cy-70),(cx,cy-22)),((cx,cy+22),(cx,cy+70))): d.line((a,b),fill=(235,238,235),width=3)
         return np.asarray(I,np.float32)/255
-    y=agx(x*np.float32(1.9),.0,1,1.05).mean(-1); y=cv2.resize(y,(360,640),interpolation=cv2.INTER_AREA); C=[c for c in CUTS if c['src']==k][0]; D=C['b']-C['a']+.05; g=max(max(0,1-abs(t-q*D)/.09) for q in (.47,.80))
+    y=agx(x*np.float32(1.9),.0,1,1.05).mean(-1); y=cv2.resize(y,(360,640),interpolation=cv2.INTER_AREA); C=[c for c in CUTS if c['src']==k][0]; D=C['b']-C['a']+.05; g=max(max(0,1-abs(t-q*D-.06)/.14) for q in (.47,.80))
     y=y+r.normal(0,.030,y.shape); 
     if g>.05:
         for _ in range(9): a=r.integers(0,620); h=r.integers(4,60); y[a:a+h]=np.roll(y[a:a+h],int(r.normal(0,70)*g),1)+r.normal(0,.25*g)
@@ -139,13 +139,14 @@ def frame(n):
         y=np.zeros((OH,OW,3),np.float32); u=T-LAST; y=over(y,END,ss(.10,.40,u)); return (np.clip(y+GR[n%6][:OH,:OW,None]*.006,0,1)*255+.5).astype(np.uint8)
     C=[c for c in CUTS if c['a']<=T+1e-6][-1]; k,a,b=C['src'],C['a'],C['b']; sp=(C['o']-C['i'])/(b-a)
     if k not in SQ: SQ.clear(); SQ[k]=Seq(k)
-    t=T-a; x=SQ[k].at((C['i']+t*sp)*FPS[k]); ev,con,sat=G[k]
+    t=T-a; _q=(C['i']+t*sp)*FPS[k]; x=SQ[k].raw(int(_q)) if k in CC else SQ[k].at(_q); ev,con,sat=G[k]
     if C['z']>1:  # naehere Einstellung aus demselben Bild
         zw,zh=720/C['z'],1280/C['z']; M=np.array([[zw/720,0,(720-zw)*C['cx']],[0,zh/1280,(1280-zh)*C['cy']]],np.float32); x=np.expm1(cv2.warpAffine(np.log1p(x*8),M,(720,1280),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE))/8
     x=cv2.resize(np.log1p(x*8),(OW,OH),interpolation=cv2.INTER_CUBIC); bl=cv2.GaussianBlur(x,(0,0),1.6); x=np.expm1(np.clip(x+.55*(x-bl),0,None))/8
     if 0:  # Laterne dicht am Koerper: helle Flaechen sanft zurueckholen (Abwedeln/Nachbelichten)
         lm=cv2.GaussianBlur(cv2.resize(x,(270,480),interpolation=cv2.INTER_AREA)@np.array([.4,.5,.1],np.float32),(0,0),2.5); x=x*cv2.resize(np.maximum(1/(1+np.maximum(lm-.12,0)/.24),.075),(OW,OH))[...,None]
-    sm=cv2.resize(np.minimum(x,6),(270,480),interpolation=cv2.INTER_AREA); hi=np.maximum(sm-.45,0); g=cv2.GaussianBlur(hi,(0,0),5)*.30+cv2.GaussianBlur(hi,(0,0),22)*.42; gl=(g@np.array([.45,.45,.1],np.float32))[...,None]; g=np.where(g[...,:1]>g[...,2:]*1.3,g*.35+gl*np.array([1.05,.62,.30],np.float32)*.65*(.45 if k=='p' else 1),g); x=x+cv2.resize(g,(OW,OH))
+    foto=EP=='2' and k=='n' and t/(b-a)>.33; ev-=.75*foto  # helles Handyfoto: Kamera blendet ab, kaum Lichthof
+    sm=cv2.resize(np.minimum(x,6)*(.55 if foto else 1),(270,480),interpolation=cv2.INTER_AREA); hi=np.maximum(sm-.45,0); g=cv2.GaussianBlur(hi,(0,0),5)*.30+cv2.GaussianBlur(hi,(0,0),22)*.42; gl=(g@np.array([.45,.45,.1],np.float32))[...,None]; g=np.where(g[...,:1]>g[...,2:]*1.3,g*.35+gl*np.array([1.05,.62,.30],np.float32)*.65*(.45 if k=='p' else 1),g); x=x+cv2.resize(g,(OW,OH))
     if k=='p':  # Fensterlicht: warm verlaufend statt flach gelb
         w=np.clip((x[...,:1]-x[...,2:]*1.6)/.5,0,1); x=x*(1-w)+w*np.minimum(x,1.1)*np.array([.62,.50,.42],np.float32)
     if k in TH|CC: y=geraet(x,k,t,T,n)

@@ -75,7 +75,17 @@ def add_es(hair=True,n=2600,ln=(.45,.95),seed=2):
     im=bpy.data.images['auge']; q=np.zeros(im.size[0]*im.size[1]*4,np.float32); im.pixels.foreach_get(q); q=q.reshape(-1,4); q[:,:3]*=np.array([.42,.38,.33]); im.pixels.foreach_set(q.ravel()); im.update()
     for o in ch.parts:
         if 'teeth' in o.name: tint_obs([o],(.42,.33,.20),.6,.8)
-    return ch
+    ohren(ch); return ch
+def ohren(ch):
+    """Dunkle Kopfhaut seitlich begrenzen, damit die Ohrmuscheln hautfarben bleiben."""
+    c=0; e=ch.r.data.bones['eye.L'].head_local; hx=[abs(v.co.x) for v in ch.b.data.vertices if e.z+.045<v.co.z<e.z+.055 and v.co.y>e.y and abs(v.co.x)<.12]; w=max(hx)-.023
+    for nt in list(bpy.data.node_groups)+[m.node_tree for m in ch.b.data.materials if m and m.node_tree]:
+        for mx in [n for n in nt.nodes if n.type=='MATH' and n.operation=='MAXIMUM' and n.inputs[1].links and n.inputs[1].links[0].from_node.type=='MATH' and n.inputs[1].links[0].from_node.operation=='MULTIPLY']:
+            at=[n for n in nt.nodes if n.type=='ATTRIBUTE' and n.attribute_name=='rest']
+            if not at: continue
+            sx=nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(at[0].outputs['Vector'],sx.inputs[0]); ab=nt.nodes.new('ShaderNodeMath'); ab.operation='ABSOLUTE'; nt.links.new(sx.outputs[0],ab.inputs[0]); mr=nt.nodes.new('ShaderNodeMapRange'); mr.interpolation_type='SMOOTHSTEP'; mr.inputs['From Min'].default_value=w-.003; mr.inputs['From Max'].default_value=w+.003; mr.inputs['To Min'].default_value=1; mr.inputs['To Max'].default_value=0; nt.links.new(ab.outputs[0],mr.inputs['Value'])
+            mu=nt.nodes.new('ShaderNodeMath'); mu.operation='MULTIPLY'; nt.links.new(mx.inputs[1].links[0].from_socket,mu.inputs[0]); nt.links.new(mr.outputs[0],mu.inputs[1]); nt.links.new(mu.outputs[0],mx.inputs[1]); c+=1
+    print('OHREN',c,round(w,4),round(max(abs(v.co.x) for v in ch.b.data.vertices if e.z-.04<v.co.z<e.z+.02 and v.co.y>e.y+.03 and abs(v.co.x)<.14),4),flush=True)
 def strands(ch,n=1500,ln=(.45,.9),seed=2,part=.8,R=.112):
     """Lange Haare vom Haaransatz, haengen in Weltkoordinaten nach unten."""
     b=ch.r.data.bones; e=b['eye.L'].head_local; rng=np.random.default_rng(seed); g=ch.b.vertex_groups['body'].index; vs=[]
@@ -226,11 +236,11 @@ def k2(D):
         e=liegt(ch,ph,t,px=(-.62,2.72,.98)); ch.rot('head',(0,1,0),angst(ch,t,D)); bl=lid(t,[.30*D]); ch.eyes(V((0,0,0))+V(sacc(t,[(0,.6,.6,1.2),(.42*D,-.2,1.2,1.4),(.66*D,-.70,2.3,1.6)]))); w=smooth(.2*D,.7*D,t); ch.face(eyeBlink=bl,eyeWide=(.4+.6*w)*(1-bl),browInnerUp=.5+.5*w,jawOpen=.06+.16*w,mouthStretch=.4*w); k=t/D; look(c,(-.10-.10*k,2.62+.05*k,1.10-.03*k),e+V((0,0,-.01)),lerp(56,66,k),focus=e,t=t,shake=.005)
     return f
 # Gestalt an der Decke, Kopf ueber Bens Kopf, Gesicht nach unten
-def decke(ch,t,z=0.,y=3.02,grin=None,to=None,turn=0,breathe=1):
+def decke(ch,t,z=0.,y=3.02,grin=None,to=None,turn=0,breathe=1,arm=((.95,-.30,.12),(.30,.55,.75),(.1,.8,.6))):
     ch.r.rotation_euler=(math.pi/2,0,math.pi); ch.r.location=(-.75,0,2.24-z); ch.reset()
     for sd,s in (('L',1),('R',-1)):
         ch.rot(f'upperleg01.{sd}',(0,1,0),-38*s); ch.rot(f'upperleg01.{sd}',(1,0,0),-22); ch.rot(f'lowerleg01.{sd}',(1,0,0),70)
-        ch.arm(sd,(.95*s,-.30,.12),(.30*s,.55,.75),(.1*s,.8,.6)); ch.curl(sd,18+4*math.sin(t*2+s),8)
+        ch.arm(sd,*[(q[0]*s,q[1],q[2]) for q in arm]); ch.curl(sd,18+4*math.sin(t*2+s),8)
     ch.rot('neck02',(1,0,0),-5); ch.rot('head',(1,0,0),8); ch.rot('head',(0,0,1),turn+2*br(t,.15)*breathe); h=ch.wp('head'); ch.r.location.y+=y-h.y; bpy.context.view_layer.update()
     ch.eyes(to or (-.75,3.05,.6)); ch.face(**(grin or {}))
 def hide_long(ch):
@@ -240,7 +250,7 @@ def hide_long(ch):
 def l2(D):
     ch=bett(); es=add_es(); hide_long(es); sf=strands(es,1700,(.5,1.0)); ph=phone('foto3',1.3); c=camera(24,None); area((1.3,3.2,1.5),(-.7,2.2,2.3),5,(.45,.62,1),.5)
     def f(t):
-        e=liegt(ch,ph,t); ch.eyes(ph['root'].matrix_world.translation); ch.face(eyeWide=.7,browInnerUp=.8); decke(es,t,.02,grin=dict(eyeWide=.6)); sf(t); k=smooth(0,D,t); look(c,(1.62,.75-.05*k,1.10+.10*k),lerp((-.72,2.85,.80),(-.72,2.75,1.55),k),lerp(27,24,k),t=t,shake=.007)
+        e=liegt(ch,ph,t); ch.eyes(ph['root'].matrix_world.translation); ch.face(eyeWide=.7,browInnerUp=.8); decke(es,t,.02,grin=dict(eyeWide=.6),arm=((.62,-.16,.72),(.42,.42,.80),(.1,.75,.65))); sf(t); k=smooth(0,D,t); look(c,(1.62,.75-.05*k,1.10+.10*k),lerp((-.72,2.85,.80),(-.72,2.75,1.55),k),lerp(27,24,k),t=t,shake=.007)
     return f
 @shot('m',10)
 def m2(D):

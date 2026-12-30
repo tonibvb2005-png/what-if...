@@ -360,8 +360,10 @@ def lerp(a, b, k): return V(a).lerp(V(b), k) if hasattr(a, '__len__') else a+(b-
 def flick(t, a=.12): return 1+a*(noise.noise(V((t*5, 1.3, 0)))+.6*noise.noise(V((t*13, 4.3, 0))))
 
 def setup(w=720, h=1280, spp=24, threads=None):
+    for o in bpy.data.objects:  # Hilfskoerper aus fremden Modellen nie zeigen
+        if 'stash' in o.name.lower(): o.hide_render = True
     s = S(); r = s.render; r.engine = 'CYCLES'; r.resolution_x = w; r.resolution_y = h; r.resolution_percentage = 100; c = s.cycles
-    c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_prefilter = 'FAST'
+    c.samples = 4 if spp == 6 else spp; c.light_sampling_threshold = .05 if spp == 6 else .01; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_prefilter = 'FAST'
     c.max_bounces = 3; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 2; c.transparent_max_bounces = 8; c.volume_bounces = 0; c.sample_clamp_indirect = 3; c.caustics_reflective = c.caustics_refractive = False
     c.blur_glossy = 1; r.use_persistent_data = True; r.use_motion_blur = False; s.render.film_transparent = False
     if threads: r.threads_mode = 'FIXED'; r.threads = threads
