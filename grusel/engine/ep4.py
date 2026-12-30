@@ -46,9 +46,9 @@ def kanzel(aussen=False):
         k=(i+.6)/12.2; p=V((0,h+.95-.85*k*(z+.1)/(z+1.05)*1.0,0)); zz=-.1+(z+1.05)*k*.93; yy=h+.95-.85*(zz+.1)/(z+1.05); R.append((yy,zz)); beam((-.36,yy,zz),(.36,yy,zz),.052,.052,bm)
     return R
 def nacht(nebel=.030,moon=1.,fognow=True):
-    world((.010,.016,.028),1.0*moon); sky((.010,.016,.032),(.055,.080,.125),1.0)
-    l=bpy.data.lights.new('mond','SUN'); l.energy=1.5*moon; l.color=(.55,.70,1); l.angle=.01; o=link(bpy.data.objects.new('mond',l)); o.rotation_euler=V((-.45,.62,-.72)).to_track_quat('-Z','Y').to_euler()
-    FOG.append(((.050,.070,.105),nebel,.16,1.0))
+    world((.0032,.0050,.0092),1.0*moon); sky((.0035,.0060,.0130),(.020,.031,.053),1.0)
+    l=bpy.data.lights.new('mond','SUN'); l.energy=1.15*moon; l.color=(.55,.70,1); l.angle=.01; o=link(bpy.data.objects.new('mond',l)); o.rotation_euler=V((-.45,.62,-.72)).to_track_quat('-Z','Y').to_euler()
+    FOG.append(((.017,.026,.043),nebel,.16,1.0))
 def gestalt(loc,rz=0,s=1.28,link_=True):
     es=add_es(); hide_long(es); es.r.scale=(s*.92,s*.92,s*1.06); es.r.location=(*loc,float(gh([loc[0]],[loc[1]])[0])-.05); es.r.rotation_euler=(0,0,math.radians(rz)); es.reset(); steh(es); return es
 def steh(es,t=0,neig=0):
@@ -58,12 +58,12 @@ def steh(es,t=0,neig=0):
 # ------------------------------------------------------------------ a: Waldrand, zwischen den Staemmen steht etwas
 @shot('a',8)
 def a4(D):
-    open_char(None); boden(); baeume(); gras(26000,(-5,5,-16,1.5)); nacht(.026); es=gestalt((1.55,-27.5),0); dark(es); es.b.data.materials.clear(); es.b.data.materials.append(bpy.data.materials['Schatten']); c=camera(35,None); area((1.2,-24.5,3.5),(1.55,-27.5,1.8),38,(.55,.70,1),.8)
+    open_char(None); boden(); baeume(); gras(26000,(-5,5,-16,1.5)); nacht(.026); es=gestalt((1.55,-27.5),0); dark(es); es.b.data.materials.clear(); es.b.data.materials.append(bpy.data.materials['Schatten']); c=camera(35,None); area((1.2,-24.5,3.5),(1.55,-27.5,1.8),6,(.55,.70,1),.8)
     def f(t): k=t/D; look(c,(-.3+.25*k,1.0-3.6*k,1.35),(.55+.6*k,-27,2.7),lerp(38,48,k),t=t,shake=.02)
     return f
 @shot('b',8)
 def b4(D):
-    open_char('martin'); boden(); baeume(); gras(20000,(-6,6,-13,2),h=(.12,.42)); kanzel(); nacht(.030); ch=Char('Martin'); sitz(ch); c=camera(28,None); area((0,-.2,HZ+1.9),(0,.1,HZ+1),1.0,(1,.62,.32),.1); area((-3,-5,5.5),(0,-.6,HZ+.9),60,(.5,.66,1),1.2)
+    open_char('martin'); boden(); baeume(); gras(20000,(-6,6,-13,2),h=(.12,.42)); kanzel(); nacht(.030); ch=Char('Martin'); sitz(ch); c=camera(28,None); area((0,-.2,HZ+1.9),(0,.1,HZ+1),1.0,(1,.62,.32),.1); area((-3,-5,5.5),(0,-.6,HZ+.9),16,(.5,.66,1),.8)
     def f(t): k=smooth(-.1*D,1.1*D,t); sitz(ch,t); ch.eyes((0,-20,1)); ch.face(); look(c,(2.9-.5*k,-7.6+1.0*k,.75+.25*k),(0,-.2,3.05),27,t=t,shake=.012)
     return f
 def sitz(ch,t=0,geraet=None,turn=0,nick=0):
@@ -77,9 +77,23 @@ def fernrohr():
 def halten(ch,G,u,t):
     """u=1: am Auge, u=0: abgesetzt."""
     e=ch.wp('eye.R'); p=lerp(e+V((.02,-.26,-.34)),e+V((0,-.135,-.002)),u); j=V((noise.noise(V((t*2,1,2))),0,noise.noise(V((t*2,5,2)))))*.003; p=p+j; G.location=p; G.rotation_euler=(math.radians(lerp(-28,0,u)),0,0)
-    ch.reach('R',p+V((-.050,.045,-.075)),(-1,.1,-1),(.35,-.55,.80)); ch.curl('R',42,24)
+    q=G.rotation_euler.to_matrix(); L=lambda x,y,z:p+q@V((x,y,z))
+    palm(ch,'R',L(-.036,.004,-.010),q@V((.30,-.12,.95)),q@V((.95,0,-.30)),(-1,.1,-1),lift=.020)
+    fing(ch,'R',{i:(25,35,25) for i in (2,3,4,5)}); g=[tip(ch,'R',i,L(.030,y,.0335)) for i,y in ((2,-.044),(3,-.021),(4,.001),(5,.021))]; g.append(tip(ch,'R',1,L(.012,-.020,-.0400))); G['fehler']=[round(x*1000,1) for x in g]
+def glanz():
+    """Schwaches Schimmern der Augen der Gestalt (nicht das von Martin)."""
+    au=[]
+    for m in bpy.data.materials:
+        if m.name.startswith('Auge') and m.node_tree and m.name not in ERST.get('auge',()):
+            b_=[x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED'][0]
+            if b_.inputs['Base Color'].links: m.node_tree.links.new(b_.inputs['Base Color'].links[0].from_socket,b_.inputs['Emission Color'])
+            au.append(b_)
+    def f(v):
+        for x in au: x.inputs['Emission Strength'].default_value=v
+    return f
+ERST={}
 def innen(char='martin',front=True):
-    open_char(char); boden(); baeume(n=.8); kanzel(); nacht(.032); prop('plastic_thermos',(.55,-.80,HZ+1.003),0,.9,gain=.5); area((-.9,-2.6,HZ+2.0),(0,0,HZ+.8),17,(.48,.64,1),.6); area((.9,-1.5,HZ+1.3),(0,0,HZ+.8),1.4,(1,.70,.42),.25); return Char('Martin')
+    open_char(char); boden(); baeume(n=.8); kanzel(); nacht(.032); prop('plastic_thermos',(.55,-.80,HZ+1.003),0,.9,gain=.5); area((-1.25,-1.9,HZ+2.0),(0,0,HZ+.95),11,(.46,.63,1),.22); area((.85,-1.1,HZ+.95),(0,0,HZ+.85),.30,(1,.66,.36),.10); ch=Char('Martin'); ERST['auge']=[m.name for m in bpy.data.materials if m.name.startswith('Auge')]; return ch
 # e: setzt das Geraet ab, schaut noch mal hin
 @shot('e',12)
 def e4(D):
@@ -103,13 +117,13 @@ def h4(D):
     r=link(bpy.data.objects.new('foto',None)); a=box((0,0,0),(.090,.0012,.116),flat('Papier',(.55,.52,.46),.6),bevel=.0005); q=quad([(-.039,-.0012,-.045),(.039,-.0012,-.045),(.039,-.0012,.051),(-.039,-.0012,.051)],m); 
     for l in q.data.loops: v=q.data.vertices[l.vertex_index].co; q.data.uv_layers[0].data[l.index].uv=((v.x+.039)/.078,(v.z+.045)/.096)
     a.parent=q.parent=r; r.location=(-.18,-.748,HZ+1.062); r.rotation_euler=(math.radians(-9),0,math.radians(180)); r.scale=(1,1,1)
-    prop('plastic_thermos',(.02,-.80,HZ+1.003),0,.9,gain=.5); area((-.2,-.05,HZ+1.6),(-.18,-.75,HZ+1.05),1.6,(1,.74,.48),.12); c=camera(60,2.2)
+    prop('plastic_thermos',(.02,-.80,HZ+1.003),0,.9,gain=.5); area((.28,-.42,HZ+1.45),(-.18,-.75,HZ+1.05),.62,(1,.70,.42),.05); c=camera(60,2.2)
     def f(t): k=smooth(0,D,t); look(c,(-.02-.08*k,-.10-.16*k,HZ+1.17-.04*k),(-.165,-.76,HZ+1.075),lerp(50,56,k),focus=(-.18,-.75,HZ+1.06),t=t,shake=.005)
     return f
 # j: nur nach vorne geschaut. Kamera wandert, hinter ihm die offene Leiter
 @shot('j',10)
 def j4(D):
-    ch=innen(); G=fernrohr(); c=camera(35,2.6); area((0,2.6,HZ+1.8),(0,.8,HZ+.9),16,(.45,.62,1),.6)
+    ch=innen(); G=fernrohr(); c=camera(35,2.6); area((0,2.6,HZ+1.8),(0,.8,HZ+.9),6,(.42,.60,1),.4)
     def f(t):
         u=1-smooth(.02*D,.20*D,t); sitz(ch,t,turn=0); halten(ch,G,u,t); e=(ch.wp('eye.L')+ch.wp('eye.R'))/2; bl=lid(t,[.24*D]); w=smooth(.25*D,.42*D,t); ch.eyes(sacc(t,[(0,0,-14,HZ),(.36*D,-6,-9,HZ+1.0),(.62*D,-12,-2,HZ+1.0)])); ch.face(eyeBlink=bl,eyeWide=.9*w*(1-bl),browInnerUp=.9*w,jawOpen=.04+.12*w,mouthStretch=.3*w)
         k=smooth(.10*D,D,t); foc=e.lerp(V((0,.85,HZ+1.1)),smooth(.55*D,.75*D,t)); look(c,(lerp(.10,.50,k),lerp(-.98,-.86,k),HZ+lerp(1.22,1.36,k)),lerp(e+V((.05,0,-.06)),V((.0,.9,HZ+1.0)),k*.62),lerp(34,29,k),focus=foc,t=t,shake=.006)
@@ -117,7 +131,7 @@ def j4(D):
 # l: die Leiter. Haende
 @shot('l',12)
 def l4(D):
-    open_char(None); boden(); baeume(n=.6); R=kanzel(); nacht(.045); es=add_es(); hide_long(es); sf=strands(es,1500,(.4,.8),part=.1); area((.8,2.9,HZ+1.6),(0,1.2,HZ-.6),16,(.50,.66,1),.5); area((-.3,.3,HZ+1.9),(0,1.0,HZ),2.2,(.7,.82,1),.2); c=camera(26,2.8); print('SPROSSEN',R)
+    open_char(None); boden(); baeume(n=.6); R=kanzel(); nacht(.045); es=add_es(); hide_long(es); sf=strands(es,1500,(.4,.8),part=.1); area((1.1,2.5,HZ+1.3),(0,1.2,HZ-.5),8,(.46,.63,1),.18); area((-.3,.3,HZ+1.9),(0,1.0,HZ),.32,(.6,.76,1),.15); c=camera(26,2.8); print('SPROSSEN',R)
     def f(t):
         n=lambda i:V((0,*R[i])); st=[(.16*D,.30*D),(.62*D,.76*D)]; a,b=[smooth(p,q,t) for p,q in st]; hoch=.18*a+.30*b
         es.r.location=(0,1.62-.10*hoch,HZ-2.72+hoch); es.r.rotation_euler=(0,0,0); es.reset(); es.rot('spine02',(1,0,0),6); es.rot('neck02',(1,0,0),14); es.rot('head',(1,0,0),14-16*b)
@@ -132,19 +146,20 @@ def hinten(es,t,h,neig=0,x=-.17,y=.66,grin=None,to=None):
     q=(es.wp('eye.L')+es.wp('eye.R'))/2; es.r.location=(x-q.x,y-q.y,HZ+h-q.z); bpy.context.view_layer.update(); es.eyes(to or (0,-3,HZ+1)); es.face(**(grin or {}))
 @shot('m',12)
 def m4(D):
-    ch=innen(); es=add_es(); hide_long(es); sf=strands(es,1700,(.35,.75),part=.72); c=camera(45,2.6); b=area((-.6,2.4,HZ+1.9),(0,.9,HZ+1),15,(.45,.62,1),.5); area((.25,-.35,HZ+1.95),(-.25,.9,HZ+1.1),.9,(.62,.76,1),.1)
+    ch=innen(); es=add_es(); hide_long(es); sf=strands(es,1700,(.35,.75),part=.72); c=camera(45,2.6); b=area((-.9,2.3,HZ+2.0),(-.2,.9,HZ+1.2),7,(.42,.60,1),.25); G_=glanz()
     def f(t):
         sitz(ch,t,turn=0,nick=1); e=(ch.wp('eye.L')+ch.wp('eye.R'))/2; bl=lid(t,[.20*D,.58*D]); ch.eyes(sacc(t,[(0,.2,-12,HZ+.4),(.28*D,-9,-3,HZ+1.0),(.50*D,3,-9,HZ+.6),(.72*D,-10,-2,HZ+1.1)])); tr=.12*math.sin(t*23)*smooth(.5*D,.8*D,t); ch.face(eyeBlink=bl,eyeWide=1-bl,browInnerUp=1,jawOpen=.13+.04*math.sin(t*7),mouthStretch=.45+tr,mouthFrown=.4)
-        r=smooth(.16*D,.66*D,t); hinten(es,t,lerp(.45,1.30,r),neig=-16*smooth(.66*D,.86*D,t),x=-.335,y=lerp(1.02,.72,smooth(.55*D,D,t)),grin=dict(eyeWide=1),to=tuple(c.location)); sf(t,.006); k=smooth(0,D,t); look(c,e+V((.22-.04*k,-1.02+.06*k,.05)),e+V((-.10,0,-.01)),lerp(40,44,k),focus=e.lerp(es.wp('head'),smooth(.62*D,.80*D,t)*.75),t=t,shake=.005)
+        r=smooth(.16*D,.66*D,t); hinten(es,t,lerp(.45,1.30,r),neig=-16*smooth(.66*D,.86*D,t),x=-.335,y=lerp(1.02,.72,smooth(.55*D,D,t)),grin=dict(eyeWide=.6),to=tuple(c.location)); G_(.22*smooth(.60*D,.80*D,t)); sf(t,.006); k=smooth(0,D,t); look(c,e+V((.22-.04*k,-1.02+.06*k,.05)),e+V((-.10,0,-.01)),lerp(40,44,k),focus=e.lerp(es.wp('head'),smooth(.62*D,.80*D,t)*.75),t=t,shake=.005)
     return f
 # n: direkt hinter ihm
 @shot('n',16)
 def n4(D):
-    ch=innen(); es=add_es(); hide_long(es); sf=strands(es,2300,(.35,.75),part=.9); c=camera(60,3.2); area((-.7,-.25,HZ+1.7),(-.2,.2,HZ+1.15),1.6,(.62,.76,1),.12); area((-.6,2.2,HZ+1.9),(0,.6,HZ+1),12,(.45,.62,1),.5)
+    ch=innen(); es=add_es(); hide_long(es); sf=strands(es,2300,(.35,.75),part=.9); c=camera(60,3.2); KL=area((-.55,-1.0,HZ+1.62),(-.1,-.1,HZ+1.15),0,(.72,.84,1),.04); area((-.95,1.9,HZ+2.0),(-.15,.4,HZ+1.2),5,(.42,.60,1),.2); G_=glanz()
     def f(t):
         sitz(ch,t,turn=0,nick=2); e=(ch.wp('eye.L')+ch.wp('eye.R'))/2; sp=smooth(.12*D,.16*D,t)*(1-smooth(.50*D,.54*D,t)); talk=sp*abs(math.sin(t*9.5)*.7+.3*math.sin(t*15.1)); gr=smooth(.60*D,.72*D,t); lg=smooth(.905*D,.965*D,t)**2; bl=lid(t,[.30*D]); cl=smooth(.52*D,.56*D,t)
         ch.eyes(sacc(t,[(0,2,-9,HZ+.7),(.20*D,-9,-1,HZ+1.0),(.44*D,-1,-9,HZ+.5)])); ch.face(eyeBlink=max(bl,.96*cl),eyeWide=1-max(bl,cl),browInnerUp=1,jawOpen=.10+.03*math.sin(t*11),mouthStretch=.6,mouthFrown=.5)
         G={k:v*gr for k,v in GRIN.items()}; G['eyeWide']=1; G['jawOpen']=max(G.get('jawOpen',0),.42*talk); G['mouthUpperUp']=max(G.get('mouthUpperUp',0),.25*talk)
+        G_(.13*smooth(.18*D,.34*D,t)*(1-lg)); KL.data.energy=1.5*lg
         if lg>.01: G={k:lerp(GRIN.get(k,0),SCREAM.get(k,0),lg) for k in {*GRIN,*SCREAM}}
         hinten(es,t,lerp(1.24,1.20,lg),neig=-20+8*gr,x=lerp(-.215,-.10,lg),y=lerp(lerp(.34,.27,smooth(0,.5*D,t)),-.42,lg),grin=G,to=tuple(c.location) if gr>.2 else tuple(e)); sf(t,.004); k=smooth(0,.9*D,t); look(c,e+V((.02,-1.05+.22*k,.03)),e+V((-.075,.0,-.02)),lerp(46,54,k),focus=e.lerp(es.wp('eye.L'),smooth(.12*D,.3*D,t)),t=t,shake=.005+.02*lg)
     return f

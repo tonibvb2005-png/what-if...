@@ -44,7 +44,7 @@ def stille(a,b,g=.12):
 def vibr(t0,n=2):
     for i in range(n): m=int(.34*SR); q=np.arange(m)/SR; x=np.sin(2*np.pi*158*q)*(.6+.4*np.sign(np.sin(2*np.pi*31*q)))+.3*np.sin(2*np.pi*316*q); put(fx,filt(x,90,1500)*env(m,.015,.05),t0+i*.46,.20,.25,.12)
 def klick(t0,g=.3,f=2400,pan=0): m=int(.05*SR); q=np.arange(m)/SR; put(fx,(filt(rng.normal(0,1,m),900,7000)*np.exp(-q*190)+.5*np.sin(2*np.pi*f*q)*np.exp(-q*120)),t0,g,pan,.2)
-def schloss(t0): [klick(t0+d,g,f) for d,g,f in ((0,.30,1900),(.09,.42,1300),(.13,.20,2600))]; thud(t0+.10,.22)
+def _alt_schloss(t0): [klick(t0+d,g,f) for d,g,f in ((0,.30,1900),(.09,.42,1300),(.13,.20,2600))]; thud(t0+.10,.22)
 def schreck(t0,g=1.):
     """Orchestraler Stich: Cluster, Rauschen, Subschlag."""
     m=int(1.9*SR); q=np.arange(m)/SR; x=sum(np.sign(np.sin(2*np.pi*f*q*(1+.006*np.sin(2*np.pi*(5+i)*q)))) for i,f in enumerate((233,247,311,330,466,494,659,699,932,988)))/10; x=filt(x,220,5200)*np.exp(-q*2.3); nz=filt(rng.normal(0,1,m),700,8000)*np.exp(-q*6)*.55; put(fx,(x*.75+nz)*np.minimum(1,q/.006),t0,.62*g,0,.55); boom(t0,1.15*g,38)
@@ -57,38 +57,63 @@ def schleif(t0,d,g=.22,lp=900): m=int(d*SR); q=np.arange(m)/SR; x=filt(rng.norma
 def piep(t0,f=1250,g=.10): m=int(.11*SR); q=np.arange(m)/SR; put(fx,np.sin(2*np.pi*f*q)*env(m,.004,.03),t0,g,.2,.25)
 def glitch(t0,d=.16,g=.22): m=int(d*SR); x=np.repeat(rng.normal(0,1,m//24+1),24)[:m]*(rng.random(m//600+1).repeat(600)[:m]>.35); put(fx,x,t0,g,0,.1)
 
+import glob
+# ---- echte Aufnahmen (alle CC0, opengameart.org)
+def E(n):
+    p=[q for q in glob.glob('sfx/cc0/'+n+'*')][0]; x=rd(p); k=int(np.argmax(np.abs(x)>.12)); return x[max(0,k-int(.004*SR)):]
+def roh(n): return rd([q for q in glob.glob('sfx/cc0/'+n+'*')][0])
+def tempo(x,r): return np.interp(np.arange(0,len(x)-1,r),np.arange(len(x)),x)      # r<1: tiefer und laenger
+def spiel(n,t0,g=.3,pan=0,rev=.25,r=1.,lo=None,hi=None,d=None,aus=.08):
+    x=E(n); x=tempo(x,r) if r!=1 else x; x=filt(x,lo,hi) if lo or hi else x.copy()
+    if d: x=x[:int(d*SR)]
+    m=min(len(x)//2,int(aus*SR)); x[-m:]*=np.linspace(1,0,m); put(fx,x/np.abs(x).max(),t0,g,pan,rev)
+def rueck(n,t1,d,g=.25,r=1.,hi=6000):
+    """Rueckwaerts abgespielt, endet genau bei t1: saugt in den Schreck hinein."""
+    x=tempo(E(n),r)[:int(d*SR)][::-1].copy(); x=filt(x,120,hi)*np.linspace(0,1,len(x))**2; put(fx,x/np.abs(x).max(),t1-len(x)/SR,g,0,.35)
+def schloss(t0): spiel('UnlockDoor',t0-.02,.42,.05,.22); spiel('keys_01',t0-.16,.10,.15,.2); spiel('metal_hit_04',t0+.10,.10,.05,.2); thud(t0+.10,.18)
+def flaeche(n,pts,g):
+    x=roh(n); x=loop(x/np.sqrt((x**2).mean())*.1,N); globals()['bed']=bed+np.stack([x,np.roll(x,int(.013*SR))],1)*(lev(pts)*g)[:,None]
+def hieb(t0,g=1.,art='blitz'):
+    """Schreckmoment aus Schichten: Anschlag, Schrei, Metall, Tiefe, Hall. Alles beginnt auf derselben Probe."""
+    a=dict(blitz=dict(js=1.,sch=.62,sr=.80,met=.42,tief=1.),stich=dict(js=.75,sch=.0,sr=1.,met=.55,tief=.8),schrei=dict(js=.85,sch=.85,sr=.66,met=.30,tief=1.))[art]
+    spiel('jumpscare',t0,.95*a['js']*g,0,.45,1.,45)
+    if a['sch']: spiel('scream_horror1',t0,.75*a['sch']*g,-.25,.50,a['sr'],200,7500,1.7,.7); spiel('high_pitch_scream.',t0+.012,.60*a['sch']*g,.30,.55,a['sr']*.92,250,7000,1.3,.6)
+    spiel('scrape28',t0,.70*a['met']*g,.45,.5,.55,350,6500,1.1,.8); spiel('scrape29',t0+.006,.70*a['met']*g,-.45,.5,.42,250,6000,1.3,.9)
+    spiel('metal_slam_01',t0,.55*g,0,.6,.7); spiel('qubodup-DoorClose02',t0,.60*g,0,.5,.62,30,1600); boom(t0,1.25*a['tief']*g,36); spiel('fern',t0,.55*a['tief']*g,0,.2,1.,24,220,3.2,1.6)
 if EP=='2':
     grund([(0,.55),(B('b'),.7),(A('c'),.4),(A('e'),.6),(B('e'),.8),(A('g'),.35),(A('h'),.6),(B('i'),1.),(A('j'),.5),(A('k'),.7),(B('k'),.9),(A('l'),1.1),(B('l'),1.3),(A('m'),.7),(A('n'),.8),(B('n'),1.),(A('o'),.35),(A('o',.8),1.3),(A('o',.965),1.6),(END,0),(T,0)])
     boom(.05,.8); vibr(.30,1); shimmer(1.0,2.2,.05); boom(wt('b',3)-.05,.7); boom(A('c'),.25)
-    schloss(A('d',.22)); schloss(A('d',.60)); cr(c1,1,1.,A('d',.8),.08,.1,1800)
-    boom(A('e',.30),.8); sog(A('e',.30)-.7,.7,.14); schleif(A('f'),2.6,.30); [thud(A('f')+.62*i+.35,.30,-.1) for i in range(4)]; cr(c2,6,1.6,A('f',.2),.16,.2,1800)
+    spiel('keys_02',A('d',.03),.14,.1,.2); schloss(A('d',.22)); schloss(A('d',.60)); spiel('keys_03',A('d',.82),.12,.15,.2)
+    boom(A('e',.30),.8); sog(A('e',.30)-.7,.7,.14); [spiel(n,A('f')+q,.34,-.15,.3,.55,60,1700,d,.25) for n,q,d in (('scrape30',.05,.85),('scrape28',.95,.75),('scrape31',1.75,.85))]; schleif(A('f'),2.6,.13); [spiel('wood_hit_09',A('f')+.62*i+.35,.26,-.1,.3,.8) for i in range(4)]; spiel('wood_squeak_01',A('f',.25),.10,.2,.3,.6); cr(c2,6,1.6,A('f',.2),.12,.2,1800)
     piep(A('g',.05),900,.04); vibr(A('g',.53),2); boom(A('g',.53),.45); atem(A('h',.35),2,.07); boom(A('i',.1),.6); shimmer(A('i',.1),2.5,.06); boom(wt('i',7)-.05,.9)
     cr(c1,13,1.8,A('j',.35),.14,.5,1800); herz(A('k'),B('m')-A('k'),.3,1.1,.55); shimmer(A('k',.2),2.3,.05,700)
     boom(A('l')+.05,1.1,40); cr(c2,14,1.5,A('l',.45),.20,-.2,2200); fluester(A('l',.4),2.4,.07,-.3); schleif(A('m',.15),1.2,.07,2500); atem(A('m'),2,.11,1.1); fluester(A('m',.3),1.6,.06,.4)
     vibr(A('n',.04),2); boom(A('n',.33),.9); shimmer(A('n',.45),2.7,.10,740); atem(A('n',.5),2,.08,1.2)
-    stille(A('o',.02),A('o',.30),.25); cr(c2,30,1.4,A('o',.08),.16,.1,2000); boom(A('o',.32),.7,40); shimmer(A('o',.35),2.1,.10,660); fluester(A('o',.45),1.6,.12); sog(A('o',.86)-1.,1.,.30); schreck(A('o',.868),1.)
+    flaeche('atmoseerie02',[(0,.4),(A('c'),.6),(A('g'),.5),(A('k'),1.1),(B('l'),1.6),(A('n'),1.),(A('o',.6),1.7),(A('o',.70),0),(T,0)],.55)
+    cr(c2,30,1.4,A('o',.06),.18,.1,2000); spiel('ghostbreath',A('o',.20),.13,-.35,.7,.72,150,3000,2.,.5); boom(A('o',.45),.75,38); shimmer(A('o',.44),1.0,.10,660); spiel('qubodup-GhostMoan04',A('o',.42),.20,.2,.7,.6,40,1400,1.15,.12)
+    stille(A('o',.695),A('o',.80),.0); spiel('photo',A('o',.80)-.035,.55,0,.2,1.,None,None,.30); hieb(A('o',.80),1.,'blitz')
 if EP=='3':
     grund([(0,.4),(B('a'),.6),(A('b'),.5),(A('c'),.55),(A('e'),.45),(A('f'),.3),(A('f',.45),.3),(A('f',.47),1.1),(B('f'),1.3),(A('g'),.6),(A('h'),.8),(B('h'),1.),(A('i1'),.6),(B('i3'),.9),(A('j'),.6),(A('k'),.9),(A('k2'),.5),(A('l'),.55),(A('m'),.7),(B('m'),1.),(A('n'),.45),(A('n',.7),1.2),(A('n',.955),1.4),(END,0),(T,0)])
     boom(.05,.7); klick(.12,.2,900); x=int(3.4*SR); q=np.arange(x)/SR; put(fx,(np.sin(2*np.pi*100*q)+.5*np.sin(2*np.pi*200*q)+.2*np.sin(2*np.pi*300*q))*env(x,.2,.5),.1,.035,-.2,.1); shimmer(1.6,2.2,.045)
     boom(A('b')+.15,.8); schloss(A('c',.15)); klick(A('c',.55),.25,1500); klick(A('c',.62),.18,2300); piep(A('d',.36),1800,.05); piep(A('d',.62),1800,.05); vibr(A('e',.50),2); boom(A('e',.5),.5)
-    x=int((B('f')-A('f'))*SR); put(fx,filt(rng.normal(0,1,x),1500,6000)*env(x,.05,.05),A('f'),.022,0,0); stille(A('f',.05),A('f',.465),.35); glitch(A('f',.45)); boom(A('f',.47),1.0,42); shimmer(A('f',.48),1.3,.10,700); glitch(A('f',.78),.18,.3); schreck(A('f',.80),.62)
+    x=int((B('f')-A('f'))*SR); put(fx,filt(rng.normal(0,1,x),1500,6000)*env(x,.05,.05),A('f'),.022,0,0); stille(A('f',.05),A('f',.465),.35); glitch(A('f',.45)); boom(A('f',.47),1.0,42); shimmer(A('f',.48),1.3,.10,700); stille(A('f',.72),A('f',.80),.1); glitch(A('f',.78),.18,.3); hieb(A('f',.80),.62,'stich'); flaeche('atmoseerie01',[(0,.3),(A('e'),.5),(A('f'),.3),(B('f'),1.2),(A('h'),1.),(A('j'),1.),(B('k'),1.5),(A('k2'),.3),(A('m'),1.2),(A('n',.02),.4),(A('n',.69),1.6),(A('n',.70),0),(T,0)],.55)
     [put(fx,np.sin(2*np.pi*np.cumsum(np.where((np.arange(int(.9*SR))/SR)%.9<.45,440,585))/SR)*env(int(.9*SR),.02,.05),A('g')+.9*i,.018,.4,.9) for i in range(4)]
     schloss(A('g2',.45)); boom(A('h')+.1,.8,42); herz(A('h'),B('k2')-A('h'),.25,1.1,.50); cr(c2,14,1.4,A('h',.5),.12,-.3,1600); fluester(A('h',.5),1.,.05,.4)
-    klick(A('i1')+.05,.3,1700); atem(A('i1',.2),3,.08,1.1); klick(A('i2')+.02,.1,1500); schleif(A('i3',.10),.7,.17,3200); shimmer(A('i3',.2),1.5,.06)
-    schleif(A('j',.20),1.7,.34,1500); thud(A('j',.82),.6,-.4); cr(c1,5,1.6,A('j',.25),.15,-.2,2200); shimmer(A('k')-.6,1.5,.08,640); boom(A('k',.42),1.,40); stille(A('k2'),A('k2',.42),.2); atem(A('k2'),1,.07,.8); schreck(A('k2',.43),.55)
+    klick(A('i1')+.05,.3,1700); spiel('wood_misc_07',A('i1',.5),.10,.2,.4); atem(A('i1',.2),3,.08,1.1); klick(A('i2')+.02,.1,1500); schleif(A('i3',.10),.7,.10,3200); spiel('metal_sheet_03',A('i3',.10),.05,.4,.4,1.2,1500); shimmer(A('i3',.2),1.5,.06)
+    schleif(A('j',.20),1.7,.14,1500); spiel('scrape31',A('j',.20),.36,-.2,.35,.60,70,2100,1.65,.3); spiel('wood_slam_01',A('j',.80),.42,-.4,.4,.8); cr(c1,5,1.6,A('j',.25),.15,-.2,2200); shimmer(A('k')-.6,1.5,.08,640); boom(A('k',.42),1.,40); stille(A('k2'),A('k2',.42),.2); atem(A('k2'),1,.07,.8); rueck('ghostbreath',A('k2',.42),.8,.16,.8); hieb(A('k2',.43),.60,'stich')
     boom(A('l')+.1,.4); cr(c1,1,1.4,A('l',.4),.08,.3,1700); atem(A('m',.05),3,.10,1.1,-.2); cr(c2,20,1.4,A('m',.35),.12,.4,1500); boom(A('m',.6),.6,42)
-    stille(A('n',.02),A('n',.40),.4); cr(c1,9,1.5,A('n',.42),.24,0,2400); schleif(A('n',.42),1.1,.12,1200); shimmer(A('n',.45),1.8,.08,700); sog(A('n',.70)-.7,.7,.22); schreck(A('n',.705),.80); herz(A('n',.72),1.2,.8,1.1,.5)
+    stille(A('n',.02),A('n',.40),.4); cr(c1,9,1.5,A('n',.42),.24,0,2400); spiel('scrape31',A('n',.42),.24,0,.4,.5,70,1600,1.2,.4); spiel('ghostbreath',A('n',.46),.14,.1,.7,.7,150,3000,1.1,.3); shimmer(A('n',.45),1.2,.08,700); hieb(A('n',.705),.95,'blitz'); herz(A('n',.72),1.2,.8,1.1,.5)
 if EP=='4':
     af=loop(rd('sfx/amb_forest.ogg'),N); tw=rd('sfx/twig.ogg'); st=rd('sfx/steps.ogg'); bed+=np.stack([af,np.roll(af,5000)],1)*(.05*lev([(0,1),(A('g'),1),(A('g',.12),.0),(B('n'),0),(T,0)]))[:,None]
     grund([(0,.5),(B('a'),.8),(A('b'),.45),(A('c'),.35),(A('c',.6),.4),(A('c',.7),1.),(B('d'),1.1),(A('e'),.45),(A('f'),.35),(A('f',.5),.4),(A('f',.55),1.3),(B('f'),1.4),(A('g'),.2),(B('g'),.6),(A('h'),.4),(B('h'),.8),(A('i'),.5),(B('i'),.5),(A('j'),.6),(B('j'),1.1),(A('l'),.5),(B('l'),1.1),(A('m'),.6),(B('m'),1.4),(A('n'),.35),(A('n',.55),.8),(A('n',.9),1.4),(END,0),(T,0)],.12,1)
     boom(.05,.8); put(fx,owl,.6,.08,.5,.7); shimmer(1.6,2.3,.05); boom(A('a',.85),.4); boom(A('b')+.2,.7); cr(c1,1,1.2,A('b',.55),.10,.2,2000)
     piep(A('c')+.03,1500,.05); put(fx,tw/np.abs(tw).max(),A('c',.45),.18,.5,.6); boom(A('c',.72),1.,40); shimmer(A('c',.72),1.4,.09,680); piep(A('d',.62),1500,.05); boom(A('d',.63),.9,42)
-    klick(A('e',.12),.12,1100); atem(A('e',.25),2,.07,1.1); piep(A('f')+.03,1500,.05); stille(A('f',.05),A('f',.48),.3); schreck(A('f',.52),.55); cr(c2,30,.7,A('f',.79),.22,0,2600)
+    klick(A('e',.12),.12,1100); atem(A('e',.25),2,.07,1.1); piep(A('f')+.03,1500,.05); stille(A('f',.05),A('f',.48),.3); hieb(A('f',.52),.55,'stich'); flaeche('atmoseerie04',[(0,.3),(A('c',.7),.5),(B('d'),1.),(A('e'),.4),(B('f'),1.3),(A('g'),.4),(A('j'),.9),(B('l'),1.3),(B('m'),1.7),(A('n'),.7),(A('n',.86),1.7),(A('n',.87),0),(T,0)],.55); cr(c2,30,.7,A('f',.79),.22,0,2600)
     fluester(A('g',.16),1.3,.13,-.7); fluester(A('g',.55),1.2,.09,.7); boom(A('g',.17),.5,44); shimmer(A('h',.1),2.8,.05,520); boom(A('h',.80),.9,40)
     piep(A('i')+.03,1500,.05); herz(A('i'),B('l')-A('i'),.2,1.0,.5); boom(A('j',.22),.4); shimmer(A('j',.4),2.0,.08,640); boom(A('j',.62),.8,40)
-    for f,s0 in ((.27,5),(.73,9)): cr(c1,s0,1.1,A('l',f),.42,-.1,3400); thud(A('l',f)+.05,.5)
+    for f,s0 in ((.27,5),(.73,9)): cr(c1,s0,1.1,A('l',f),.38,-.1,3400); spiel('wood_hit_05',A('l',f)+.03,.34,-.1,.4,.75); spiel('wood_squeak_02',A('l',f)+.10,.16,-.1,.4,.55)
     fluester(A('m',.12),1.3,.12,.8); atem(A('m'),4,.10,1.05); cr(c2,6,1.2,A('m',.30),.24,-.4,2600); shimmer(A('m',.4),2.6,.10,700); boom(A('m',.70),1.,38)
-    stille(A('n',.02),A('n',.12),.2); fluester(A('n',.13),2.,.10,-.6); atem(A('n',.05),4,.09,.95); boom(A('n',.14),.7,40); shimmer(A('n',.55),1.9,.11,740); fluester(A('n',.62),1.3,.13); sog(A('n',.905)-1.1,1.1,.32); schreck(A('n',.912),1.)
+    stille(A('n',.02),A('n',.12),.2); fluester(A('n',.13),2.,.10,-.6); atem(A('n',.05),4,.09,.95); boom(A('n',.14),.7,40); shimmer(A('n',.55),1.9,.11,740); fluester(A('n',.62),1.3,.13); spiel('qubodup-GhostMoan03',A('n',.60),.18,-.3,.7,.6,40,1300,1.4,.2); stille(A('n',.87),A('n',.912),.0); hieb(A('n',.912),1.,'schrei')
 ab=int((END+.0)*SR); e_=np.ones(N); e_[ab:]=np.exp(-np.arange(N-ab)/SR*3.5); fx*=e_[:,None]; bed*=lev([(0,1),(T-.5,1),(T,0)])[:,None]
 ir=np.stack([rng.normal(0,1,int(2.2*SR))*np.exp(-np.arange(int(2.2*SR))/SR*3) for _ in(0,1)],1); ir=np.stack([filt(ir[:,i],150,3200) for i in(0,1)],1); ir/=np.sqrt((ir**2).sum(0)); rv=np.stack([fftconvolve(wet[:,i],ir[:,i])[:N] for i in(0,1)],1)
 # Stimme

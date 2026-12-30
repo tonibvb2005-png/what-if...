@@ -1,5 +1,6 @@
 from shots import *
 import shots
+from greif import *
 SH.clear()
 # =================================================================== MODERNES SCHLAFZIMMER
 RX0,RX1,RY1,RH=-1.95,2.0,3.62,2.42; DX=.95   # Tuer in der Vorderwand (y=0)
@@ -38,8 +39,20 @@ def modern(moon=1.0,lamp=0.,cab=True,door=0.):
     box((-1.50,.55,.50),(.36,.34,.05),gr,rot=(.05,.08,.6),bevel=.02); prop('modern_ceiling_lamp_01',(.45,1.6,RH-.585),0,.5,gain=.6)
     rg=flat('Teppich',(.17,.17,.19),1); box((.45,1.9,.008),(1.3,1.9,.014),rg,bevel=.004)
     if cab: cabinet((DX,.32,0))
-    world((.006,.009,.016),1); area((1.12,RY1-.16,1.5),(-.55,1.9,.5),34*moon,(.42,.60,1),.8); area((1.6,.5,2.2),(-.6,2.8,.5),1.4*moon,(.45,.55,.85),1.2); area((-1.6,.4,2.0),(.9,.0,1.0),1.6*moon,(.5,.6,.9),.8)
-    return piv
+    world((.0016,.0025,.0050),1); area((1.12,RY1-.16,1.5),(-.55,1.9,.5),4.5*moon,(.40,.58,1),.8); area((1.6,.5,2.2),(-.6,2.8,.5),.22*moon,(.40,.52,.9),1.2); area((-1.6,.4,2.0),(.9,.0,1.0),.35*moon,(.45,.58,.95),.8)
+    mond(1.12,RY1,1.42,.84,1.05,(-.80,2.25,.55),MOND*moon); return piv
+MOND=260
+def mond(cx,y,cz,w,h,to,e,rand=(.56,.72,1.)):
+    """Hartes Mondlicht von draussen durch das Fensterkreuz: Wand und Scheibe lassen es durch, eine unsichtbare Blende begrenzt es auf die Oeffnung."""
+    bpy.context.view_layer.update()
+    for o in bpy.data.objects:
+        if o.type!='MESH' or not o.data.vertices: continue
+        P=[o.matrix_world@v.co for v in o.data.vertices] if len(o.data.vertices)<9 else None
+        if P and max(p.y for p in P)-min(p.y for p in P)<.012 and abs(P[0].y-y)<.06: o.visible_shadow=False
+    b=flat('Blende',(0,0,0),1); X,Z=7,7
+    for a,s in (((cx-w/2-X/2,cz),(X,Z)),((cx+w/2+X/2,cz),(X,Z)),((cx,cz+h/2+Z/2),(w,Z)),((cx,cz-h/2-Z/2),(w,Z))):
+        o=box((a[0],y+.075,a[1]),(s[0],.004,s[1]),b,bevel=0); o.visible_camera=o.visible_diffuse=o.visible_glossy=o.visible_transmission=False
+    c=V((cx,y,cz)); d=(V(to)-c).normalized(); l=bpy.data.lights.new('Mond','SPOT'); l.energy=e*4; l.color=rand; l.spot_size=math.radians(26); l.spot_blend=.1; l.shadow_soft_size=.045; o=link(bpy.data.objects.new('Mond',l)); o.location=c-d*4.2; o.rotation_euler=d.to_track_quat('-Z','Y').to_euler(); return o
 def cabinet(loc):
     o=prop('painted_wooden_cabinet',loc,180,(.95,.9,1.55),tint=(.55,.42,.34),sat=.5,gain=.55); return o[0]
 # ------------------------------------------------------------------ Handy
@@ -120,8 +133,7 @@ SHEET=(.30,.33,.38); DUV=(.10,.13,.18)
 def bett(**k):
     ch=inbed('ben','Ben',lambda:modern(**k),SHEET,DUV); return ch
 def sleep(ch,t=0): ch.pose(); ch.rot('head',(0,1,0),6); ch.rot('spine02',(1,0,0),.5*br(t,.22)); ch.eyes(ch.wp('head')+V((0,-.3,1))); ch.face(eyeBlink=1,jawOpen=.05+.015*br(t,.22),browInnerUp=.05)
-def hand(ch,ph,pos,to,side='R',pole=(-1,-.2,-.6),off=(-.042,-.03,-.118),t=0,curl=28):
-    j=V((noise.noise(V((t*3,1,2))),noise.noise(V((t*3,5,2))),noise.noise(V((t*3,9,2)))))*.0022; pos=V(pos)+j; place(ph,pos,to); M=ph['root'].matrix_world.to_3x3(); w=pos+M@V((off[0],.040,off[2])); ch.reach(side,w,pole,M@V((.18,.22,1))); ch.curl(side,curl,6)
+def hand(ch,ph,pos,to,side='R',pole=(-1,-.2,-.6),t=0,**k): halte_handy(ch,ph,pos,to,side,pole,t,**k)
 def flash(pos,to,e=5): return area(V(pos)+V((.04,0,.03)),to,e,(.92,1,.96),.03)
 def photo(name,cam,to,lens,eyesopen=False,es=False):
     @shot(name,1)
@@ -141,7 +153,7 @@ def ben_steht(loc,rz):
     open_char('ben'); modern(cab=False); ch=Char('Ben'); ch.r.location=loc; ch.r.rotation_euler=(0,0,math.radians(rz)); return ch
 @shot('a',10)
 def a2(D):
-    ch=ben_steht((.45,1.55,0),20); ph=phone('foto1',1.5); c=camera(50,2.0); g=area((.5,1.2,1.35),(.45,1.5,1.7),1.5,(.75,.86,1),.10); area((-.5,2.6,2.1),(.45,1.55,1.6),6,(.45,.62,1),.4)
+    ch=ben_steht((.45,1.55,0),20); ph=phone('foto1',1.5); c=camera(50,2.0); g=area((.5,1.2,1.35),(.45,1.5,1.7),1.5,(.75,.86,1),.10); area((-.5,2.6,2.1),(.45,1.55,1.6),1.3,(.42,.60,1),.3)
     def f(t):
         k=smooth(0,D,t); ch.reset(); ch.arm('L',(.16,.02,-1),(.05,-.12,-1)); ch.curl('L',25); ch.rot('neck02',(1,0,0),12); ch.rot('head',(1,0,0),14+1.0*br(t,.2)); e=(ch.wp('eye.L')+ch.wp('eye.R'))/2
         p=e+V((.10,-.30,-.24)); hand(ch,ph,p,e,t=t,pole=(-1,.3,-1)); g.location=p+V((0,-.012,.0))+(e-p).normalized()*.03; g.rotation_euler=(e-p).to_track_quat('-Z','Y').to_euler()
@@ -152,7 +164,7 @@ def a2(D):
 def handfoto(name,img0,img1=None,pop=.0,off=(0,0),on=None,near=0):
     @shot(name,8)
     def g_(D):
-        ch=ben_steht((.45,1.55,0),20); ph=phone(img0,1.15); [swap(ph,q) for q in (img1,img0) if q]; c=camera(60,2.8); area((-.4,2.6,2.1),(.5,1.2,1.4),5,(.45,.62,1),.4)
+        ch=ben_steht((.45,1.55,0),20); ph=phone(img0,1.15); [swap(ph,q) for q in (img1,img0) if q]; c=camera(60,2.8); area((-.4,2.6,2.1),(.5,1.2,1.4),1.2,(.42,.60,1),.3); area((1.15,.75,1.75),(.42,1.22,1.36),1.5,(1,.72,.45),.08)
         def f(t):
             if on is not None: ph['em'].inputs[1].default_value=1.15*smooth(on*D,on*D+.06,t)
             k=smooth(0,D,t); ch.reset(); ch.arm('L',(.16,.02,-1),(.05,-.12,-1)); ch.rot('neck02',(1,0,0),12); ch.rot('head',(1,0,0),14); e=(ch.wp('eye.L')+ch.wp('eye.R'))/2; p=e+V((.10,-.30,-.24)); hand(ch,ph,p,e,t=t,pole=(-1,.3,-1)); ch.eyes(p); ch.face(browInnerUp=.6)
@@ -169,27 +181,28 @@ def c2(D):
 # d: Tuer abschliessen
 @shot('d',12)
 def d2(D):
-    ch=ben_steht((.80,.60,0),0); c=camera(50,2.4); me=flat('Schluessel',(.60,.58,.52),.25,metal=1); K=link(bpy.data.objects.new('key',None)); LX=DX+.43-.86+.065
-    for p in (box((0,.035,0),(.007,.05,.007),me),box((0,.066,0),(.028,.007,.024),me,bevel=.006),box((.0,.016,-.004),(.012,.010,.016),me,bevel=.003)): p.parent=K
-    K.location=(LX,.012,.985); area((.1,.9,1.5),(LX,0,1.0),1.7,(1,.72,.45),.12); area((-.6,1.5,1.9),(.6,.3,1.1),7,(.45,.62,1),.4)
+    ch=ben_steht((.86,.62,0),0); c=camera(50,2.4); me=flat('Schluessel',(.60,.58,.52),.25,metal=1); K=link(bpy.data.objects.new('key',None)); LX=DX+.43-.86+.065
+    for p in (box((0,.028,0),(.003,.046,.008),me),box((0,.066,0),(.0045,.030,.026),me,bevel=.008),box((.0,.016,-.006),(.003,.018,.007),me,bevel=.001)): p.parent=K
+    cyl_=lambda y,r,h: (bpy.ops.mesh.primitive_cylinder_add(radius=r,depth=h,location=(LX,y,.985),rotation=(math.pi/2,0,0),vertices=32),bpy.context.object.data.materials.append(me)); cyl_(.014,.0135,.012)
+    K.location=(LX,.012,.985); licht_tuer(LX)
     def f(t):
-        a=360*(smooth(.10*D,.30*D,t)+smooth(.48*D,.68*D,t))/2; h=22*math.sin(math.radians(a*1.0)); pull=smooth(.80*D,1.0*D,t); K.rotation_euler=(0,math.radians(a),0)
-        ch.reset(); ch.rot('spine03',(1,0,0),6); ch.arm('L',(.16,.02,-1),(.05,-.12,-1)); ch.rot('neck02',(1,0,0),14); ch.rot('head',(1,0,0),12)
-        ch.reach('R',(LX+.035+.02*pull,.175+.10*pull,.975-.05*pull),(-1,.2,-.8),(-.25,-1,.10)); ch.curl('R',46-20*pull,26); q=ch.r.pose.bones['wrist.R']; ax=(q.tail-q.head).normalized(); ch._ap(q,Quaternion(ax,math.radians(h*1.3)))
-        k=t/D; look(c,(.17,.50-.03*k,1.16),(LX+.03,.05,.995),lerp(44,50,k),focus=(LX,.05,.985),t=t,shake=.005)
+        a=math.radians(88*(smooth(.14*D,.34*D,t)-smooth(.52*D,.72*D,t))-14); pull=smooth(.82*D,1.0*D,t); K.rotation_euler=(0,-a,0); K.location.y=.012+.030*pull
+        ch.reset(); ch.rot('spine03',(1,0,0),10); ch.arm('L',(.16,.02,-1),(.05,-.12,-1)); ch.rot('neck02',(1,0,0),14); ch.rot('head',(1,0,0),12); ch.fehl=schluessel(ch,'R',(LX,.080+.030*pull,.985),(0,-1,0),a)
+        k=t/D; look(c,(LX+.36-.03*k,.36,1.17),(LX-.01,.085,.985),lerp(44,50,k),focus=(LX,.08,.985),t=t,shake=.004)
     return f
+def licht_tuer(LX): area((LX+.62,.20,1.36),(LX+.02,.07,.98),1.5,(1,.66,.36),.06); area((-.9,1.2,1.7),(.6,.1,1.0),1.0,(.42,.60,1),.25)
 # f: Schrank vor die Tuer schieben
 @shot('f',16)
 def f2(D):
-    open_char('ben'); modern(cab=False); ch=Char('Ben'); cb=cabinet((0,.32,0)); c=camera(30,3.5); ch.r.rotation_euler=(0,0,math.radians(90)); area((1.6,1.9,2.1),(.3,.4,.9),9,(1,.66,.38),.3)
+    open_char('ben'); modern(cab=False); ch=Char('Ben'); cb=cabinet((0,.32,0)); c=camera(30,3.5); ch.r.rotation_euler=(0,0,math.radians(90)); area((-1.5,1.7,1.9),(.2,.35,1.1),2.6,(1,.62,.32),.10); area((1.7,1.6,2.1),(.2,.4,1.2),1.2,(.42,.60,1),.25)
     def f(t):
         T=.62; u=t/T; n=math.floor(u); fr=u-n; go=lambda q:(math.floor(q)+smooth(.12,.85,q-math.floor(q)))*.30; x=-.42+go(u); x=min(x,DX); cb.location.x=x; cb.rotation_euler[2]=math.pi+.012*math.sin(t*9)*math.sin(math.pi*min(1,fr))
-        bx=x-HW-.555; ch.r.location=(bx,.40,-.07); ch.reset(); ch.rot('spine05',(0,1,0),0)
+        bx=x-HW-.56; ch.r.location=(bx,.40,-.07); ch.reset(); ch.rot('spine05',(0,1,0),0)
         ph=u*math.pi; L=ch.r
         for sd,s in (('L',1),('R',-1)):
             sw=math.sin(ph)*s; ch.rot(f'upperleg01.{sd}',(1,0,0),24*sw-6); ch.rot(f'lowerleg01.{sd}',(1,0,0),14+16*max(0,-sw))
         ch.rot('spine04',(1,0,0),14); ch.rot('spine02',(1,0,0),12+3*math.sin(2*ph)); ch.rot('neck02',(1,0,0),-8); ch.rot('head',(1,0,0),-6)
-        for sd,dy in (('R',-.17),('L',.17)): ch.reach(sd,(x-HW-.035,.40-dy,1.22),(-.2,dy*3,-1),(.10,0,1)); ch.curl(sd,0,0)
+        for sd,dy in (('R',-.15),('L',.15)): druecke(ch,sd,(x-HW,.40+dy,1.20+(.03 if dy>0 else 0)),(1,0,0),(0,-dy*1.2,1),(-.3,dy*4,-1))
         ch.eyes((x+1,.35,1.2)); ch.face(browDown=.7,eyeSquint=.5,mouthPress=.7,noseSneer=.3,jawOpen=.08); k=t/D; look(c,(-.55+.30*k,2.55-.15*k,1.42),(x-.60,.40,1.02),29,t=t,shake=.012)
     return f
 # g: 03:12, Handy leuchtet auf
@@ -224,7 +237,7 @@ def i2(D):
 # j: die Tuer, der Schrank davor
 @shot('j',6)
 def j2(D):
-    open_char(None); modern(); c=camera(32,None); area((-.72,2.7,1.0),(.9,.2,1.1),4,(.75,.87,1),.1)
+    open_char(None); modern(); c=camera(32,None); taschen((-.60,2.6,1.0),(.92,.25,1.05))
     def f(t): k=smooth(-.1*D,1.1*D,t); look(c,(-.45+.35*k,2.75-.75*k,1.12),(.85,.2,1.10),lerp(30,36,k),t=t,shake=.008)
     return f
 # k: ihm daemmert es
@@ -248,13 +261,13 @@ def hide_long(ch):
         if 'hair' in o.name: o.hide_render=True
 @shot('l',10)
 def l2(D):
-    ch=bett(); es=add_es(); hide_long(es); sf=strands(es,1700,(.5,1.0)); ph=phone('foto3',1.3); c=camera(24,None); area((1.3,3.2,1.5),(-.7,2.2,2.3),5,(.45,.62,1),.5)
+    ch=bett(); es=add_es(); hide_long(es); sf=strands(es,1700,(.5,1.0)); ph=phone('foto3',1.3); c=camera(24,None); area((1.3,3.2,1.5),(-.7,2.2,2.3),.40,(.42,.60,1),.4)
     def f(t):
         e=liegt(ch,ph,t); ch.eyes(ph['root'].matrix_world.translation); ch.face(eyeWide=.7,browInnerUp=.8); decke(es,t,.02,grin=dict(eyeWide=.6),arm=((.62,-.16,.72),(.42,.42,.80),(.1,.75,.65))); sf(t); k=smooth(0,D,t); look(c,(1.62,.75-.05*k,1.10+.10*k),lerp((-.72,2.85,.80),(-.72,2.75,1.55),k),lerp(27,24,k),t=t,shake=.007)
     return f
 @shot('m',10)
 def m2(D):
-    ch=bett(); es=add_es(); hide_long(es); sf=strands(es,1500,(.55,1.05),part=.2); c=camera(60,2.4); g=area((-.45,2.6,1.0),(-.75,3.1,.7),1.1,(.75,.87,1),.1)
+    ch=bett(); es=add_es(); hide_long(es); sf=strands(es,1500,(.55,1.05),part=.2); c=camera(60,2.4); g=area((-.45,2.6,1.0),(-.75,3.1,.7),.45,(.70,.84,1),.06)
     def f(t):
         ch.pose(); ch.rot('head',(0,1,0),angst(ch,t,D)); e=(ch.wp('eye.L')+ch.wp('eye.R'))/2; low=smooth(.0,.9*D,t); decke(es,t,.10+.34*low,y=3.00,grin=dict(eyeWide=.6)); sf(t,.02); bl=lid(t,[.55*D]); ch.eyes(sacc(t,[(0,-.2,1.2,1.0),(.30*D,.3,1.8,.9),(.62*D,-.5,1.4,1.1)])); ch.face(eyeBlink=bl,eyeWide=1-bl,browInnerUp=1,jawOpen=.10+.03*math.sin(t*9),mouthStretch=.55,mouthFrown=.4); k=t/D; look(c,(.34,2.42,1.00),e+V((.0,-.02,.11)),lerp(40,44,k),focus=e,t=t,shake=.004)
     return f
@@ -265,14 +278,27 @@ def n2(D):
         e=liegt(ch,ph,t); p=ph['root'].matrix_world.translation; on=smooth(.10*D,.13*D,t); swap(ph,'foto4' if t>.45*D else 'neu'); ph['em'].inputs[1].default_value=1.2*on; ch.eyes(p); ch.face(eyeWide=1,browInnerUp=1); decke(es,t,.0); sf(t); M=ph['root'].matrix_world.to_3x3(); k=smooth(.3*D,D,t); look(c,p+M@V((.02,-.40+.19*k,.02)),p+M@V((0,0,.02*k)),50,roll=2-4*k,t=t,shake=.004)
     return f
 # o: Blick nach oben
+def taschen(p,to,e=26,spot=34):
+    """Handylicht als gerichteter Kegel."""
+    l=bpy.data.lights.new('Handylicht','SPOT'); l.energy=e; l.color=(.78,.88,1); l.spot_size=math.radians(spot); l.spot_blend=.9; l.shadow_soft_size=.012; o=link(bpy.data.objects.new('Handylicht',l)); o.location=p; o.rotation_euler=(V(to)-V(p)).to_track_quat('-Z','Y').to_euler(); return o
+BLITZ=.80
 @shot('o',24)
 def o2(D):
-    open_char(None); modern(); es=add_es(); hide_long(es); sf=strands(es,4200,(.40,.85),R=.150); c=camera(30,2.8); g=area((-.72,2.75,.95),(-.75,3.0,2.2),0,(.75,.87,1),.1); b=area((1.2,3.2,1.6),(-.7,2.8,2.2),4,(.4,.6,1),.5)
+    """Blick nach oben: erst nur haengendes Haar im Dunkeln, dann nichts. Der Handyblitz zeigt sie fuer einen Wimpernschlag, ganz nah."""
+    open_char(None); modern(); es=add_es(); hide_long(es); sf=strands(es,4200,(.40,.85),R=.150); c=camera(30,2.8)
+    r=area((.95,2.55,1.98),(-1.0,3.0,2.42),.9,(.42,.60,1),.12); g=area((-1.65,2.2,1.5),(-.7,3.0,2.3),.10,(.42,.60,1),.2); F=area((-.80,2.93,.93),(-.735,3.03,2),0,(.95,1,.97),.03); au=[]
+    for m in bpy.data.materials:
+        if m.name.startswith('Auge') and m.node_tree: b_=[x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED'][0]; m.node_tree.links.new(b_.inputs['Base Color'].links[0].from_socket,b_.inputs['Emission Color']); au.append(b_)
     def f(t):
-        up=smooth(.02*D,.36*D,t); lg=smooth(.86*D,.96*D,t)**2; tw=smooth(.54*D,.62*D,t); G={k:v*tw for k,v in GRIN.items()}; G['eyeWide']=1
-        decke(es,t,.10+.18*smooth(.4*D,.85*D,t)+.62*lg,y=3.06,grin=G if lg<.02 else {k:lerp(GRIN.get(k,0),SCREAM.get(k,0),lg) for k in {*GRIN,*SCREAM}},to=(-.73,3.02,.9),turn=lerp(-38,5,smooth(.38*D,.62*D,t))); sf(t)
-        g.data.energy=4.2*up*(1+.10*noise.noise(V((t*9,0,0)))); n=lambda q:noise.noise(V((t*(.8+3*lg),q*7.7,0))); sh=.012+.05*lg
-        c.location=(-.73+sh*n(1),3.02+sh*n(2),.82+sh*n(3)); c.rotation_euler=(math.radians(90+lerp(18,91,up)+1.2*n(4)),math.radians(2*n(5)),math.pi+math.radians(1.5*n(6))); c.data.lens=lerp(30,50,smooth(.30*D,.80*D,t))-14*lg; c.data.dof.focus_distance=max(.2,es.wp('head').z-.82-.08)
+        up=smooth(.0,.34*D,t); q=(t-BLITZ*D); nah=q>-.045; tw=smooth(.34*D,.56*D,t); aus=1-smooth(.64*D,.70*D,t); fl=1-.35*max(0,noise.noise(V((t*9,3,0)))); T=t if not nah else BLITZ*D
+        G=dict(eyeWide=.6) if not nah else dict(GRIN,eyeWide=1.,mouthSmile=1.,jawOpen=.42); ge=smooth(.42*D,.50*D,t)*(1-smooth(.60*D,.62*D,t))
+        decke(es,T,(.93 if nah else .12+.12*tw),y=3.05,grin=G,to=(-.73,3.0,.86),turn=(6 if nah else lerp(-55,0,tw)),breathe=0 if nah else 1); sf(T)
+        r.data.energy=(1.5*smooth(.0,.25*D,t)*fl*aus) if not nah else 0; g.data.energy=.10*aus*(not nah); F.data.energy=.72*math.exp(-max(0,q-.05)/.09) if q>=0 else 0
+        for x in au: x.inputs['Emission Strength'].default_value=.10*ge if not nah else 0
+        n=lambda i:noise.noise(V((t*(.8 if not nah else 5),i*7.7,0))); sh=.010 if not nah else .010
+        c.location=(-.73+sh*n(1),3.02+sh*n(2),.82+sh*n(3)); e=(es.wp('eye.L')+es.wp('eye.R'))/2
+        if nah: look(c,(-.72,2.975,.82),e+V((.006,-.045,0)),40,focus=e,roll=180+9,t=t,shake=.006); return
+        c.rotation_euler=(math.radians(90+lerp(22,90,up)+1.2*n(4)),math.radians(2*n(5)),math.pi+math.radians(1.5*n(6))); c.data.lens=lerp(26,33,smooth(.30*D,.62*D,t)); c.data.dof.focus_distance=max(.15,es.wp('head').z-.82-.08)
     return f
 DRZ=.80; HW=.565; TOPZ=.592
 if __name__=='__main__': main()
