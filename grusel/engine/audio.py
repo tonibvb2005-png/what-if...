@@ -52,7 +52,7 @@ boom(CUT['n'][0]+.15,.55); cr(c1,13,2.4,S('o',.1),.17,.4,2400); thud(S('o',.30),
 put(fx,owl,CUT['p'][0]+.1,.10,.5,.7); shimmer(S('p',.32),3.0,.07); boom(S('p',.72),1.0)
 cr(c2,40,2,S('q',.1),.10,-.3,1600); boom(S('q',.62),.6); shimmer(S('r1'),2.3,.035); boom(CUT['r2'][0],.5); boom(CUT['s'][0]+.1,.35)
 cr(c1,5,2.2,S('t',.02),.15,.2,2200); h=filt(hb,30,260); put(fx,loop(h,int(9.5*SR))*np.linspace(.35,1,int(9.5*SR)),CUT['t'][0]+1.0,.55,0,.1); boom(S('t',.55),.55)
-ve=CUT['v'][0]; vd=CUT['v'][1]-ve; boom(ve+.13*vd,1.0,44); shimmer(ve+.2*vd,.62*vd,.09,740); k=int((ve+.835*vd)*SR); fx[k:]*=0; wet[k:]*=np.exp(-np.arange(N-k)/SR*6)[:,None]; boom(ve+.84*vd,.8,36)
+ve=CUT['v'][0]; vd=5.5; boom(ve+.13*vd,1.0,44); shimmer(ve+.2*vd,.62*vd,.09,740); k=int((ve+.835*vd)*SR); fx[k:]*=0; wet[k:]*=np.exp(-np.arange(N-k)/SR*6)[:,None]; boom(ve+.84*vd,.8,36)
 ir=np.stack([rng.normal(0,1,int(2.2*SR))*np.exp(-np.arange(int(2.2*SR))/SR*3) for _ in(0,1)],1); ir=np.stack([filt(ir[:,i],150,3200) for i in(0,1)],1); ir/=np.sqrt((ir**2).sum(0)); rv=np.stack([fftconvolve(wet[:,i],ir[:,i])[:N] for i in(0,1)],1)
 # Stimme
 vo=np.zeros(N)

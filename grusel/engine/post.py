@@ -66,7 +66,10 @@ RED={'keine','weg','Schritte','niemand','tot','Kamin','Mulde','Mensch','nie','je
 def chunks():
     out=[]
     for l in TL['lines']:
-        ws=[w[:] for w in l['words']]; toks=l['text'].split(); 
+        ws=[w[:] for w in l['words']]; tk0=l['text'].split(); toks=[]
+        for w in ws: m=len(w[2].split()); toks.append(' '.join(tk0[:m])); tk0=tk0[m:]
+        if tk0: print('WORTZAHL',l['id'],tk0)
+        
         if len(toks)==len(ws):
             for w,tk in zip(ws,toks): w[2]=tk
         cur=[]
@@ -108,7 +111,11 @@ def frame(n):
     if k not in SQ: SQ.clear(); SQ[k]=Seq(k)
     t=T-a; x=SQ[k].at(t*FPS[k]); ev,con,sat=G[k]
     x=cv2.resize(np.log1p(x*8),(OW,OH),interpolation=cv2.INTER_CUBIC); bl=cv2.GaussianBlur(x,(0,0),1.6); x=np.expm1(np.clip(x+.55*(x-bl),0,None))/8
-    sm=cv2.resize(np.minimum(x,6),(270,480),interpolation=cv2.INTER_AREA); hi=np.maximum(sm-.45,0); g=cv2.GaussianBlur(hi,(0,0),5)*.30+cv2.GaussianBlur(hi,(0,0),22)*.42; x=x+cv2.resize(g,(OW,OH))
+    if k in ('g','h1','r1'):  # Laterne dicht am Koerper: helle Flaechen sanft zurueckholen (Abwedeln/Nachbelichten)
+        lm=cv2.GaussianBlur(cv2.resize(x,(270,480),interpolation=cv2.INTER_AREA)@np.array([.4,.5,.1],np.float32),(0,0),2.5); x=x*cv2.resize(np.maximum(1/(1+np.maximum(lm-.12,0)/.24),.22),(OW,OH))[...,None]
+    sm=cv2.resize(np.minimum(x,6),(270,480),interpolation=cv2.INTER_AREA); hi=np.maximum(sm-.45,0); g=cv2.GaussianBlur(hi,(0,0),5)*.30+cv2.GaussianBlur(hi,(0,0),22)*.42; gl=(g@np.array([.45,.45,.1],np.float32))[...,None]; g=np.where(g[...,:1]>g[...,2:]*1.3,g*.35+gl*np.array([1.05,.62,.30],np.float32)*.65*(.45 if k=='p' else 1),g); x=x+cv2.resize(g,(OW,OH))
+    if k=='p':  # Fensterlicht: warm verlaufend statt flach gelb
+        w=np.clip((x[...,:1]-x[...,2:]*1.6)/.5,0,1); x=x*(1-w)+w*np.minimum(x,1.1)*np.array([.62,.50,.42],np.float32)
     y=agx(x,ev,1.12*sat,1.0); L=y@np.array([.21,.72,.07],np.float32); piv=.36 if k in EXT else .22
     y=np.clip(piv*(np.clip(y,1e-4,1)/piv)**con,0,1.2); y=y/(1+np.maximum(y-.85,0)); 
     if k in EXT: y=y*np.array([.93,.985,1.05],np.float32)
@@ -117,7 +124,7 @@ def frame(n):
     r=np.random.default_rng(n); gr=GR[n%6]; ox,oy=r.integers(0,64,2); gn=gr[oy:oy+OH,ox:ox+OW][...,None]; y=y+gn*.020*(.35+np.sqrt(np.clip(y,0,1)))*(1-.5*y)
     if k=='d': y=over(y,TITLE,ss(.35,1.1,t)*(1-ss(b-a-.6,b-a-.05,t)))
     if k=='v':
-        D=b-a; f=1-ss(.835*D,.87*D,t); y=y*f; y=over(y,END,ss(.875*D,.94*D,t))
+        D=5.5; f=(.12+.88*ss(.35,.85,t))*(1-ss(.835*D,.87*D,t)); y=y*f; y=over(y,END,ss(.875*D,.94*D,t))
     c,al=caption(T)
     if c:
         im,s=c; y0=1290+int(10*(1-al)); q=y[y0:y0+220]; q=q*(1-.5*(s*al)[...,None]); A=im[...,3:4]*al; y[y0:y0+220]=q*(1-A)+im[...,:3]*A

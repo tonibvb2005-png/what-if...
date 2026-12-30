@@ -34,7 +34,7 @@ def b(D):
     def f(t):
         k=smooth(.0,D,t); ch.reset(); ch.arm('R',(-.22,.02,-1),(-.1,-.25,-1)); ch.arm('L',(.22,.02,-1),(.1,-.25,-1)); ch.curl('R',35); ch.curl('L',35)
         h=smooth(.35*D,.62*D,t); ch.rot('spine02',(1,0,0),7-3*h+.5*br(t)); ch.rot('neck02',(1,0,0),15-13*h); ch.rot('head',(1,0,0),15-14*h); ch.rot('head',(0,0,1),-14*h)
-        tgt=V((.2,6.6,.0)).lerp(V((-.7,2.,1.6)),h); ch.eyes(tgt); bl=blink(t,[.33*D,.8*D]); ch.face(browInnerUp=.3+.5*h,browDown=.35*(1-h),eyeWide=.55*h*(1-bl),eyeBlink=max(bl,.32*(1-h)),jawOpen=.05+.10*h,mouthFrown=.35)
+        tgt=V((-.35,6.9,.0)).lerp(V((-3.65,4.2,1.62)),h); ch.eyes(tgt); bl=blink(t,[.33*D,.8*D]); ch.face(browInnerUp=.3+.5*h,browDown=.35*(1-h),eyeWide=.55*h*(1-bl),eyeBlink=max(bl,.32*(1-h)),jawOpen=.05+.10*h,mouthFrown=.35)
         hd=ch.wp('head'); look(c,(.28-.1*k,6.75+.15*k,1.38),hd+V((0,0,.05)),44,focus=ch.wp('eye.R'),t=t,shake=.008)
     return f
 # ------- c: die letzten Schritte vor der Tuer

@@ -264,7 +264,10 @@ class Char:
     def eyes(s, target_w):
         bpy.context.view_layer.update(); t = s.r.matrix_world.inverted() @ V(target_w)
         for e in ('eye.L', 'eye.R'):
-            p = s.r.pose.bones[e]; s._ap(p, (p.tail-p.head).normalized().rotation_difference((t-p.head).normalized()))
+            p = s.r.pose.bones[e]; p.matrix_basis = Matrix(); bpy.context.view_layer.update()
+            d0 = (p.tail-p.head).normalized(); q = d0.rotation_difference((t-p.head).normalized()); ang = math.degrees(q.angle); s.gaze = max(getattr(s, 'gaze', 0), ang)
+            if ang > 24: q = Quaternion(q.axis, math.radians(24))  # weiter dreht sich kein Auge, ohne dass die Iris verschwindet
+            s._ap(p, q)
     def wp(s, b, tail=False):
         bpy.context.view_layer.update(); p = s.r.pose.bones[b]; return s.r.matrix_world @ (p.tail if tail else p.head)
     def grip(s, side): return (s.wp(f'finger3-1.{side}') + s.wp(f'finger3-2.{side}', True))/2
