@@ -52,7 +52,7 @@ export function fingers(R, sd, curl = [0.3, 0.35, 0.4, 0.45], th = 0.3, thIn = 0
     for (const nm of ['Index', 'Ring', 'Pinky']) { const k = sd + 'Hand' + nm + '1'; if (!R.B[k]) continue; const d = wp(R, sd + 'Hand' + nm + '2').sub(wp(R, k)).projectOnPlane(n).normalize();
       const ang = Math.acos(Math.min(1, d.dot(md))) * Math.sign(d.clone().cross(md).dot(n)); rotW(R, k, n, ang * R.fingerClose); } }
   names.forEach((nm, i) => { for (let j = 1; j <= 3; j++) { const k = sd + 'Hand' + nm + j; if (!R.B[k]) continue; const { n } = handBasis(R, sd);
-    const a = wp(R, k), c = wp(R, sd + 'Hand' + nm + (j + 1)); const f = c.sub(a).normalize(); rotW(R, k, f.clone().cross(n), (curl[i] ?? curl[0]) * (j === 1 ? 1 : 0.85)); } });
+    const a = wp(R, k), c = wp(R, sd + 'Hand' + nm + (j + 1)); const f = c.sub(a).normalize(); const cc = curl[i] ?? curl[0]; rotW(R, k, f.clone().cross(n), Array.isArray(cc) ? cc[j - 1] : cc * (j === 1 ? 1 : 0.85)); } });
   for (let j = 1; j <= 3; j++) { const k = sd + 'HandThumb' + j; const b = R.B[k]; if (!b) continue; b.quaternion.copy(R.rest[k].q); } R.root.updateMatrixWorld(true);
   for (let j = 1; j <= 3; j++) { const k = sd + 'HandThumb' + j; if (!R.B[k]) continue; const { n, f: hf } = handBasis(R, sd); const a = wp(R, k), c = wp(R, sd + 'HandThumb' + (j + 1)); const f = c.sub(a).normalize();
     rotW(R, k, f.clone().cross(n), th * (j === 1 ? 0.5 : 0.8)); if (j === 1) rotW(R, k, hf, (sd === 'Left' ? -1 : 1) * thIn); } }
@@ -159,3 +159,27 @@ export function initPalm(R) { for (const sd of ['Left', 'Right']) { const n = pa
   if (R.mh) { // A-Pose (MakeHuman): Daumenwurzel liegt auf der Handflaechenseite
     const h = wp(R, sd + 'Hand'), f = wp(R, sd + 'HandMiddle1').sub(h).normalize(), t = wp(R, sd + 'HandThumb2').sub(h); t.sub(f.clone().multiplyScalar(t.dot(f))); R['palm' + sd] = n.dot(t) > 0 ? 1 : -1; }
   else R['palm' + sd] = n.y > 0 ? -1 : 1; } }
+// ---- Hand-Handy-Kollision: Handballen darf nicht ins Handy, jeder Finger wird so weit gekruemmt, wie es ohne Durchdringen geht
+function handVerts(R, sd) { R._hv = R._hv || {}; if (R._hv[sd]) return R._hv[sd];
+  const M = R.meshes.find(m => m.isSkinnedMesh && m.name === 'body'); const si = M.geometry.attributes.skinIndex, sw = M.geometry.attributes.skinWeight; const bn = M.skeleton.bones.map(b => b.name);
+  const G = { M, palm: [], Index: [], Middle: [], Ring: [], Pinky: [], Thumb: [] };
+  for (let i = 0; i < si.count; i++) { let best = -1, bw = 0; for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > bw) { bw = w; best = si.getComponent(i, k); } }
+    const n = bn[best]; if (!n || !n.startsWith(sd + 'Hand')) continue; const r = n.slice((sd + 'Hand').length);
+    if (r === '') G.palm.push(i); else for (const f of ['Index', 'Middle', 'Ring', 'Pinky', 'Thumb']) if (r.startsWith(f)) G[f].push(i); }
+  return (R._hv[sd] = G); }
+function penetration(R, G, list, phone, size, m = 0.0025) { const inv = phone.matrixWorld.clone().invert(); const v = V(); let depth = 0, n = 0; const hw = size[0] / 2 + m, hh = size[1] / 2 + m, hd = size[2] / 2 + m;
+  for (const i of list) { G.M.getVertexPosition(i, v); v.applyMatrix4(G.M.matrixWorld).applyMatrix4(inv);
+    if (Math.abs(v.x) < hw && Math.abs(v.y) < hh && Math.abs(v.z) < hd) { n++; depth = Math.max(depth, v.z + hd); } } return { n, depth }; }
+export function resolveGrip(R, sd, phone, size, o = {}) { R.root.updateMatrixWorld(true); const G = handVerts(R, sd);
+  // 1) Handflaeche hinter dem Handy: Handy so weit nach vorn (Richtung Gesicht) schieben, bis nichts mehr steckt
+  const Z = V(0, 0, 1).applyQuaternion(phone.getWorldQuaternion(new THREE.Quaternion()));
+  for (let it = 0; it < 4; it++) { phone.updateMatrixWorld(true); const p = penetration(R, G, G.palm, phone, size); if (!p.n) break; phone.position.add(Z.clone().multiplyScalar(p.depth + 0.001)); }
+  phone.updateMatrixWorld(true);
+  // 2) Finger einzeln: groesste Kruemmung ohne Durchdringen
+  const curl = (o.curl || [1.35, 1.4, 1.45, 1.5]).slice(); let th = o.th ?? 0.3; const thIn = o.thIn ?? -0.3; const names = ['Index', 'Middle', 'Ring', 'Pinky'];
+  const cand = []; for (let c1 = 0; c1 <= 1.21; c1 += 0.15) for (let c2 = 0; c2 <= 1.61; c2 += 0.2) cand.push([c1, c2]); cand.sort((a, b) => (b[0] + b[1]) - (a[0] + a[1]));
+  for (let fi = 0; fi < 4; fi++) { let pick = [0, 0];
+    for (const [c1, c2] of cand) { curl[fi] = [c1, c2, c2 * 0.8]; fingers(R, sd, curl, th, thIn); if (!penetration(R, G, G[names[fi]], phone, size).n) { pick = [c1, c2]; break; } }
+    curl[fi] = [pick[0], pick[1], pick[1] * 0.8]; }
+  for (let t2 = th; t2 >= -0.6; t2 -= 0.1) { th = t2; fingers(R, sd, curl, th, thIn); if (!penetration(R, G, G.Thumb, phone, size).n) break; }
+  fingers(R, sd, curl, th, thIn); return { curl, th }; }

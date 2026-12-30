@@ -236,6 +236,7 @@ EXPR = {  # Gesichts-Morphs aus den MakeHuman-"face units"
     'browUp': [('eyebrows-left-up', 1.0), ('eyebrows-right-up', 1.0)], 'browIn': [('eyebrows-left-inner-up', 1.0), ('eyebrows-right-inner-up', 1.0)],
     'browDown': [('eyebrows-left-down', 1.0), ('eyebrows-right-down', 1.0)], 'wide': [('eye-left-opened-up', 1.0), ('eye-right-opened-up', 1.0)],
     'squint': [('eye-left-slit', 0.8), ('eye-right-slit', 0.8)],
+    'round': [('mouth-pursing', 0.7), ('mouth-protusion', 0.3)], 'wideM': [('mouth-retraction', 0.6)], 'part': [('mouth-parling', 0.6)],
 }
 
 def make(name, macro, details, parts, skin_tex, out_tex):

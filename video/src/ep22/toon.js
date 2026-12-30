@@ -113,6 +113,6 @@ export async function loadMH(url, o = {}) { const J = await (await fetch(url)).j
 // o wie setFace: blink, look [x,y], brow (hoch), frown (>0 runter/boese, <0 innen hoch = Angst), open, smile, wideEye, squint
 export function setFaceMH(R, o = {}) { const lk = o.look ?? [0, 0], b = o.blink ?? 0, fr = o.frown ?? 0;
   const W = { blinkL: Math.min(1, b + (o.squint ?? 0) * 0.3), blinkR: Math.min(1, b + (o.squint ?? 0) * 0.3), open: (o.open ?? 0) * 0.85, smile: Math.max(0, o.smile ?? 0), sad: Math.max(0, -(o.smile ?? 0)),
-    browUp: (o.brow ?? 0) * 0.8, browIn: Math.max(0, -fr) * 0.9, browDown: Math.max(0, fr), wide: (o.wideEye ?? 0) * (1 - b), squint: (o.squint ?? 0) * 0.5 };
+    browUp: (o.brow ?? 0) * 0.8, browIn: Math.max(0, -fr) * 0.9, browDown: Math.max(0, fr), wide: (o.wideEye ?? 0) * (1 - b), squint: (o.squint ?? 0) * 0.5, round: o.round ?? 0, wideM: o.wideM ?? 0, part: o.part ?? 0 };
   for (const M of R.morphMeshes) { const n = M.geometry.userData.morphNames; for (let i = 0; i < n.length; i++) M.morphTargetInfluences[i] = W[n[i]] ?? 0; }
   R.F.eyes.forEach(piv => piv.rotation.set(-lk[1] * 0.3, lk[0] * 0.45, 0, 'YXZ')); }

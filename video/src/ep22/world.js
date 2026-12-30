@@ -24,8 +24,11 @@ const segT = (sh, i, o = 0) => sh.segs[i] ? sh.segs[i].s + o : 1e9;
 const segE = (sh, i, o = 0) => sh.segs[i] ? sh.segs[i].e + o : 1e9;
 function envAt(t) { const E = window.TL.env; if (!E) return 0; const i = t * 30, a = Math.floor(i); return L(E[a] || 0, E[a + 1] || 0, i - a); }
 function blink(t, seed = 0) { const per = 3.2 + hsh(seed) * 1.6, ph = (t + seed * 1.37) % per; return ph < 0.16 ? Math.sin(ph / 0.16 * Math.PI) : 0; }
-function talk(sh, t, i) { if (!(t >= segT(sh, i) - 0.02 && t < segE(sh, i) + 0.04)) return { open: 0, on: 0, e: 0 };
-  const e = clamp(envAt(t) * 1.35); return { open: e < 0.08 ? 0 : e, on: 1, e, wide: 0.5 + 0.5 * Math.sin(t * 23) * e }; }
+function talk(sh, t, i) { const s0 = segT(sh, i), s1 = segE(sh, i); if (!(t >= s0 - 0.1 && t < s1 + 0.15)) return { open: 0, on: 0, e: 0, part: 0, round: 0, wideM: 0 };
+  // geglaettete Lautstaerke (kein Flattern), weiche Ein-/Ausblendung am Satzanfang/-ende, wechselnde Mundformen (rund / breit)
+  let es = 0; for (let k = 0; k < 6; k++) es += envAt(t - 0.07 + k * 0.02); es = clamp(es / 6 * 1.35); const fade = sm(s0 - 0.1, s0 + 0.05, t) * (1 - sm(s1 - 0.02, s1 + 0.15, t));
+  const v = Math.sin(t * 6.1) + 0.6 * Math.sin(t * 9.7 + 1.3);
+  return { open: Math.pow(clamp((es - 0.04) * 1.25), 0.9) * 0.62 * fade, on: t >= s0 - 0.02 && t < s1 + 0.04 ? 1 : 0, e: es, part: (0.2 + 0.35 * es) * fade, round: es * clamp(v) * 0.5 * fade, wideM: es * clamp(-v) * 0.45 * fade }; }
 function sacc(t, seed = 0) { const i = Math.floor(t / 0.9 + seed), f = clamp((t / 0.9 + seed - i) / 0.08); return [L(hsh(i + seed * 7) - 0.5, hsh(i + 1 + seed * 7) - 0.5, f) * 0.25, L(hsh(i + 3 + seed) - 0.5, hsh(i + 4 + seed) - 0.5, f) * 0.15]; }
 // ------------------------------------------------------------------ Material: weicher Cel-Look (zwei Toene mit weicher Kante), duenne warme Kontur
 const CEL = (() => { const n = 16, d = new Uint8Array(n * 4); for (let i = 0; i < n; i++) { const x = i / (n - 1); const v = 0.42 + 0.58 * sm(0.38, 0.62, x); const b = Math.round(v * 255); d.set([b, b, b, 255], i * 4); }
@@ -254,17 +257,19 @@ function jonasSit(A, t, o = {}) { const R = A.J; G.rest(R); R.root.position.copy
   ph.position.copy(hd).add(f.clone().multiplyScalar(L(0.2, 0.24, raise))).add(V(0, L(-0.38, -0.28, raise), 0)).add(l.clone().multiplyScalar(-0.05));
   { const Z = hd.clone().sub(ph.position).normalize(), Y = f.clone().add(V(0, 0.5, 0)).projectOnPlane(Z).normalize(), Xa = Y.clone().cross(Z);
     ph.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(Xa, Y, Z)); ph.rotateZ(0.1); } ph.updateMatrixWorld(true);
-  G.gripPhone(R, 'Right', ph, Object.assign({ curl: [1.35, 1.4, 1.45, 1.5], down: -0.09, side: 0.05, back: 0.04, th: 0.3, thIn: -0.3, pole: V(0, -1, 0).add(f.clone().multiplyScalar(-0.3)).add(l.clone().multiplyScalar(-0.35)) }, window.GP || {}));
+  { const go = Object.assign({ curl: [1.35, 1.4, 1.45, 1.5], down: -0.07, side: 0.035, back: 0.015, th: 0.3, thIn: -0.3, pole: V(0, -1, 0).add(f.clone().multiplyScalar(-0.3)).add(l.clone().multiplyScalar(-0.35)) }, window.GP || {});
+    G.gripPhone(R, 'Right', ph, go); if (R.mh) G.resolveGrip(R, 'Right', ph, [0.078, 0.162, 0.009], go); }
   // linke Hand: Unterarm liegt locker auf dem Oberschenkel, Hand haengt entspannt
   const kn = G.wp(R, 'LeftLeg'), hp = G.wp(R, 'LeftUpLeg'); const td = kn.clone().sub(hp).normalize(); const wr = hp.clone().lerp(kn, 0.5).add(V(0, 0.135, 0)).add(l.clone().multiplyScalar(0.01));
   G.armIK(R, 'Left', wr, V(0, -0.4, 0).add(f.clone().multiplyScalar(-1)).add(l.clone().multiplyScalar(0.6))); G.handAim(R, 'Left', td.clone().add(V(0, -0.45, 0)).add(l.clone().multiplyScalar(-0.1)), V(0, -1, 0));
-  G.fingers(R, 'Left', [0.42, 0.48, 0.52, 0.58], 0.1, 0.15); if (window.DBGH) console.error('WR', wr.toArray().map(x=>x.toFixed(2)), 'HAND', G.wp(R,'LeftHand').toArray().map(x=>x.toFixed(2)), 'ELB', G.wp(R,'LeftForeArm').toArray().map(x=>x.toFixed(2)), 'SH', G.wp(R,'LeftArm').toArray().map(x=>x.toFixed(2)), 'KN', kn.toArray().map(x=>x.toFixed(2)), 'HP', hp.toArray().map(x=>x.toFixed(2)));
-  A.phL.position.copy(ph.position.clone().lerp(hd, 0.45)).add(l.clone().multiplyScalar(0.08)); A.phL.decay = 1; A.phL.distance = 2.0; A.phL.intensity = (o.light ?? 1.2) * 0.22; }
-function jonasFace(A, t, o = {}) { TC.setFace(A.J, { blink: Math.max(o.blink ?? 0, blink(t, 2)), look: o.look ?? sacc(t, 2), brow: o.brow ?? 0, frown: o.frown ?? 0, open: o.open ?? 0, wide: o.wide ?? 0, smile: o.smile ?? 0, wideEye: o.wideEye ?? 0, squint: o.squint ?? 0 }); }
+  G.fingers(R, 'Left', [0.42, 0.48, 0.52, 0.58], 0.1, 0.15); if (window.DBGH) console.error('PH', ph.getWorldPosition(V()).toArray().map(x=>x.toFixed(3)), 'Z', V(0,0,1).applyQuaternion(ph.quaternion).toArray().map(x=>x.toFixed(2)), 'WR', wr.toArray().map(x=>x.toFixed(2)), 'HAND', G.wp(R,'LeftHand').toArray().map(x=>x.toFixed(2)), 'ELB', G.wp(R,'LeftForeArm').toArray().map(x=>x.toFixed(2)), 'SH', G.wp(R,'LeftArm').toArray().map(x=>x.toFixed(2)), 'KN', kn.toArray().map(x=>x.toFixed(2)), 'HP', hp.toArray().map(x=>x.toFixed(2)));
+  A.phL.position.copy(ph.position.clone().lerp(hd, 0.45)).add(l.clone().multiplyScalar(0.08)); A.phL.decay = 2; A.phL.distance = 0.95; A.phL.intensity = (o.light ?? 1.2) * 0.045; }
+function jonasFace(A, t, o = {}) { TC.setFace(A.J, { blink: Math.max(o.blink ?? 0, blink(t, 2)), look: o.look ?? sacc(t, 2), brow: o.brow ?? 0, frown: o.frown ?? 0, open: o.open ?? 0, round: o.round ?? 0, wideM: o.wideM ?? 0, part: o.part ?? 0, smile: o.smile ?? 0, wideEye: o.wideEye ?? 0, squint: o.squint ?? 0 }); }
 function headPos(A) { A.J.root.updateMatrixWorld(true); return G.wp(A.J, 'Head').add(V(0, 0.115, 0.02)); }
 function eyePos(A) { const R = A.J; return R.F.eyes[0].getWorldPosition(V()).lerp(R.F.eyes[1].getWorldPosition(V()), 0.5); }
-function lights(A, o = {}) { const k = o.lamp ?? 1; A.lampL.intensity = 2.3 * k; A.lampF.intensity = 0.6 * k; A.lampG.visible = k > 0.05; A.bulb.material.color.setScalar(L(0.25, 1, k));
-  A.moon.intensity = (o.moon ?? 1.1) * 0.4; A.hemi.intensity = (o.hemi ?? 0.5) * 0.45; A.rim.intensity = o.rim ?? 0.9; A.J.root.visible = true; }
+function lights(A, o = {}) { const k = o.lamp ?? 1; A.lampL.intensity = 2.3 * k * 0.22; A.lampF.intensity = 0.6 * k * 0.2;   // Nachttischlampe nur schwach -> Handy ist die Hauptlichtquelle
+  A.lampG.visible = k > 0.05; A.bulb.material.color.setScalar(L(0.25, 1, k));
+  A.moon.intensity = (o.moon ?? 1.1) * 0.22; A.hemi.intensity = (o.hemi ?? 0.5) * 0.22; A.rim.intensity = (o.rim ?? 0.9) * 0.55; A.J.root.visible = true; }
 function look(cam, pos, tgt, fov) { cam.up.set(0, 1, 0); cam.position.copy(pos); cam.lookAt(tgt); if (fov && cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); } }
 function hand(cam, t, a = 1) { cam.rotation.x += (Math.sin(t * 1.3) * 0.004 + nz(t * 0.8, 1) * 0.004) * a; cam.rotation.y += nz(t * 0.6, 2) * 0.006 * a; cam.rotation.z += Math.sin(t * 0.9) * 0.004 * a; }
 function porchCam(P, fov) { P.cam.position.set(0.66, 1.32, 0.12); P.cam.lookAt(0.3, 0.8, 4); if (P.cam.fov !== fov) { P.cam.fov = fov; P.cam.updateProjectionMatrix(); } }
@@ -318,7 +323,7 @@ export const SHOTS = {
   // Nahaufnahme: er spricht durchs Handy (Blick in die Kamera = aufs Handy)
   hello: (W, p, t, sh) => { const A = W.A, P = W.P; pov(A, false); lights(A, { lamp: 1, moon: 0.8 }); womanPose(P, t); porchCam(P, 88); const tk = talk(sh, t, 0);
     camUI(tk.on ? 'talk' : 'live', t); SCR.uniforms.camOn.value = 1;
-    jonasSit(A, t, { raise: ease(sm(0, 0.2, p)), light: 1.3, up: 0.7 }); jonasFace(A, t, { look: [0.0, 0.05], brow: 0.35, frown: -0.2, open: tk.open, wide: tk.wide });
+    jonasSit(A, t, { raise: ease(sm(0, 0.2, p)), light: 1.3, up: 0.7 }); jonasFace(A, t, { look: [0.0, 0.05], brow: 0.35, frown: -0.2, open: tk.open, round: tk.round, wideM: tk.wideM, part: tk.part });
     const hp = headPos(A); const X = G.axes(A.J); look(A.cam, hp.clone().add(X.fwd.clone().multiplyScalar(L(0.85, 0.75, p))).add(X.left.clone().multiplyScalar(0.07)).add(V(0, -0.07, 0)), hp.clone().add(V(0, -0.04, 0)), 34); hand(A.cam, t, 0.5);
     return { world: { cam: A.cam }, render: renderMain(W, { focus: A.cam.position.distanceTo(hp), ap: 0.5, feed: true, t, expo: 0.85 }), vig: 0.6 }; },
   // Vollbild Klingelkamera: sie dreht sich langsam ganz um ... Bildstoerung, weg
@@ -331,7 +336,7 @@ export const SHOTS = {
     if (tt < 0.9) return { world: { cam: A.cam }, render: renderMain(W, { full: true, t, gl: 0.15 * (1 - tt) }), vig: 0.35, post2d: g => feedFrame(g, t, 0) };
     pov(A, false); lights(A, { lamp: 1, moon: 0.8 }); camUI('live', t); porchCam(P, 88); SCR.uniforms.camOn.value = 1; const d = sm(1.75, 2.15, tt); const tk = talk(sh, t, 0);
     jonasSit(A, t, { raise: 0.8 * (1 - d), light: 1.2, up: 0.25 + d * 0.5, turn: -d * 0.9 });
-    jonasFace(A, t, { look: [L(0, -0.7, d), L(-0.25, 0.1, d)], brow: L(0.4, 0.9, d), frown: L(0.2, -0.5, d), open: Math.max(tk.open, d * 0.35), wide: tk.wide, wideEye: L(0.2, 1, d), blink: d > 0.2 ? 0 : undefined });
+    jonasFace(A, t, { look: [L(0, -0.7, d), L(-0.25, 0.1, d)], brow: L(0.4, 0.9, d), frown: L(0.2, -0.5, d), open: Math.max(tk.open, d * 0.35), round: tk.round, wideM: tk.wideM, part: tk.part, wideEye: L(0.2, 1, d), blink: d > 0.2 ? 0 : undefined });
     const hp = headPos(A); const X = G.axes(A.J); look(A.cam, hp.clone().add(X.fwd.clone().multiplyScalar(L(0.8, 0.65, d))).add(X.left.clone().multiplyScalar(L(0.06, -0.12, d))).add(V(0, -0.05, 0)), hp.clone().add(V(0, -0.04, 0)), L(34, 30, d)); hand(A.cam, t, 0.5 + d);
     return { world: { cam: A.cam }, render: renderMain(W, { focus: A.cam.position.distanceTo(hp), ap: 0.5, feed: true, t, expo: 0.85 }), vig: 0.65 }; },
   _billboard: () => {}, _shake: (cam, a, t) => { cam.rotation.z += Math.sin(t * 61) * a; cam.rotation.x += Math.sin(t * 47 + 1) * a; },
