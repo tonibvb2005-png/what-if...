@@ -1,0 +1,148 @@
+{
+  "title": "Why it sucks being a Rangers fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "rangers",
+  "clubAt": 2.0,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#1b458f",
+    "stripes": null,
+    "trim": "#ffffff",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#1b458f",
+    "#ffffff",
+    "#1b458f",
+    "#c8102e"
+  ],
+  "scarf": [
+    "#1b458f",
+    "#ffffff"
+  ],
+  "tagLine": "WATP 💙",
+  "titleBg": "#1b458f",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Rangers fan!",
+      "club": "RANGERS",
+      "seed": 102
+    },
+    {
+      "shot": "rfc5",
+      "text": "It starts when you're five. Your grandpa tells you Rangers have won more league titles than any club in the world! You ask how many. He says: \"Enough to need a bigger room.\"",
+      "club": "RANGERS",
+      "seed": 102,
+      "cueWords": {
+        "world": "world",
+        "many": "many",
+        "room": "room"
+      }
+    },
+    {
+      "shot": "rfc8",
+      "text": "Age eight. The UEFA Cup final in Manchester! Your dad and a hundred thousand others travel down. You lose. Your dad doesn't come home for three days. He says the bus left without him. Twice.",
+      "club": "RANGERS",
+      "seed": 102,
+      "cueWords": {
+        "hundred": "hundred",
+        "lose": "lose",
+        "days": "days",
+        "bus": "bus",
+        "twice": "Twice"
+      }
+    },
+    {
+      "shot": "rfc12",
+      "text": "Age twelve. The club goes bust. Liquidated. You start again in the fourth tier. Your first away game is in Peterhead. Your dad asks if Peterhead is in Scotland. It is. Barely.",
+      "club": "RANGERS",
+      "seed": 102,
+      "cueWords": {
+        "bust": "bust",
+        "fourth": "fourth",
+        "peterhead": "Peterhead",
+        "scotland": "Scotland",
+        "barely": "Barely"
+      }
+    },
+    {
+      "shot": "rfc13",
+      "text": "Age thirteen. You play teams with part-time players. One of their goalkeepers is a postman. He saves a penalty. Then goes back to work.",
+      "club": "RANGERS",
+      "seed": 102,
+      "cueWords": {
+        "part": "parttime",
+        "postman": "postman",
+        "saves": "saves",
+        "work": "work"
+      }
+    },
+    {
+      "shot": "rfc16",
+      "text": "Age sixteen. Back in the top flight! Your dad says: \"Normal service resumes.\" Then Celtic win nine titles in a row. Your dad stops saying anything.",
+      "club": "RANGERS",
+      "seed": 102,
+      "cueWords": {
+        "normal": "Normal",
+        "celtic": "Celtic",
+        "stops": "stops"
+      }
+    },
+    {
+      "shot": "rfc21",
+      "text": "Age twenty-one. Celtic are going for ten in a row! The whole city is holding its breath. And you stop them! Champions! Unbeaten! Your dad cries so hard he has to sit down in the street.",
+      "club": "RANGERS",
+      "seed": 102,
+      "cueWords": {
+        "breath": "breath",
+        "stop": "stop",
+        "unbeaten": "Unbeaten",
+        "cries": "cries"
+      }
+    },
+    {
+      "shot": "rfc22",
+      "text": "Age twenty-two. The Europa League final! In Seville! Extra time. Penalties. You lose. Your dad says: \"At least it's sunny.\" It's not. It's Glasgow. He's back home.",
+      "club": "RANGERS",
+      "seed": 102,
+      "cueWords": {
+        "penalties": "Penalties",
+        "lose": "lose",
+        "sunny": "sunny",
+        "glasgow": "Glasgow"
+      }
+    },
+    {
+      "shot": "rfcthing",
+      "text": "That's the thing about being a Rangers fan. You've won more titles than almost anyone on Earth... and you still spent four years playing in places your sat nav couldn't find.",
+      "club": "RANGERS",
+      "seed": 102,
+      "cueWords": {
+        "titles": "titles",
+        "sat": "sat"
+      }
+    },
+    {
+      "shot": "rfcsing",
+      "text": "But when Ibrox is full, and fifty thousand voices are singing as one... you know there's nowhere else you'd rather be. Not even Peterhead.",
+      "club": "RANGERS",
+      "seed": 102,
+      "cueWords": {
+        "ibrox": "Ibrox",
+        "fifty": "fifty",
+        "peterhead": "Peterhead"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Rangers fan. And which club is next? Drop it in the comments!",
+      "club": "RANGERS",
+      "seed": 102,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

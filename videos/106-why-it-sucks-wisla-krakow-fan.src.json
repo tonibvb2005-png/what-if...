@@ -1,0 +1,148 @@
+{
+  "title": "Why it sucks being a Wisla Krakow fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "wisla",
+  "clubAt": 2.2,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffffff",
+    "stripes": null,
+    "trim": "#d6001c",
+    "pants": "#1c3f94"
+  },
+  "flatCrowd": [
+    "#d6001c",
+    "#ffffff",
+    "#1c3f94",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#d6001c",
+    "#ffffff"
+  ],
+  "tagLine": "BIAŁA GWIAZDA ⭐",
+  "titleBg": "#d6001c",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Wisła Kraków fan!",
+      "club": "WISLA KRAKOW",
+      "seed": 106
+    },
+    {
+      "shot": "wis5",
+      "text": "It starts when you're five. Wisła win the first leg of the Champions League qualifier three-one! Your dad starts planning trips to Madrid and Milan. Then the second leg. You lose four-one. After extra time. Your dad cancels Madrid. And Milan. And Christmas.",
+      "club": "WISLA KRAKOW",
+      "seed": 106,
+      "cueWords": {
+        "madrid": "Madrid",
+        "second": "second",
+        "fourone": "fourone",
+        "cancels": "cancels",
+        "christmas": "Christmas"
+      }
+    },
+    {
+      "shot": "wis8",
+      "text": "Age eight. Champions of Poland! Again! Your grandpa says winning the league is easy. It's the summer that's hard.",
+      "club": "WISLA KRAKOW",
+      "seed": 106,
+      "cueWords": {
+        "again": "Again",
+        "easy": "easy",
+        "summer": "summer"
+      }
+    },
+    {
+      "shot": "wis11",
+      "text": "Age eleven. Champions again! One more qualifier to the Champions League! Against a team from Cyprus. You lose. Your dad asks if Cyprus even has grass.",
+      "club": "WISLA KRAKOW",
+      "seed": 106,
+      "cueWords": {
+        "qualifier": "qualifier",
+        "cyprus": "Cyprus",
+        "lose": "lose",
+        "grass": "grass"
+      }
+    },
+    {
+      "shot": "wisderby",
+      "text": "Every year, the biggest game is the derby against Cracovia. Their stadium is seven hundred metres away. Your dad calls it the Holy War. Your mum calls it a short walk.",
+      "club": "WISLA KRAKOW",
+      "seed": 106,
+      "cueWords": {
+        "derby": "derby",
+        "seven": "seven",
+        "holy": "Holy",
+        "walk": "walk"
+      }
+    },
+    {
+      "shot": "wis18",
+      "text": "Age eighteen. The club runs out of money. Completely. The fans pay to keep it alive. Your grandpa gives his pension. Your dad gives his savings. You give your pocket money. Your mum hides the cat.",
+      "club": "WISLA KRAKOW",
+      "seed": 106,
+      "cueWords": {
+        "alive": "alive",
+        "pension": "pension",
+        "savings": "savings",
+        "pocket": "pocket",
+        "cat": "cat"
+      }
+    },
+    {
+      "shot": "wis22",
+      "text": "Age twenty-two. Relegated. For the first time in twenty-six years. The White Star in the second division. Your grandpa says even the stars fall sometimes.",
+      "club": "WISLA KRAKOW",
+      "seed": 106,
+      "cueWords": {
+        "twentysix": "twentysix",
+        "stars": "stars"
+      }
+    },
+    {
+      "shot": "wis24",
+      "text": "Age twenty-four. The Polish Cup final! As a second division team! Extra time! And you win! Your dad says: \"This is it. We're back.\" You're still in the second division.",
+      "club": "WISLA KRAKOW",
+      "seed": 106,
+      "cueWords": {
+        "extra": "Extra",
+        "win": "win",
+        "back": "back",
+        "still": "still"
+      }
+    },
+    {
+      "shot": "wisthing",
+      "text": "That's the thing about being a Wisła fan. Thirteen titles, the most beautiful crest in Poland... and you still couldn't get past a team from Cyprus.",
+      "club": "WISLA KRAKOW",
+      "seed": 106,
+      "cueWords": {
+        "thirteen": "Thirteen",
+        "crest": "crest",
+        "cyprus": "Cyprus"
+      }
+    },
+    {
+      "shot": "wissing",
+      "text": "But when the whole stadium turns red, white and blue, and Kraków sings for the White Star... you know this club will never die. Mostly because the fans keep paying for it.",
+      "club": "WISLA KRAKOW",
+      "seed": 106,
+      "cueWords": {
+        "red": "red",
+        "star": "Star",
+        "paying": "paying"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Wisła fan. And which club is next? Drop it in the comments!",
+      "club": "WISLA KRAKOW",
+      "seed": 106,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
