@@ -215,12 +215,12 @@ def world(col, strength=1.0, hdri=None, rot=0):
 class Char:
     def __init__(s, body='Gruber'):
         s.b = bpy.data.objects[body]; s.r = s.b.parent; s.parts = [o for o in bpy.data.objects if o.parent == s.r]
-        s.r.show_in_front = False; s._keys(); s.new_eyes((.20, .27, .33) if body == 'Gruber' else (.34, .39, .40))
+        s.r.show_in_front = False; s._keys(); s.new_eyes({'Gruber': (.20, .27, .33), 'Ben': (.17, .10, .055), 'Es': (.62, .64, .62), 'Mann': (.085, .045, .025), 'Frau': (.085, .045, .025), 'Martin': (.16, .20, .15)}.get(body, (.34, .39, .40)))
     def _keys(s):
         """Mimik der Haut auf Brauen, Wimpern und Zaehne uebertragen."""
         from mathutils.kdtree import KDTree
         kb = s.b.data.shape_keys.key_blocks; n = len(s.b.data.vertices); base = np.zeros(n*3, np.float32); kb[0].data.foreach_get('co', base); base = base.reshape(-1, 3)
-        body = s.b.vertex_groups['body'].index; ok = [v.index for v in s.b.data.vertices if any(g.group == body and g.weight > .5 for g in v.groups) and v.co.z > 1.35]
+        body = s.b.vertex_groups['body'].index; ok = [v.index for v in s.b.data.vertices if any(g.group == body and g.weight > .5 for g in v.groups) and v.co.z > s.r.data.bones['eye.L'].head_local.z-.28]
         kd = KDTree(len(ok)); [kd.insert(base[i], i) for i in ok]; kd.balance(); s.kk = [s.b.data.shape_keys]
         D = {}
         for k in kb[1:]:
@@ -233,13 +233,22 @@ class Char:
                 if 'brow' in o.name and nm.startswith(('eyeBlink', 'eyeLook')): continue
                 if 'teeth' in o.name and nm not in ('jawOpen', 'jawForward', 'jawLeft', 'jawRight'): continue
                 if 'teeth' in o.name:
-                    zc = sum(c.z for c in co)/len(co); chin = np.abs(d).sum(1).argmax(); dv = V(d[chin]); dl = [dv*.8 if c.z < zc else V((0, 0, 0)) for c in co]
+                    low = s._lower(o); chin = np.abs(d).sum(1).argmax(); dv = V(d[chin]); dl = [dv*.8 if low[i] else V((0, 0, 0)) for i in range(len(co))]
                 else: dl = [sum((V(d[i])/(ds+1e-4) for _, i, ds in nn), V())/sum(1/(ds+1e-4) for _, _, ds in nn) for nn in near]
                 if max(x.length for x in dl) < 1e-5: continue
                 k = o.shape_key_add(name=nm, from_mix=False)
                 for i, x in enumerate(dl): k.data[i].co = co[i]+x
                 k.value = 0
             s.kk.append(o.data.shape_keys)
+    def _lower(s, o):
+        """Zahnteile, die zum Unterkiefer gehoeren (zusammenhaengende Stuecke)."""
+        n = len(o.data.vertices); p = list(range(n))
+        def r(i):
+            while p[i] != i: p[i] = p[p[i]]; i = p[i]
+            return i
+        for e in o.data.edges: p[r(e.vertices[0])] = r(e.vertices[1])
+        z = {}; [z.setdefault(r(i), []).append(o.data.vertices[i].co.z) for i in range(n)]; m = {k: sum(v)/len(v) for k, v in z.items()}; al = [v.co.z for v in o.data.vertices]; mid = (max(al)+min(al))/2
+        return [m[r(i)] < mid for i in range(n)]
     def face(s, **kw):
         alias = {}
         for k, v in kw.items():

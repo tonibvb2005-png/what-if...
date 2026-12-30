@@ -1,7 +1,7 @@
 """ElevenLabs-Stimme (ein Stueck) in Zeilen zerlegen, Pausen straffen, Wortzeiten uebertragen.
    python3 src/vofit.py stimme.mp3 asr.json [tempo]"""
 import sys,json,subprocess,difflib,re,numpy as np
-SR=48000; S=json.load(open('src/script.json')); W=json.load(open(sys.argv[2])); tp=float(sys.argv[3]) if len(sys.argv)>3 else 1.0
+import os; EP='ep/'+os.environ['EP']; SR=48000; S=json.load(open(EP+'/script.json')); W=json.load(open(sys.argv[2])); tp=float(sys.argv[3]) if len(sys.argv)>3 else 1.0
 raw=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',sys.argv[1],'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float); raw/=np.abs(raw).max()
 H=.01; n=int(len(raw)/SR/H); E=np.sqrt(np.array([(raw[int(i*H*SR):int((i+1)*H*SR)]**2).mean() for i in range(n)])+1e-12); th=10**(-40/20)
 sil=E<th; norm=lambda x: re.sub(r'\W','',x.lower())
@@ -48,8 +48,8 @@ for k,(id_,tx,p) in enumerate(S):
         else: i+=1
     seg.append((prev,b+.12)); f=int(.008*SR); buf=[]
     for u,v in seg: x=raw[int(u*SR):int(v*SR)].copy(); x[:f]*=np.linspace(0,1,f); x[-f:]*=np.linspace(1,0,f); buf.append(x)
-    x=np.concatenate(buf); subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-']+(['-af',f'atempo={tp}'] if tp!=1 else [])+[f'vo/{id_}.wav'],input=x.astype(np.float32).tobytes(),check=True)
+    x=np.concatenate(buf); subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-']+(['-af',f'atempo={tp}'] if tp!=1 else [])+[f'{EP}/vo/{id_}.wav'],input=x.astype(np.float32).tobytes(),check=True)
     a0=max(0,a-.05); m=lambda q:(max(a0,q)-a0-sum(min(d,max(0,q-c)) for c,d in cut))/tp; off=m(a); e=m(b)
-    ws=[[round(Tn+max(0,m(T[q][0])-off),3),round(Tn+min(m(T[q][1]),e)-off,3),toks[q][2].strip('.,:?!…')] for q in range(first(k),last(k)+1)]
+    ws=[[round(Tn+max(0,m(T[q][0])-off),3),round(Tn+min(m(T[q][1]),e)-off,3),toks[q][2]] for q in range(first(k),last(k)+1)]
     out.append(dict(id=id_,text=tx,start=round(Tn,3),end=round(Tn+e-off,3),off=off,words=ws)); print(id_,round(a,2),round(b,2),'->',round(Tn,2),round(Tn+e-off,2),tx); Tn+=e-off+p
-json.dump(dict(lines=out,total=Tn),open('vo/timing.json','w'),ensure_ascii=False,indent=0); print('Gesamt',round(Tn,2))
+json.dump(dict(lines=out,total=Tn),open(EP+'/vo/timing.json','w'),ensure_ascii=False,indent=0); print('Gesamt',round(Tn,2))

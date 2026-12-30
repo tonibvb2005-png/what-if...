@@ -68,13 +68,13 @@ def under(ob,X,Y,z0=0.):
             h=t.ray_cast(V((X[i],Y[i],z0)),V((0,0,1)),1.2)[0]
             if h and not out[i]<=h.z: out[i]=h.z
     return out
-def inbed():
-    open_char('gruber_shirt'); bedroom(); ch=Char(); BX=-.75; ch.r.rotation_euler=(-math.pi/2,0,0); ch.r.location=(BX,1.44,.70); Z=.53
-    li=flat('Leinen',(.36,.33,.28),.95); wd=pbr('worn_plaster_wall',5,(.30,.22,.19),.6,.25)
+def inbed(char='gruber_shirt',body='Gruber',env=None,li=None,wd=None,arms=None,TOP_=.10):
+    open_char(char); (env or bedroom)(); ch=Char(body); BX=-.75; ch.r.rotation_euler=(-math.pi/2,0,0); ch.r.location=(BX,1.44,.70); Z=.53
+    li=flat('Leinen',li or (.36,.33,.28),.95); wd=flat('Decke',wd,.95) if wd else pbr('worn_plaster_wall',5,(.30,.22,.19),.6,.25)
     def pose():
         ch.reset(); ch.rot('neck02',(1,0,0),12); ch.rot('head',(1,0,0),7)
         ch.arm('L',(.30,.02,-1),(.05,.02,-1)); ch.arm('R',(-.27,.02,-1),(-.02,-.06,-1)); ch.curl('R',22,12); ch.curl('L',20)
-    pose(); bpy.context.view_layer.update(); skin=[o for o in ch.parts if o==ch.b or 'casual' in o.name]
+    pose(); bpy.context.view_layer.update(); skin=[o for o in ch.parts if o==ch.b or 'casual' in o.name or 'shirt' in o.name]
     # Koerper so absenken, dass er wirklich auf der Matratze aufliegt
     gx,gy=np.meshgrid(np.linspace(BX-.16,BX+.16,14),np.linspace(1.75,2.80,40)); U=under(skin,gx,gy,-.2); ch.r.location.z+=Z-.030-np.nanpercentile(U,4); bpy.context.view_layer.update()
     # Matratze mit Mulde unter dem Koerper
@@ -84,7 +84,7 @@ def inbed():
     from scipy.interpolate import RegularGridInterpolator as RI
     fi=RI((Y,X),Zm,bounds_error=False,fill_value=None); g=grid('matratze',X,Y,lambda a,b: fi(np.stack([b,a],-1)),li); g.location=(BX,2.33,0); box((BX,2.33,Z-.18),(.80,1.86,.16),li,bevel=.05)
     # Kissen: Kopf drueckt eine passgenaue Mulde hinein
-    KY=ch.wp('head').y+.09; X=np.linspace(-.38,.38,90);Y=np.linspace(-.25,.25,64); gx,gy=np.meshgrid(X,Y); U=under([o for o in ch.parts if o==ch.b or 'hair' in o.name or 'casual' in o.name],gx+BX,gy+KY,-.2)
+    KY=ch.wp('head').y+.09; X=np.linspace(-.38,.38,90);Y=np.linspace(-.25,.25,64); gx,gy=np.meshgrid(X,Y); U=under([o for o in ch.parts if o==ch.b or 'hair' in o.name or 'casual' in o.name or 'shirt' in o.name],gx+BX,gy+KY,-.2)
     pz=Z+.02+.17*np.clip((1-(np.abs(gx)/.39)**3.2)*(1-(np.abs(gy)/.26)**3.2),0,1)**.55+.006*fbm(gx,gy,9,3,2); hl=np.where(np.isnan(U),pz,np.minimum(pz,U-.002)); soft=gaussian_filter(hl,3.2); pz=np.minimum(hl,soft+.012)+.012*np.exp(-((np.hypot(gx/.17,gy/.17)-1.05)/.22)**2)*np.isnan(U)
     fk=RI((Y,X),pz,bounds_error=False,fill_value=None); o=grid('kissen',X,Y,lambda a,b: fk(np.stack([b,a],-1)),li); o.location=(BX,KY,0)
     # Decke: echte Stoffsimulation, faellt auf den Koerper
@@ -306,7 +306,7 @@ def v_(D):
         ch.eyes(V((tx[0]+jx,-1.6,e.z+tx[1])).lerp(V(c.location),st)); ch.face(eyeBlink=max(1-o,bl),eyeWide=.35*st,eyeSquint=.25*(1-st),browDown=.45*st,browInnerUp=.1)
         a.data.energy=3.2*flick(t)*(1-off); a.location.x=e.x-.5+.7*smooth(.2*D,.44*D,t); b.data.energy=1.2*(1-.9*off); k=t/D; look(c,(e.x+.02,e.y-1.12+.22*k,e.z+.0),(e.x,e.y,e.z+.003),92,focus=(e.x,e.y-.03,e.z),t=t,shake=.003)
     return f
-TOP=.80
+TOP=.80; EPN=os.environ.get('EP','')+('_' if os.environ.get('EP') else '')
 FOG=[]
 _ext=exterior
 def exterior(*a,**k):
@@ -316,16 +316,16 @@ def main():
     name=sys.argv[1]; mode=sys.argv[2]; f,fps=SH[name]; D=float(sys.argv[3]); fn=f(D)
     if FOG: fog(*FOG[0])
     if mode=='test':
-        setup(405,720,10,int(sys.argv[5])); out=W+'/test'
+        setup(405,720,10,int(sys.argv[5])); out=W+'/test/'+EPN; os.makedirs(out,exist_ok=True)
         if len(sys.argv)>6:  # Ausschnitt in voller Aufloesung: x0,y0,x1,y1 (von oben)
             b=[float(v) for v in sys.argv[6].split(',')]; r=S().render; r.resolution_x,r.resolution_y=1080,1920; r.use_border=r.use_crop_to_border=True; r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=b[0],b[2],1-b[3],1-b[1]
         fr=[(x,x*D) for x in map(float,sys.argv[4].split(','))]
     else:
-        setup(720,1280,int(sys.argv[5]) if len(sys.argv)>5 else 24,int(sys.argv[4])); out=f'{W}/fr/{name}'; n=int(math.ceil(D*fps))+1; fr=[(i,i/fps) for i in range(n)]
+        setup(720,1280,int(sys.argv[5]) if len(sys.argv)>5 else 24,int(sys.argv[4])); out=f'{W}/fr/{EPN}{name}'; n=int(math.ceil(D*fps))+1; fr=[(i,i/fps) for i in range(n)]
     os.makedirs(out,exist_ok=True)
     for i,t in fr:
-        p=f'{out}/{name}_{int(i*100):03d}.exr' if mode=='test' else f'{out}/{i:04d}.exr'
+        p=f'{W}/test/{EPN}{name}_{int(i*100):03d}.exr' if mode=='test' else f'{out}/{i:04d}.exr'
         if mode!='test' and os.path.exists(p): continue
         t0=time.time(); fn(t); S().render.filepath=p+'.tmp.exr'; bpy.ops.render.render(write_still=True)
         os.replace(p+'.tmp.exr',p); print('DONE',name,i,round(time.time()-t0,1),flush=True)
-main()
+if __name__=='__main__': main()
