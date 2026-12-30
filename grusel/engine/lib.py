@@ -215,7 +215,7 @@ def world(col, strength=1.0, hdri=None, rot=0):
 class Char:
     def __init__(s, body='Gruber'):
         s.b = bpy.data.objects[body]; s.r = s.b.parent; s.parts = [o for o in bpy.data.objects if o.parent == s.r]
-        s.r.show_in_front = False; s._keys()
+        s.r.show_in_front = False; s._keys(); s.new_eyes((.20, .27, .33) if body == 'Gruber' else (.34, .39, .40))
     def _keys(s):
         """Mimik der Haut auf Brauen, Wimpern und Zaehne uebertragen."""
         from mathutils.kdtree import KDTree
@@ -230,6 +230,7 @@ class Char:
             if o.data.shape_keys: s.kk.append(o.data.shape_keys); continue
             co = [v.co.copy() for v in o.data.vertices]; o.shape_key_add(name='Basis'); near = [kd.find_n(c, 4) for c in co]
             for nm, d in D.items():
+                if 'brow' in o.name and nm.startswith(('eyeBlink', 'eyeLook')): continue
                 if 'teeth' in o.name and nm not in ('jawOpen', 'jawForward', 'jawLeft', 'jawRight'): continue
                 if 'teeth' in o.name:
                     zc = sum(c.z for c in co)/len(co); chin = np.abs(d).sum(1).argmax(); dv = V(d[chin]); dl = [dv*.8 if c.z < zc else V((0, 0, 0)) for c in co]
@@ -243,6 +244,10 @@ class Char:
         alias = {}
         for k, v in kw.items():
             for n in ([k] if any(k in x.key_blocks for x in s.kk) else [k+'Left', k+'Right']): alias[n] = v
+        for sd, nm in (('L', 'Left'), ('R', 'Right')):  # Lider gehen mit dem Augapfel mit
+            if sd not in getattr(s, 'gz', {}): continue
+            yaw, pit = s.gz[sd]; yaw = yaw if sd == 'L' else -yaw; op = 1-alias.get('eyeBlink'+nm, 0)
+            for k, v in (('eyeLookOut', yaw/27), ('eyeLookIn', -yaw/27), ('eyeLookUp', pit/24), ('eyeLookDown', -pit/24)): alias[k+nm] = max(0, min(1, v))*op
         for sk in s.kk:
             for b in sk.key_blocks[1:]: b.value = alias.get(b.name, 0)
     def reset(s):
@@ -261,13 +266,59 @@ class Char:
                 p = s.r.pose.bones[f'finger{f}-{j}.{side}']; p.rotation_mode = 'XYZ'; p.rotation_euler = (math.radians(a*(1 if j > 1 else .8)), 0, 0)
         for j in (2, 3):
             p = s.r.pose.bones[f'finger1-{j}.{side}']; p.rotation_mode = 'XYZ'; p.rotation_euler = (math.radians(thumb), 0, 0)
+    def new_eyes(s, iris=(.30, .36, .38), seed=1):
+        """Augaepfel neu: Lederhaut mit Aederchen, Iris mit dunklem Rand, klare Hornhaut. Drehen sich um den eigenen Mittelpunkt."""
+        old = [o for o in s.parts if 'eyes' in o.name][0]; P = np.array([v.co for v in old.data.vertices]); old.hide_render = True
+        n = 1024; g = (np.arange(n)+.5)/n*2-1; X, Z = np.meshgrid(g, g); r = np.hypot(X, Z)*80; th = np.arctan2(Z, X); rng = np.random.default_rng(seed)
+        sc = np.ones((n, n, 3))*np.array([.50, .455, .43]); sc *= (1-.007*np.clip(r-24, 0, None))[..., None]; red = np.clip((r-34)/46, 0, 1)
+        vein = np.zeros((n, n))
+        for _ in range(34):
+            a = rng.uniform(0, 2*np.pi); rr = np.linspace(80, rng.uniform(30, 52), 500); aa = a+np.cumsum(rng.normal(0, .010, 500))
+            x = ((np.cos(aa)*rr/80+1)/2*n).astype(int).clip(0, n-1); y = ((np.sin(aa)*rr/80+1)/2*n).astype(int).clip(0, n-1); w = np.linspace(1, .15, 500)
+            for dx in (0, 1): vein[y, (x+dx).clip(0, n-1)] = np.maximum(vein[y, (x+dx).clip(0, n-1)], w)
+        sc = sc*(1-red[..., None]*np.array([.04, .16, .18]))*(1-vein[..., None]*np.array([.10, .42, .42]))
+        f = sum(a*np.sin(k*th+rng.uniform(0, 6.28)+.08*r*rng.normal()) for k, a in ((23, .30), (41, .28), (67, .24), (97, .20), (131, .16)))
+        RI = 21.5; q = np.clip(r/RI, 0, 1); ir = np.array(iris)*(.62+.34*f*np.clip((q-.3)*3, 0, 1)+.30*np.exp(-((q-.52)/.12)**2))[..., None]; ir = ir*(1-.80*np.clip((q-.74)/.26, 0, 1)**1.7)[..., None]
+        ir += np.exp(-((q-.45)/.10)**2)[..., None]*np.array([.07, .035, .0]); pu = np.clip((r-8.3)/1.0, 0, 1)[..., None]; ir = np.clip(ir, .004, 1)*pu+.002*(1-pu); m = np.clip((r-RI+1.6)/3.2, 0, 1); m = (m*m*(3-2*m))[..., None]
+        px = np.ones((n, n, 4), np.float32); px[..., :3] = np.clip(ir*(1-m)+sc*m, 0, 1); im = bpy.data.images.new('auge', n, n, float_buffer=True); im.colorspace_settings.name = 'Non-Color'; im.pixels.foreach_set(px.ravel()); im.update()
+        mt = bpy.data.materials.new('Auge'); mt.use_nodes = True; nt = mt.node_tree; b = [x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED'][0]; tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = im; nt.links.new(tx.outputs[0], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .6; b.inputs['Specular IOR Level'].default_value = 0; b.inputs['Subsurface Weight'].default_value = 0
+        cm = bpy.data.materials.new('Hornhaut'); cm.use_nodes = True; nt = cm.node_tree; nt.nodes.clear(); out = nt.nodes.new('ShaderNodeOutputMaterial'); mx = nt.nodes.new('ShaderNodeMixShader'); fr = nt.nodes.new('ShaderNodeFresnel'); fr.inputs[0].default_value = 1.38; tr = nt.nodes.new('ShaderNodeBsdfTransparent'); gl = nt.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .03
+        nt.links.new(fr.outputs[0], mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(gl.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
+        s.balls = {}
+        for sd in 'LR':
+            Q = P[(P[:, 0] > 0) == (sd == 'L')]; R = (Q[:, 0].max()-Q[:, 0].min())/2; cx = (Q[:, 0].max()+Q[:, 0].min())/2; cz = (Q[:, 2].max()+Q[:, 2].min())/2; cy = Q[:, 1].min()+R
+            piv = bpy.data.objects.new('augpivot.'+sd, None); link(piv); piv.rotation_mode = 'QUATERNION'; s.balls[sd] = (piv, V((cx, cy, cz)))
+            for kind in (0, 1):
+                nu, nv = 64, 72; A = np.radians(np.linspace(0, 125, nv)); vs = [(0, -1, 0)]; uv = [(.5, .5)]
+                for a in A[1:]:
+                    for u in range(nu): c = 2*math.pi*u/nu; vs.append((math.sin(a)*math.cos(c), -math.cos(a), math.sin(a)*math.sin(c))); d = min(math.degrees(a), 79.5)/80; uv.append((.5+.5*d*math.cos(c), .5+.5*d*math.sin(c)))
+                va = np.array(vs); ang = np.degrees(np.arccos(np.clip(-va[:, 1], -1, 1)))
+                if kind: va = va*(1.004+.055*np.clip(1-(ang/27)**2, 0, 1)**1.3)[:, None]
+                else: va = va*(1-.030*np.clip(1-(ang/23)**2, 0, 1)**.7)[:, None]
+                F = [(0, 1+u, 1+(u+1) % nu) for u in range(nu)]+[(1+i*nu+u, 1+(i+1)*nu+u, 1+(i+1)*nu+(u+1) % nu, 1+i*nu+(u+1) % nu) for i in range(nv-2) for u in range(nu)]
+                me = bpy.data.meshes.new('auge'); me.from_pydata((va*R*.995).tolist(), [], F); ul = me.uv_layers.new(); ul.data.foreach_set('uv', [x for l in me.loops for x in uv[l.vertex_index]]); me.polygons.foreach_set('use_smooth', [True]*len(me.polygons)); me.materials.append(cm if kind else mt); me.update()
+                import bmesh; bmm = bmesh.new(); bmm.from_mesh(me); bmesh.ops.recalc_face_normals(bmm, faces=bmm.faces); bmm.to_mesh(me); bmm.free()
+                o = link(bpy.data.objects.new('augapfel', me)); o.parent = piv
+                if kind: o.visible_shadow = False
     def eyes(s, target_w):
-        bpy.context.view_layer.update(); t = s.r.matrix_world.inverted() @ V(target_w)
-        for e in ('eye.L', 'eye.R'):
-            p = s.r.pose.bones[e]; p.matrix_basis = Matrix(); bpy.context.view_layer.update()
-            d0 = (p.tail-p.head).normalized(); q = d0.rotation_difference((t-p.head).normalized()); ang = math.degrees(q.angle); s.gaze = max(getattr(s, 'gaze', 0), ang)
-            if ang > 24: q = Quaternion(q.axis, math.radians(24))  # weiter dreht sich kein Auge, ohne dass die Iris verschwindet
-            s._ap(p, q)
+        """Blick auf einen Punkt. Merkt sich die Winkel, damit die Lider in face() mitgehen."""
+        bpy.context.view_layer.update(); hd = s.r.pose.bones['head']; H = (hd.matrix @ hd.bone.matrix_local.inverted()); t = H.inverted() @ (s.r.matrix_world.inverted() @ V(target_w)); s.gz = {}
+        for sd in 'LR':
+            e = 'eye.'+sd; p = s.r.pose.bones[e]; c = s.balls[sd][1] if hasattr(s, 'balls') else p.bone.head_local; d = (t-c).normalized()
+            q = V((0, -1, 0)).rotation_difference(d)
+            if math.degrees(q.angle) > 27: q = Quaternion(q.axis, math.radians(27))  # weiter dreht sich kein Auge
+            d = q @ V((0, -1, 0)); s.gz[sd] = (math.degrees(math.atan2(d.x, -d.y)), math.degrees(math.asin(d.z)))
+            q = Quaternion((1, 0, 0), math.radians(6.5)) @ q  # Iris sitzt so mittig in der Lidspalte
+            if hasattr(s, 'balls'): pv = s.balls[sd][0]; pv.matrix_world = s.r.matrix_world @ H @ Matrix.Translation(c) @ q.to_matrix().to_4x4()
+            else: p.matrix_basis = Matrix(); bpy.context.view_layer.update(); s._ap(p, (H.to_3x3() @ q.to_matrix() @ H.to_3x3().inverted()).to_quaternion())
+    def reach(s, side, wrist_w, pole_w, hand_w=None):
+        """Arm greift einen festen Punkt (Zwei-Knochen-IK)."""
+        bpy.context.view_layer.update(); I = s.r.matrix_world.inverted(); B = s.r.pose.bones; t = I @ V(wrist_w); po = (I.to_3x3() @ V(pole_w)).normalized()
+        sh = B['upperarm01.'+side].head.copy(); a = (B['lowerarm01.'+side].head-sh).length; b = (B['wrist.'+side].head-B['lowerarm01.'+side].head).length
+        v = t-sh; L = min(v.length, (a+b)*.995); s.miss = max(0, v.length-(a+b)); n = v.normalized(); x = (a*a-b*b+L*L)/(2*L); h = math.sqrt(max(0, a*a-x*x)); pp = (po-n*po.dot(n)).normalized(); el = sh+n*x+pp*h
+        q = (B['lowerarm01.'+side].head-sh).normalized().rotation_difference((el-sh).normalized()); s._ap(B['upperarm01.'+side], q)
+        e2 = B['lowerarm01.'+side].head.copy(); q = (B['wrist.'+side].head-e2).normalized().rotation_difference((t-e2).normalized()); s._ap(B['lowerarm01.'+side], q)
+        if hand_w: s.aim('wrist.'+side, I.to_3x3() @ V(hand_w))
     def wp(s, b, tail=False):
         bpy.context.view_layer.update(); p = s.r.pose.bones[b]; return s.r.matrix_world @ (p.tail if tail else p.head)
     def grip(s, side): return (s.wp(f'finger3-1.{side}') + s.wp(f'finger3-2.{side}', True))/2

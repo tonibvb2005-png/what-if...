@@ -107,9 +107,11 @@ def over(im,lay,al):
 ss=lambda a,b,x: (lambda q:q*q*(3-2*q))(min(1,max(0,(x-a)/(b-a))))
 SQ={}
 def frame(n):
-    T=n/OFPS; k,a,b=[c for c in CUTS if c[1]<=T+1e-6][-1]
+    T=n/OFPS; C=[c for c in CUTS if c['a']<=T+1e-6][-1]; k,a,b=C['src'],C['a'],C['b']; sp=(C['o']-C['i'])/(b-a)
     if k not in SQ: SQ.clear(); SQ[k]=Seq(k)
-    t=T-a; x=SQ[k].at(t*FPS[k]); ev,con,sat=G[k]
+    t=T-a; x=SQ[k].at((C['i']+t*sp)*FPS[k]); ev,con,sat=G[k]
+    if C['z']>1:  # naehere Einstellung aus demselben Bild
+        zw,zh=720/C['z'],1280/C['z']; M=np.array([[zw/720,0,(720-zw)*C['cx']],[0,zh/1280,(1280-zh)*C['cy']]],np.float32); x=np.expm1(cv2.warpAffine(np.log1p(x*8),M,(720,1280),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE))/8
     x=cv2.resize(np.log1p(x*8),(OW,OH),interpolation=cv2.INTER_CUBIC); bl=cv2.GaussianBlur(x,(0,0),1.6); x=np.expm1(np.clip(x+.55*(x-bl),0,None))/8
     if k in ('g','h1','r1'):  # Laterne dicht am Koerper: helle Flaechen sanft zurueckholen (Abwedeln/Nachbelichten)
         lm=cv2.GaussianBlur(cv2.resize(x,(270,480),interpolation=cv2.INTER_AREA)@np.array([.4,.5,.1],np.float32),(0,0),2.5); x=x*cv2.resize(np.maximum(1/(1+np.maximum(lm-.12,0)/.24),.22),(OW,OH))[...,None]
@@ -122,9 +124,9 @@ def frame(n):
     else: y=y+np.array([.000,.004,.012],np.float32)*(1-y)
     pa=particles(k,T,L); y=y+pa*(1-y)*(.85 if k in EXT else .6); y*=VIG
     r=np.random.default_rng(n); gr=GR[n%6]; ox,oy=r.integers(0,64,2); gn=gr[oy:oy+OH,ox:ox+OW][...,None]; y=y+gn*.020*(.35+np.sqrt(np.clip(y,0,1)))*(1-.5*y)
-    if k=='d': y=over(y,TITLE,ss(.35,1.1,t)*(1-ss(b-a-.6,b-a-.05,t)))
+    if k=='d': d0,d1=[c['a'] for c in CUTS if c['src']=='d'][0],[c['b'] for c in CUTS if c['src']=='d'][-1]; y=over(y,TITLE,ss(d0+.25,d0+.8,T)*(1-ss(d1-.45,d1-.02,T)))
     if k=='v':
-        D=5.5; f=(.12+.88*ss(.35,.85,t))*(1-ss(.835*D,.87*D,t)); y=y*f; y=over(y,END,ss(.875*D,.94*D,t))
+        D=3.9; f=(.15+.85*ss(.10,.40,t))*(1-ss(.835*D,.87*D,t)); y=y*f; y=over(y,END,ss(.875*D,.94*D,t))
     c,al=caption(T)
     if c:
         im,s=c; y0=1290+int(10*(1-al)); q=y[y0:y0+220]; q=q*(1-.5*(s*al)[...,None]); A=im[...,3:4]*al; y[y0:y0+220]=q*(1-A)+im[...,:3]*A

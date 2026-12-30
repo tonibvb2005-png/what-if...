@@ -7,6 +7,14 @@ def shot(name,fps=12):
 br=lambda t,f=.27,p=0: math.sin(2*math.pi*(f*t+p))
 def blink(t,ts):
     return max([0]+[max(0,1-abs(t-b)/.09) for b in ts])
+def sacc(t,ps,d=.055):
+    """Blickspruenge: Ziel haelt still, dann schneller Sprung."""
+    v=np.array(ps[0][1:],float)
+    for p in ps[1:]: v=v+(np.array(p[1:],float)-v)*smooth(p[0],p[0]+d,t)
+    return v
+def lid(t,ts):
+    """Lidschlag: schnell zu, langsamer auf."""
+    return max([0]+[smooth(b-.07,b,t) if t<b else 1-smooth(b+.03,b+.17,t) for b in ts])
 def flame(L,t,k=1.0):
     f=flick(t)*k; L['light'].energy=L['e0']*f; L['em'].inputs[1].default_value=60*max(k,.0)*f; L['flame'].scale=(.8,.8,1.9*(.9+.15*f)) if k>.02 else (0,0,0)
 def add_killer():
@@ -50,28 +58,58 @@ def d_(D):
     def f(t): k=t/D; look(c,(-6.5+1.6*k,2.0+2.4*k,4.6-.8*k),(.2,FY,3.0),33,t=t,shake=.02)
     return f
 # ------- e: Bett, Augen offen
+def under(ob,X,Y,z0=0.):
+    """Unterseite eines Objekts ueber einem Raster (nan = nichts darueber)."""
+    from mathutils.bvhtree import BVHTree
+    dg=bpy.context.evaluated_depsgraph_get(); out=np.full(X.shape,np.nan)
+    for o in ob:
+        e=o.evaluated_get(dg); me=e.to_mesh(); M=o.matrix_world; t=BVHTree.FromPolygons([M@v.co for v in me.vertices],[p.vertices[:] for p in me.polygons]); e.to_mesh_clear()
+        for i in np.ndindex(X.shape):
+            h=t.ray_cast(V((X[i],Y[i],z0)),V((0,0,1)),1.2)[0]
+            if h and not out[i]<=h.z: out[i]=h.z
+    return out
 def inbed():
-    open_char('gruber_shirt'); bedroom(); ch=Char(); ch.r.rotation_euler=(-math.pi/2,0,0); ch.r.location=(-.75,1.50,.58)
-    li=flat('Leinen',(.36,.33,.28),.95); Z=.50
-    box((-.75,2.33,Z-.10),(.84,1.88,.17),li,bevel=.05)
-    # Kopfkissen
-    X=np.linspace(-.38,.38,50);Y=np.linspace(-.24,.24,34)
-    pz=lambda x,y: Z+.02+.15*np.clip((1-(np.abs(x)/.39)**3.5)*(1-(np.abs(y)/.25)**3.5),0,1)**.55-.055*np.exp(-(x/.12)**2-(y/.12)**2)+.008*fbm(x,y,9,3,2)
-    o=grid('kissen',X,Y,pz,li); o.location=(-.75,3.10,0)
-    # Decke: folgt dem Koerper
-    def dz(x,y):
-        u=x; w=y; b=.30*np.clip(1-(np.abs(u)/.40)**2.6,0,1)**.6*np.clip((2.86-w)/.10,0,1)**.5; leg=.75+.25*np.clip((w-1.9)/.5,0,1)
-        side=np.clip((np.abs(u)-.40)/.08,0,1); return Z+.02+b*leg+.022*fbm(u,w,5,4,3)*(1-side)+.05*np.exp(-((w-2.80)/.045)**2)*(1-side)-.34*side
-    g=grid('decke',np.linspace(-.52,.52,120),np.linspace(1.36,2.85,170),dz,pbr('worn_plaster_wall',5,(.34,.24,.20),.6,.25)); g.location=(-.75,0,0)
-    return ch
-@shot('e',10)
+    open_char('gruber_shirt'); bedroom(); ch=Char(); BX=-.75; ch.r.rotation_euler=(-math.pi/2,0,0); ch.r.location=(BX,1.44,.70); Z=.53
+    li=flat('Leinen',(.36,.33,.28),.95); wd=pbr('worn_plaster_wall',5,(.30,.22,.19),.6,.25)
+    def pose():
+        ch.reset(); ch.rot('neck02',(1,0,0),12); ch.rot('head',(1,0,0),7)
+        ch.arm('L',(.30,.02,-1),(.05,.02,-1)); ch.arm('R',(-.27,.02,-1),(-.02,-.06,-1)); ch.curl('R',22,12); ch.curl('L',20)
+    pose(); bpy.context.view_layer.update(); skin=[o for o in ch.parts if o==ch.b or 'casual' in o.name]
+    # Koerper so absenken, dass er wirklich auf der Matratze aufliegt
+    gx,gy=np.meshgrid(np.linspace(BX-.16,BX+.16,14),np.linspace(1.75,2.80,40)); U=under(skin,gx,gy,-.2); ch.r.location.z+=Z-.030-np.nanpercentile(U,4); bpy.context.view_layer.update()
+    # Matratze mit Mulde unter dem Koerper
+    X=np.linspace(-.43,.43,70); Y=np.linspace(-.96,.96,130); gx,gy=np.meshgrid(X,Y); U=under(skin,gx+BX,gy+2.33,-.2)
+    from scipy.ndimage import gaussian_filter
+    dent=np.minimum(np.where(np.isnan(U),Z,np.minimum(Z,U-.004)),Z); dent=np.minimum(dent,gaussian_filter(dent,3)); ed=np.clip((1-(np.abs(gx)/.43)**10)*(1-(np.abs(gy)/.96)**16),0,1)**.4; Zm=dent-.055*(1-ed)
+    from scipy.interpolate import RegularGridInterpolator as RI
+    fi=RI((Y,X),Zm,bounds_error=False,fill_value=None); g=grid('matratze',X,Y,lambda a,b: fi(np.stack([b,a],-1)),li); g.location=(BX,2.33,0); box((BX,2.33,Z-.18),(.80,1.86,.16),li,bevel=.05)
+    # Kissen: Kopf drueckt eine passgenaue Mulde hinein
+    KY=ch.wp('head').y+.09; X=np.linspace(-.38,.38,90);Y=np.linspace(-.25,.25,64); gx,gy=np.meshgrid(X,Y); U=under([o for o in ch.parts if o==ch.b or 'hair' in o.name or 'casual' in o.name],gx+BX,gy+KY,-.2)
+    pz=Z+.02+.17*np.clip((1-(np.abs(gx)/.39)**3.2)*(1-(np.abs(gy)/.26)**3.2),0,1)**.55+.006*fbm(gx,gy,9,3,2); hl=np.where(np.isnan(U),pz,np.minimum(pz,U-.002)); soft=gaussian_filter(hl,3.2); pz=np.minimum(hl,soft+.012)+.012*np.exp(-((np.hypot(gx/.17,gy/.17)-1.05)/.22)**2)*np.isnan(U)
+    fk=RI((Y,X),pz,bounds_error=False,fill_value=None); o=grid('kissen',X,Y,lambda a,b: fk(np.stack([b,a],-1)),li); o.location=(BX,KY,0)
+    # Decke: echte Stoffsimulation, faellt auf den Koerper
+    dg=bpy.context.evaluated_depsgraph_get(); col=[]
+    armR={gr.index for gr in ch.b.vertex_groups if gr.name.endswith('.R') and any(k in gr.name for k in ('arm','wrist','finger','metacarpal'))}
+    for o in skin:
+        e=o.evaluated_get(dg); me=bpy.data.meshes.new_from_object(e); c=link(bpy.data.objects.new('koll',me)); c.matrix_world=o.matrix_world; col.append(c)
+    col.append(box((BX,2.33,Z-.10),(.86,1.92,.20),li)); 
+    for c in col: c.modifiers.new('K','COLLISION'); c.collision.thickness_outer=.012; c.collision.cloth_friction=25; c.hide_render=True
+    TOPY=ch.wp('spine01').y-.02; nx,ny=104,116; xs=np.linspace(-.74,.74,nx); ys=np.linspace(1.34,TOPY+.10,ny); d=grid('decke',xs,ys,lambda a,b: Z+.34+.012*fbm(a,b,4,3,8)+0*a,wd); d.location=(BX,0,0); 
+    cl=d.modifiers.new('Stoff','CLOTH'); st=cl.settings; st.quality=6; st.mass=.55; st.tension_stiffness=st.compression_stiffness=14; st.shear_stiffness=6; st.bending_stiffness=1.6; st.air_damping=3; cl.collision_settings.use_self_collision=False; cl.collision_settings.distance_min=.006; cl.collision_settings.collision_quality=3; cl.point_cache.frame_end=70
+    sc=bpy.context.scene; f0=sc.frame_current
+    for fr in range(1,71): sc.frame_set(fr)
+    dg=bpy.context.evaluated_depsgraph_get(); me=bpy.data.meshes.new_from_object(d.evaluated_get(dg)); d.modifiers.clear(); d.data=me; sc.frame_set(f0)
+    for c in col: bpy.data.objects.remove(c)
+    m=d.modifiers.new('dick','SOLIDIFY'); m.thickness=.022; m.offset=1; m=d.modifiers.new('fein','SUBSURF'); m.levels=m.render_levels=1; me.polygons.foreach_set('use_smooth',[True]*len(me.polygons))
+    ch.pose=pose; return ch
+@shot('e',12)
 def e(D):
     ch=inbed(); c=camera(50,2.2); cd=area((.1,3.2,.95),(-.75,3.0,.75),5,(1,.5,.2),.05)
     def f(t):
-        ch.reset(); ch.arm('R',(-.25,.05,-1),(.25,-.35,-1)); ch.arm('L',(.25,.05,-1),(-.25,-.35,-1)); ch.rot('head',(0,1,0),2*br(t,.1))
-        w=smooth(.30*D,.36*D,t); bl=blink(t,[.55*D,.60*D]); ch.eyes((-.75+.5*smooth(.6*D,.72*D,t),2.7,2.3))
-        ch.face(eyeBlink=max(1-w,bl),eyeWide=.75*w*(1-bl),browInnerUp=.55*w,jawOpen=.03+.05*w+.015*br(t),mouthFrown=.2)
-        cd.data.energy=5*flick(t); hd=ch.wp('head'); k=t/D; look(c,(-.02-.10*k,2.62+.05*k,1.13),hd+V((0,.02,.04)),46,focus=ch.wp('eye.L'),t=t,shake=.004)
+        ch.pose(); ch.rot('head',(0,1,0),2*br(t,.1)); w=smooth(.16*D,.23*D,t); bl=lid(t,[.50*D]); hz=ch.wp('head')
+        ch.eyes(sacc(t,[(0,-.75,2.75,2.3),(.34*D,-.30,2.5,2.2),(.56*D,-.95,2.2,2.2),(.76*D,-.55,2.0,2.2)]))
+        ch.face(eyeBlink=max(1-w,bl),eyeWide=.7*w*(1-bl),browInnerUp=.6*w,jawOpen=.03+.06*w+.015*br(t),mouthFrown=.2)
+        cd.data.energy=5*flick(t); k=t/D; look(c,(.28-.20*k,2.40+.10*k,1.42-.05*k),(-.74,2.88,.68),lerp(41,46,k),focus=ch.wp('eye.L'),t=t,shake=.006)
     return f
 # ------- f: Decke, Schatten wandert durch die Bretterfugen
 @shot('f',12)
@@ -85,23 +123,45 @@ def f_(D):
         hit=max(0,1-((t%st)/.18)); k=t/D; look(c,(.42,.75+.30*k,1.0),(-.15,2.1+.2*k,2.2),25,t=t,shake=.004+.006*hit)
     return f
 # ------- g: durch die Luke
-def climb(L,ch,k,t,turn=0,up=0):
-    ch.reset(); ch.r.location=(0,1.62,-1.78+.98*k+.02*abs(math.sin(k*9))); ch.arm('R',(-.55,-.75,-.30),(-.20,-.75,.55),(-.1,-.9,.1)); ch.arm('L',(.45,-.35,-.8),(.1,-.95,.1)); ch.curl('R',78,40); ch.curl('L',45)
-    ch.rot('spine02',(1,0,0),4); ch.rot('neck02',(1,0,0),-3-6*(1-k)); ch.rot('neck02',(0,0,1),turn*.45); ch.rot('head',(0,0,1),turn*.55)
-    hold(L,ch,'R',.05*math.sin(t*3.1)+.02*math.sin(t*5.3))
-@shot('g',10)
+RIM=.045
+def rise(u):
+    """Drei Sprossen: Schwung holen, hochdruecken, kurz fangen."""
+    z=0; 
+    for a,b,h in ((-.06,.20,.31),(.27,.54,.35),(.62,.90,.34)): z+=h*smooth(a,b,u)-.022*math.sin(math.pi*min(1,max(0,(u-a+.09)/.13)))
+    return z
+def climb(L,ch,u,t,turn=0,free=0):
+    """Gruber steigt durch die Luke. u 0..1: Fortschritt, danach steht er auf der Leiter und atmet."""
+    z=rise(u); push=[math.sin(math.pi*min(1,max(0,(u-a)/(b-a)))) for a,b in ((-.06,.20),(.27,.54),(.62,.90))]; p=max(push); side=push[0]-push[1]+push[2]
+    idle=smooth(.9,1.05,u); sw=.030*side+idle*.010*math.sin(t*1.7)
+    ch.reset(); ch.r.location=(sw,1.66+.10*smooth(.5,.95,u),-1.86+z+.004*br(t,.45)*idle)
+    lean=9+13*p-5*idle; ch.rot('spine04',(1,0,0),lean*.35); ch.rot('spine02',(1,0,0),lean*.65-1.5*br(t,.45)); ch.rot('spine03',(0,1,0),5.0*side); ch.rot('spine02',(0,0,1),-7*side*(1-idle)+turn*.28)
+    ch.rot('neck02',(0,0,1),turn*.32+4*side); ch.rot('head',(0,0,1),turn*.40); look_up=lerp(10,-7,smooth(.05,.35,u)); ch.rot('neck02',(1,0,0),-lean*.45+look_up*.4); ch.rot('head',(1,0,0),-lean*.35+look_up*.6); ch.rot('head',(0,1,0),-3.5*side)
+    # Beine: abwechselnd Knie hoch und durchdruecken
+    for sd,kn in (('L',max(0,1-abs(u-.24)/.16)),('R',max(0,1-abs(u-.58)/.16))):
+        if kn>0: ch.aim('upperleg01.'+sd,(0,-math.sin(1.15*kn),-math.cos(1.15*kn))); ch.aim('lowerleg01.'+sd,(0,.25*kn,-1))
+    ch.rot('clavicle.L',(0,1,0),-7*p*(1-idle)); W3=ch.r.matrix_world.to_3x3()
+    # Linke Hand: greift den Balken, bleibt liegen, der Koerper drueckt sich daran hoch
+    g=smooth(.02,.12,u); tgt=V((-.30,1.86,-.10)).lerp(V((-.27,2.055,RIM+.055)),g)+V((0,0,.10*math.sin(math.pi*g)))
+    if free: tgt=lerp(tgt,V((-.34,1.98,.16)),free)
+    ch.reach('L',tgt,(-.75,-.55,.15),(.10,.92,-.30)); ch.curl('L',lerp(20,52,smooth(.10,.16,u)),18)
+    # Rechte Hand: Laterne voraus, schwingt mit Verzoegerung nach
+    ul=u-.05; zl=-1.86+rise(ul); shz=zl+1.36; h=ch.wp('upperarm01.R'); hd=V((h.x+.17+.03*side,h.y+.30-.05*p,max(shz+.10+.05*smooth(.7,1,u),.24)))
+    ch.reach('R',hd,(.85,-.25,-.55),(.10,.75,.45)); ch.curl('R',78,40)
+    hold(L,ch,'R',.10*math.sin(t*5.2)*(1-.6*idle)+.05*side)
+@shot('g',24)
 def g(D):
     open_char('gruber_shirt'); attic(.8); ch=Char(); ch.r.rotation_euler=(0,0,math.pi); L=lantern((0,0,0),24); c=camera(35,2.6)
     def f(t):
-        k=smooth(-.1*D,.9*D,t); climb(L,ch,k,t,turn=12*math.sin(t*1.1)); bl=blink(t,[.5*D]); ch.eyes((.6*math.sin(t*1.5),5,1.0)); ch.face(browInnerUp=.6,eyeWide=.5*(1-bl),eyeBlink=bl,jawOpen=.06,mouthFrown=.3); flame(L,t)
-        look(c,(.62-.12*k,4.05-.25*k,.42+.12*k),(-.02,1.7,.12+.42*k),36,focus=ch.wp('head') if k>.4 else (0,1.9,.3),t=t,shake=.008)
+        u=.02+t/D*1.0; k=smooth(0,D,t); climb(L,ch,u,t,turn=-16*smooth(.22*D,.36*D,t)+26*smooth(.62*D,.86*D,t)); bl=lid(t,[.40*D]); e=sacc(t,[(0,.1,2.4,.1),(.18*D,.9,5,.8),(.58*D,-.7,5,.9)]); ch.eyes(e)
+        p=max(0,math.sin(math.pi*min(1,max(0,(u-.62)/.28)))); ch.face(browInnerUp=.55,browDown=.3*p,eyeWide=.4*(1-bl)*(1-p),eyeSquint=.35*p,eyeBlink=bl,jawOpen=.07+.07*p,mouthStretch=.35*p,mouthFrown=.3); flame(L,t)
+        look(c,(.55-.10*k,3.95-.18*k,.44+.12*k),(-.0,1.75,.20+.34*k),36,focus=ch.wp('head'),t=t,shake=.012)
     return f
-@shot('h1',10)
+@shot('h1',24)
 def h1(D):
     open_char('gruber_shirt'); attic(.8); ch=Char(); ch.r.rotation_euler=(0,0,math.pi); L=lantern((0,0,0),20); c=camera(50,2.0)
     def f(t):
-        a=-24*smooth(.05*D,.4*D,t)+44*smooth(.5*D,.92*D,t); climb(L,ch,1,t,turn=a); s=-1.6*smooth(0,.3*D,t)+3.0*smooth(.42*D,.75*D,t); ch.eyes((-s*1.0,4.2,.9)); bl=blink(t,[.46*D]); ch.face(browInnerUp=.7,eyeWide=.65*(1-bl),eyeBlink=bl,jawOpen=.09+.02*br(t,.5),mouthFrown=.25,mouthStretch=.15); flame(L,t)
-        hd=ch.wp('head'); look(c,(-.16+.05*t/D,3.02-.12*t/D,.86),hd+V((0,0,.03)),46,focus=ch.wp('eye.R'),t=t,shake=.006)
+        a=10-34*smooth(.10*D,.42*D,t)+46*smooth(.52*D,.90*D,t); climb(L,ch,1.1,t+2.5,turn=a); e=sacc(t,[(0,-.4,5,.9),(.05*D,1.9,4.6,.8),(.30*D,1.5,4.6,1.1),(.47*D,-1.6,4.6,.8),(.75*D,-2.2,4.4,1.0)]); ch.eyes(e); bl=lid(t,[.49*D]); ch.face(browInnerUp=.7,eyeWide=.6*(1-bl),eyeBlink=bl,jawOpen=.09+.03*br(t,.6),mouthFrown=.25,mouthStretch=.15); flame(L,t)
+        look(c,(-.16+.05*t/D,3.10-.16*t/D,.80),(.03,1.80,ch.wp('head').z+.02),46,focus=ch.wp('eye.R'),t=t,shake=.008)
     return f
 # ------- h2: sein Blick, er sieht nichts. Wer genau hinsieht, schon.
 def lurker(ch,rz=0):
@@ -221,28 +281,29 @@ def s_(D):
     def f(t): k=t/D; y=9-1.2*k; look(c,(.35,y,1.0+1.3*k),(.0,y+8,.3+.5*k),26,t=t,shake=.012)
     return f
 # ------- t: dieselbe Nacht, andere Seite
-@shot('t',8)
+@shot('t',12)
 def t_(D):
     open_char('gruber_shirt'); attic(.8); ch=Char(); ch.r.rotation_euler=(0,0,math.pi); L=lantern((0,0,0),24); K=add_killer(); dark(K); area((-.75,6.3,1.25),(-1.62,7.4,1.0),2.2,(1,.5,.2),.15); c=camera(42,1.8)
     bpy.ops.mesh.primitive_uv_sphere_add
     def f(t):
-        k=smooth(-.15*D,.55*D,t); a=-20*smooth(.5*D,.7*D,t)+34*smooth(.72*D,.98*D,t); climb(L,ch,k,t,turn=a); ch.eyes((-1.2,5,.9)); ch.face(**FEAR); flame(L,t)
+        u=.02+1.0*t/(.60*D); k=smooth(-.15*D,.55*D,t); a=-14*smooth(.12*D,.24*D,t)+18*smooth(.40*D,.55*D,t)-26*smooth(.60*D,.74*D,t)+44*smooth(.78*D,.98*D,t); climb(L,ch,u,t,turn=a); ch.eyes((-1.2,5,.9)); ch.face(**FEAR); flame(L,t)
         lurker(K); K.r.location=(-1.62,7.4,-.54); K.r.rotation_euler=(0,0,math.radians(14)); K.rot('head',(0,0,1),3*br(t,.12)); h=K.wp('head'); look(c,(-1.56+.05*t/D,8.42-.14*t/D,1.26),(-1.17,4.3,.90),40,focus=lerp(h,ch.wp('head'),smooth(.12*D,.5*D,t)) if k>.35 else h,t=t,shake=.006)
     return f
 # ------- v: nur die Augen
-@shot('v',12)
+@shot('v',24)
 def v_(D):
     open_char('killer'); ch=Char('Killer'); ch.r.location=(0,0,0); world((.002,.003,.006),1); bm=pbr('rough_wood',1.0,(.4,.3,.22),.8,1); c=camera(70,2.4)
-    for m in [m for o in ch.parts if 'eyes' in o.name for m in o.data.materials]:
-        for n in m.node_tree.nodes:
-            if n.type=='TEX_IMAGE': n.image=bpy.data.images.load(W+'/mh/packs/sys/eyes/materials/grey_eye.png')
     box((0,.9,1.6),(4,.02,3),flat('hinten',(.01,.01,.012),1)); [o.data.materials.clear() or o.data.materials.append(flat('hut',(.01,.009,.008),1)) for o in ch.parts if 'fedora' in o.name]
     ch.reset(); hd=ch.wp('head'); e=(ch.wp('eye.L')+ch.wp('eye.R'))/2
     for i,(dz,w) in enumerate(((.108,.15),(-.098,.15),(-.255,.15),(.265,.15))): box((e.x,e.y-.22,e.z+dz),(1.4,.03,w),bm,rot=(0,math.radians((-1.5,1.2,-.8,1)[i]),0))
     straw('davor',900,(-.6,.6,-.5,-.36),lambda x,y: x*0+e.z-.20+.02*np.sin(x*20),3,lift=.03)
     a=area((e.x-.5,e.y-1.5,e.z-.02),e,3.2,(1,.5,.2),.05); b=area((e.x+.9,e.y+.4,e.z+.5),e,1.2,(.4,.6,1),.3)
     def f(t):
-        o=smooth(.10*D,.16*D,t); bl=blink(t,[.50*D]); off=smooth(.80*D,.86*D,t); sx=lerp(-.55,.5,smooth(.2*D,.44*D,t)); st=smooth(.56*D,.62*D,t); ch.reset(); ch.rot('head',(0,0,1),3*(1-st)); ch.eyes(V((sx,-1.6,e.z)).lerp(V(c.location),st)); ch.face(eyeBlink=max(1-o,bl),eyeWide=.55*st+.15,browDown=.45*st)
+        o=smooth(.09*D,.14*D,t); off=smooth(.80*D,.86*D,t); st=smooth(.52*D,.535*D,t)
+        # Augen springen (Sakkaden), der Kopf zieht langsam nach
+        tx=sacc(t,[(0,-.62,-.10),(.24*D,-.30,-.02),(.33*D,.22,-.05),(.41*D,.52,-.16)]); bl=lid(t,[.505*D]); jx=.004*math.sin(t*7)*math.sin(t*2.3)
+        kh=smooth(.16*D,.55*D,t); ch.reset(); ch.rot('head',(0,0,1),lerp(-5,4,kh)*(1-smooth(.5*D,.66*D,t))); ch.rot('head',(1,0,0),2.5*(1-smooth(.5*D,.66*D,t)))
+        ch.eyes(V((tx[0]+jx,-1.6,e.z+tx[1])).lerp(V(c.location),st)); ch.face(eyeBlink=max(1-o,bl),eyeWide=.35*st,eyeSquint=.25*(1-st),browDown=.45*st,browInnerUp=.1)
         a.data.energy=3.2*flick(t)*(1-off); a.location.x=e.x-.5+.7*smooth(.2*D,.44*D,t); b.data.energy=1.2*(1-.9*off); k=t/D; look(c,(e.x+.02,e.y-1.12+.22*k,e.z+.0),(e.x,e.y,e.z+.003),92,focus=(e.x,e.y-.03,e.z),t=t,shake=.003)
     return f
 TOP=.80
@@ -256,6 +317,8 @@ def main():
     if FOG: fog(*FOG[0])
     if mode=='test':
         setup(405,720,10,int(sys.argv[5])); out=W+'/test'
+        if len(sys.argv)>6:  # Ausschnitt in voller Aufloesung: x0,y0,x1,y1 (von oben)
+            b=[float(v) for v in sys.argv[6].split(',')]; r=S().render; r.resolution_x,r.resolution_y=1080,1920; r.use_border=r.use_crop_to_border=True; r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=b[0],b[2],1-b[3],1-b[1]
         fr=[(x,x*D) for x in map(float,sys.argv[4].split(','))]
     else:
         setup(720,1280,int(sys.argv[5]) if len(sys.argv)>5 else 24,int(sys.argv[4])); out=f'{W}/fr/{name}'; n=int(math.ceil(D*fps))+1; fr=[(i,i/fps) for i in range(n)]

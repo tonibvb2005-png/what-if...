@@ -1,7 +1,7 @@
 # Folge 01: Hinterkaifeck, Texte zum Posten
 
 ## TikTok
-Schau bei 0:28 ganz genau hin. 👁️ Gruber hat ihn nicht gesehen. Du? Eine wahre Geschichte aus Bayern, bis heute ungeklärt. Wer war es deiner Meinung nach?
+Schau bei 0:19 ganz genau hin. 👁️ Gruber hat ihn nicht gesehen. Du? Eine wahre Geschichte aus Bayern, bis heute ungeklärt. Wer war es deiner Meinung nach?
 #hinterkaifeck #truecrime #gruselgeschichte #wahregeschichte #ungeklärt
 
 ## YouTube Shorts
@@ -9,7 +9,7 @@ Schau bei 0:28 ganz genau hin. 👁️ Gruber hat ihn nicht gesehen. Du? Eine wa
 
 **Beschreibung:**
 Hinterkaifeck, Bayern, 1922. Fremde Spuren im Schnee, Schritte auf dem Dachboden und ein Kamin, der noch raucht, als alle Bewohner längst tot sind. Einer der rätselhaftesten ungeklärten Mordfälle Deutschlands.
-Schau bei 0:28 genau hin.
+Schau bei 0:19 genau hin.
 Die Szenen sind nachgestellte 3D-Animationen.
 #hinterkaifeck #truecrime #grusel #wahregeschichte #shorts
 

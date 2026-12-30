@@ -1,6 +1,6 @@
 import numpy as np,json,subprocess,sys
 from scipy.signal import butter,sosfilt,fftconvolve
-SR=48000; CUT={k:(a,b) for k,a,b in json.load(open('src/cuts.json'))}; T=max(b for a,b in CUT.values()); N=int(T*SR); rng=np.random.default_rng(2)
+SR=48000; CL=json.load(open('src/cuts.json')); CUT={c['src']:(min(d['a'] for d in CL if d['src']==c['src']),max(d['b'] for d in CL if d['src']==c['src'])) for c in CL}; T=max(b for a,b in CUT.values()); N=int(T*SR); rng=np.random.default_rng(2)
 VOICE=json.load(open('vo/timing.json'))
 def rd(p):
     r=subprocess.run(['ffmpeg','-v','error','-i',p,'-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout; x=np.frombuffer(r,np.float32).astype(float); return x/(np.abs(x).max()+1e-9)
@@ -29,7 +29,7 @@ bed+=np.stack([outg*W*.20+outg*W2*.10+(1-outg)*win*.16, outg*W2*.18+outg*W*.10+(
 # Grundton: tief, schwebend
 t=np.arange(N)/SR
 def lev(pts): return np.interp(t,[p[0] for p in pts],[p[1] for p in pts])
-n0=CUT['n'][0]; l1=CUT['l'][1]; Lv=lev([(0,.5),(3.4,.75),(9,.5),(14.7,.45),(18,.6),(22,.75),(29,.9),(29.4,.45),(35,.5),(CUT['l'][0],.7),(l1-1.35,1.0),(l1-1.3,.12),(n0,.12),(n0+1.5,.8),(CUT['p'][0],.7),(CUT['p'][1]-.3,1.15),(CUT['q'][0]+.2,.6),(CUT['s'][1],.7),(CUT['t'][0]+.3,.35),(CUT['v'][0],1.0),(CUT['v'][0]+4.5,1.3),(CUT['v'][0]+4.62,0),(T,0)])
+n0=CUT['n'][0]; lc=[c for c in CL if c['src']=='l'][0]; off=lc['a']+(2.5-lc['i'])*(lc['b']-lc['a'])/(lc['o']-lc['i']); Lv=lev([(0,.6),(CUT['b'][0],.75),(CUT['d'][0],.5),(CUT['e'][0],.45),(CUT['f'][0],.6),(CUT['g'][0],.75),(CUT['h2'][1]-.05,1.0),(CUT['i'][0]+.05,.45),(CUT['k'][0],.5),(CUT['l'][0],.7),(off,1.0),(off+.05,.12),(n0,.12),(n0+1.5,.8),(CUT['p'][0],.7),(CUT['p'][1]-.3,1.15),(CUT['q'][0]+.2,.6),(CUT['s'][1],.7),(CUT['t'][0]+.3,.35),(CUT['v'][0],1.0),(CUT['v'][0]+3.2,1.3),(CUT['v'][0]+3.27,0),(T,0)])
 dr=sum(np.sin(2*np.pi*f*t+3*np.sin(2*np.pi*r*t+p))*a for f,a,r,p in((41.2,.5,.05,0),(55,.5,.07,1),(55.6,.35,.06,2),(82.7,.25,.09,3),(110.4,.12,.11,4),(116.5,.07,.08,1)))
 air=filt(rng.normal(0,1,N),180,520)*(.5+.5*np.sin(2*np.pi*.07*t)); bed+=np.stack([dr*.10+air*.05,dr*.10+np.roll(air,900)*.05],1)*Lv[:,None]
 # hohe Dissonanz an den Wendepunkten
@@ -43,16 +43,19 @@ def cr(src,s0,d,t0,g,pan=0,lp=None,rev=.3): x=src[int(s0*SR):int((s0+d)*SR)].cop
 S=lambda k,f=0:CUT[k][0]+f*(CUT[k][1]-CUT[k][0])
 boom(.05,.9); shimmer(1.2,2.2,.05); boom(CUT['b'][0],.5)
 boom(S('d'),.8)
-for i in range(6): thud(CUT['f'][0]+.62*i+.03,.75+.1*i,-.35+.14*i)
+for i in range(4): thud(CUT['f'][0]+max(0,.62*i-.02),.75+.1*i,-.35+.14*i)
 cr(c1,1,1.4,CUT['f'][0]+.5,.17,-.2,1800); cr(c2,6,1.6,CUT['f'][0]+2.0,.17,.3,1800); cr(c2,14,1.2,S('e',.32),.10,.2,1400)
-cr(c1,5,2.2,S('g',.02),.20,-.2,2600); cr(c1,9,1.4,S('g',.6),.15,.2,2600); cr(c2,20,1.5,S('h1',.4),.11,.5,1800); shimmer(S('h2'),2.2,.055,700); thud(S('h2',.8),.35,-.6); cr(c2,30,1.3,S('h2',.55),.12,-.7,1500)
+G=lambda u:CUT['g'][0]+u*2.33
+thud(G(.115),.30,-.3)
+for u,s0,g in ((.02,5,.20),(.29,9,.19),(.64,6,.21)): cr(c1,s0,.62,G(u),g,-.1,2600); thud(G(u+.21),.22,.05)
+cr(c2,20,1.5,S('h1',.4),.11,.5,1800); shimmer(S('h2'),2.2,.055,700); thud(S('h2',.8),.35,-.6); cr(c2,30,1.3,S('h2',.55),.12,-.7,1500)
 shimmer(S('i',.2),2.4,.03); boom(S('j',.35),.45)
-off=S('l',.63); boom(off,1.0,40); shimmer(off-1.9,1.9,.05,560)
+boom(off,1.0,40); shimmer(off-1.9,1.9,.05,560)
 boom(CUT['n'][0]+.15,.55); cr(c1,13,2.4,S('o',.1),.17,.4,2400); thud(S('o',.30),.4,.3); thud(S('o',.50),.4,.1); thud(S('o',.70),.4,-.1)
 put(fx,owl,CUT['p'][0]+.1,.10,.5,.7); shimmer(S('p',.32),3.0,.07); boom(S('p',.72),1.0)
 cr(c2,40,2,S('q',.1),.10,-.3,1600); boom(S('q',.62),.6); shimmer(S('r1'),2.3,.035); boom(CUT['r2'][0],.5); boom(CUT['s'][0]+.1,.35)
-cr(c1,5,2.2,S('t',.02),.15,.2,2200); h=filt(hb,30,260); put(fx,loop(h,int(9.5*SR))*np.linspace(.35,1,int(9.5*SR)),CUT['t'][0]+1.0,.55,0,.1); boom(S('t',.55),.55)
-ve=CUT['v'][0]; vd=5.5; boom(ve+.13*vd,1.0,44); shimmer(ve+.2*vd,.62*vd,.09,740); k=int((ve+.835*vd)*SR); fx[k:]*=0; wet[k:]*=np.exp(-np.arange(N-k)/SR*6)[:,None]; boom(ve+.84*vd,.8,36)
+cr(c1,5,2.2,S('t',.02),.15,.2,2200); h=filt(hb,30,260); put(fx,loop(h,int(9.5*SR))*np.linspace(.35,1,int(9.5*SR)),CUT['t'][0]+.5,.55,0,.1); boom(S('t',.55),.55)
+ve=CUT['v'][0]; vd=3.9; boom(ve+.10*vd,1.0,44); shimmer(ve+.2*vd,.62*vd,.09,740); k=int((ve+.835*vd)*SR); fx[k:]*=0; wet[k:]*=np.exp(-np.arange(N-k)/SR*6)[:,None]; boom(ve+.84*vd,.8,36)
 ir=np.stack([rng.normal(0,1,int(2.2*SR))*np.exp(-np.arange(int(2.2*SR))/SR*3) for _ in(0,1)],1); ir=np.stack([filt(ir[:,i],150,3200) for i in(0,1)],1); ir/=np.sqrt((ir**2).sum(0)); rv=np.stack([fftconvolve(wet[:,i],ir[:,i])[:N] for i in(0,1)],1)
 # Stimme
 vo=np.zeros(N)
