@@ -146,6 +146,8 @@ def frame(n):
     x=cv2.resize(np.log1p(x*8),(OW,OH),interpolation=cv2.INTER_CUBIC); bl=cv2.GaussianBlur(x,(0,0),1.6); x=np.expm1(np.clip(x+.55*(x-bl),0,None))/8
     if 0:  # Laterne dicht am Koerper: helle Flaechen sanft zurueckholen (Abwedeln/Nachbelichten)
         lm=cv2.GaussianBlur(cv2.resize(x,(270,480),interpolation=cv2.INTER_AREA)@np.array([.4,.5,.1],np.float32),(0,0),2.5); x=x*cv2.resize(np.maximum(1/(1+np.maximum(lm-.12,0)/.24),.075),(OW,OH))[...,None]
+    if EP=='3' and k=='n':  # Spalt: Licht nur auf dem Auge, Tueren und Stirn fallen ins Dunkel ab; vor dem Aufschlagen fast nichts
+        yy,xx=np.mgrid[0:OH,0:OW].astype(np.float32); m=np.exp(-.5*(((xx/OW-.475)/.20)**2+((yy/OH-.485)/.105)**2)); auf=ss(.700*(b-a),.722*(b-a),t); zu=ss(.18*(b-a),.55*(b-a),t); x=x*(1-zu+zu*((.075+.05*auf)+(.20+.95*auf)*m))[...,None]*np.array([.88,.97,1.10],np.float32)
     foto=EP=='2' and k=='n' and t/(b-a)>.33; ev-=.75*foto  # helles Handyfoto: Kamera blendet ab, kaum Lichthof
     sm=cv2.resize(np.minimum(x,6)*(.55 if foto else 1),(270,480),interpolation=cv2.INTER_AREA); hi=np.maximum(sm-.45,0); g=cv2.GaussianBlur(hi,(0,0),5)*.30+cv2.GaussianBlur(hi,(0,0),22)*.42; gl=(g@np.array([.45,.45,.1],np.float32))[...,None]; g=np.where(g[...,:1]>g[...,2:]*1.3,g*.35+gl*np.array([1.05,.62,.30],np.float32)*.65*(.45 if k=='p' else 1),g); x=x+cv2.resize(g,(OW,OH))
     if k=='p':  # Fensterlicht: warm verlaufend statt flach gelb
