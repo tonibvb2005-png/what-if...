@@ -6,4 +6,4 @@
   - `dl.py` lädt Requisiten und Texturen von Poly Haven (CC0)
   - `mkvo.py`/`tts.py` Platzhalterstimme, `audio.py` Tonmischung, `post.py` Zwischenbilder, Farblook, Untertitel
 
-Die Pfade zeigen auf den Arbeitsordner der Sitzung (`W` in `lib.py`) und müssen in einer neuen Sitzung angepasst werden. Requisiten und Einzelbilder liegen nicht im Repository.
+Arbeitsweise, Stilregeln und Befehle stehen im Skill `.claude/skills/grusel-video/`. `engine/einrichten.sh ZIEL` baut in einer neuen Sitzung den kompletten Arbeitsordner auf und passt die Pfade an. Einzelbilder liegen nicht im Repository.
