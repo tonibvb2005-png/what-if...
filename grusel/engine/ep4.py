@@ -222,7 +222,7 @@ def f4(D):
         hid=t<.42*D
         for o in es.parts+[o for o in bpy.data.objects if o.name.startswith(('Haar','augapfel'))]: o.hide_render=hid or ('hair' in o.name)
     return f
-@shot('i',12)
+@shot('i',24)
 def i4(D):
     waerme(); c=camera(200,None)
     def f(t): k=smooth(0,.36*D,t)-.0; b=smooth(.42*D,.60*D,t); d=smooth(.68*D,.82*D,t); x=lerp(lerp(lerp(-5.5,5.0,k),-2.5,b),.4,d); tele(c,(x,-29,1.5),lerp(210,250,b),t,.06)

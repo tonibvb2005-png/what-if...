@@ -140,7 +140,7 @@ def frame(n):
         y=np.zeros((OH,OW,3),np.float32); u=T-LAST; y=over(y,END,ss(.10,.40,u)); return (np.clip(y+GR[n%6][:OH,:OW,None]*.006,0,1)*255+.5).astype(np.uint8)
     C=[c for c in CUTS if c['a']<=T+1e-6][-1]; k,a,b=C['src'],C['a'],C['b']; sp=(C['o']-C['i'])/(b-a)
     if k not in SQ and k not in OV: SQ.clear(); SQ[k]=Seq(k)
-    t=T-a; _q=(C['i']+t*sp)*FPS[k]; x=OV[k].copy() if k in OV else SQ[k].raw(int(_q)) if k in CC else SQ[k].at(_q); ev,con,sat=G[k]
+    t=T-a; _q=(C['i']+t*sp)*FPS[k]; _x=f'fr/{EP}_{k}x/{int(round(t*24)):04d}.exr'; x=OV[k].copy() if k in OV else load(_x)[0] if abs(sp-1)<1e-6 and os.path.exists(_x) else SQ[k].raw(int(_q)) if k in CC else SQ[k].at(_q); ev,con,sat=G[k]
     if C['z']>1:  # naehere Einstellung aus demselben Bild
         zw,zh=720/C['z'],1280/C['z']; M=np.array([[zw/720,0,(720-zw)*C['cx']],[0,zh/1280,(1280-zh)*C['cy']]],np.float32); x=np.expm1(cv2.warpAffine(np.log1p(x*8),M,(720,1280),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE))/8
     x=cv2.resize(np.log1p(x*8),(OW,OH),interpolation=cv2.INTER_CUBIC); bl=cv2.GaussianBlur(x,(0,0),1.6); x=np.expm1(np.clip(x+.55*(x-bl),0,None))/8

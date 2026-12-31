@@ -322,6 +322,8 @@ def main():
         fr=[(x,x*D) for x in map(float,sys.argv[4].split(','))]
     else:
         setup(720,1280,int(sys.argv[5]) if len(sys.argv)>5 else 24,int(sys.argv[4])); out=f'{W}/fr/{EPN}{name}'; n=int(math.ceil(D*fps))+1; fr=[(i,i/fps) for i in range(n)]
+        if os.environ.get('X24'):  # nur schnelle Stelle in echten 24 Bildern: X24=von,bis (Bildnummern)
+            v,b=map(int,os.environ['X24'].split(',')); out=f'{W}/fr/{EPN}{name}x'; fr=[(i,i/24) for i in range(v,b)]
     os.makedirs(out,exist_ok=True)
     for i,t in fr:
         p=f'{W}/test/{EPN}{name}_{int(i*100):03d}.exr' if mode=='test' else f'{out}/{i:04d}.exr'
