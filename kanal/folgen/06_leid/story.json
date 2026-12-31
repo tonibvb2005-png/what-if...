@@ -1,0 +1,112 @@
+{
+ "titel": "Warum lässt Gott Leid zu?",
+ "schlussfrage": "Was macht dich gerade traurig?",
+ "bibel": "Matthäus 27,46 · Offenbarung 21,4",
+ "bilder": "Nachts im fast leeren Bus, Regen läuft über die Scheiben. Lena sieht auf dem Handy die Nachrichten. Rückblick: das Kreuz auf Golgota. Am Ende setzt sie sich zu einer Frau, die weiter vorn weint.",
+ "tempo": 1.06,
+ "pause": 0.32,
+ "stimmen": {
+  "L": {
+   "voice": "de-DE-SeraphinaMultilingualNeural",
+   "rate": "-8%",
+   "pitch": "-2Hz"
+  },
+  "C": {
+   "voice": "de-DE-ConradNeural",
+   "rate": "-15%",
+   "pitch": "-8Hz"
+  }
+ },
+ "zeilen": [
+  {
+   "id": "l1",
+   "wer": "L",
+   "text": "Jesus, warum lässt du all das Leid zu?",
+   "danach": 0.45
+  },
+  {
+   "id": "c1",
+   "wer": "C",
+   "text": "Was hast du gesehen, Lena?",
+   "danach": 0.45
+  },
+  {
+   "id": "l2",
+   "wer": "L",
+   "text": "Krieg. Kranke Kinder. Ich kann die Nachrichten nicht mehr ansehen.",
+   "danach": 0.45
+  },
+  {
+   "id": "c2",
+   "wer": "C",
+   "text": "Ich habe dieses Leid nie gewollt.",
+   "danach": 0.45
+  },
+  {
+   "id": "l3",
+   "wer": "L",
+   "text": "Dann halt es doch auf!",
+   "danach": 0.45
+  },
+  {
+   "id": "c3",
+   "wer": "C",
+   "text": "Ich habe euch die Freiheit gegeben zu lieben. Manche benutzen sie, um zu zerstören.",
+   "danach": 0.45
+  },
+  {
+   "id": "l4",
+   "wer": "L",
+   "text": "Und die kranken Kinder? Die können nichts dafür.",
+   "danach": 0.45
+  },
+  {
+   "id": "c4",
+   "wer": "C",
+   "text": "Nein. Und ich werde es dir nicht mit einem Satz erklären.",
+   "danach": 0.45
+  },
+  {
+   "id": "l5",
+   "wer": "L",
+   "text": "Wo bist du dann?",
+   "danach": 0.45
+  },
+  {
+   "id": "c5",
+   "wer": "C",
+   "text": "Mittendrin. Am Kreuz habe ich selbst gerufen: Mein Gott, warum hast du mich verlassen?",
+   "danach": 0.45
+  },
+  {
+   "id": "l6",
+   "wer": "L",
+   "text": "Du hast auch Warum gefragt?",
+   "danach": 0.45
+  },
+  {
+   "id": "c6",
+   "wer": "C",
+   "text": "Ja. Und eines Tages wird Gott jede Träne abwischen.",
+   "danach": 0.45
+  },
+  {
+   "id": "l7",
+   "wer": "L",
+   "text": "Und bis dahin?",
+   "danach": 0.45
+  },
+  {
+   "id": "c7",
+   "wer": "C",
+   "text": "Siehst du die Frau da vorn? Sie weint seit drei Haltestellen.",
+   "danach": 0.45
+  },
+  {
+   "id": "l8",
+   "wer": "L",
+   "text": "Ist hier noch frei?",
+   "danach": 4.4
+  }
+ ]
+}

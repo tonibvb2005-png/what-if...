@@ -1,0 +1,118 @@
+{
+ "titel": "Woher weiß ich, dass es Gott gibt?",
+ "schlussfrage": "Was lässt dich an Gott glauben?",
+ "bibel": "Römer 1,20 · Johannes 14,9",
+ "bilder": "Klare Winternacht auf einem Hügel, über Jonas und Jesus die Milchstraße, unten die Lichter der Stadt. Am Ende sitzen beide still unter den Sternen.",
+ "tempo": 1.06,
+ "pause": 0.32,
+ "stimmen": {
+  "J": {
+   "voice": "de-DE-FlorianMultilingualNeural",
+   "rate": "-10%",
+   "pitch": "-3Hz"
+  },
+  "C": {
+   "voice": "de-DE-ConradNeural",
+   "rate": "-15%",
+   "pitch": "-8Hz"
+  }
+ },
+ "zeilen": [
+  {
+   "id": "j1",
+   "wer": "J",
+   "text": "Jesus, woher weiß ich, dass es Gott wirklich gibt?",
+   "danach": 0.45
+  },
+  {
+   "id": "c1",
+   "wer": "C",
+   "text": "Schau mal nach oben.",
+   "danach": 0.45
+  },
+  {
+   "id": "j2",
+   "wer": "J",
+   "text": "Sterne. Die erklärt mir die Physik.",
+   "danach": 0.45
+  },
+  {
+   "id": "c2",
+   "wer": "C",
+   "text": "Sie erklärt dir, wie sie leuchten. Aber warum gibt es überhaupt etwas und nicht nichts?",
+   "danach": 0.45
+  },
+  {
+   "id": "j3",
+   "wer": "J",
+   "text": "Das ist noch kein Beweis.",
+   "danach": 0.45
+  },
+  {
+   "id": "c3",
+   "wer": "C",
+   "text": "Nein. Gott kannst du nicht ausrechnen.",
+   "danach": 0.45
+  },
+  {
+   "id": "j4",
+   "wer": "J",
+   "text": "Woran soll ich mich dann halten?",
+   "danach": 0.45
+  },
+  {
+   "id": "c4",
+   "wer": "C",
+   "text": "Warum wirst du wütend, wenn jemandem Unrecht geschieht?",
+   "danach": 0.45
+  },
+  {
+   "id": "j5",
+   "wer": "J",
+   "text": "Weil es falsch ist. Das spüre ich einfach.",
+   "danach": 0.45
+  },
+  {
+   "id": "c5",
+   "wer": "C",
+   "text": "Und wer hat dir das ins Herz gelegt?",
+   "danach": 0.45
+  },
+  {
+   "id": "j6",
+   "wer": "J",
+   "text": "Ich würde Gott so gern einmal sehen.",
+   "danach": 0.45
+  },
+  {
+   "id": "c6",
+   "wer": "C",
+   "text": "Wer mich gesehen hat, hat den Vater gesehen.",
+   "danach": 0.45
+  },
+  {
+   "id": "j7",
+   "wer": "J",
+   "text": "Und wie lerne ich dich kennen?",
+   "danach": 0.45
+  },
+  {
+   "id": "c7",
+   "wer": "C",
+   "text": "Lies, was ich getan habe. Und dann frag dich ehrlich, wer ich bin.",
+   "danach": 0.45
+  },
+  {
+   "id": "j8",
+   "wer": "J",
+   "text": "Bleiben wir noch ein bisschen?",
+   "danach": 0.45
+  },
+  {
+   "id": "c8",
+   "wer": "C",
+   "text": "So lange du willst.",
+   "danach": 4.4
+  }
+ ]
+}

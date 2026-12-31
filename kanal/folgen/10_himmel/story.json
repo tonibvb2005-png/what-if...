@@ -1,0 +1,100 @@
+{
+ "titel": "Kommen auch Menschen ohne Glauben in den Himmel?",
+ "schlussfrage": "Für wen hoffst du?",
+ "bibel": "Matthäus 2,1–2 · 1 Timotheus 2,4 · Johannes 14,6",
+ "bilder": "Verschneiter Friedhof in der Dämmerung, Lena stellt eine Kerze auf das Grab ihrer Oma. Rückblick: Die Sterndeuter ziehen durch die Wüste und folgen dem Stern. Am Ende steht derselbe Stern über dem Friedhof.",
+ "tempo": 1.06,
+ "pause": 0.32,
+ "stimmen": {
+  "L": {
+   "voice": "de-DE-SeraphinaMultilingualNeural",
+   "rate": "-8%",
+   "pitch": "-2Hz"
+  },
+  "C": {
+   "voice": "de-DE-ConradNeural",
+   "rate": "-15%",
+   "pitch": "-8Hz"
+  }
+ },
+ "zeilen": [
+  {
+   "id": "l1",
+   "wer": "L",
+   "text": "Jesus, kommt meine Oma in den Himmel? Sie hat nie an dich geglaubt.",
+   "danach": 0.45
+  },
+  {
+   "id": "c1",
+   "wer": "C",
+   "text": "Erzähl mir von ihr.",
+   "danach": 0.45
+  },
+  {
+   "id": "l2",
+   "wer": "L",
+   "text": "Sie hat für die halbe Straße gekocht. Aber in der Kirche war sie nie.",
+   "danach": 0.45
+  },
+  {
+   "id": "c2",
+   "wer": "C",
+   "text": "Zu meiner Krippe kamen Sterndeuter aus der Fremde. Sie kannten mich nicht. Aber sie haben gesucht.",
+   "danach": 0.45
+  },
+  {
+   "id": "l3",
+   "wer": "L",
+   "text": "Reicht das denn?",
+   "danach": 0.45
+  },
+  {
+   "id": "c3",
+   "wer": "C",
+   "text": "Das Urteil liegt allein bei Gott. Aber er will, dass alle Menschen gerettet werden.",
+   "danach": 0.45
+  },
+  {
+   "id": "l4",
+   "wer": "L",
+   "text": "Dann ist es egal, ob ich glaube?",
+   "danach": 0.45
+  },
+  {
+   "id": "c4",
+   "wer": "C",
+   "text": "Nein. Ich bin der Weg. Aber ich finde Menschen auch dort, wo du mich nicht siehst.",
+   "danach": 0.45
+  },
+  {
+   "id": "l5",
+   "wer": "L",
+   "text": "Also darf ich für sie hoffen?",
+   "danach": 0.45
+  },
+  {
+   "id": "c5",
+   "wer": "C",
+   "text": "Hoffen. Und für sie beten.",
+   "danach": 0.45
+  },
+  {
+   "id": "l6",
+   "wer": "L",
+   "text": "Kennst du sie denn?",
+   "danach": 0.45
+  },
+  {
+   "id": "c6",
+   "wer": "C",
+   "text": "Seit ihrem ersten Atemzug.",
+   "danach": 0.45
+  },
+  {
+   "id": "l7",
+   "wer": "L",
+   "text": "Dann pass gut auf sie auf.",
+   "danach": 4.4
+  }
+ ]
+}

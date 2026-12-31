@@ -1,0 +1,112 @@
+{
+ "titel": "Wie kann ich jemandem vergeben, der mich verletzt hat?",
+ "schlussfrage": "Wem fällt es dir schwer zu vergeben?",
+ "bibel": "Matthäus 18,22",
+ "bilder": "Abends am See. Lena hält einen schweren Stein in der Hand. Rückblick: Petrus fragt Jesus, wie oft man vergeben muss. Am Ende legt sie den Stein ab, und das Wasser wird ruhig.",
+ "tempo": 1.06,
+ "pause": 0.32,
+ "stimmen": {
+  "L": {
+   "voice": "de-DE-SeraphinaMultilingualNeural",
+   "rate": "-8%",
+   "pitch": "-2Hz"
+  },
+  "C": {
+   "voice": "de-DE-ConradNeural",
+   "rate": "-15%",
+   "pitch": "-8Hz"
+  }
+ },
+ "zeilen": [
+  {
+   "id": "l1",
+   "wer": "L",
+   "text": "Jesus, wie soll ich jemandem vergeben, der mich so verletzt hat?",
+   "danach": 0.45
+  },
+  {
+   "id": "c1",
+   "wer": "C",
+   "text": "Was ist passiert, Lena?",
+   "danach": 0.45
+  },
+  {
+   "id": "l2",
+   "wer": "L",
+   "text": "Mein bester Freund hat allen erzählt, was ich ihm anvertraut habe.",
+   "danach": 0.45
+  },
+  {
+   "id": "c2",
+   "wer": "C",
+   "text": "Das war Unrecht. Und es darf dir wehtun.",
+   "danach": 0.45
+  },
+  {
+   "id": "l3",
+   "wer": "L",
+   "text": "Also muss ich ihm nicht vergeben?",
+   "danach": 0.45
+  },
+  {
+   "id": "c3",
+   "wer": "C",
+   "text": "Petrus hat mich gefragt, ob siebenmal reicht. Ich habe gesagt: siebenundsiebzigmal.",
+   "danach": 0.45
+  },
+  {
+   "id": "l4",
+   "wer": "L",
+   "text": "Das kann ich nicht.",
+   "danach": 0.45
+  },
+  {
+   "id": "c4",
+   "wer": "C",
+   "text": "Vergeben heißt nicht, dass es nicht schlimm war. Es heißt: Ich zahle es ihm nicht heim.",
+   "danach": 0.45
+  },
+  {
+   "id": "l5",
+   "wer": "L",
+   "text": "Und wenn ich immer noch wütend bin?",
+   "danach": 0.45
+  },
+  {
+   "id": "c5",
+   "wer": "C",
+   "text": "Vergeben ist eine Entscheidung. Das Herz braucht oft länger.",
+   "danach": 0.45
+  },
+  {
+   "id": "l6",
+   "wer": "L",
+   "text": "Muss ich ihm dann wieder vertrauen?",
+   "danach": 0.45
+  },
+  {
+   "id": "c6",
+   "wer": "C",
+   "text": "Nein. Du darfst dich schützen.",
+   "danach": 0.45
+  },
+  {
+   "id": "l7",
+   "wer": "L",
+   "text": "Und wo fange ich an?",
+   "danach": 0.45
+  },
+  {
+   "id": "c7",
+   "wer": "C",
+   "text": "Mit einem Satz. Bete für ihn.",
+   "danach": 0.45
+  },
+  {
+   "id": "l8",
+   "wer": "L",
+   "text": "Jesus, pass auf ihn auf. Auch wenn ich noch wütend bin.",
+   "danach": 4.4
+  }
+ ]
+}

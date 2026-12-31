@@ -1,0 +1,112 @@
+{
+ "titel": "Muss ich jeden Sonntag in die Kirche?",
+ "schlussfrage": "Wann warst du zuletzt in der Kirche?",
+ "bibel": "Lukas 22,19",
+ "bilder": "Sonntagmorgen, Jonas liegt im Bett, draußen läuten die Glocken. Rückblick: Jesus bricht beim letzten Abendmahl das Brot. Am Ende steht Jonas in der offenen Kirchentür.",
+ "tempo": 1.06,
+ "pause": 0.32,
+ "stimmen": {
+  "J": {
+   "voice": "de-DE-FlorianMultilingualNeural",
+   "rate": "-10%",
+   "pitch": "-3Hz"
+  },
+  "C": {
+   "voice": "de-DE-ConradNeural",
+   "rate": "-15%",
+   "pitch": "-8Hz"
+  }
+ },
+ "zeilen": [
+  {
+   "id": "j1",
+   "wer": "J",
+   "text": "Jesus, muss ich wirklich jeden Sonntag in die Kirche?",
+   "danach": 0.45
+  },
+  {
+   "id": "c1",
+   "wer": "C",
+   "text": "Guten Morgen, Jonas.",
+   "danach": 0.45
+  },
+  {
+   "id": "j2",
+   "wer": "J",
+   "text": "Ich bin so müde. Und beten kann ich doch auch hier.",
+   "danach": 0.45
+  },
+  {
+   "id": "c2",
+   "wer": "C",
+   "text": "Das kannst du. Ich höre dich auch hier.",
+   "danach": 0.45
+  },
+  {
+   "id": "j3",
+   "wer": "J",
+   "text": "Also kann ich liegen bleiben?",
+   "danach": 0.45
+  },
+  {
+   "id": "c3",
+   "wer": "C",
+   "text": "Wer krank ist oder jemanden pflegt, darf zu Hause bleiben. Bist du krank?",
+   "danach": 0.45
+  },
+  {
+   "id": "j4",
+   "wer": "J",
+   "text": "Nein. Nur müde.",
+   "danach": 0.45
+  },
+  {
+   "id": "c4",
+   "wer": "C",
+   "text": "Am letzten Abend habe ich meinen Freunden das Brot gebrochen und gesagt: Tut dies zu meinem Gedächtnis.",
+   "danach": 0.45
+  },
+  {
+   "id": "j5",
+   "wer": "J",
+   "text": "Also doch ein Muss?",
+   "danach": 0.45
+  },
+  {
+   "id": "c5",
+   "wer": "C",
+   "text": "Ein Gebot, ja. Aber eines aus Liebe. Jeden Sonntag ist der Tisch auch für dich gedeckt.",
+   "danach": 0.45
+  },
+  {
+   "id": "j6",
+   "wer": "J",
+   "text": "Ich war aber seit Monaten nicht da.",
+   "danach": 0.45
+  },
+  {
+   "id": "c6",
+   "wer": "C",
+   "text": "Dein Platz ist noch frei.",
+   "danach": 0.45
+  },
+  {
+   "id": "j7",
+   "wer": "J",
+   "text": "Und wenn mich alle anstarren?",
+   "danach": 0.45
+  },
+  {
+   "id": "c7",
+   "wer": "C",
+   "text": "Dann schau nach vorn. Da bin ich.",
+   "danach": 0.45
+  },
+  {
+   "id": "j8",
+   "wer": "J",
+   "text": "Wo sind meine Schuhe?",
+   "danach": 4.4
+  }
+ ]
+}
