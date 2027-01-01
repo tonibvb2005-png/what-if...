@@ -2,18 +2,20 @@
 const FIG = {
   jonas: { skin: '#d9a283', dark: '#7d4540', mid: '#b97a63', light: '#f6cfae', lip: '#b56a5f', lipD: '#84433f', iris: '#5b7f8c', brow: '#3a2620', hair: ['#35231a', '#3e2a20', '#462f24', '#4d3528'], jaw: 0 },
   opa: { skin: '#dcae95', dark: '#7a4843', mid: '#bd8672', light: '#f7d8c2', lip: '#b17a70', lipD: '#87524d', iris: '#6b8290', brow: '#a9a5a4', hair: ['#8f8e93', '#a3a2a7', '#b4b3b7', '#c4c3c6'], jaw: 0 },
+  oma: { skin: '#e6bda6', dark: '#7f4c46', mid: '#c48e7a', light: '#fbe0cc', lip: '#b8736c', lipD: '#87484a', iris: '#6f8796', brow: '#a8a09c', hair: ['#9b989c', '#b0adb0', '#c2bfc1', '#d2cfd0'], jaw: 0, mantel: '#6a4a62' },
   lena: { skin: '#e2ae91', dark: '#8a4a45', mid: '#c58570', light: '#fcd9bf', lip: '#c4686a', lipD: '#96474c', iris: '#5f8068', brow: '#5a3b27', hair: ['#5f3f27', '#6d4a2f', '#785436', '#835e3e'], jaw: 0 },
   jesus: { skin: '#b97d58', dark: '#55291f', mid: '#96593f', light: '#e6b080', lip: '#9a574a', lipD: '#643029', iris: '#5a3520', brow: '#24140f', hair: ['#2a1a14', '#32201a', '#39251c', '#3f2a20'], jaw: 6 }
 };
 const JONAS_GESICHT = [[0, -262], [-92, -236], [-140, -160], [-149, -70], [-148, -8], [-143, 44], [-134, 92], [-117, 136], [-84, 174], [-46, 200], [0, 208], [46, 200], [84, 174], [117, 136], [134, 92], [143, 44], [148, -8], [149, -70], [140, -160], [92, -236]];
 const LENA_GESICHT = [[0, -262], [-90, -236], [-136, -160], [-145, -70], [-144, -8], [-138, 44], [-126, 92], [-104, 138], [-70, 178], [-34, 203], [0, 209], [34, 203], [70, 178], [104, 138], [126, 92], [138, 44], [144, -8], [145, -70], [136, -160], [90, -236]];
-function faceShape(j, who) { if (who === 'opa') return S(JONAS_GESICHT.map(([x, y]) => [x * (y > 60 && y < 190 ? .955 : 1), y])); if (who === 'lena') return S(LENA_GESICHT); if (who === 'jonas') return S(JONAS_GESICHT); return S([[0, -262], [-92, -236], [-142, -160], [-151, -70], [-149, 15], [-140, 85], [-116 - j, 150], [-66, 206], [0, 226], [66, 206], [116 + j, 150], [140, 85], [149, 15], [151, -70], [142, -160], [92, -236]]); }
+const LE = w => w === 'lena' || w === 'oma'; // Frauen teilen den Kopfbau
+function faceShape(j, who) { if (who === 'opa') return S(JONAS_GESICHT.map(([x, y]) => [x * (y > 60 && y < 190 ? .955 : 1), y])); if (LE(who)) return S(LENA_GESICHT); if (who === 'jonas') return S(JONAS_GESICHT); return S([[0, -262], [-92, -236], [-142, -160], [-151, -70], [-149, 15], [-140, 85], [-116 - j, 150], [-66, 206], [0, 226], [66, 206], [116 + j, 150], [140, 85], [149, 15], [151, -70], [142, -160], [92, -236]]); }
 // key: Lichtfarbe, side: Seite des Lichts (-1 links, 1 rechts), yaw: Kopfdrehung -1..1
 function buildHead(who, { scale = 1.6, side = 1, key = '#ffd9a0', rim = '#7fa6ff', shade = .3, yaw = 0, licht = 'zimmer' } = {}) {
   const F = FIG[who], w = 760 * scale, h = 1000 * scale;
-  GLANZ = who === 'opa' ? '#e4e3e8' : '#c08a62'; const back = layer(w, h), face = layer(w, h), front = layer(w, h);
+  GLANZ = who === 'opa' || who === 'oma' ? '#e4e3e8' : '#c08a62'; const back = layer(w, h), face = layer(w, h), front = layer(w, h);
   for (const g of [back, face, front]) { g.translate(w / 2, 420 * scale); g.scale(scale, scale); }
-  const y = yaw * 24, shape = faceShape(F.jaw, who), sh = -side, jung = who !== 'jesus', jo = who === 'jonas' || who === 'opa', opa = who === 'opa', le = who === 'lena', nb = le ? .86 : 1;
+  const y = yaw * 24, shape = faceShape(F.jaw, who), sh = -side, jung = who !== 'jesus', jo = who === 'jonas' || who === 'opa', opa = who === 'opa' || who === 'oma', le = LE(who), nb = le ? .86 : 1;
   if (le) { // langes, leicht gewelltes Haar hinter dem Gesicht
     fill(back, S([[0, -300], [-108, -284], [-168, -200], [-182, -60], [-184, 90], [-196, 240], [-200, 400], [-150, 470], [-60, 430], [60, 430], [150, 470], [200, 400], [196, 240], [184, 90], [182, -60], [168, -200], [108, -284]]), mix(F.hair[0], '#000000', .4));
     const r = rng(18); for (const s of [-1, 1]) for (let i = 0; i < 13; i++) { const u = i / 12, ph = u * 1.6 + r() * .6, len = 440 + r() * 90, x = lerp(196, 70, u), pts = []; for (let k = 0; k <= 9; k++) { const q = k / 9; pts.push([s * (x * (.92 + q * .12) + Math.sin(q * 6 + ph) * (4 + 11 * q)), lerp(-120, len, q)]); } lock(back, pts, 46 + r() * 12, mix(F.hair[0], '#000000', .22), r); }
@@ -110,6 +112,7 @@ function buildHead(who, { scale = 1.6, side = 1, key = '#ffd9a0', rim = '#7fa6ff
     const bz = S([[-160, 34], [-128, 92], [-60 + y, 112], [ny, 114], [60 + y, 112], [128, 92], [160, 34], [160, 300], [-160, 300]]); for (const [k, op, a] of [['mul', 'saturation', .9], ['add', 'destination-out', .75]]) { const z = kf[k].getContext('2d'); z.setTransform(scale, 0, 0, scale, w / 2, 420 * scale); z.globalAlpha = a; z.globalCompositeOperation = op; const lip = new Path2D(bz); soft(z, lip, '#777777', 8); z.globalAlpha = 1; z.setTransform(1, 0, 0, 1, 0, 0); if (k === 'mul') { z.globalCompositeOperation = 'destination-in'; z.drawImage(face.canvas, 0, 0); } } }
   const ohr = jo ? { rad: [16 * scale] } : { rad: [90 * scale, 14 * scale], tief: .7 };
   belichte(back.canvas, jo ? lt : haarlicht(lt), ohr); { const hl = haarlicht(lt); belichte(front.canvas, hl, { rad: [70 * scale, 16 * scale], tief: .8 }); if (jo) { q.save(); q.globalCompositeOperation = 'source-atop'; soft(q, L([[-144, -20], [-141, -92], [-131, -128], [-106, -154], [-70, -166], [-28, -171], [18, -174], [62, -172], [102, -160], [130, -130], [141, -92], [144, -20]]), rgba(mix(F.hair[0], '#000000', .35), .85), 4, 11); q.restore(); } }
+  if (who === 'oma') for (const c of [back, front]) { c.save(); c.globalCompositeOperation = 'destination-out'; soft(c, S([[-420, 176], [-190, 196], [-130, 168], [0, 300], [130, 168], [190, 196], [420, 176], [420, 760], [-420, 760]], .6), '#000', 7); c.restore(); } // kinnlang
   // Haar wirft Schatten auf das Gesicht
   { const f = face.getTransform(); face.save(); face.setTransform(1, 0, 0, 1, 0, 0); face.globalCompositeOperation = 'source-atop'; face.filter = `brightness(0) blur(${9 * scale}px)`; face.globalAlpha = .5; face.drawImage(front.canvas, -side * 5 * scale, (licht === 'feuer' ? -2 : 12) * scale); face.restore(); }
   return { kf, who, F, scale, side, key, rim, yaw, y, ny, back: back.canvas, face: face.canvas, front: front.canvas, ox: w / 2, oy: 420 * scale, shade };
@@ -117,7 +120,7 @@ function buildHead(who, { scale = 1.6, side = 1, key = '#ffd9a0', rim = '#7fa6ff
 // Augen, Brauen und Mund werden je Bild gezeichnet.
 // st: blick [x,y], lid 0 offen..1 zu, brow (Sorge) -1..1, mund 0..1, smile -1..1
 function drawHead(g, hd, { blick = [0, 0], lid = 0, brow = 0, mund = 0, smile = 0, rund = .4 } = {}) {
-  const { F, y, ny, side, scale } = hd, le = hd.who === 'lena', put = c => g.drawImage(c, -hd.ox / scale, -hd.oy / scale, c.width / scale, c.height / scale);
+  const { F, y, ny, side, scale } = hd, le = LE(hd.who), put = c => g.drawImage(c, -hd.ox / scale, -hd.oy / scale, c.width / scale, c.height / scale);
   put(hd.face);
   for (const s of [-1, 1]) {
     const cx = s * 64 + y, cy = -8, far = 1 - Math.max(0, s * hd.yaw) * .14, wd = (le ? 36 : 33) * far, up = lerp(le ? 16.5 : 14, -5, lid), dn = 11 + smile * -1.5;
@@ -167,10 +170,10 @@ function buildBust(who, { scale = 1.6, side = 1, key = '#ffd9a0', rim = '#7fa6ff
     for (const s of [-1, 1]) soft(g, L([[s * 80, 220], [s * 44, 320], [s * 16, 372]]), rgba(F.dark, .35), 7, 12); soft(g, L([[-150, 366], [-60, 376], [-16, 390]]), rgba(F.light, .3), 6, 8); soft(g, L([[150, 366], [60, 376], [16, 390]]), rgba(F.light, .3), 6, 8); });
   const cloth = (p, col, dk, lt, folds) => { fill(g, p, col); inside(g, p, () => { g.fillStyle = hgrad(g, side * 420, -side * 420, [[0, rgba(key, .1)], [.4, rgba(key, .02)], [.6, rgba(dk, .12)], [1, rgba(dk, .4)]]); g.fillRect(-700, 0, 1400, 1500); g.fillStyle = vgrad(g, 500, 950, [[0, rgba(dk, 0)], [1, rgba(dk, .75)]]); g.fillRect(-700, 0, 1400, 1500);
     folds.forEach((f, i) => { soft(g, taper(f, 38 + i % 3 * 12, .1), rgba(dk, .42), 11); soft(g, taper(f.map(([x, y]) => [x + side * 24, y - 4]), 24, .1), rgba(lt, .26), 9); }); soft(g, p, rgba(rim, 0), 1); }); };
-  if (who === 'lena') {
+  if (LE(who)) {
     const p = S([[-100, 272], [-180, 318], [-292, 372], [-372, 462], [-414, 690], [-436, 1420], [436, 1420], [414, 690], [372, 462], [292, 372], [180, 318], [100, 272], [80, 330], [0, 396], [-80, 330]], .8);
-    cloth(p, '#51624f', '#101c1c', '#a9bda0', [[[-230, 430], [-262, 570], [-250, 770]], [[230, 430], [262, 570], [250, 770]], [[-330, 560], [-300, 700], [-330, 900]], [[330, 560], [300, 700], [330, 900]]]);
-    for (const s of [-1, 1]) { const k = S([[s * 60, 470], [s * 176, 380], [s * 236, 440], [s * 210, 620], [s * 96, 800], [s * 14, 900], [s * 6, 760]], .7); soft(g, k, 'rgba(6,12,14,.5)', 12, 14); fill(g, k, s === side ? '#5c6e59' : '#475746'); } line(g, L([[8, 880], [10, 1420]]), 'rgba(8,14,14,.6)', 6); for (const y of [980, 1130, 1280]) { fill(g, ell(58, y, 19, 19), '#2f2620'); fill(g, ell(54, y - 5, 7, 5), 'rgba(255,240,220,.35)'); }
+    cloth(p, F.mantel || '#51624f', '#101c1c', '#a9bda0', [[[-230, 430], [-262, 570], [-250, 770]], [[230, 430], [262, 570], [250, 770]], [[-330, 560], [-300, 700], [-330, 900]], [[330, 560], [300, 700], [330, 900]]]);
+    for (const s of [-1, 1]) { const k = S([[s * 60, 470], [s * 176, 380], [s * 236, 440], [s * 210, 620], [s * 96, 800], [s * 14, 900], [s * 6, 760]], .7); soft(g, k, 'rgba(6,12,14,.5)', 12, 14); fill(g, k, s === side ? mix(F.mantel || '#51624f', '#ffffff', .07) : mix(F.mantel || '#51624f', '#000000', .12)); } line(g, L([[8, 880], [10, 1420]]), 'rgba(8,14,14,.6)', 6); for (const y of [980, 1130, 1280]) { fill(g, ell(58, y, 19, 19), '#2f2620'); fill(g, ell(54, y - 5, 7, 5), 'rgba(255,240,220,.35)'); }
     // Strickschal: zwei Lagen und ein Ende
     const strick = (z, l) => { g.save(); g.globalCompositeOperation = 'source-atop'; soft(g, z, 'rgba(10,10,16,.6)', 10, 18); g.restore(); fill(g, z, '#cdb898'); inside(g, z, () => { for (const [a, b, n] of l) for (let i = 0; i <= n; i++) { const u = i / n, m = k => [lerp(a[k][0], b[k][0], u), lerp(a[k][1], b[k][1], u)], c = a.map((_, k) => m(k)); line(g, L(c), 'rgba(92,66,48,.34)', 4); g.save(); g.translate(0, -5); line(g, L(c), 'rgba(255,244,222,.2)', 3); g.restore(); } }); };
     strick(S([[-60, 420], [40, 436], [62, 600], [74, 830], [-52, 838], [-70, 620]], .6), [[[[-70, 430], [-76, 620], [-58, 840]], [[52, 430], [70, 620], [80, 840]], 9]]); for (let i = 0; i < 9; i++) line(g, L([[-46 + i * 14, 832], [-48 + i * 14.5, 872 + i % 3 * 6]]), '#bda684', 6);

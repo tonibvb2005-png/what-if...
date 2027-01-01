@@ -78,6 +78,30 @@ elif FO == "05_vergebung":
     fx += wind(0, ende_t, .13); voegel((s("c1")+.2, s("c2")+.6, s("c5")+.3, e("l8")+.6)); gang(wort("c3", "Er")-.1, s("l4")-.2, .05, 3.6*2); gang(wort("c4", "Und")-.2, s("l5")-.15, .06, 14)
     for q in (e("c7")+.45, e("c7")+1.85): t = np.arange(int(.9*SR))/SR; bei(fx, q, band(np.sin(2*np.pi*425*t), 300, 1200)*np.clip(t/.01, 0, 1)*np.clip((.9-t)/.01, 0, 1), .035)
     k = int(.03*SR); bei(fx, s("l8")-.42, band(rg.normal(size=k), 800, 4000)*np.exp(-np.arange(k)/k*6), .08); wende = wort("c6", "Ja")-.15; flaeche = s("c3")
+elif FO == "06_leid":
+    drin = 1-huell(wort("c3", "Manche")-.12, s("l4")-.15, .15, .15)-huell(wort("c5", "Am")-.1, s("l6")-.15, .15, .15)-huell(wort("c6", "Und")-.1, s("l7")-.15, .3, .3)*.7
+    t = np.arange(n)/SR; brumm = sum(np.sin(2*np.pi*f*t+.8*np.sin(2*np.pi*.21*t+f))/(j+1) for j, f in enumerate((52, 104, 157)))*.011
+    fx += (band(weiss, 40, 170)*.3+brumm+band(weiss, 1800, 6500)*.016+knistern(0, ende_t, .05))*drin*huell(0, ende_t, .4, .8)
+    for q in (2.1, 17.0, 31.2, 39.1):
+        for h in (0, .17): k = int(.16*SR); u = np.arange(k)/SR; bei(fx, q+h, np.sin(2*np.pi*58*u)*np.exp(-u*26), .09)
+    fx += wind(wort("c3", "Manche")-.1, s("l4")-.15, .16)+wind(wort("c5", "Am")-.1, s("l6")-.15, .16); wende = wort("c6", "Und")-.1; flaeche = s("c3"); TON = -1
+elif FO == "07_sonntag":
+    for q in np.arange(.15, s("c2"), 1.5): glocke(q, 208, .035); glocke(q+.72, 262, .022)
+    for q in np.arange(e("j8")+.2, e("j8")+3.6, .75): glocke(q, 208 if int(q*4) % 2 else 262, .05)
+    voegel((1.6, s("j3")+.2, s("j5")+.3, s("j7")+.4)); fx += knistern(s("c4")-.2, s("j5")-.15, .26); gang(e("j8")+.2, e("j8")+2.1)
+    wende = wort("c5", "Jeden")-.2; flaeche = s("c4")-.2; TON = 1
+elif FO == "08_vergeben":
+    t = np.arange(n)/SR; fx += (band(weiss, 250, 1100)*(.5+.5*np.sin(2*np.pi*.27*t))**2*.075+band(weiss, 900, 3200)*(.5+.5*np.sin(2*np.pi*.27*t-.9))**4*.03)*huell(0, ende_t, .5, 1); fx += grillen(0, s("c3")-.2)*.4+wind(s("c3")-.2, s("l4")-.15, .1); voegel((s("c1")+.3, s("c5")+1.2))
+    k = int(.35*SR); u = np.arange(k)/SR; bei(fx, wort("l8", "Auch")-.15, band(rg.normal(size=k), 120, 1400)*np.exp(-u*24)+np.sin(2*np.pi*88*u)*np.exp(-u*20)*.5, .2); wende = wort("l8", "Auch")-.2; flaeche = s("c3"); TON = -3
+elif FO == "09_gott":
+    fx += wind(0, ende_t, .1)+band(weiss, 50, 160)*.04
+    for q in (wort("c2", "Aber")+1.35, s("c8")+1.1): k = int(1.1*SR); u = np.arange(k)/SR; bei(fx, q, sum(np.sin(2*np.pi*f*u) for f in (2093, 2637, 3136))*np.exp(-u*4)*np.clip(u/.05, 0, 1), .006)
+    wende = s("c6")-.2; flaeche = s("c2"); TON = 2
+elif FO == "10_himmel":
+    kue = huell(s("l2")-.2, wort("l2", "Aber")-.12, .15, .2); fx += wind(0, ende_t, .13)*(1-kue)+knistern(s("l2")-.2, wort("l2", "Aber")-.1, .12)
+    k0 = np.zeros(n)
+    for q in rg.uniform(s("l2"), wort("l2", "Aber")-.2, 40): k = int(.05*SR); u = np.arange(k)/SR; bei(k0, q, np.sin(2*np.pi*(rg.uniform(180, 380)+2600*u)*u)*np.exp(-u*60), .03)
+    fx += k0; glocke(.5, 165, .035); glocke(e("l7")+.5, 196, .06); glocke(e("l7")+2.6, 196, .045); wende = wort("c3", "Aber")-.15; flaeche = s("c2")-.2; TON = -5
 # Musik: melancholisches, weich gespieltes Klavier mit viel Raum, darunter leise Streicherflaeche (a-Moll, am Ende nach C-Dur)
 mus = np.zeros(n+4*SR); hz = lambda m: 440*2**((m+TON-69)/12)
 def bm(t0, x, v): i = int(max(0, t0)*SR); x = x[:max(0, len(mus)-i)]; mus[i:i+len(x)] += x*v
@@ -93,7 +117,7 @@ def streicher(a, z, ms, v):
 A = [((45, 52), (60, 64, 60), [(0, 76), (2.5, 74)]), ((41, 48), (57, 60, 57), [(0, 72), (3, 69)]), ((48, 55), (60, 64, 60), [(0, 67), (2, 72)]), ((43, 50), (59, 62, 59), [(0, 71), (3, 74)]),
      ((45, 52), (60, 64, 60), [(0, 76), (2, 79), (3, 76)]), ((41, 48), (57, 60, 57), [(0, 77), (2.5, 76)]), ((38, 45), (57, 62, 57), [(0, 74), (3, 72)]), ((40, 47), (56, 59, 56), [(0, 71)])]
 E = [((41, 48), (57, 60, 57), [(0, 72), (2, 76)]), ((43, 50), (59, 62, 59), [(0, 74), (2, 79)]), ((48, 55), (60, 64, 67), [(0, 76), (2, 72)]), ((48, 55), (60, 64, 67), [(0, 79)])]
-takt = 4.2; a, i = -.02, {"03_zweifel": 2, "05_vergebung": 4}.get(FO, 0)
+takt = 4.2; a, i = -.02, {"03_zweifel": 2, "05_vergebung": 4, "06_leid": 1, "08_vergeben": 4, "09_gott": 2, "10_himmel": 6}.get(FO, 0)
 while a < P["dauer"]:
     rest = a >= wende-.6; bass, beg, mel = (E[min(3, max(0, int(round((a-wende)/takt))))] if rest else A[i % 8]); schlag = takt/4
     taste(a, bass[0], .085); taste(a+schlag*.5, bass[1], .045)
