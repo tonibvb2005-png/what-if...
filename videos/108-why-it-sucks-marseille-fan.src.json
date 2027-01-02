@@ -1,0 +1,153 @@
+{
+  "title": "Why it sucks being a Marseille fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "marseille",
+  "clubAt": 3.02,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffffff",
+    "stripes": null,
+    "trim": "#2faee0",
+    "pants": "#ffffff"
+  },
+  "flatCrowd": [
+    "#2faee0",
+    "#ffffff",
+    "#2faee0",
+    "#ffffff"
+  ],
+  "scarf": [
+    "#2faee0",
+    "#ffffff"
+  ],
+  "tagLine": "ALLEZ L'OM 💙🤍",
+  "titleBg": "#2faee0",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Marseille fan!",
+      "club": "MARSEILLE",
+      "seed": 108
+    },
+    {
+      "shot": "om5",
+      "text": "It starts when you're five. Your grandpa tells you Marseille are the only French club to win the Champions League! In nineteen ninety-three! You ask what happened next. He says: \"We don't talk about the next part.\"",
+      "club": "MARSEILLE",
+      "seed": 108,
+      "cueWords": {
+        "ninetythree": "ninetythree",
+        "happened": "happened",
+        "talk": "talk"
+      }
+    },
+    {
+      "shot": "omscandal",
+      "text": "The next part is a bribery scandal. They take away your league title. And relegate you. Your grandpa still has the Champions League scarf. He keeps the league scarf in a drawer. Face down.",
+      "club": "MARSEILLE",
+      "seed": 108,
+      "cueWords": {
+        "bribery": "bribery",
+        "title": "title",
+        "relegate": "relegate",
+        "scarf": "scarf",
+        "face": "Face"
+      }
+    },
+    {
+      "shot": "om10",
+      "text": "Age ten. Champions of France! Finally! Your dad says this is the start of something big. It's the last title you'll ever see.",
+      "club": "MARSEILLE",
+      "seed": 108,
+      "cueWords": {
+        "finally": "Finally",
+        "big": "big",
+        "last": "last"
+      }
+    },
+    {
+      "shot": "om11",
+      "text": "Age eleven. Paris get new owners. With a whole country's worth of money. They win the league. And the next one. And the next one. Your dad stops watching the table and starts watching the weather.",
+      "club": "MARSEILLE",
+      "seed": 108,
+      "cueWords": {
+        "owners": "owners",
+        "money": "money",
+        "next1": [
+          "next",
+          1
+        ],
+        "next2": [
+          "next",
+          2
+        ],
+        "weather": "weather"
+      }
+    },
+    {
+      "shot": "om18",
+      "text": "Age eighteen. The Europa League final! In Lyon! Your dad says: \"This is our year!\" You lose three-nil. In your rivals' stadium. Your dad walks home. All three hundred kilometres.",
+      "club": "MARSEILLE",
+      "seed": 108,
+      "cueWords": {
+        "year": "year",
+        "lose": "lose",
+        "rivals": "rivals",
+        "walks": "walks"
+      }
+    },
+    {
+      "shot": "om20",
+      "text": "Age twenty. You finally beat Paris! For the first time in nine years! The whole city parties like you won the league. You finish fifth.",
+      "club": "MARSEILLE",
+      "seed": 108,
+      "cueWords": {
+        "paris": "Paris",
+        "nine": "nine",
+        "parties": "parties",
+        "fifth": "fifth"
+      }
+    },
+    {
+      "shot": "om23",
+      "text": "Age twenty-three. Four managers in one year. Your dad stops learning their names. He just calls them all \"the new guy.\"",
+      "club": "MARSEILLE",
+      "seed": 108,
+      "cueWords": {
+        "four": "Four",
+        "names": "names",
+        "guy": "guy"
+      }
+    },
+    {
+      "shot": "omthing",
+      "text": "That's the thing about being a Marseille fan. You were the first French club to conquer Europe... and you've spent the thirty years since explaining why that still counts.",
+      "club": "MARSEILLE",
+      "seed": 108,
+      "cueWords": {
+        "europe": "Europe",
+        "counts": "counts"
+      }
+    },
+    {
+      "shot": "omsing",
+      "text": "But when the Vélodrome is full, the flares are lit, and sixty thousand people sing as one... there's no louder place in France. Especially when you're losing to Paris.",
+      "club": "MARSEILLE",
+      "seed": 108,
+      "cueWords": {
+        "flares": "flares",
+        "louder": "louder",
+        "paris": "Paris"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Marseille fan. And which club is next? Drop it in the comments!",
+      "club": "MARSEILLE",
+      "seed": 108,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}

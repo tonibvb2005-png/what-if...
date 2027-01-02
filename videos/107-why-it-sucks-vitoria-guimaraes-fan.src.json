@@ -1,0 +1,147 @@
+{
+  "title": "Why it sucks being a Vitoria Guimaraes fan",
+  "page": "cartoon/index.html",
+  "sfx": "cartoon/sfx",
+  "clubWord": "vitoria",
+  "clubAt": 3.3,
+  "article": "A",
+  "fanKit": {
+    "shirt": "#ffffff",
+    "stripes": null,
+    "trim": "#111111",
+    "pants": "#111111"
+  },
+  "flatCrowd": [
+    "#ffffff",
+    "#111111",
+    "#ffffff",
+    "#111111"
+  ],
+  "scarf": [
+    "#111111",
+    "#ffffff"
+  ],
+  "tagLine": "CONQUISTADORES 🖤🤍",
+  "titleBg": "#111111",
+  "scenes": [
+    {
+      "shot": "fanhook",
+      "text": "Why it sucks being a... Vitória Guimarães fan!",
+      "club": "VITORIA GUIMARAES",
+      "seed": 107
+    },
+    {
+      "shot": "vit5",
+      "text": "It starts when you're five. Your grandpa shows you the old city wall. It says: \"Portugal was born here.\" You ask if the club was born here too. He says: \"Yes. And that's where it stayed.\"",
+      "club": "VITORIA GUIMARAES",
+      "seed": 107,
+      "cueWords": {
+        "born": "born",
+        "club": "club",
+        "stayed": "stayed"
+      }
+    },
+    {
+      "shot": "vit6",
+      "text": "Age six. The Portuguese Cup final! Against Porto. You lose six-two. Your dad says: \"At least we scored two.\" Your grandpa says: \"They scored six.\"",
+      "club": "VITORIA GUIMARAES",
+      "seed": 107,
+      "cueWords": {
+        "sixtwo": "sixtwo",
+        "two": "two",
+        "six": "six"
+      }
+    },
+    {
+      "shot": "vit8",
+      "text": "Age eight. The cup final again! Against Benfica! And you win! The whole city goes crazy! Your grandpa says he can finally stop explaining that you're not from Braga.",
+      "club": "VITORIA GUIMARAES",
+      "seed": 107,
+      "cueWords": {
+        "win": "win",
+        "crazy": "crazy",
+        "braga": "Braga"
+      }
+    },
+    {
+      "shot": "vitbig3",
+      "text": "Every season, the league is won by the same three clubs. Benfica. Porto. Sporting. Your dad calls it the Big Three. Your grandpa calls it a very long queue.",
+      "club": "VITORIA GUIMARAES",
+      "seed": 107,
+      "cueWords": {
+        "benfica": "Benfica",
+        "porto": "Porto",
+        "sporting": "Sporting",
+        "big": "Big",
+        "queue": "queue"
+      }
+    },
+    {
+      "shot": "vit12",
+      "text": "Age twelve. Another cup final! Against Benfica again! You lose. Your dad says Benfica have won so many cups, they use the spares as flower pots.",
+      "club": "VITORIA GUIMARAES",
+      "seed": 107,
+      "cueWords": {
+        "lose": "lose",
+        "flower": "flower"
+      }
+    },
+    {
+      "shot": "vitderby",
+      "text": "Every derby against Braga is a war. They call it the Minho derby. Your dad says Braga aren't even a real rival. Then he spends the whole week before the game not sleeping.",
+      "club": "VITORIA GUIMARAES",
+      "seed": 107,
+      "cueWords": {
+        "minho": "Minho",
+        "rival": "rival",
+        "sleeping": "sleeping"
+      }
+    },
+    {
+      "shot": "vitfans",
+      "text": "Your stadium is full every week. Thirty thousand people. Even when you're tenth. Your grandpa says the fans deserve a better club. Your dad says the club doesn't deserve these fans.",
+      "club": "VITORIA GUIMARAES",
+      "seed": 107,
+      "cueWords": {
+        "thirty": "Thirty",
+        "tenth": "tenth",
+        "better": "better",
+        "deserve": [
+          "deserve",
+          2
+        ]
+      }
+    },
+    {
+      "shot": "vitthing",
+      "text": "That's the thing about being a Vitória fan. You support the biggest club outside the Big Three, in the city where the whole country was born... and you've got one cup to show for it.",
+      "club": "VITORIA GUIMARAES",
+      "seed": 107,
+      "cueWords": {
+        "biggest": "biggest",
+        "born": "born",
+        "one": "one"
+      }
+    },
+    {
+      "shot": "vitsing",
+      "text": "But when the whole stadium turns black and white, and the city sings like it's defending the castle again... you know you were born for this. Just like Portugal. Which also waited a very long time to win something.",
+      "club": "VITORIA GUIMARAES",
+      "seed": 107,
+      "cueWords": {
+        "black": "black",
+        "castle": "castle",
+        "waited": "waited"
+      }
+    },
+    {
+      "shot": "fanout",
+      "text": "Tag a Vitória fan. And which club is next? Drop it in the comments!",
+      "club": "VITORIA GUIMARAES",
+      "seed": 107,
+      "cueWords": {
+        "next": "And"
+      }
+    }
+  ]
+}
